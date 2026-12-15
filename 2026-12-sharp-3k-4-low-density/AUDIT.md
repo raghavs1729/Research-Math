@@ -23,7 +23,8 @@ with Conjecture 1.2 of arXiv:2402.15028v1 (p. 3), line by line. Result: no misma
 p = 12007 (prime), A = {0, 1, 2, 3, 5, 6}, B = {0, 1, 2, 4}: \|A + B\| = 11, r = 1,
 δ_B = δ_C = 0, 11 ≤ 6 + 8 − 3 and 11 ≤ p − 4, and 3000 (r + 3) = 12000 ≤ p. The hypotheses
 hold with r = 1, a case not covered by the assumed inputs. The same sets at any prime
-p ≥ 2281 (for example p = 2281) give an instance for the constant 570.
+p ≥ 2281 (for example p = 2281) give an instance for the constant 570, and at any prime
+p ≥ 920 (for example p = 929) an instance for the constant 230.
 
 ## 3. The two assumed inputs
 
@@ -61,19 +62,26 @@ modules, re-derived the seed-translate lemma by hand, and re-implemented the cer
 numerically: the hardest point is t = 1, w = 0, u → 0, z = 7 with pointwise threshold about
 563.6, so 570 is close to the limit of this certificate shape.
 
+## 4b. The constant 230
+
+Checked so far: the statement of the degree-3 filter and its inner-mass bound were re-derived
+by hand by the checker that rebuilt the files (support, mass one, the Parseval bound with
+\|T₃\| ≤ 1 on [0, 1], and the three events with conditional independence given z₁′), and the
+files were rebuilt as described below. A separate hostile audit of this last chain, like the
+ones for 3000, 1040 and 570, had not been completed when this version was published.
+
 ## 5. Independent rebuild
 
-The exact files in `lean/` were built from a clean export in a separate container
-(Lean v4.37.0-rc2, mathlib from the pinned manifest, `lake exe cache get && lake build`):
-build completed successfully (18,487 jobs); `#print axioms` for all eleven final theorems
-(`lowDensity_3000`, `smallSet_3000`, `lowDensity_3000_at`, `lowDensity_1040`, `smallSet_1040`,
-`lowDensity_1200`, `lowDensity_1040_at`, `lowDensity_570`, `smallSet_570`,
-`lowDensity_570_at`, `lowDensity_600`) gave `propext`, `Classical.choice`, `Quot.sound`.
-The first public version (constant 3000 only) was built the same way (18,465 jobs). For
-the present version the 27 files were first built from nothing; internal references were then
-removed from comments in 16 files, those files were recompiled, and the full build was run
-again on the published bytes (`Certificate2.lean` and `Certificate3.lean` were
-not edited).
+The Lean sources were built from nothing from a clean export in a separate container
+(Lean v4.37.0-rc2, mathlib from the pinned manifest and its prebuilt cache, `lake build`):
+build completed successfully (18,497 jobs, 39 minutes); `#print axioms` for all fourteen
+final theorems (`lowDensity_3000`, `smallSet_3000`, `lowDensity_3000_at`, `lowDensity_1040`,
+`smallSet_1040`, `lowDensity_1200`, `lowDensity_1040_at`, `lowDensity_570`, `smallSet_570`,
+`lowDensity_570_at`, `lowDensity_600`, `lowDensity_230`, `smallSet_230`,
+`lowDensity_230_at`) gave `propext`, `Classical.choice`, `Quot.sound`. Internal references
+were then removed from comments in 16 files (no certificate file other than
+`Certificate.lean` was edited), those files were recompiled, and the full build was run again
+on the published bytes. Earlier public versions (3000; then 570) were built the same way.
 
 ## Not checked
 
