@@ -20,9 +20,13 @@ def PairCover (d : ZMod p) (Y Z : Finset (ZMod p)) : Prop :=
     Y ⊆ (Finset.range n).image (fun i : ℕ => a + (i : ZMod p) * d) ∧
     Z ⊆ (Finset.range m).image (fun i : ℕ => b + (i : ZMod p) * d)
 
-/-- PUBLISHED INPUT.  arXiv:2402.15028v1, Proposition 2.11, (3) ⇒ (1), for the pair `(B, C)`
-of an admissible trio.  (The proposition is stated there with the first correction only;
-`Admissible` assumes at least as much.) -/
+/-- WORKING HYPOTHESIS (not itself the published statement).  For excess `r ≥ 0` this is
+arXiv:2402.15028v1, Proposition 2.11, (3) ⇒ (1), for the pair `(B, C)` of an admissible trio
+(`Admissible` then assumes at least as much as the proposition).  For `r = -1` the proposition's own
+δ is larger than ours, so those instances are NOT covered by the citation; they follow from
+Vosper's theorem.  `Inputs.lean` derives this hypothesis from the published form
+`Prop211Published` (r ≥ 0 only) together with `KnownSmallExcess`; the final theorems assume only
+those two. -/
 def Prop211 (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ A B C : Finset (ZMod p), Admissible A B C →
     (∃ d : ZMod p, d ≠ 0 ∧ PairCover d B C) → Solved (trioR A B C) A B C

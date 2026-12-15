@@ -1,6 +1,6 @@
 # The sharp 3k−4 conjecture modulo a prime, at low density (December 2026)
 
-**Status: machine-checked in Lean 4, conditional on two published results. First public version 15 December 2026.**
+**Status: machine-checked in Lean 4, conditional on two published results. First public version 15 December 2026 (constant 3000); current version, same day: constant 570.**
 
 This folder contains a Lean 4 / mathlib proof of a case of the sharp "3k − 4" inverse sumset
 conjecture in ℤ/pℤ, stated as Conjecture 1.2 in
@@ -21,21 +21,30 @@ are arithmetic progressions P_A, P_B, P_C with a common difference such that X �
 
 **Theorem (this folder).** Conjecture 1.2 holds whenever
 
-    p ≥ 3000 (r + 3).
+    p ≥ 570 (r + 3).
 
-In particular it holds for every pair with **|B| ≤ p / 3000**, with the full sharp bound
+In particular it holds for every pair with **|B| ≤ p / 570**, with the full sharp bound
 |A + B| ≤ |A| + 2|B| − 3 − δ_B (doubling constant 3, no loss).
 
-In Lean: `LowDensity.lowDensity_3000 : LowDensityTarget 3000`,
-`LowDensity.smallSet_3000 : SmallSetTarget 3000`, and the single-prime form
-`LowDensity.lowDensity_3000_at` (file [`lean/LowDensity/Final.lean`](lean/LowDensity/Final.lean);
+In Lean: `LowDensity.lowDensity_570 : LowDensityTarget 570`,
+`LowDensity.smallSet_570 : SmallSetTarget 570`, and the single-prime form
+`LowDensity.lowDensity_570_at` (file [`lean/LowDensity/Final3.lean`](lean/LowDensity/Final3.lean);
 the statement of the conjecture is in [`lean/LowDensity/Statement.lean`](lean/LowDensity/Statement.lean),
 about 90 lines, written to be read against the paper).
+
+Three proofs of increasing strength are kept, each with its own final file, so that the
+shorter ones can be read and checked on their own:
+
+| Constant K (theorem for p ≥ K(r + 3)) | Final file | Lean names | What is used beyond the previous row | Certificate boxes |
+|---|---|---|---|---|
+| 3000 | `Final.lean` | `lowDensity_3000`, `smallSet_3000`, `lowDensity_3000_at` | basic spectral bound | 404 |
+| 1200, 1040 | `Final2.lean` | `lowDensity_1200`, `lowDensity_1040`, `smallSet_1040`, `lowDensity_1040_at` | the 17/16 spectral bound and a bound depending on \|B\|/\|A\| | 840, 2,319 |
+| 600, 570 | `Final3.lean` | `lowDensity_600`, `lowDensity_570`, `smallSet_570`, `lowDensity_570_at` | a "seed-translate" lemma improving the filter (`Filter3.lean`) | 2,453, 3,711 |
 
 **Context.** For general A + B with the sharp doubling hypothesis, the source paper (p. 6,
 "Low Density") records that the conjecture was known under r ≤ cp − 1.2 with
 c = 1.4 · 10^(−63951), or under logarithmic bounds on the sizes; for A = B under |A| < cp with
-c = (1/96)^108. The theorem here replaces these by r + 3 ≤ p/3000. Results with larger density
+c = (1/96)^108. The theorem here replaces these by r + 3 ≤ p/570. Results with larger density
 in the literature (including Theorems 1.3 and 1.4 of the source paper) assume a smaller
 doubling constant. To our knowledge the statement above is new; our literature search was
 not exhaustive.
@@ -50,11 +59,11 @@ in mathlib and are not formalised here.
 | `Prop211Published p` | Proposition 2.11, implication (3) ⇒ (1), of arXiv:2402.15028v1, for trios of excess r ≥ 0: if two of the three sets lie in progressions of a common difference with lengths summing to at most p + 1, the conclusion of the conjecture holds | `lean/LowDensity/Inputs.lean` |
 | `KnownSmallExcess p` | Conjecture 1.2 for r ≤ 0, as asserted on p. 6 of arXiv:2402.15028v1 ("Small r": r = −1 by Vosper's theorem; r = 0 "without restriction", by a short derivation there from Hamidoune–Rødseth and the characterisation of \|A + B\| = \|A\| + \|B\|) | `lean/LowDensity/Density.lean` |
 
-Everything else is proved in Lean. `#print axioms` on the three final theorems gives only
+Everything else is proved in Lean. `#print axioms` on all eleven final theorems gives only
 `propext`, `Classical.choice`, `Quot.sound`. There is no `sorry`, no `native_decide`, and no
-added axiom. The numeric certificate (404 boxes, exact rational arithmetic) is evaluated in
-the Lean kernel by a checker whose soundness is proved in Lean
-(`lean/LowDensity/Certificate.lean`).
+added axiom. The numeric certificates (exact rational interval arithmetic; box counts in the
+table above) are evaluated in the Lean kernel by a checker whose soundness is proved in Lean
+(`lean/LowDensity/Certificate.lean`, `Certificate2.lean`, `Certificate3.lean`).
 
 The source paper calls its correction terms δ "still tentative" (p. 3). The Lean statement
 follows the paper exactly as printed, with both corrections.
@@ -70,20 +79,24 @@ lake exe cache get && lake build
 
 The build ends with `Build completed successfully` and prints, among others,
 
-    'LowDensity.lowDensity_3000' depends on axioms: [propext, Classical.choice, Quot.sound]
-    'LowDensity.smallSet_3000' depends on axioms: [propext, Classical.choice, Quot.sound]
-    'LowDensity.lowDensity_3000_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'LowDensity.lowDensity_570' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'LowDensity.smallSet_570' depends on axioms: [propext, Classical.choice, Quot.sound]
+    'LowDensity.lowDensity_570_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Toolchain: Lean v4.37.0-rc2, mathlib pinned in `lake-manifest.json`. The certificate file
-takes about a minute.
+and the same line for the 3000, 1200, 1040 and 600 theorems.
+
+Toolchain: Lean v4.37.0-rc2, mathlib pinned in `lake-manifest.json`. The three certificate
+files take about 1.5, 5 and 10 minutes and the largest needs about 6 GB of memory; the whole
+build takes about 20 minutes after the mathlib cache is downloaded. To check only the
+constant 3000 (about two minutes), run `lake build LowDensity.Final`.
 
 ## How it was produced and checked
 
 - The underlying argument was found on paper by an AI system (an OpenAI model) working on the
-  conjecture, in a stronger form (constant 1200, see "In progress"). A second AI system
-  (Anthropic's Claude) simplified the argument so that it runs entirely inside ℤ/pℤ,
-  formalised it in Lean 4, and audited it. Raghav Sharma directed the work and is the sole
-  author.
+  conjecture, with constant 1200. A second AI system (Anthropic's Claude) simplified the
+  argument so that it runs entirely inside ℤ/pℤ, formalised it in Lean 4, found the
+  improvements from 1200 to 1040 and then to 570 during the formalisation, and audited it.
+  Raghav Sharma directed the work and is the sole author.
 - Independent checks are listed in [`AUDIT.md`](AUDIT.md): a line-by-line comparison of the
   Lean statement with the paper, a check that the theorem is not vacuous, a scan for
   unproved steps, and a rebuild from a clean export in a separate container.
@@ -95,18 +108,20 @@ in preparation.
 
 ## In progress (not claimed as verified)
 
-- **Constant 1200, then 1040.** The paper argument gives p ≥ 1200(r + 3); an exact-arithmetic
-  recomputation indicates the same method reaches 1040 and stops near 1030. The two extra
-  analytic inputs are being formalised. Until the Lean build covers them, only the constant
-  3000 is claimed.
+- **Smaller constants.** Exact-rational computations outside Lean indicate that adding a
+  degree-3 filter to the present method gives a constant of about 220 to 250, and a variant
+  with two more parameters about 195. Neither is formalised; only the constants in the table
+  above are claimed.
 - **Excess r ≤ 3 at every prime.** A computer-assisted paper argument exists; it is not
   formalised and is not claimed here.
+- **The two published inputs** are not formalised (Vosper's theorem and the other results
+  they rest on are not in mathlib).
 
 ## Known limits
 
 - Conditional on the two published inputs above; we did not formalise them, and for r = 0 the
   source paper gives a derivation sketch rather than a single cited theorem.
-- The constant 3000 is not optimal.
+- The constant 570 is not optimal; the present certificate shape stops near 564.
 - The novelty claim rests on the survey in the source paper and our own search.
 
 ## Versions
@@ -114,5 +129,6 @@ in preparation.
 | Date (UTC) | Change |
 |---|---|
 | 2026-12-15 | First public version: constant 3000, 16 Lean files, about 3,800 lines |
+| 2026-12-15 | Constants 1200, 1040, 600 and 570 added (27 Lean files, about 9,000 lines); the constant-3000 proof is unchanged apart from comments |
 
 Corrections are welcome (address in the top-level README).

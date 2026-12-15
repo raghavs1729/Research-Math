@@ -5,7 +5,8 @@ comments (DENSITY, EXCHANGE, GROWTH, COVARIANCE, SHELL) are the names of the wor
 which the paper argument was first written; step numbers S0–S19 are the ones below. Steps
 S6–S8 of the original paper argument (a rigidity statement and an auxiliary "collision
 group") are not needed for the theorem proved here and were removed: everything runs inside
-ℤ/pℤ. Steps S13–S15 are only needed for the better constants (see the README, "In progress").
+ℤ/pℤ. Steps S13–S15 and the last three rows of the table are only needed for the constants
+below 3000.
 
 Notation: R = r + 3; a ≤ b ≤ c are the sizes of the three sets of a trio; S = A + B.
 
@@ -24,7 +25,10 @@ Notation: R = r + 3; a ≤ b ≤ c are the sizes of the three sets of a trio; S 
 | S17 | Nested-support inequality: a mass-1 function concentrated on a small set inside its support has large ℓ² norm | `Nested.lean` |
 | S19 | Numeric certificate. S11, S16–S18 and the size bounds give an inequality in four real parameters (1/a, b/a, 1 − R/a, a doubling ratio) which, if p ≥ 3000 R, is impossible. Proved by a verified interval-arithmetic checker over ℚ on 404 boxes, evaluated in the Lean kernel | `CertStatement.lean`, `Certificate.lean` |
 | — | Assembly | `Main.lean`, `Final.lean` |
-| S13 | Pollard-type count (proved; used only for the better constants) | `Pollard.lean` |
+| S13 | Pollard-type count: a lower bound for the number of representations in a sumset, without truncation (used for the constants below 3000) | `Pollard.lean` |
+| S14, S15 | Improved spectral bounds. Every nontrivial character sum of S has modulus less than \|S\| − (17/16) a (from S12, S13 and r ≥ 1), and at most \|S\| − a (1 + (t − 1)² / (t² + 2(t − 1))) with t = b/a. Certificates for 1200 (840 boxes) and 1040 (2,319 boxes) | `Covariance.lean`, `Spectral2.lean`, `CertStatement2.lean`, `Certificate2.lean`, `Main2.lean`, `Final2.lean` |
+| — | Seed-translate lemma. Write S = Y + V and D = Y − Y. For z = y₀ + v₀ in S, every d in Y − y₀ and every z′ in S satisfy d + z − z′ = (y + v₀) − z′ ∈ S − S. So a sample d + (z₁ − z₁′) + (z₂ − z₂′) of the leading term of the filter lies in 2(S − S) whenever d ∈ Y − y₀, an event of probability \|Y\|/\|D\| independent of the two pairs; the mass of the filter outside 2(S − S) gains the factor 1 − \|Y\|/\|D\| | `Filter3.lean` |
+| — | Certificates for 600 (2,453 boxes) and 570 (3,711 boxes) with the improved filter, and assembly | `CertStatement3.lean`, `Certificate3.lean`, `Main3.lean`, `Final3.lean` |
 
 In one sentence: a minimal counterexample is so rigid (S2–S5) that its sumset has a spectral
 gap (S12 and the basic spectral bound); a Chebyshev polynomial in the convolution operator of

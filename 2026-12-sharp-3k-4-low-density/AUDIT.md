@@ -22,7 +22,8 @@ with Conjecture 1.2 of arXiv:2402.15028v1 (p. 3), line by line. Result: no misma
 
 p = 12007 (prime), A = {0, 1, 2, 3, 5, 6}, B = {0, 1, 2, 4}: \|A + B\| = 11, r = 1,
 δ_B = δ_C = 0, 11 ≤ 6 + 8 − 3 and 11 ≤ p − 4, and 3000 (r + 3) = 12000 ≤ p. The hypotheses
-hold with r = 1, a case not covered by the assumed inputs.
+hold with r = 1, a case not covered by the assumed inputs. The same sets at any prime
+p ≥ 2281 (for example p = 2281) give an instance for the constant 570.
 
 ## 3. The two assumed inputs
 
@@ -47,14 +48,32 @@ No `sorry`, `admit`, `axiom` declaration, `native_decide`, `Lean.ofReduceBool`,
 `implemented_by`, `extern`, `unsafe` or `opaque` assumption in any file. The certificate is
 evaluated with `decide +kernel`; the checker's soundness (`checkBox_sound`, `split_cover`,
 `cover_sound`) is proved over ℝ with closed boxes, and the root box covers the whole
-parameter domain.
+parameter domain. The certificates for 1200, 1040, 600 and 570 use the same checker with a
+sharper spectral ratio and, for 600 and 570, the improved filter bound; each is cut into
+pieces of at most 50 (respectively 24) terminal boxes, every piece is its own
+`decide +kernel` theorem, and the pieces are glued by a proved step lemma.
+
+## 4a. The constants below 3000
+
+The formalisation's own three hostile audits (one per final file) found no defect. For the
+570 chain the audit rebuilt all 27 modules from nothing, ran `leanchecker` on the new
+modules, re-derived the seed-translate lemma by hand, and re-implemented the certificate
+numerically: the hardest point is t = 1, w = 0, u → 0, z = 7 with pointwise threshold about
+563.6, so 570 is close to the limit of this certificate shape.
 
 ## 5. Independent rebuild
 
 The exact files in `lean/` were built from a clean export in a separate container
 (Lean v4.37.0-rc2, mathlib from the pinned manifest, `lake exe cache get && lake build`):
-build completed successfully (18,465 jobs); `#print axioms` for `lowDensity_3000`,
-`smallSet_3000`, `lowDensity_3000_at` gave `propext`, `Classical.choice`, `Quot.sound`.
+build completed successfully (18,487 jobs); `#print axioms` for all eleven final theorems
+(`lowDensity_3000`, `smallSet_3000`, `lowDensity_3000_at`, `lowDensity_1040`, `smallSet_1040`,
+`lowDensity_1200`, `lowDensity_1040_at`, `lowDensity_570`, `smallSet_570`,
+`lowDensity_570_at`, `lowDensity_600`) gave `propext`, `Classical.choice`, `Quot.sound`.
+The first public version (constant 3000 only) was built the same way (18,465 jobs). For
+the present version the 27 files were first built from nothing; internal references were then
+removed from comments in 16 files, those files were recompiled, and the full build was run
+again on the published bytes (`Certificate2.lean` and `Certificate3.lean` were
+not edited).
 
 ## Not checked
 

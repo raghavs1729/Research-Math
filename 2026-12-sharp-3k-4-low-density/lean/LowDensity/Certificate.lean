@@ -1,7 +1,7 @@
 /-
 Verified interval-arithmetic certificate (step S19): proof of `Cert.CertBasic3000`.
 
-A computable checker over `ℚ` (`checkBox`, `cover`) mirrors `explore/ia8.py` (mode `basic`,
+A computable checker over `ℚ` (`checkBox`, `cover`) mirrors an exploratory interval-arithmetic script (mode `basic`,
 K₀ = 3000) with one-sided rational bounds; `cover_sound` proves it sound, and `cover_root`
 evaluates it on the root box IN THE KERNEL (`decide +kernel`; no `native_decide`, no extra
 axioms).  The bisection uses 319 + 85 = 404 terminal boxes.

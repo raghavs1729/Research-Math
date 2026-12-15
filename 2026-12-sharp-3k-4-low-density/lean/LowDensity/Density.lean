@@ -16,7 +16,13 @@ namespace LowDensity
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- PUBLISHED INPUT.  Conjecture 1.2 for excess `r ≤ 0` (pair form, exactly as in `Statement.lean`). -/
+/-- PUBLISHED INPUT 2.  Conjecture 1.2 for excess `r ≤ 0` (pair form, exactly as in
+`Statement.lean`), as asserted in arXiv:2402.15028v1, p. 6, paragraph "Small r":
+r = -1 "holds without restriction" by Vosper's theorem; for r = 0, Hamidoune–Rødseth prove it
+under 7 ≤ |A|+|B| = |A+B| ≤ p-4, and the paper states "Conjecture 1.2 is true without restriction
+for r = 0", deriving it there from Theorem 4.1 of its reference on |A+B| = |A|+|B| (Grynkiewicz)
+and Vosper duality.  The r = 0 case is thus a short derivation printed in the paper, not a
+numbered theorem. -/
 def KnownSmallExcess (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ A B : Finset (ZMod p), Hyp A B → excess A B ≤ 0 → Concl A B
 

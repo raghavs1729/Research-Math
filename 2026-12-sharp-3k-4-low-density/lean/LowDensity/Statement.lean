@@ -5,7 +5,8 @@ nothing is proved here. Independent audit: AUDIT (no mismatch found).
 Source: D. J. Grynkiewicz, "The 3k-4 Theorem modulo a Prime: ...", arXiv:2402.15028v1, Conjecture 1.2 (p. 3); journal: Mathematika 71 (2025), doi 10.1112/mtk.70030.
 The TeX source of v1 was fetched and compared with this file on 2026-12-15.
 
-Reading choices (each to be attacked by the independent statement audit):
+The author calls the two δ corrections "still tentative" (p. 3); this file follows v1 of the
+arXiv text exactly.  Reading choices (each attacked by the independent statement audits):
 * G = ZMod p, p prime.  Sets are `Finset (ZMod p)`.
 * r is the INTEGER |A+B| - |A| - |B| (it can be -1).
 * C = -(G \ (A+B)).
@@ -71,7 +72,8 @@ namespace LowDensity
 def Conjecture12 (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ A B : Finset (ZMod p), Hyp A B → Concl A B
 
-/-- TARGET 1: the conjecture whenever `p ≥ K (r+3)`.  Claimed for `K = 1200`. -/
+/-- TARGET 1: the conjecture whenever `p ≥ K (r+3)`.  Proved for `K = 3000` (`Final.lean`) and
+`K = 1040`, `1200` (`Final2.lean`), assuming two published inputs. -/
 def LowDensityTarget (K : ℕ) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (A B : Finset (ZMod p)),
     Hyp A B → (K : ℤ) * (excess A B + 3) ≤ p → Concl A B
