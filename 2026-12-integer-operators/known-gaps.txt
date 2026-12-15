@@ -1,0 +1,76 @@
+Known gaps and sketched steps in main.tex (Counterexamples to two conjectures of Thom)
+==================================================================================
+
+No mathematical error is known. The core argument (Lemmas 2.1-2.4, 3.4-3.8,
+4.1-4.2, Theorems 5.2, 6.2, 7.2, Lemma 7.1) is written with complete proofs,
+modulo standard facts cited from Serre, Lueck, Hatcher. The following points
+are written at the level of a sketch or depend on external results taken on
+trust.
+
+1. Type F for graphs of groups (Lemma 2.5(d)). Proved by the standard
+   graph-of-spaces sketch with citations to Scott-Wall, Proposition 3.6
+   and Geoghegan, Section 6.2 (numbering unverified). Not
+   written out in full (CW topology of the mapping-cylinder construction,
+   contractibility of the tree of spaces).
+
+2. Type F for the lamp group G_0 = N x| H (Lemma 3.6(c)). The argument
+   (Salvetti complex of an infinite locally finite graph is a K(N,1); Borel
+   construction (E x S)/H; cells of positive dimension have trivial
+   stabilizers; replacing E x (D^j, S^{j-1}) by (D^j, S^{j-1}) via
+   contractibility of E) is given as a sketch. Points not written in full:
+   the CW / compactly generated topology on E x S(Delta) when S(Delta) is
+   not locally finite; that (E x S)/H -> E/H is a fibre bundle; the gluing
+   lemma for the inductive homotopy equivalence. These affect only the
+   "type F" (finite classifying space) claims of Theorem B, not
+   torsion-freeness, finite presentation, or Theorem A.
+
+3. External inputs taken on trust, not re-checked here:
+   - Theorem 1.1 of the 23 September 2026 characteristic-two preprint
+     (needed for Theorem A). Formalized in Lean, statement and proof,
+     according to the repository: theorem finitelyPresented_counterexample
+     in lean/OAI/RingTheory/DirectFiniteness/FinitelyPresented.lean (checked
+     locally: the theorem is present and the directory contains no
+     `sorry`). We did not compile the formalization.
+   - Theorem 1.1 of the 4 October 2026 torsion-free preprint (needed for
+     Theorem B). Not under lean/ (lean/docs/197.md has a similar heading but
+     lists only the 23 September papers); not formalized, not refereed.
+   The paper now states Theorems A and B as conditional on these inputs
+   (abstract, introduction, theorem statements, disclosure section).
+
+4. Not achieved: a single element of Z[Gamma] with Gamma torsion-free
+   (Theorem B(i) uses Gamma = G x Aff(F_q), which has torsion; Theorem
+   B(iii) is a matrix statement). Stated as open in Remark 9.3.
+
+5. Remark 9.2 (shorter route via the determinant preprint, Proposition 2.2)
+   relies on that proposition as stated in the preprint's TeX source; it is
+   a remark only and is not used in any theorem.
+
+6. Priority: no exhaustive literature search was performed for this paper;
+   the introduction says "to our knowledge".
+
+Repairs relative to the working notes (for the record):
+ - The notes based even the unrestricted result on the 4 October torsion-free
+   theorem over F_2. The Lean-formalized 23 September theorem is over a
+   finite field K of characteristic two that need not be F_2. Repaired by
+   restriction of scalars K -> M_k(F_2) (Lemma 3.4) and by packing into k
+   columns instead of one (Lemma 3.5), giving rank correction <= k.
+ - The identity Cc = c is not needed; any nonzero entry of C = I - ba gives
+   the lamp element. Case L = 0 handled separately.
+ - Finite presentation of G_0 proved via an explicit presentation
+   (Lemma 3.6(b)); clique bound corrected to the set Phi^{-1}Phi.
+ - Essential freeness argument extended to acting groups with torsion
+   (needed for Theorem A(ii)); ergodicity proof made explicit via fibres.
+ - Atom lemma simplified (bound log R / log(1/delta)), with a continuous test
+   function instead of the portmanteau theorem.
+ - The dimension count in the scalar step made precise (Lemma 2.3(a),(f)):
+   non-orthonormal change of basis and passage from Gamma x Q to Gamma.
+
+Changes after the second referee report (15 Dec 2026): conditional status
+made explicit; remark that Conjecture 2.7 fails already for trivial actions,
+so the content of Theorem A(ii)/B(ii) is essential freeness, ergodicity and
+(for B) torsion-free type F; notation clashes removed (field -> \Bbbk, RAAG ->
+A_Delta, lamp subgroup -> Lambda, BS(u,v), Theta(u,v,w), Sigma_ij, Xi_ij,
+ring -> calR, polynomial -> varpi, binomial -> ell, index -> n_0, group E ->
+Upsilon, cover -> EH, invariant set -> calE, Salvetti complex -> Sal);
+torsion-freeness of G_0 justified; a.e.-invariant sets; positivity argument
+in Remark 9.2; "odd prime" in Theorem B(i); Section 2.2 citation of Thom.

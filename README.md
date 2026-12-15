@@ -7,6 +7,7 @@ Corrections are welcome: raghavsharma1729@gmail.com.
 | Project | What it contains |
 |---|---|
 | [`2026-11-number-theory-q-series/`](2026-11-number-theory-q-series/) | Proofs of published conjectures in q-series and number theory (Kanade–Russell–Tsuchioka–Warnaar; Nahm sums for E6/E7/E8; the Ramanujan Machine's unidentified ζ(5) constants; Zudilin's relations; Ramanujan's τ), results on Chebyshev's bias under GRH alone, with Lean 4 formalizations and every referee report |
+| [`2026-12-integer-operators/`](2026-12-integer-operators/) | Counterexamples to A. Thom's conjectures on integer operators in group von Neumann algebras, conditional on the 2026 non-directly-finite group algebras: preprint [doi:10.5281/zenodo.25227757](https://doi.org/10.5281/zenodo.25227757), LaTeX source, both AI referee reports, check scripts. This project also used an OpenAI model; see its README |
 | [weighted-prime-races](https://github.com/raghavs1729/weighted-prime-races) (separate repository) | Weighted Chebyshev prime races: preprint [doi:10.5281/zenodo.21947101](https://doi.org/10.5281/zenodo.21947101), code and data |
 
 ## Verify it yourself

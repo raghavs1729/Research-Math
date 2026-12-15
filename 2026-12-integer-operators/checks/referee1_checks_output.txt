@@ -1,0 +1,15 @@
+Higman column identity: True
+C a^i b^j C = delta_ij C (shift model): True
+L=1: prod | (x^L!-1)^r ? True ; (x^L!-1)^(2^t)==x^M-1: True
+L=2: prod | (x^L!-1)^r ? True ; (x^L!-1)^(2^t)==x^M-1: True
+L=3: prod | (x^L!-1)^r ? True ; (x^L!-1)^(2^t)==x^M-1: True
+L=4: prod | (x^L!-1)^r ? True ; (x^L!-1)^(2^t)==x^M-1: True
+affine q=3: L_ij=qE_ij on V, 0 on trivial & 1-dim chars: True
+affine q=5: L_ij=qE_ij on V, 0 on trivial & 1-dim chars: True
+affine q=7: L_ij=qE_ij on V, 0 on trivial & 1-dim chars: True
+q 5 r+r^2==qr: True
+q 17 r+r^2==qr: True
+mass bound N=2,q=17: 6/17 action: 3/8 h(N)=4^N-3^N-1: [0, 6, 36, 174]
+atom lemma: 2^n f(1/2) odd and prod|1-2a|>=1 : True
+bound algebra: (1-d)-k d>=0 <=> d<=1/(k+1): ok
+matrix units E_ij=U^i p0 U^-j: True

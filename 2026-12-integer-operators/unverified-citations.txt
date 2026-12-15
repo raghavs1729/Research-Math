@@ -1,0 +1,48 @@
+Statements and citations not verified against the primary source
+==============================================================
+
+Verified (for the record): Thom, arXiv:0711.2190v1 HTML: Definitions 2.1,
+2.2, 2.4, Conjectures 2.5, 2.7, Theorem 2.8(1), the remarks on residually
+finite / sofic / amenable / profinite evidence, the trace convention.
+Main theorem statements (Theorem 1.1) of the 23 Sep 2026 characteristic-two
+preprint and of the 4 Oct 2026 torsion-free preprint, and Proposition 2.2
+of the 23 Sep 2026 determinant preprint, read from their TeX sources in the
+public repository github.com/openai/math. Lean scope: lean/docs/197.md,
+lean/ComparatorChallenges/KaplanskyFinitelyPresented.lean and
+KaplanskyDirectFiniteness.lean, lean/formalization.yaml (the 4 Oct result is
+not listed there). Journal metadata checked via Crossref: Thom (JTA 3
+(2011) 433-450), Thom (CPAM 61 (2008) 1155-1171), Elek-Szabo (J. Algebra
+280 (2004) 426-434), Higman (JLMS 26 (1951) 61-64), DLMSY (CPAM 56 (2003)
+839-873), Scott-Wall (LMS LN 36, 137-204), Charney (Geom. Dedicata 125
+(2007) 141-158). arXiv titles/authors/abstracts of 2611.08268, 2610.22536,
+2610.24836 checked.
+
+NOT verified:
+1. Section / proposition numbers in books: Serre, Trees (Ch. I, 1.2, 4.3,
+   4-5), Lueck, L2-Invariants (Section 1.1, Chapter 1), Scott-Wall
+   (Proposition 3.6, Section 3), Geoghegan, Topological Methods in Group
+   Theory (Section 6.2), Charney (Section 3), Hatcher (Proposition 0.18,
+   Proposition 1B.9).
+   Cited from memory; content is standard.
+2. Elek-Szabo: the statement "group algebras of sofic groups over fields are
+   directly finite" (their Corollary 4.7 according to the October preprint's
+   citation) was not checked in the original paper.
+3. Thom, Sofic groups and diophantine approximation: content taken from its
+   arXiv abstract and from Thom's own summary in arXiv:0711.2190 (Sections 1,
+   2.2); the exact theorem number was not checked.
+4. DLMSY algebraic eigenvalue conjecture: precise formulation (matrices over
+   Qbar Gamma, eigenvalues algebraic) recalled, not checked in the source.
+5. The journal version of Thom's paper (JTA 2011): wording and numbering of
+   Conjectures 2.5, 2.7 and Theorem 2.8 assumed identical to arXiv v1 (only
+   v1 exists on arXiv); journal text not seen.
+6. Lean formalization: we did not build the Lean library or audit it.
+   Checked locally: theorem finitelyPresented_counterexample exists in
+   lean/OAI/RingTheory/DirectFiniteness/FinitelyPresented.lean and is listed
+   in lean/formalization.yaml; no `sorry` in that directory; the
+   ComparatorChallenges file is statement-only by design. No file under
+   lean/ refers to the 4 October torsion-free preprint.
+   Geoghegan GTM 243 (2008) metadata checked via Crossref.
+7. Contents of the follow-up preprints (Jaikin-Zapirain, Bunina-Lee-
+   Miasnikov-Muliarchyk, Sandhu-Thom) beyond their abstracts.
+8. Bibliographic data for Hatcher (CUP 2002), Lueck (Ergebnisse 44, 2002),
+   Serre (Trees, 1980) from memory.

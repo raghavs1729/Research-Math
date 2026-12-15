@@ -1,0 +1,1058 @@
+\documentclass{amsart}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counterexamples to Thom's conjectures on integer operators},pdfauthor={Raghav Sharma}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{inputthm}[theorem]{Input}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Mat}{\mathrm{M}}
+\newcommand{\BS}{\mathrm{BS}}
+\newcommand{\Sal}{\mathrm{Sal}}
+\newcommand{\red}[1]{\overline{#1}}
+
+\begin{document}
+
+\title[Counterexamples to Thom's integer-operator conjectures]{An integral self-adjoint group-ring element with eigenvalue $1/2$: counterexamples to Thom's conjectures on integer operators}
+
+\author{Raghav Sharma}
+\thanks{This work was carried out with heavy use of AI systems: the
+derivations and their checking were AI-produced and AI-reviewed. No human
+expert has refereed it. See the section ``Methods and disclosure'' at the end.}
+
+\date{15 December 2026}
+
+\begin{abstract}
+A.~Thom conjectured that every normal element of the integral group ring
+$\Z\Gamma\subset L\Gamma$ of a discrete group, and every normal element of
+the integral crossed product $L^\infty(X,\Z)\rtimes_{\rm alg}\Gamma$ of a
+measure-preserving action, is an integer operator: its spectral measure is a
+weak limit of root distributions of monic integer polynomials with uniformly
+bounded roots. Such a measure has no atom at $1/2$. Using the recent
+examples of group algebras over finite fields of characteristic two that are
+not directly finite \cite{OAI-DF2,OAI-TF}, we construct, for every
+$\varepsilon>0$, a finitely presented group $\Gamma$ and a self-adjoint
+$T\in\Z\Gamma$ with $T\ge\frac12$ whose spectral measure has an atom at
+$1/2$ of mass greater than $1-\varepsilon$. Conditional on
+\cite[Theorem~1.1]{OAI-DF2}, which according to its repository is
+formalized in Lean (statement and proof), this disproves Conjectures~2.5
+and~2.7 of \cite{Thom-IO}; the latter fails already for trivial actions,
+and we show that it also fails for an essentially free ergodic
+probability-measure-preserving action. The refinements, in which the group
+is virtually torsion-free with a finite-index subgroup of type $F$ and the
+acting group is torsion-free of type $F$, rest on
+\cite[Theorem~1.1]{OAI-TF}, which is neither formalized nor refereed.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\Gamma$ be a discrete group, $L\Gamma$ its group von Neumann algebra
+with trace $\tau(a)=\langle a\delta_e,\delta_e\rangle$, and
+$\Z\Gamma\subset L\Gamma$ the integral group ring acting by left
+convolution. For a normal operator $a$ in a finite von Neumann algebra
+$(M,\tau)$, the spectral measure $\mu_a$ is the trace of the
+projection-valued spectral measure of $a$. In \cite{Thom-IO}, Thom calls a
+probability measure $\mu$ on $\C$ an \emph{integer measure} if there are
+monic polynomials $p_n\in\Z[t]$ whose normalized root-counting measures
+$\Delta(p_n)$ converge weakly to $\mu$ and whose roots are uniformly bounded
+\cite[Definitions~2.1 and~2.2]{Thom-IO}, and calls a normal operator
+\emph{integer} if its spectral measure is an integer measure
+\cite[Definition~2.4]{Thom-IO}. He formulated the following conjectures
+\cite[\S2.2]{Thom-IO}.
+
+\begin{conjecture}[{\cite[Conjecture 2.5]{Thom-IO}}]\label{conj:25}
+Let $\Gamma$ be a discrete group. Then the normal elements of
+$\Z\Gamma\subset L\Gamma$ are integer operators.
+\end{conjecture}
+
+\begin{conjecture}[{\cite[Conjecture 2.7]{Thom-IO}}]\label{conj:27}
+Let $(X,\mu)$ be a standard probability space and $\Gamma$ a discrete group
+acting on $(X,\mu)$ by measure-preserving Borel isomorphisms. Then the
+normal operators in the subring
+$L^\infty(X,\Z)\rtimes_{\rm alg}\Gamma\subset L^\infty(X,\C)\rtimes\Gamma$
+are integer operators.
+\end{conjecture}
+
+Thom notes that Conjecture~\ref{conj:25} holds for residually finite groups
+and, by his earlier work \cite{Thom-sofic}, for self-adjoint elements when
+$\Gamma$ is sofic; for Conjecture~\ref{conj:27} he records evidence in the
+amenable case and for profinite actions of residually finite groups
+\cite[\S2.2]{Thom-IO}. By \cite[Theorem~2.8(1)]{Thom-IO}, the atoms of an
+integer measure lie at algebraic integers. We give a direct proof of the
+special case needed here (Lemma~\ref{lem:noatom}): an integer measure has no
+atom at $1/2$.
+
+\subsection*{Results}
+For a normal operator $a$ we write $\mu_a$ for its spectral measure.
+
+\begin{theoremA}
+For every $\varepsilon>0$ there exist:
+\begin{enumerate}[(i)]
+\item a finitely presented group $\Gamma$ and a self-adjoint element
+$T\in\Z\Gamma$ with $T\ge\frac12$ and $\mu_T(\{\frac12\})>1-\varepsilon$;
+\item a finitely presented group $\Gamma'$ together with an
+essentially free, ergodic, measure-preserving action on a standard nonatomic probability
+space $(X,\mu)$, and a self-adjoint element
+$T'\in L^\infty(X,\Z)\rtimes_{\rm alg}\Gamma'$ with $T'\ge\frac12$ and
+$\mu_{T'}(\{\frac12\})>1-\varepsilon$.
+\end{enumerate}
+Conditional on \cite[Theorem~1.1]{OAI-DF2} (Input~\ref{thm:inputDF2}
+below), the only recent external input, which according to its repository
+is formalized in Lean (statement and proof), Conjectures~\ref{conj:25}
+and~\ref{conj:27} are false.
+\end{theoremA}
+
+Conjecture~\ref{conj:27} fails as soon as Conjecture~\ref{conj:25} does:
+for the trivial action of $\Gamma$ on a standard probability space, $\Z\Gamma$
+sits in $L^\infty(X,\Z)\rtimes_{\rm alg}\Gamma$ as the elements with constant
+coefficients, and the trace of the crossed product restricts to the trace
+of $L\Gamma$, so spectral measures are unchanged. The content of part~(ii)
+is that the action can be taken essentially free and ergodic; in
+Theorem~B(ii) moreover the acting group is torsion-free of type $F$.
+
+\begin{theoremB}
+For every $\varepsilon>0$ there exist:
+\begin{enumerate}[(i)]
+\item a torsion-free group $G$ with a finite classifying space, an odd prime $q$,
+and a self-adjoint $T\in\Z[G\times\Aff(\F_q)]$ with $T\ge\frac12$ and
+$\mu_T(\{\frac12\})>1-\varepsilon$; here $\Aff(\F_q)$ is the finite group of
+affine maps of $\F_q$, so the group is finitely presented and virtually
+torsion-free;
+\item an essentially free ergodic measure-preserving action of the
+torsion-free group $G\times\Z$, which has a finite classifying space, on a
+standard nonatomic probability space, and a self-adjoint
+$T'\in L^\infty(X,\Z)\rtimes_{\rm alg}(G\times\Z)$ with $T'\ge\frac12$ and
+$\mu_{T'}(\{\frac12\})>1-\varepsilon$;
+\item for every $N\ge2$, a torsion-free group $G$ (depending on $N$) with a
+finite classifying space and a self-adjoint matrix $T\in\Mat_{4^N}(\Z G)$ with $T\ge\frac12$
+whose spectral measure with respect to the normalized trace has an atom at
+$1/2$ of mass at least $1-(3^N+1)/4^N$ (for instance $3/8$ for $N=2$).
+\end{enumerate}
+The external input is the existence theorem \cite[Theorem~1.1]{OAI-TF}
+(Input~\ref{thm:inputTF} below), which is neither formalized nor refereed;
+Theorem~B is conditional on it.
+\end{theoremB}
+
+Since the spectral measures in Theorems~A and~B have an atom at the point
+$1/2$, which is not an algebraic integer, the elements are not integer
+operators (Lemma~\ref{lem:noatom}, or \cite[Theorem~2.8(1)]{Thom-IO}).
+The number $1/2$ is the bottom of the spectrum and is an eigenvalue
+(an $L^2$-eigenvalue in the sense that $\ker(T-\frac12)\ne0$).
+
+\subsection*{Dependence on external results and what is new}
+The groups whose group algebras fail direct finiteness are not constructed
+here. Theorem~A uses only \cite[Theorem~1.1]{OAI-DF2}: there are a finite
+field $\Bbbk$ of characteristic two, a finitely presented group $H$ and
+$a,b\in \Bbbk[H]$ with $ab=1\neq ba$. Theorem~B uses only
+\cite[Theorem~1.1]{OAI-TF}: the same over $\F_2$ with $H$ torsion-free and
+admitting a finite two-dimensional classifying complex. According to the
+repository in which these preprints appear, the statement of
+\cite[Theorem~1.1]{OAI-DF2} (a finite field of characteristic two and a
+finitely presented group with an element of odd prime order) is formalized
+in Lean (statement and proof) according to \cite{OAI-lean}; we have not
+compiled the formalization. The 4 October preprint \cite{OAI-TF} does not
+appear among the formalized results (the heading of the file
+\texttt{lean/docs/197.md} carries a similar title, but the file lists only
+the 23 September papers), and it has not been refereed. Hence Theorem~A is
+conditional on \cite[Theorem~1.1]{OAI-DF2} and Theorem~B on
+\cite[Theorem~1.1]{OAI-TF}. We have not checked either proof ourselves.
+Everything else is proved here: the passage from a failure of direct
+finiteness in characteristic two to an integral matrix $B\equiv I \pmod 2$
+with a large von Neumann kernel (Sections~\ref{sec:ideal}--\ref{sec:matrix}),
+the passage to a single group-ring element
+(Section~\ref{sec:scalar}) and to an essentially free ergodic action
+(Section~\ref{sec:action}), and the finiteness properties of the groups.
+To our knowledge the consequence for Thom's conjectures has not been
+recorded before; see Remark~\ref{rem:det} for a shorter route to a
+weaker unrestricted statement through \cite{OAI-Det}.
+Other work on these groups includes an exposition and extension to all
+primes \cite{JZ}, odd characteristic \cite{BLMM}, and a non-sofic
+hyperbolic group \cite{ST}; none of these is used below.
+
+\subsection*{Idea of the proof}
+Let $a,b\in\Mat_k(\F_2H)$ with $ab=I\ne ba$ and $C=I-ba$. The idempotent
+$C$ allows any finite sum $\sum_i F_iCW_i$ to be rewritten as a single
+product $uv$ through $k$ coordinates (Lemma~\ref{lem:pack}). We enlarge $H$
+to a group $G$ in which the two-sided ideal generated by the entries of $C$
+contains the augmentation ideal of a product $K=J^N$ of Higman groups $J$
+(Sections~\ref{sec:ideal}--\ref{sec:G}). Over $J$ there is an integral
+$4\times4$ matrix with augmentation $I_4$ and von Neumann rank at most $3$
+(Section~\ref{sec:higman}); its tensor powers $A$ satisfy
+$\rk A\le 3^N$ while $I-\red A$ lies in the ideal. Correcting $A$ by an
+integral lift of $uv$ gives $B=A+UV\equiv I\pmod 2$ with $\rk B\le 3^N+k$,
+and $T=(I+B^*B)/2$ is integral with $\ker(T-\frac12)=\ker B$.
+
+\section{Preliminaries}
+
+\subsection{Integer measures have no atom at \texorpdfstring{$1/2$}{1/2}}
+
+\begin{lemma}\label{lem:roots}
+Let $p\in\Z[t]$ be monic of degree $n\ge1$ with all roots in the disc
+$|z|\le\lambda$, and put $R=1+2\lambda$. For $0<\delta<1$ the number $j$ of
+roots $\alpha$ of $p$, counted with multiplicity, with $|1-2\alpha|<\delta$
+satisfies $j/n\le \log R/\log(1/\delta)$.
+\end{lemma}
+
+\begin{proof}
+Write $p(t)=\sum_{i=0}^n c_it^i=\prod_{i=1}^n(t-\alpha_i)$ with $c_n=1$.
+Then $2^np(1/2)=\sum_i c_i2^{n-i}$ is an odd integer, and
+$2^np(1/2)=\prod_i(1-2\alpha_i)$. Hence $1\le\prod_i|1-2\alpha_i|\le
+\delta^jR^{n-j}\le\delta^jR^n$, so $j\log(1/\delta)\le n\log R$.
+\end{proof}
+
+\begin{lemma}\label{lem:noatom}
+An integer measure $\mu$ satisfies $\mu(\{1/2\})=0$. Consequently a normal
+operator $a$ in a finite von Neumann algebra with $\mu_a(\{1/2\})>0$ is not
+an integer operator.
+\end{lemma}
+
+\begin{proof}
+Let $p_n$ and $\lambda$ be as in Definition~2.2 of \cite{Thom-IO}, and
+$R=1+2\lambda$. Fix $0<\delta<1$ and a continuous $f\colon\C\to[0,1]$ with
+$f(1/2)=1$ and $f=0$ outside $U_\delta=\{z:|1-2z|<\delta\}$. By
+Lemma~\ref{lem:roots}, $\int f\,d\Delta(p_n)\le\Delta(p_n)(U_\delta)\le
+\log R/\log(1/\delta)$ for all $n$. Weak convergence gives
+$\mu(\{1/2\})\le\int f\,d\mu\le\log R/\log(1/\delta)$, and $\delta\to0$
+gives the claim.
+\end{proof}
+
+\subsection{Conventions on group rings and von Neumann dimension}\label{sec:dim}
+
+For $x=\sum_gx_gg\in\C\Gamma$ put $x^*=\sum_g\overline{x_g}g^{-1}$; for a
+matrix $X$ over $\C\Gamma$, $X^*$ is the transpose with $*$ applied to each
+entry. The reduction map $\Z\Gamma\to\F_2\Gamma$ and its entrywise
+extension to matrices are written $X\mapsto\red X$; they commute with
+products and with $*$ (defined on $\F_2\Gamma$ in the same way).
+
+Vectors in $\ell^2(\Gamma)^n$ are columns. A matrix
+$X\in\Mat_{m\times n}(\C\Gamma)$ acts by the matrix of left convolutions
+\[
+\lambda(X)\colon\ell^2(\Gamma)^n\to\ell^2(\Gamma)^m ;
+\] $\lambda(XY)=\lambda(X)\lambda(Y)$ and
+$\lambda(X^*)=\lambda(X)^*$. These operators commute with the diagonal
+right regular representation $\rho$, and the bounded operators
+$\ell^2(\Gamma)^n\to\ell^2(\Gamma)^m$ commuting with $\rho$ form
+$\Mat_{m\times n}(L\Gamma)$ \cite[\S1.1]{Lueck}. Put
+$\tr(Y)=\sum_i\tau(Y_{ii})$ for square $Y$ over $L\Gamma$; then
+$\tr(YZ)=\tr(ZY)$ for rectangular $Y,Z$ of compatible sizes, since $\tau$ is
+a trace. For a closed $\rho$-invariant subspace
+$V\subseteq\ell^2(\Gamma)^n$ the orthogonal projection $p_V$ lies in
+$\Mat_n(L\Gamma)$, and the \emph{von Neumann dimension} is
+$\dim_\Gamma V=\tr(p_V)=\sum_{i=1}^n\langle p_V\delta_e^{(i)},\delta_e^{(i)}\rangle$,
+where $\delta_e^{(i)}$ is $\delta_e$ in the $i$th coordinate
+\cite[Chapter~1]{Lueck}. It is monotone and additive on orthogonal sums,
+since $p_V\le p_W$ for $V\subseteq W$. For $X\in\Mat_{m\times n}(L\Gamma)$
+write $\rk_\Gamma X=\dim_\Gamma\cl(\im X)$. We shall regard elements of
+$\Mat_{m\times n}(\C\Gamma)$ as elements of $\Mat_{m\times n}(L\Gamma)$ via
+$\lambda$.
+
+\begin{lemma}\label{lem:dim}
+Let $X\in\Mat_{m\times n}(L\Gamma)$ and $Y$ of compatible size.
+\begin{enumerate}[(a)]
+\item If $S\in\Mat_{n'\times n}(L\Gamma)$ is injective on a closed
+$\rho$-invariant subspace $V\subseteq\ell^2(\Gamma)^n$, then
+$\dim_\Gamma\cl(SV)=\dim_\Gamma V$.
+\item $\dim_\Gamma\ker X+\rk_\Gamma X=n$, and $\rk_\Gamma X\le\min(m,n)$.
+\item $\rk_\Gamma(XY)\le\min(\rk_\Gamma X,\rk_\Gamma Y)$ and
+$\rk_\Gamma(X+Y)\le\rk_\Gamma X+\rk_\Gamma Y$.
+\item If $\Gamma\le\Gamma'$ and $X\in\Mat_{m\times n}(\C\Gamma)$, then
+$\dim_{\Gamma'}\ker\lambda_{\Gamma'}(X)=\dim_\Gamma\ker\lambda_\Gamma(X)$
+and $\rk_{\Gamma'}X=\rk_\Gamma X$.
+\item If $\Gamma=\Gamma_1\times\Gamma_2$ and $X_i\in\Mat_{n_i}(\C\Gamma_i)$,
+then $\rk_\Gamma(X_1\otimes X_2)=\rk_{\Gamma_1}X_1\cdot\rk_{\Gamma_2}X_2$,
+where $X_1\otimes X_2\in\Mat_{n_1n_2}(\C\Gamma)$ is the Kronecker product.
+\item If $\Gamma_0\le\Gamma$ is a subgroup of finite index $n_0$ and $V$ is a closed
+$\rho(\Gamma)$-invariant subspace of $\ell^2(\Gamma)$, then, regarding
+$\ell^2(\Gamma)\cong\ell^2(\Gamma_0)^{n_0}$ via left coset
+representatives $\gamma_1,\dots,\gamma_{n_0}$ (so that $\ell^2(\Gamma)=\bigoplus_i\ell^2(\gamma_i\Gamma_0)$ as $\rho(\Gamma_0)$-modules), we have $\dim_{\Gamma_0} V=n_0\dim_\Gamma V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $S p_V=W|Sp_V|$ be the polar decomposition (for rectangular
+matrices, pad with zeros to square size). Then $W\in\Mat_{n'\times
+n}(L\Gamma)$, $W^*W$ is the projection onto $(\ker Sp_V)^\perp=V$ and
+$WW^*$ is the projection onto $\cl(SV)$. Thus
+$\dim\cl(SV)=\tr(WW^*)=\tr(W^*W)=\dim V$.
+
+(b) Apply (a) to $S=X$ and $V=(\ker X)^\perp$, whose dimension is
+$n-\dim\ker X$. The bound $\rk X\le m$ is clear, and $\rk X\le n$ follows.
+
+(c) Since $\im XY\subseteq\im X$, monotonicity gives $\rk XY\le\rk X$.
+Since $\ker Y\subseteq\ker XY$, (b) gives $\rk XY\le\rk Y$. For the sum, let
+$P_X,P_Y$ be the projections onto $\cl\im X,\cl\im Y$ and
+$S=(P_X\ P_Y)\in\Mat_{m\times 2m}(L\Gamma)$. Then
+$\im(X+Y)\subseteq\im X+\im Y\subseteq\im S$, and
+$\ker S\supseteq(\cl\im X)^\perp\oplus(\cl\im Y)^\perp$, so by (b)
+$\rk(X+Y)\le\rk S=2m-\dim\ker S\le\rk X+\rk Y$.
+
+(d) The right cosets $\Gamma g$ decompose
+$\ell^2(\Gamma')=\bigoplus_{\Gamma g}\ell^2(\Gamma g)$ into subspaces
+invariant under $\lambda(\C\Gamma)$; right translation by $g$ identifies
+$\ell^2(\Gamma)$ with $\ell^2(\Gamma g)$ and intertwines $\lambda(X)$.
+Hence $\ker\lambda_{\Gamma'}(X)$ is the corresponding direct sum of copies
+of $\ker\lambda_\Gamma(X)$, its projection is block diagonal, and its
+diagonal entries at $\delta_e^{(i)}$ (which lies in the coset $\Gamma$) are
+those for $\Gamma$. The statement for the rank follows from (b).
+
+(e) Under $\ell^2(\Gamma)^{n_1n_2}=\ell^2(\Gamma_1)^{n_1}\otimes
+\ell^2(\Gamma_2)^{n_2}$ we have $\lambda(X_1\otimes X_2)=\lambda(X_1)\otimes
+\lambda(X_2)$. Its image contains the algebraic tensor product
+$\im X_1\odot\im X_2$, which is dense in
+$\cl\im X_1\otimes\cl\im X_2$, and it is contained in this closed subspace.
+Hence the projection onto $\cl\im(X_1\otimes X_2)$ is $P_1\otimes P_2$, and
+$\tr(P_1\otimes P_2)=\tr(P_1)\tr(P_2)$ because
+\[
+\langle(P_1\otimes P_2)(\delta^{(i)}_e\otimes\delta^{(j)}_e),
+\delta^{(i)}_e\otimes\delta^{(j)}_e\rangle=
+\langle P_1\delta^{(i)}_e,\delta^{(i)}_e\rangle
+\langle P_2\delta^{(j)}_e,\delta^{(j)}_e\rangle .
+\]
+
+(f) $\dim_{\Gamma_0}V=\sum_i\langle p_V\delta_{\gamma_i},\delta_{\gamma_i}\rangle$, and
+each term equals $\langle p_V\delta_e,\delta_e\rangle=\dim_\Gamma V$ because
+$p_V$ commutes with the unitary $\rho(\gamma_i^{-1})$, which maps
+$\delta_e$ to $\delta_{\gamma_i}$.
+\end{proof}
+
+\begin{lemma}\label{lem:T}
+Let $B\in\Mat_d(\Z\Gamma)$ with $\red B=I_d$. Then
+$T=\frac12(I_d+B^*B)$ lies in $\Mat_d(\Z\Gamma)$, is self-adjoint,
+satisfies $T\ge\frac12$, and the spectral projection of $T$ at $\{1/2\}$ is
+the projection onto $\ker B$. In particular, for the normalized trace
+$\tau_d=\frac1d\tr$ on $\Mat_d(L\Gamma)$,
+$\mu_T(\{\frac12\})=\frac1d\dim_\Gamma\ker B$.
+\end{lemma}
+
+\begin{proof}
+$\red{B^*B}=\red B^*\red B=I_d$, so $I_d+B^*B$ has even coefficients.
+Clearly $T=T^*$, and $\langle(T-\frac12)\xi,\xi\rangle=\frac12\|B\xi\|^2\ge0$,
+which vanishes exactly on $\ker B$; since $T-\frac12\ge0$, its kernel equals
+$\{\xi:\langle(T-\frac12)\xi,\xi\rangle=0\}=\ker B$.
+\end{proof}
+
+\subsection{Graphs of groups}\label{sec:graphs}
+
+We use amalgamated free products and HNN extensions with injective edge
+maps, iterated finitely many times; equivalently, fundamental groups of
+finite graphs of groups. We use the following standard facts.
+
+\begin{lemma}\label{lem:graphs}
+Let $G$ be the fundamental group of a finite connected graph of groups with
+injective edge homomorphisms.
+\begin{enumerate}[(a)]
+\item Each vertex group embeds in $G$ \cite[Chapter~I, \S1 and \S5]{Serre}.
+\item If all vertex groups are torsion-free, so is $G$.
+\item If all vertex groups are finitely presented and all edge groups are
+finitely generated, then $G$ is finitely presented.
+\item If all vertex and edge groups admit finite classifying spaces
+(\emph{type $F$}), then so does $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) $G$ acts on its Bass--Serre tree without inversions, with vertex
+stabilizers conjugate to vertex groups \cite[Chapter~I, \S4--5]{Serre}. A
+finite subgroup acting on a tree without inversions has a bounded orbit and
+hence fixes a vertex \cite[Chapter~I, \S4.3]{Serre}, so it lies in a
+conjugate of a vertex group. (c) A presentation is obtained from
+presentations of the vertex groups by adding the stable letters and one
+relation for each generator of each edge group.
+(d) This is the graph-of-spaces construction \cite[\S3]{ScottWall}: take
+finite aspherical CW complexes for the vertex and edge groups, realize each
+edge homomorphism by a cellular map (possible since the targets are
+aspherical \cite[Proposition~1B.9]{Hatcher}), and glue in mapping cylinders.
+The result is a finite CW complex with fundamental group $G$ (van Kampen),
+and its universal cover is a tree of contractible spaces over the
+Bass--Serre tree, which is contractible
+\cite[Proposition~3.6]{ScottWall}, \cite[\S6.2]{Geoghegan}: every finite
+subtree of spaces is contractible (remove leaves one at a time), every
+sphere maps into a finite one by compactness, and Whitehead's theorem
+applies.
+\end{proof}
+
+\section{The input and the defect ideal}\label{sec:ideal}
+
+\subsection{The input}
+We use the following two external existence theorems.
+
+\begin{inputthm}[{\cite[Theorem~1.1]{OAI-DF2}}]\label{thm:inputDF2}
+There exist a finite field $\Bbbk$ of characteristic two, a finitely presented
+group $H$ containing an element of odd prime order, and elements
+$a,b\in \Bbbk[H]$ with $ab=1$ and $ba\ne1$.
+\end{inputthm}
+
+\begin{inputthm}[{\cite[Theorem~1.1]{OAI-TF}}]\label{thm:inputTF}
+There exist a finitely presented torsion-free group $H$ and elements
+$a,b,c\in\F_2[H]$ with $ab=1$, $ac=0$, $c\ne0$ (consequently $ba\ne1$).
+The group $H$ admits a finite two-dimensional classifying complex.
+\end{inputthm}
+
+Both lead to the following datum.
+
+\begin{definition}\label{def:DF}
+A \emph{defect datum} is a group $H$, an integer $k\ge1$ and matrices
+$a,b\in\Mat_k(\F_2H)$ with $ab=I_k$ and $ba\ne I_k$.
+\end{definition}
+
+\begin{lemma}\label{lem:datum}
+Input~\ref{thm:inputDF2} gives a defect datum with $H$ finitely presented,
+and Input~\ref{thm:inputTF} gives one with $k=1$ and $H$ torsion-free of
+type $F$.
+\end{lemma}
+
+\begin{proof}
+For Input~\ref{thm:inputTF} this is immediate. For
+Input~\ref{thm:inputDF2}, let $|\Bbbk|=2^k$. The left regular representation
+of $\Bbbk$ on itself, written in an $\F_2$-basis, is an injective unital
+$\F_2$-algebra homomorphism $\Bbbk\to\Mat_k(\F_2)$. Applied to coefficients it
+gives an injective unital ring homomorphism $\Bbbk[H]\to\Mat_k(\F_2H)$, because
+group elements commute with scalars. The images of $a,b$ form a defect
+datum.
+\end{proof}
+
+Fix a defect datum and put $C=I_k-ba$. Then
+\begin{equation}\label{eq:C}
+C^2=C,\qquad aC=0,\qquad Cb=0,\qquad C\neq0,
+\end{equation}
+using $baba=b(ab)a=ba$, $a-aba=0$ and $b-bab=0$. For every group $\Upsilon\ge H$
+let $\cI_\Upsilon\subseteq\F_2\Upsilon$ be the two-sided ideal generated by the $k^2$
+entries of $C$. Clearly $\cI_\Upsilon\subseteq\cI_{\Upsilon'}$ for $\Upsilon\le \Upsilon'$.
+
+\begin{lemma}[Packing]\label{lem:pack}
+Let $\Upsilon\ge H$ and let $Y\in\Mat_d(\F_2\Upsilon)$ have all entries in $\cI_\Upsilon$. Then
+there are $u\in\Mat_{d\times k}(\F_2\Upsilon)$ and $v\in\Mat_{k\times d}(\F_2\Upsilon)$
+with $uv=Y$.
+\end{lemma}
+
+\begin{proof}
+Write $e_i$ for the standard basis columns of $\F_2^d$ and $\epsilon_p$ for
+those of $\F_2^k$, so that $C_{pq}=\epsilon_p^{\rm T}C\epsilon_q$. A term
+$xC_{pq}y$ placed in position $(i,j)$ equals
+$(xe_i\epsilon_p^{\rm T})\,C\,(\epsilon_qy\,e_j^{\rm T})$. Hence
+$Y=\sum_{t=0}^{n-1}F_tCW_t$ for some $n\ge1$ and some
+$F_t\in\Mat_{d\times k}(\F_2\Upsilon)$ and
+$W_t\in\Mat_{k\times d}(\F_2\Upsilon)$. Put
+\[
+u=\sum_{i=0}^{n-1}F_iCa^i,\qquad v=\sum_{j=0}^{n-1}b^jCW_j.
+\]
+From $ab=I$ we get $a^ib^j=a^{i-j}$ for $i\ge j$ and $a^ib^j=b^{j-i}$ for
+$i\le j$. By \eqref{eq:C}, $Ca^ib^jC$ equals $C$ if $i=j$, equals
+$Ca^{i-j-1}(aC)=0$ if $i>j$, and equals $(Cb)b^{j-i-1}C=0$ if $i<j$.
+Therefore $uv=\sum_iF_iCW_i=Y$.
+\end{proof}
+
+\subsection{Lamps}
+We use the following device (an entry $C_{pq}$, an element $h$ of its
+support, and commuting coordinates $z_h$ permuted by left translation);
+compare \cite[proof of Proposition~2.2]{OAI-Det}, where the lamps have
+order three, while ours have infinite order. Choose an entry $C_{pq}\ne0$ and an element $h$
+in its support, and put $c=C_{pq}h^{-1}\in\cI_H$. Over $\F_2$ every coefficient is $0$ or $1$, so
+\[
+c=1+\sum_{s\in S}s
+\]
+for a finite set $S\subseteq H\setminus\{1\}$. Put $\Phi=\{1\}\cup S$ and
+$L=|S|$.
+
+Let $\Delta$ be the graph with vertex set $H$ in which distinct $g,g'$ are
+adjacent if $g,g'\in x\Phi$ for some $x\in H$. It is invariant under left
+translation by $H$, and each vertex has at most $|\Phi|^2$ neighbours. Let
+$A_\Delta$ be the right-angled Artin group with generators $z_g$ ($g\in H$) and
+relations $[z_g,z_{g'}]=1$ for adjacent $g,g'$. The group $H$ acts on $A_\Delta$
+by $h\cdot z_g=z_{hg}$; put $G_0=A_\Delta\rtimes H$, so that $hz_gh^{-1}=z_{hg}$.
+Let $\Lambda=\langle z_g:g\in\Phi\rangle\le G_0$ (the \emph{lamp subgroup}).
+
+\begin{lemma}\label{lem:G0}
+\begin{enumerate}[(a)]
+\item $H\le G_0$, and $\Lambda$ is free abelian with basis $\{z_g:g\in\Phi\}$.
+\item $G_0\cong\langle H,z\mid [fzf^{-1},f'zf'^{-1}]=1\
+(f,f'\in\Phi)\rangle$ with $z\mapsto z_1$. In particular $G_0$ is finitely
+presented if $H$ is.
+\item If $H$ is torsion-free of type $F$, so is $G_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The first claim holds for any semidirect product. The set $\Phi$ is a
+clique, so the $z_g$ ($g\in\Phi$) commute; their images in the
+abelianization $A_\Delta^{\rm ab}=\bigoplus_{g\in H}\Z z_g$ are linearly
+independent.
+
+(b) Let $\hat G$ be the presented group. Since $fz_1f^{-1}=z_f$ and
+$\Phi$ is a clique, there is a homomorphism $\hat G\to G_0$ which is the
+identity on $H$ and sends $z\mapsto z_1$. Conversely $z_g\mapsto gzg^{-1}$
+defines a homomorphism $A_\Delta\to\hat G$: an edge has the form $\{xf,xf'\}$
+with $f,f'\in\Phi$, and $[xfzf^{-1}x^{-1},xf'zf'^{-1}x^{-1}]=1$ in $\hat G$.
+It is compatible with the action of $H$, hence extends to $G_0\to\hat G$.
+The two composites are the identity on generators.
+
+(c) Let $\Sal(\Delta)$ be the Salvetti complex: one vertex $v_0$, one edge
+for each $z_g$, and a $j$-torus for each $j$-clique of $\Delta$, glued along
+coordinate subtori. For a finite full subgraph $\Delta_0$ the finite
+complex $\Sal(\Delta_0)$ is a $K(A_{\Delta_0},1)$ \cite[\S3]{Charney}, and
+$A_{\Delta_0}\to A_\Delta$ is injective (it has a retraction killing the other
+generators). Every finite subcomplex of $\Sal(\Delta)$ lies in some
+$\Sal(\Delta_0)$ and its $2$-skeleton presents $A_\Delta$, so $\Sal(\Delta)$ is a
+$K(A_\Delta,1)$. Cliques have at most $|\Phi|^2$ vertices, so $\Sal(\Delta)$ is
+finite-dimensional. The group $H$ acts on $\Sal(\Delta)$ cellularly, fixing
+$v_0$ and inducing the given action on $\pi_1(\Sal(\Delta),v_0)=A_\Delta$. Let $EH$ be
+the universal cover of a finite $K(H,1)$ and $\mathcal Y=(EH\times
+\Sal(\Delta))/H$ (diagonal action). The projection $\mathcal Y\to EH/H$ is a fibre
+bundle with fibre $\Sal(\Delta)$ and a section coming from $v_0$, so the long
+exact sequence shows that $\mathcal Y$ is aspherical with
+$\pi_1(\mathcal Y)\cong A_\Delta\rtimes H=G_0$. It is finite-dimensional, so
+$G_0$ is torsion-free (a nontrivial finite cyclic group has no
+finite-dimensional $K(\pi,1)$).
+
+It remains to show that $\mathcal Y$ is homotopy equivalent to a finite complex.
+Every clique can be translated to contain $1$; it is then contained in
+the finite set $\Phi^{-1}\Phi$, which contains $1$ and all its neighbours, so the cells of $\Sal(\Delta)$ fall into finitely many
+$H$-orbits. A nonidentity $h$ cannot map a positive-dimensional cell to
+itself: it would permute the finite vertex set $\sigma$ of the clique,
+so some power $h^e$ with $1\le e\le|\sigma|!$ would fix a vertex $g$, that
+is, $h^eg=g$, forcing $h^e=1$ and contradicting torsion-freeness of $H$. Hence
+$\mathcal Y$ is obtained from $EH/H$ (the part over $v_0$) by attaching, for one
+representative cell $\sigma$ of each orbit of $j$-cells with $j\ge1$, in
+order of increasing dimension, a copy of $EH\times D^j$ along $EH\times
+S^{j-1}$. Since $EH$ is contractible, the inclusion
+$\{e_0\}\times(D^j,S^{j-1})\to EH\times(D^j,S^{j-1})$ is a homotopy
+equivalence of CW pairs, so each such attachment is homotopy equivalent,
+relative to the previous stage, to attaching a single $j$-cell
+\cite[Proposition~0.18 and \S0]{Hatcher}. By induction $\mathcal Y$ is homotopy
+equivalent to a finite CW complex, which is then a finite $K(G_0,1)$.
+\end{proof}
+
+For a group $\Upsilon\ge G_0$ and $s\in S$ define the additive map
+$\Phi_s\colon\F_2\Upsilon\to\F_2\Upsilon$, $\Phi_s(w)=wz_1-z_sw$. It maps $\cI_\Upsilon$ into
+itself. Every element $w=\sum_{g\in\Phi}f_gg$ with $f_g\in\F_2\Lambda$
+satisfies, using $gz_1g^{-1}=z_g$ and commutativity of $\Lambda$,
+\begin{equation}\label{eq:filter}
+\Phi_s(w)=\sum_{g\in\Phi}f_g(z_g-z_s)g .
+\end{equation}
+
+\begin{lemma}\label{lem:P}
+$\prod_{s\in S}(z_1-z_s)\in\cI_{G_0}$ (the empty product being $1$).
+\end{lemma}
+
+\begin{proof}
+Apply $\Phi_s$ for all $s\in S$, in any order, to $c=\sum_{g\in\Phi}g$.
+By \eqref{eq:filter} the coefficient at $g=s$ acquires the factor
+$z_s-z_s=0$, and the coefficient at $g=1$ becomes $\prod_s(z_1-z_s)$.
+\end{proof}
+
+\subsection{Making a lamp trivial modulo the ideal}
+If $L=0$ then $1\in\cI_{G_0}$; put $G_1=G_0$. If $L\ge1$, put
+$\ell=\binom{L+1}2$, choose $t\ge1$ with $2^t\ge \ell$, and $M=2^tL!$. Let
+$G_1$ be obtained from $G_0$ by successive HNN extensions with stable
+letters $q_m$, one for each $m$ in the set $\{2,3,\dots,L+1\}\cup\{M\}$,
+with relations
+\begin{equation}\label{eq:hnn1}
+q_mz_1q_m^{-1}=z_1^m,\qquad q_mz_sq_m^{-1}=z_s\quad(s\in S).
+\end{equation}
+Each is an HNN extension with edge group $\Lambda\cong\Z^{L+1}$ and edge maps the
+inclusion and the injective endomorphism of $\Lambda$ given by
+$\operatorname{diag}(m,1,\dots,1)$.
+
+\begin{lemma}\label{lem:z1}
+$z_1-1\in\cI_{G_1}$, while $z_1$ has infinite order in $G_1$.
+\end{lemma}
+
+\begin{proof}
+The second claim follows from Lemma~\ref{lem:graphs}(a). If $L=0$ the first
+is trivial. Let $L\ge1$, let $\mathcal R=\F_2G_1/\cI_{G_1}$, let $x,y_s$ be the
+images of $z_1,z_s$, and let $\mathcal R_\Lambda$ be the image of $\F_2\Lambda$, a commutative
+subring of $\mathcal R$ in which $x$ is a unit. Put $\varpi(X)=\prod_s(X-y_s)\in \mathcal R_\Lambda[X]$,
+monic of degree $L$. Lemma~\ref{lem:P} gives $\varpi(x)=0$, and conjugating that element by
+$q_m$, which fixes each $z_s$, gives $\varpi(x^m)=0$ for $m=2,\dots,L+1$. In
+the $(L+1)\times(L+1)$ Vandermonde matrix over $\mathcal R_\Lambda$ with rows
+$(1,x^m,x^{2m},\dots,x^{Lm})$, adding to the last column the combination of
+the other columns given by the lower coefficients of $\varpi$ produces the
+column $(\varpi(x^m))_m=0$. Hence its determinant vanishes, and the Vandermonde
+identity (valid over every commutative ring) gives
+$\prod_{1\le i<j\le L+1}(x^j-x^i)=0$. Now $x^j-x^i=x^i(x^{j-i}-1)$ and
+$x^{j-i}-1$ divides $x^{L!}-1$ in $\mathcal R_\Lambda$ because $j-i\le L$ divides $L!$.
+Since $x$ is a unit, $(x^{L!}-1)^\ell=0$, hence $(x^{L!}-1)^{2^t}=0$, and in
+characteristic two this says $x^M=1$. By \eqref{eq:hnn1}, $q_Mxq_M^{-1}=x^M=1$
+in $\mathcal R$, so $x=1$.
+\end{proof}
+
+\section{A Higman-group matrix of small rank}\label{sec:higman}
+
+Let $J$ be Higman's group \cite{Higman}
+\[
+J=\langle g_0,g_1,g_2,g_3\mid g_ig_{i+1}g_i^{-1}=g_{i+1}^2\ (i\in\Z/4)\rangle .
+\]
+
+\begin{lemma}\label{lem:J}
+$J$ is torsion-free of type $F$, finitely presented, and each $g_i$ has
+infinite order.
+\end{lemma}
+
+\begin{proof}
+Let $\BS(u,v)=\langle u,v\mid uvu^{-1}=v^2\rangle$, the HNN extension of
+$\langle v\rangle\cong\Z$ with edge maps $v\mapsto v$, $v\mapsto v^2$. The
+homomorphism to $\Z$ with $u\mapsto1$, $v\mapsto0$ shows that $u$ has
+infinite order and $\langle u\rangle\cap\langle v\rangle=1$. Let
+$\Theta(u,v,w)=\BS(u,v)*_{\langle v\rangle}\BS(v,w)$, where $v$ is the base
+generator of the first and the stable letter of the second factor. In the
+second factor $\langle w\rangle\cap\langle v\rangle=1$ by the same
+homomorphism. Hence every alternating product of nonzero powers of $u$ and
+$w$ is a reduced word in the amalgam and is nontrivial
+\cite[Chapter~I, \S1.2]{Serre}, so $\langle u,w\rangle$ is free on $u,w$.
+Finally $J=\Theta(g_0,g_1,g_2)*_{\mathrm{Fr}}\Theta(g_2,g_3,g_0)$ with
+$\mathrm{Fr}=\langle g_0,g_2\rangle$ free of rank two, as comparison of presentations
+shows. All vertex and edge groups ($\Z$, $\BS$, $\Theta$, free groups) are
+torsion-free and of type $F$, so Lemma~\ref{lem:graphs} applies (iterating),
+and the $g_i$ lie in vertex groups in which they have infinite order.
+\end{proof}
+
+Let $\epsilon\colon\Z J\to\Z$ be the augmentation. Define
+$D_J\in\Mat_4(\Z J)$, with indices in $\Z/4$, by
+\[
+(D_J)_{i,i+1}=1-g_{i+1},\qquad (D_J)_{i+1,i+1}=(1+g_{i+1})g_i-1,
+\]
+all other entries being $0$, and let $\beta=(g_0-1,g_1-1,g_2-1,g_3-1)$.
+
+\begin{lemma}\label{lem:DJ}
+$\epsilon(D_J)=I_4$, $\beta D_J=0$, and $\rk_J D_J\le3$.
+\end{lemma}
+
+\begin{proof}
+The first claim is clear. Column $i+1$ of $\beta D_J$ is, with $u=g_i$,
+$v=g_{i+1}$,
+\[
+(u-1)(1-v)+(v-1)\big((1+v)u-1\big)=v^2u-uv=0 ,
+\]
+since $uv=v^2u$ in $J$. Hence $\cl\im D_J\subseteq\ker\beta$. The operator
+$g_0-1$ has dense image, because the kernel of its adjoint $g_0^{-1}-1$
+consists of $\ell^2$ vectors invariant under left multiplication by $g_0$,
+which vanish because the orbits are infinite. So $\rk_J\beta=1$, and
+$\rk_JD_J\le\dim_J\ker\beta=3$ by Lemma~\ref{lem:dim}(b).
+\end{proof}
+
+For $N\ge1$ let $K=J^N$ and $A=D_J^{\otimes N}\in\Mat_{4^N}(\Z K)$, the
+Kronecker product with the $j$th factor taken in the $j$th copy of $J$. Then
+$\epsilon(A)=I_{4^N}$ and, by Lemma~\ref{lem:dim}(e),
+\begin{equation}\label{eq:rankA}
+\rk_KA\le 3^N .
+\end{equation}
+The group $K$ is finitely presented, torsion-free and of type $F$ (take
+products of classifying spaces).
+
+\section{The group \texorpdfstring{$G$}{G} and the matrix \texorpdfstring{$B$}{B}}\label{sec:G}\label{sec:matrix}
+
+Fix a defect datum $(H,k,a,b)$ and $N\ge1$, and let $G_1$, $z_1$, $K$, $A$
+be as above. Let $Y_K$ be the set of the $4N$ standard generators of $K$.
+Let $G$ be obtained from $G_1*K$ by HNN extensions with stable letters
+$p_y$ ($y\in Y_K$) and relations $p_yz_1p_y^{-1}=y$. The edge groups
+$\langle z_1\rangle$ and $\langle y\rangle$ are infinite cyclic
+(Lemmas~\ref{lem:z1} and~\ref{lem:J}), so these are HNN extensions and
+$G_1,K\le G$.
+
+\begin{lemma}\label{lem:Gprops}
+If $H$ is finitely generated, so is $G$. If $H$ is finitely presented, so is
+$G$. If $H$ is torsion-free of type $F$, so is $G$.
+\end{lemma}
+
+\begin{proof}
+$G$ is generated by $H$, $z_1$, the letters $q_m$, the generators of
+$K$ and the letters $p_y$. The other claims follow from Lemmas~\ref{lem:graphs},~\ref{lem:G0}
+and~\ref{lem:J}, since $G$ is built from $G_0$ and $K$ by finitely many
+HNN extensions and one free product, with edge groups $\Z^{L+1}$, $\Z$ or
+trivial.
+\end{proof}
+
+\begin{theorem}\label{thm:matrix}
+Let $d=4^N$. There is $B\in\Mat_d(\Z G)$ with $\red B=I_d$ and
+$\dim_G\ker B\ge 4^N-3^N-k$. Consequently
+$T=\frac12(I_d+B^*B)\in\Mat_d(\Z G)$ is self-adjoint, $T\ge\frac12$, and
+$\mu_T(\{\frac12\})\ge1-(3^N+k)/4^N$ with respect to $\tau_d$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:z1}, $z_1-1\in\cI_{G_1}\subseteq\cI_G$, hence
+$y-1=p_y(z_1-1)p_y^{-1}\in\cI_G$ for all $y\in Y_K$. The set of
+$\kappa\in K$ with $\kappa-1\in\cI_G$ is a subgroup, by
+$\kappa\kappa'-1=(\kappa-1)\kappa'+(\kappa'-1)$ and
+$\kappa^{-1}-1=-\kappa^{-1}(\kappa-1)$, so it is $K$. The augmentation
+ideal of $\F_2K$ is spanned by the $\kappa-1$, and $\epsilon(I_d-A)=0$, so
+all entries of $I_d-\red A$ lie in $\cI_G$. By Lemma~\ref{lem:pack} there
+are $u\in\Mat_{d\times k}(\F_2G)$, $v\in\Mat_{k\times d}(\F_2G)$ with
+$uv=I_d-\red A$. Let $U,V$ be integral matrices with $\red U=u$,
+$\red V=v$, and $B=A+UV$. Then $\red B=I_d$. By Lemma~\ref{lem:dim}(c),(d)
+and \eqref{eq:rankA},
+$\rk_GB\le\rk_GA+\rk_G(UV)\le\rk_KA+\rk_GU\le3^N+k$, so
+$\dim_G\ker B\ge4^N-3^N-k$ by Lemma~\ref{lem:dim}(b). The rest is
+Lemma~\ref{lem:T}.
+\end{proof}
+
+\begin{remark}
+The kernel of $B$ does not come from the characteristic-two relation
+itself but from the integral matrix $A$, which has small rank over $\C$;
+the input is used only to correct $A$ to a matrix congruent to the
+identity modulo two at the cost of rank $k$.
+\end{remark}
+
+\section{A single group-ring element}\label{sec:scalar}
+
+Let $q$ be an odd prime, $r=q-1$, and $Q=\Aff(\F_q)=\{t\mapsto\alpha t+\beta:
+\alpha\in\F_q^\times,\beta\in\F_q\}$, a group of order $qr$ acting sharply
+$2$-transitively on $\F_q=\{0,1,\dots,q-1\}$. For $0\le i\le r$ and
+$1\le j\le r$ put
+\[
+\Sigma_{ij}=\sum_{\sigma\in Q,\ \sigma(j)=i}\sigma\in\Z Q,\qquad
+\Xi_{ij}=\Sigma_{ij}-\Sigma_{0j}\quad(1\le i\le r).
+\]
+Let $\pi$ be the permutation representation of $Q$ on $\C^{\F_q}$,
+$\pi(\sigma)e_t=e_{\sigma(t)}$, let
+$V_0=\{v:\sum_tv_t=0\}$, and $f_i=e_i-e_0$ ($1\le i\le r$), a basis of
+$V_0$.
+
+\begin{lemma}\label{lem:affine}
+$\pi(\Xi_{ij})f_l=\delta_{jl}\,q\,f_i$ for $1\le i,j,l\le r$. The
+representation $V_0$ is irreducible, and $\ell^2(Q)$ (left regular
+representation) contains $r$ mutually orthogonal $Q$-invariant subspaces
+$V_1,\dots,V_r$, each isomorphic to $V_0$.
+\end{lemma}
+
+\begin{proof}
+Exactly $r$ elements of $Q$ map $j$ to $i$, and for $t\ne j$ and $w\ne i$
+exactly one maps $j\mapsto i$ and $t\mapsto w$. Hence
+$\pi(\Sigma_{ij})e_j=re_i$ and $\pi(\Sigma_{ij})e_t=\mathbf 1-e_i$ for $t\ne j$, where
+$\mathbf1=\sum_we_w$. For $l\ge1$ (so $l\neq0$, and $j\ne0$) this gives
+$\pi(\Sigma_{ij})f_l=\delta_{jl}(re_i-\mathbf1+e_i)=\delta_{jl}(qe_i-\mathbf1)$,
+and subtracting the case $i=0$ gives the formula. Thus the operators
+$\pi(\Xi_{ij})/q$ act as matrix units in the basis $(f_i)$ and span
+$\operatorname{End}(V_0)$, so $V_0$ is irreducible. An irreducible
+representation of dimension $r$ occurs $r$ times in the regular
+representation, and the unitary representation on $\ell^2(Q)$ is an
+orthogonal sum of irreducibles.
+\end{proof}
+
+\begin{theorem}\label{thm:scalar}
+Let $\Gamma$ be a group, $B\in\Mat_d(\Z\Gamma)$ with $\red B=I_d$, and $q$
+an odd prime with $q-1\ge d$. Put $m=\lfloor (q-1)/d\rfloor$. There is
+$Z\in\Z[\Gamma\times Q]$ with $\red Z=1$ and
+$\tau(p_{\ker Z})\ge m\dim_\Gamma\ker B/q$. Consequently
+$T=\frac12(1+Z^*Z)\in\Z[\Gamma\times Q]$ is self-adjoint, $T\ge\frac12$,
+and $\mu_T(\{\frac12\})\ge m\dim_\Gamma\ker B/q$.
+\end{theorem}
+
+\begin{proof}
+Let $B'=\operatorname{diag}(B,\dots,B,I)\in\Mat_r(\Z\Gamma)$ with $m$
+copies of $B$ and an identity block of size $r-md$. Then $\red{B'}=I_r$ and
+$\ker B'=(\ker B)^m\oplus0$, so $\dim_\Gamma\ker B'=m\dim_\Gamma\ker B$. Put
+\[
+Z=q\cdot1+\sum_{i,j=1}^r(B'-I_r)_{ij}\Xi_{ij}\in\Z[\Gamma\times Q].
+\]
+Since $q$ is odd and $B'-I_r$ has even coefficients, $\red Z=1$.
+
+Write $\ell^2(\Gamma\times Q)=\ell^2(\Gamma)\otimes\ell^2(Q)$, on which an
+element $x\sigma$ ($x\in\C\Gamma$, $\sigma\in Q$) acts as
+$\lambda(x)\otimes\lambda_Q(\sigma)$. Fix $\iota\in\{1,\dots,r\}$ and a
+$Q$-isomorphism $V_0\to V_\iota$, and let $S_\iota\colon\C^r\to V_\iota$
+send the $l$th basis vector to the image of $f_l$; it is a linear bijection.
+By Lemma~\ref{lem:affine}, for $\xi=(\xi_l)\in\ell^2(\Gamma)^r$,
+\begin{align*}
+\lambda(Z)\sum_l\xi_l\otimes S_\iota e_l
+&=q\sum_l\xi_l\otimes S_\iota e_l+q\sum_{i,l}\lambda\big((B'-I)_{il}\big)\xi_l\otimes S_\iota e_i\\
+&=(1\otimes S_\iota)\big(q\lambda(B')\xi\big).
+\end{align*}
+Hence $\ker\lambda(Z)\supseteq\bigoplus_\iota(1\otimes S_\iota)\ker\lambda(B')$,
+an orthogonal sum. We compute dimensions over $\Gamma\le\Gamma\times Q$, regarding
+$\ell^2(\Gamma)\otimes\ell^2(Q)\cong\ell^2(\Gamma)^{qr}$ via the basis
+$(\delta_\sigma)$ of $\ell^2(Q)$; the right action of $\Gamma$ is
+$\rho\otimes1$, which commutes with $1\otimes S_\iota$. By
+Lemma~\ref{lem:dim}(a) (applied to $1\otimes S_\iota$, written as a matrix
+over $\C\subset L\Gamma$), each summand has $\Gamma$-dimension
+$\dim_\Gamma\ker B'$, so
+$\dim_\Gamma\ker\lambda(Z)\ge r\,m\dim_\Gamma\ker B$. By
+Lemma~\ref{lem:dim}(f) with index $qr$,
+$\tau(p_{\ker Z})=\dim_{\Gamma\times Q}\ker Z\ge m\dim_\Gamma\ker B/q$. The rest is
+Lemma~\ref{lem:T} with $d=1$.
+\end{proof}
+
+\section{An essentially free ergodic action}\label{sec:action}
+
+Let $G$ be a countable infinite group, $d\ge1$, and $\Gamma'=G\times\Z$.
+Let $\Omega=\{0,1\}^{\Gamma'}$ with the fair Bernoulli measure $\nu$ and
+$X=\Z/d\times\Omega$ with $\mu=$ (uniform)$\times\nu$, a standard
+nonatomic probability space. Let $\Gamma'$ act by
+\[
+(g,n)\cdot(\alpha,\omega)=\big(\alpha+n,\ (g,n)\cdot\omega\big),\qquad
+(\gamma\cdot\omega)(\eta)=\omega(\gamma^{-1}\eta).
+\]
+This is an action by measure-preserving Borel automorphisms.
+
+\begin{lemma}\label{lem:freeerg}
+The action is essentially free and ergodic.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma\ne1$. If $\gamma$ fixes $(\alpha,\omega)$ then $\omega$ is
+constant on every orbit of $\langle\gamma\rangle$ acting on $\Gamma'$ by
+left multiplication. These orbits are infinite, or all of the same size
+$e\ge2$ and then infinitely many; in either case the event that $\omega$ is
+constant on all of them has probability $0$ (an infinite orbit carries
+infinitely many independent fair bits, and infinitely many disjoint orbits
+of size $e$ give independent events of probability $2^{1-e}\le\frac12$).
+A countable union of null sets is null, so the action is essentially free.
+For ergodicity, let $\mathcal E\subseteq X$ be an invariant measurable set
+(an a.e.-invariant set agrees a.e.\ with a strictly invariant one, since
+$\Gamma'$ is countable) and
+$\mathcal E_\alpha=\{\omega:(\alpha,\omega)\in \mathcal E\}$. Each $\mathcal E_\alpha$ is invariant
+under the infinite subgroup $\Gamma_0=G\times d\Z$, which acts on $\Omega$
+by the Bernoulli shift. For cylinder sets $P,P'$ depending on finite sets
+$F,F'\subseteq\Gamma'$ we have $\nu(\gamma P\cap P')=\nu(P)\nu(P')$
+whenever $\gamma F\cap F'=\emptyset$, which holds for all but finitely many
+$\gamma\in\Gamma_0$. Approximating $\mathcal E_\alpha$ by a cylinder set $P$ within
+$\eta$ in measure and choosing such a $\gamma$ gives
+$|\nu(\mathcal E_\alpha)-\nu(\mathcal E_\alpha)^2|\le 4\eta$, so $\nu(\mathcal E_\alpha)\in\{0,1\}$.
+Finally $(e,1)$ maps $\{\alpha\}\times \mathcal E_\alpha$ onto $\{\alpha+1\}\times
+(e,1)\mathcal E_\alpha$, so $\mathcal E_{\alpha+1}=(e,1)\mathcal E_\alpha$ and all $\mathcal E_\alpha$ have the
+same measure. Hence $\mu(\mathcal E)\in\{0,1\}$.
+\end{proof}
+
+Let $\mathcal M=L^\infty(X,\C)\rtimes\Gamma'$ be the crossed product von
+Neumann algebra, with unitaries $u_\gamma$ satisfying
+$u_\gamma fu_\gamma^*=f\circ\gamma^{-1}$ and with the trace
+$\tau(\sum_\gamma f_\gamma u_\gamma)=\int f_e\,d\mu$ on the algebraic crossed
+product. The ring $L^\infty(X,\Z)\rtimes_{\rm alg}\Gamma'$ consists of the
+finite sums $\sum f_\gamma u_\gamma$ with $f_\gamma\in L^\infty(X,\Z)$.
+
+\begin{theorem}\label{thm:action}
+Let $B\in\Mat_d(\Z G)$ with $\red B=I_d$ and
+$T=\frac12(I_d+B^*B)$. There is a self-adjoint
+$T'\in L^\infty(X,\Z)\rtimes_{\rm alg}\Gamma'$ with $T'\ge\frac12$ and
+$\mu_{T'}=\mu_T$, where $\mu_T$ is taken with respect to $\tau_d$. In
+particular $\mu_{T'}(\{\frac12\})=\frac1d\dim_G\ker B$.
+\end{theorem}
+
+\begin{proof}
+Let $p_\alpha$ be the indicator of $\{\alpha\}\times\Omega$
+($\alpha\in\Z/d$), $U=u_{(e,1)}$ and $E_{ij}=U^ip_0U^{-j}$ for
+$0\le i,j<d$. Then $U^ip_0U^{-i}=p_i$, so $E_{ij}=p_iU^{i-j}$, and
+$E_{ij}E_{lm}=U^ip_0p_{l-j}U^{l-m}=\delta_{jl}E_{im}$ because
+$|l-j|<d$; also $E_{ij}^*=E_{ji}$ and $\sum_iE_{ii}=1$. The unitaries
+$u_{(g,0)}$ commute with $U$ and with each $p_\alpha$, since $G$ does not
+move the first coordinate. Hence
+$\psi\big((x_{ij})\big)=\sum_{i,j}\psi_0(x_{ij})E_{ij}$, with
+$\psi_0(\sum_g c_gg)=\sum_g c_gu_{(g,0)}$, is a unital $*$-homomorphism
+$\Mat_d(\C G)\to\mathcal M$ mapping $\Mat_d(\Z G)$ into
+$L^\infty(X,\Z)\rtimes_{\rm alg}\Gamma'$. Moreover
+$u_{(g,0)}E_{ij}=p_iu_{(g,i-j)}$ has trace $\delta_{g,e}\delta_{ij}/d$, so
+$\tau\circ\psi=\tau_d$ on $\Mat_d(\C G)$. Let $T'=\psi(T)$. Then $T'$ is
+self-adjoint, $T'-\frac12=\frac12\psi(B)^*\psi(B)\ge0$, and
+$\tau(T'^n)=\tau_d(T^n)$ for all $n$. Both spectral measures are compactly
+supported on $\mathbb R$ and have the same moments, so they coincide.
+The last statement is Lemma~\ref{lem:T}.
+\end{proof}
+
+\section{Proofs of Theorems A and B}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~A]
+Input~\ref{thm:inputDF2} and Lemma~\ref{lem:datum} give a defect datum
+$(H,k,a,b)$ with $H$ finitely presented. Given $\varepsilon>0$, choose
+$N$ with $(3^N+k)/4^N<\varepsilon/2$, let $d=4^N$, and let $G$ and
+$B$ be as in Theorem~\ref{thm:matrix}; $G$ is finitely presented by
+Lemma~\ref{lem:Gprops}, and $\dim_G\ker B\ge d(1-\varepsilon/2)$.
+(i) Choose an odd prime $q$ with $q-1\ge d$ and $\lfloor(q-1)/d\rfloor d/q>
+1-\varepsilon/2$ (possible since this ratio tends to $1$ as $q\to\infty$).
+Theorem~\ref{thm:scalar} gives $T\in\Z[G\times\Aff(\F_q)]$, a finitely
+presented group, with $\mu_T(\{\frac12\})\ge(1-\varepsilon/2)^2>1-\varepsilon$.
+(ii) Theorem~\ref{thm:action} and Lemma~\ref{lem:freeerg} with
+$\Gamma'=G\times\Z$ give $T'$ with $\mu_{T'}(\{\frac12\})\ge
+1-\varepsilon/2$. By Lemma~\ref{lem:noatom} neither $T$ nor $T'$ is an
+integer operator.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~B]
+The same argument with Input~\ref{thm:inputTF}, for which $k=1$ and $H$ is
+torsion-free of type $F$; then $G$ is torsion-free of type $F$ by
+Lemma~\ref{lem:Gprops}, and so is $G\times\Z$. Part (iii) is
+Theorem~\ref{thm:matrix} with $k=1$.
+For $N=2$, $q=17$ one gets $\dim_G\ker B\ge6$, mass at least $6/16$ for
+the matrix and for the action, and at least $6/17$ for the element of
+$\Z[G\times\Aff(\F_{17})]$.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[Soficity]
+For a sofic group $\Gamma$, every self-adjoint element of $\Z\Gamma$ is
+an integer operator \cite{Thom-sofic}, as recalled in
+\cite[\S2.2]{Thom-IO}. Hence the groups $G\times\Aff(\F_q)$ above are not
+sofic. This is consistent with, and also follows from, the theorem of Elek
+and Szab\'o that group algebras of sofic groups over fields are directly
+finite \cite{ElekSzabo}, since these groups contain $H$. Thus our examples
+say nothing about Thom's conjectures for sofic groups; for sofic groups
+the case of normal elements that are not self-adjoint is not addressed
+here.
+\end{remark}
+
+\begin{remark}[A shorter route to a weaker statement]\label{rem:det}
+\cite[Proposition~2.2]{OAI-Det} produces, from matrices
+$X,Y\in\Mat_d(\F_2H)$ with $XY=I\ne YX$, a group
+$G_D=(\bigoplus_{H}C_3)\rtimes H$, an orthogonal projection
+$P\in\Mat_{d+1}(\Z[\frac13][G_D])$ with $\tr(P)=d+\theta$, $\theta>0$, an
+odd integer $D$ with $DP$ integral, and $\red P=uv$ with $u$ of size
+$(d+1)\times d$. Lifting $u,v$ to integral $U,V$ and setting
+$B=UV+D(I-P)$ gives $\red B=I$, and
+$\ker B\supseteq\im P\cap\ker V$ has dimension at least
+$(d+\theta)+1-(d+1)=\theta$ (here $\dim\ker V\ge1$ by
+Lemma~\ref{lem:dim}(b); and for closed invariant $W_1,W_2$ with projections
+$P_1,P_2$, the operators $P_1^\perp=I-P_1$ and $P_2^\perp$ are positive, so
+$\ker(P_1^\perp+P_2^\perp)=W_1\cap W_2$ and hence
+$\cl\im(P_1^\perp+P_2^\perp)=(W_1\cap W_2)^\perp$; Lemma~\ref{lem:dim}(c)
+then gives $\dim(W_1\cap W_2)\ge\dim W_1+\dim W_2-(d+1)$). Hence $\frac12(I+B^*B)$ is an integral
+self-adjoint matrix with an atom at $1/2$. This gives a matrix version of
+Theorem~A(i) over a group with torsion, with small mass, and with the
+input of \cite[Theorem~1.1]{OAI-DF2} entering through \cite{OAI-Det}. The
+construction of the present paper is independent of \cite{OAI-Det} and
+yields the mass bound, the torsion-free refinement and the type $F$
+property.
+\end{remark}
+
+\begin{remark}[What is not touched]
+(1) The algebraic eigenvalue conjecture of Dodziuk, Linnell, Mathai, Schick
+and Yates \cite{DLMSY}, which asks that the $L^2$-eigenvalues of matrices
+over $\overline{\mathbb Q}\Gamma$ be algebraic numbers, is not
+contradicted: $1/2$ is algebraic. What fails is the integral
+strengthening, that eigenvalues of self-adjoint elements of $\Z\Gamma$ are
+algebraic integers, which Thom proved for sofic groups
+\cite{Thom-sofic} (see \cite[\S1]{Thom-IO}). (2) We do not obtain a single element of
+$\Z\Gamma$ with $\Gamma$ torsion-free: Theorem~B(i) uses the finite group
+$\Aff(\F_q)$ to realize matrix units, and Theorem~B(iii) is a matrix
+statement. Whether Conjecture~\ref{conj:25} holds for single elements of
+integral group rings of torsion-free groups is, to our knowledge, open.
+(3) Conjecture~2.6 of \cite{Thom-IO}, on almost commuting integer matrices,
+is not addressed.
+\end{remark}
+
+\section*{Methods and disclosure}
+
+This work was carried out with heavy use of AI systems: the derivations
+and their checking were AI-produced and AI-reviewed. No human expert has
+refereed it. The external inputs are \cite[Theorem~1.1]{OAI-DF2} (for
+Theorem~A) and \cite[Theorem~1.1]{OAI-TF} (for Theorem~B), both taken as
+stated and not re-proved or re-checked here; Theorems~A and~B are
+conditional on them. \cite[Theorem~1.1]{OAI-DF2} is formalized in Lean
+(statement and proof) according to \cite{OAI-lean}; we have not compiled
+the formalization. The 4 October preprint \cite{OAI-TF} does not appear
+under the repository's Lean directory (the file \texttt{lean/docs/197.md}
+has a similar heading but lists only the 23 September papers), and it is
+neither formalized nor refereed. The arguments of the present paper are
+not formalized.
+
+\begin{thebibliography}{99}
+
+\bibitem{BLMM}
+E.~I.~Bunina, W.~Lee, A.~Miasnikov and K.~Muliarchyk,
+\emph{Failure of direct finiteness for group algebras in every odd
+characteristic}, arXiv:2610.22536, 2026.
+
+\bibitem{Charney}
+R.~Charney, \emph{An introduction to right-angled Artin groups},
+Geom. Dedicata \textbf{125} (2007), 141--158.
+
+\bibitem{DLMSY}
+J.~Dodziuk, P.~Linnell, V.~Mathai, T.~Schick and S.~Yates,
+\emph{Approximating $L^2$-invariants and the Atiyah conjecture},
+Comm. Pure Appl. Math. \textbf{56} (2003), 839--873.
+
+\bibitem{ElekSzabo}
+G.~Elek and E.~Szab\'o, \emph{Sofic groups and direct finiteness},
+J. Algebra \textbf{280} (2004), 426--434.
+
+\bibitem{Geoghegan}
+R.~Geoghegan, \emph{Topological Methods in Group Theory}, Graduate Texts
+in Mathematics \textbf{243}, Springer, New York, 2008.
+
+\bibitem{Hatcher}
+A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+
+\bibitem{Higman}
+G.~Higman, \emph{A finitely generated infinite simple group},
+J. London Math. Soc. \textbf{26} (1951), 61--64.
+
+\bibitem{JZ}
+A.~Jaikin-Zapirain, \emph{A note on the OpenAI construction of
+counterexamples to the Kaplansky direct-finiteness conjecture},
+arXiv:2611.08268, 2026.
+
+\bibitem{Lueck}
+W.~L\"uck, \emph{$L^2$-Invariants: Theory and Applications to Geometry and
+$K$-Theory}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3)
+\textbf{44}, Springer, Berlin, 2002.
+
+\bibitem{OAI-DF2}
+OpenAI, \emph{A counterexample to Kaplansky's direct-finiteness conjecture
+in characteristic two}, preprint, 23 September 2026,
+repository \url{https://github.com/openai/math}, folder \texttt{preprints}.
+
+\bibitem{OAI-Det}
+OpenAI, \emph{A counterexample to the group-ring determinant conjecture},
+preprint, 23 September 2026, repository \url{https://github.com/openai/math}, folder \texttt{preprints}.
+
+\bibitem{OAI-TF}
+OpenAI, \emph{A torsion-free group algebra that is not directly finite},
+preprint, 4 October 2026, repository \url{https://github.com/openai/math}, folder \texttt{preprints}.
+
+\bibitem{OAI-lean}
+OpenAI, Lean formalization (statement and proof) of
+\cite[Theorem~1.1]{OAI-DF2}: theorem
+\texttt{finitelyPresented\_counterexample} in
+\texttt{lean/OAI/RingTheory/}\allowbreak\texttt{DirectFiniteness/FinitelyPresented.lean};
+description of the scope of the Lean formalization,
+file \texttt{lean/docs/197.md}, and the statement-only comparator file
+\texttt{KaplanskyFinitelyPresented.lean} in the folder
+\texttt{lean/ComparatorChallenges}, repository
+\url{https://github.com/openai/math} (accessed 15 December 2026). Not
+compiled by the author of the present paper.
+
+\bibitem{ST}
+H.~Sandhu and A.~Thom, \emph{An example of a non-sofic hyperbolic group},
+arXiv:2610.24836, 2026.
+
+\bibitem{ScottWall}
+P.~Scott and T.~Wall, \emph{Topological methods in group theory}, in:
+Homological Group Theory, London Math. Soc. Lecture Note Ser. \textbf{36},
+Cambridge University Press, 1979, 137--204.
+
+\bibitem{Serre}
+J.-P.~Serre, \emph{Trees}, Springer, Berlin, 1980.
+
+\bibitem{Thom-sofic}
+A.~Thom, \emph{Sofic groups and diophantine approximation},
+Comm. Pure Appl. Math. \textbf{61} (2008), 1155--1171.
+
+\bibitem{Thom-IO}
+A.~Thom, \emph{Integer operators in finite von Neumann algebras},
+J. Topol. Anal. \textbf{3} (2011), 433--450; arXiv:0711.2190.
+
+\end{thebibliography}
+
+\end{document}
