@@ -1,0 +1,113 @@
+p=2 counts   naive_2.out == fast_2.out : OK
+p=2 counts   naive_2.out == fastb_2.out : OK
+p=2 counts   naive_2.out == fasta_2.out : OK
+p=2 counts   naive_2.out == fastm3_2.out : OK
+p=2 counts   naive_2.out == fastp3_2.out : OK
+p=2 counts   naive_2.out == naivedp_2.out : OK
+p=2 counts   naive_2.out == naivereps_2.out : OK
+p=2 counts   naive_2.out == naivenf_2.out : OK
+p=2 classes  naive_p2.txt == fast_p2.txt : OK (0 lines, 0 failure lines)
+p=2 classes  naive_p2.txt == fastb_p2.txt : OK (0 lines, 0 failure lines)
+p=2 classes  naive_p2.txt == fasta_p2.txt : OK (0 lines, 0 failure lines)
+p=2 classes  naive_p2.txt == fastm3_p2.txt : OK (0 lines, 0 failure lines)
+p=2 classes  naive_p2.txt == fastp3_p2.txt : OK (0 lines, 0 failure lines)
+p=2 classes  naive_p2.txt == naivedp_p2.txt : OK (0 lines, 0 failure lines)
+p=2 classes  naive_p2.txt == naivereps_p2.txt : OK (0 lines, 0 failure lines)
+p=2 classes  naive_p2.txt == naivenf_p2.txt : OK (0 lines, 0 failure lines)
+naive_2.out:per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+fast_2.out:affine orbits of subsets of Z/2: 3 (Burnside: 3, sizes 0..p agree: true)
+fasta_2.out: search: split=true shift=0 altrep=true (non-minimal representative used for 0 orbits) workers=1 nodes=0 CD-checks=0 time=0.000s
+p=3 counts   naive_3.out == fast_3.out : OK
+p=3 counts   naive_3.out == fastb_3.out : OK
+p=3 counts   naive_3.out == fasta_3.out : OK
+p=3 counts   naive_3.out == fastm3_3.out : OK
+p=3 counts   naive_3.out == fastp3_3.out : OK
+p=3 counts   naive_3.out == naivedp_3.out : OK
+p=3 counts   naive_3.out == naivereps_3.out : OK
+p=3 counts   naive_3.out == naivenf_3.out : OK
+p=3 classes  naive_p3.txt == fast_p3.txt : OK (0 lines, 0 failure lines)
+p=3 classes  naive_p3.txt == fastb_p3.txt : OK (0 lines, 0 failure lines)
+p=3 classes  naive_p3.txt == fasta_p3.txt : OK (0 lines, 0 failure lines)
+p=3 classes  naive_p3.txt == fastm3_p3.txt : OK (0 lines, 0 failure lines)
+p=3 classes  naive_p3.txt == fastp3_p3.txt : OK (0 lines, 0 failure lines)
+p=3 classes  naive_p3.txt == naivedp_p3.txt : OK (0 lines, 0 failure lines)
+p=3 classes  naive_p3.txt == naivereps_p3.txt : OK (0 lines, 0 failure lines)
+p=3 classes  naive_p3.txt == naivenf_p3.txt : OK (0 lines, 0 failure lines)
+naive_3.out:per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+fast_3.out:affine orbits of subsets of Z/3: 4 (Burnside: 4, sizes 0..p agree: true)
+fasta_3.out: search: split=true shift=0 altrep=true (non-minimal representative used for 1 orbits) workers=1 nodes=0 CD-checks=0 time=0.000s
+p=5 counts   naive_5.out == fast_5.out : OK
+p=5 counts   naive_5.out == fastb_5.out : OK
+p=5 counts   naive_5.out == fasta_5.out : OK
+p=5 counts   naive_5.out == fastm3_5.out : OK
+p=5 counts   naive_5.out == fastp3_5.out : OK
+p=5 counts   naive_5.out == naivedp_5.out : OK
+p=5 counts   naive_5.out == naivereps_5.out : OK
+p=5 counts   naive_5.out == naivenf_5.out : OK
+p=5 classes  naive_p5.txt == fast_p5.txt : OK (4 lines, 0 failure lines)
+p=5 classes  naive_p5.txt == fastb_p5.txt : OK (4 lines, 0 failure lines)
+p=5 classes  naive_p5.txt == fasta_p5.txt : OK (4 lines, 0 failure lines)
+p=5 classes  naive_p5.txt == fastm3_p5.txt : OK (4 lines, 0 failure lines)
+p=5 classes  naive_p5.txt == fastp3_p5.txt : OK (4 lines, 0 failure lines)
+p=5 classes  naive_p5.txt == naivedp_p5.txt : OK (4 lines, 0 failure lines)
+p=5 classes  naive_p5.txt == naivereps_p5.txt : OK (4 lines, 0 failure lines)
+p=5 classes  naive_p5.txt == naivenf_p5.txt : OK (4 lines, 0 failure lines)
+naive_5.out:per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+fast_5.out:affine orbits of subsets of Z/5: 6 (Burnside: 6, sizes 0..p agree: true)
+fasta_5.out: search: split=true shift=0 altrep=true (non-minimal representative used for 3 orbits) workers=1 nodes=4 CD-checks=0 time=0.000s
+p=7 counts   naive_7.out == fast_7.out : OK
+p=7 counts   naive_7.out == fastb_7.out : OK
+p=7 counts   naive_7.out == fasta_7.out : OK
+p=7 counts   naive_7.out == fastm3_7.out : OK
+p=7 counts   naive_7.out == fastp3_7.out : OK
+p=7 counts   naive_7.out == naivedp_7.out : OK
+p=7 counts   naive_7.out == naivereps_7.out : OK
+p=7 counts   naive_7.out == naivenf_7.out : OK
+p=7 classes  naive_p7.txt == fast_p7.txt : OK (16 lines, 0 failure lines)
+p=7 classes  naive_p7.txt == fastb_p7.txt : OK (16 lines, 0 failure lines)
+p=7 classes  naive_p7.txt == fasta_p7.txt : OK (16 lines, 0 failure lines)
+p=7 classes  naive_p7.txt == fastm3_p7.txt : OK (16 lines, 0 failure lines)
+p=7 classes  naive_p7.txt == fastp3_p7.txt : OK (16 lines, 0 failure lines)
+p=7 classes  naive_p7.txt == naivedp_p7.txt : OK (16 lines, 0 failure lines)
+p=7 classes  naive_p7.txt == naivereps_p7.txt : OK (16 lines, 0 failure lines)
+p=7 classes  naive_p7.txt == naivenf_p7.txt : OK (16 lines, 0 failure lines)
+naive_7.out:per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+fast_7.out:affine orbits of subsets of Z/7: 10 (Burnside: 10, sizes 0..p agree: true)
+fasta_7.out: search: split=true shift=0 altrep=true (non-minimal representative used for 7 orbits) workers=1 nodes=18 CD-checks=1 time=0.000s
+p=11 counts   naive_11.out == fast_11.out : OK
+p=11 counts   naive_11.out == fastb_11.out : OK
+p=11 counts   naive_11.out == fasta_11.out : OK
+p=11 counts   naive_11.out == fastm3_11.out : OK
+p=11 counts   naive_11.out == fastp3_11.out : OK
+p=11 counts   naive_11.out == naivedp_11.out : OK
+p=11 counts   naive_11.out == naivereps_11.out : OK
+p=11 counts   naive_11.out == naivenf_11.out : OK
+p=11 classes  naive_p11.txt == fast_p11.txt : OK (113 lines, 0 failure lines)
+p=11 classes  naive_p11.txt == fastb_p11.txt : OK (113 lines, 0 failure lines)
+p=11 classes  naive_p11.txt == fasta_p11.txt : OK (113 lines, 0 failure lines)
+p=11 classes  naive_p11.txt == fastm3_p11.txt : OK (113 lines, 0 failure lines)
+p=11 classes  naive_p11.txt == fastp3_p11.txt : OK (113 lines, 0 failure lines)
+p=11 classes  naive_p11.txt == naivedp_p11.txt : OK (113 lines, 0 failure lines)
+p=11 classes  naive_p11.txt == naivereps_p11.txt : OK (113 lines, 0 failure lines)
+p=11 classes  naive_p11.txt == naivenf_p11.txt : OK (113 lines, 0 failure lines)
+naive_11.out:per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+fast_11.out:affine orbits of subsets of Z/11: 30 (Burnside: 30, sizes 0..p agree: true)
+fasta_11.out: search: split=true shift=0 altrep=true (non-minimal representative used for 25 orbits) workers=1 nodes=299 CD-checks=12 time=0.000s
+p=13 counts   naive_13.out == fast_13.out : OK
+p=13 counts   naive_13.out == fastb_13.out : OK
+p=13 counts   naive_13.out == fasta_13.out : OK
+p=13 counts   naive_13.out == fastm3_13.out : OK
+p=13 counts   naive_13.out == fastp3_13.out : OK
+p=13 counts   naive_13.out == naivedp_13.out : OK
+p=13 counts   naive_13.out == naivereps_13.out : OK
+p=13 classes  naive_p13.txt == fast_p13.txt : OK (273 lines, 1 failure lines)
+p=13 classes  naive_p13.txt == fastb_p13.txt : OK (273 lines, 1 failure lines)
+p=13 classes  naive_p13.txt == fasta_p13.txt : OK (273 lines, 1 failure lines)
+p=13 classes  naive_p13.txt == fastm3_p13.txt : OK (273 lines, 1 failure lines)
+p=13 classes  naive_p13.txt == fastp3_p13.txt : OK (273 lines, 1 failure lines)
+p=13 classes  naive_p13.txt == naivedp_p13.txt : OK (273 lines, 1 failure lines)
+p=13 classes  naive_p13.txt == naivereps_p13.txt : OK (273 lines, 1 failure lines)
+naive_13.out:per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+fast_13.out:affine orbits of subsets of Z/13: 74 (Burnside: 74, sizes 0..p agree: true)
+fasta_13.out: search: split=true shift=0 altrep=true (non-minimal representative used for 71 orbits) workers=1 nodes=1503 CD-checks=28 time=0.001s
+VALIDATION: ALL OK

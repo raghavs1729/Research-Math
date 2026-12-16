@@ -1,0 +1,2 @@
+p=113 r=2 A=51212 canon=19988 A_energy=1804 leaves=0 saturated=0 admissible=0 unsolved=0 nodesB=507167
+exit=0 seconds=0.4

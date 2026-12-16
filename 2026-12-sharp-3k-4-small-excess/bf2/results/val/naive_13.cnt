@@ -1,0 +1,5 @@
+ORBITS p=13 total=74
+COUNTS p=13 mode=0 N=80,174,16,0,0 F=0,0,0,0,0
+COUNTS p=13 mode=1 N=80,180,24,0,0 F=0,3,0,0,0
+COUNTS p=13 mode=2 N=80,174,56,0,0 F=0,0,0,0,0
+COUNTS p=13 mode=3 N=80,174,16,0,0 F=0,0,0,0,0

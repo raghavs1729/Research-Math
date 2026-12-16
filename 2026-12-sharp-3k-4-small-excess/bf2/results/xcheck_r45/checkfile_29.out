@@ -1,0 +1,1 @@
+CHECKFILE p=29 results/xcheck_r45/fast_p29.txt: 1013668 V lines (r=-1:676 r=0:4824 r=1:32516 r=2:124678 r=3:306970 r=4:411359 r=5:132645) and 139 X lines re-checked literally, 255535 distinct pairs, 0 errors

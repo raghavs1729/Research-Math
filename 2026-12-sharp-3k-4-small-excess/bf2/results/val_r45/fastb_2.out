@@ -1,0 +1,22 @@
+=== p = 2 ===
+affine orbits of subsets of Z/2: 3 (Burnside: 3, sizes 0..p agree: true)
+orbits by size a=0..2: 1,1,1
+search: split=false shift=0 altrep=false (non-minimal representative used for 0 orbits) workers=1 nodes=0 CD-checks=0 time=0.000s
+excess range treated: -1 <= r <= 5
+ORBITS p=2 total=3
+mode0 (exact statement)
+  N(p,r) for r=-1,0,1,2,3,4,5: 0,0,0,0,0,0,0 (sum 0); pairs examined 0; orbits of A with a solution 0
+  Concl failures: none
+COUNTS p=2 mode=0 N=0,0,0,0,0,0,0 F=0,0,0,0,0,0,0
+mode1 (switch 1: delta_B dropped from the first Hyp inequality)
+  N(p,r) for r=-1,0,1,2,3,4,5: 0,0,0,0,0,0,0 (sum 0); pairs examined 0; orbits of A with a solution 0
+  Concl failures: none
+COUNTS p=2 mode=1 N=0,0,0,0,0,0,0 F=0,0,0,0,0,0,0
+mode2 (switch 2: delta_C dropped from the second Hyp inequality)
+  N(p,r) for r=-1,0,1,2,3,4,5: 0,0,0,0,0,0,0 (sum 0); pairs examined 0; orbits of A with a solution 0
+  Concl failures: none
+COUNTS p=2 mode=2 N=0,0,0,0,0,0,0 F=0,0,0,0,0,0,0
+mode3 (switch 3: clause with 2 <= r dropped from delta everywhere)
+  N(p,r) for r=-1,0,1,2,3,4,5: 0,0,0,0,0,0,0 (sum 0); pairs examined 0; orbits of A with a solution 0
+  Concl failures: none
+COUNTS p=2 mode=3 N=0,0,0,0,0,0,0 F=0,0,0,0,0,0,0

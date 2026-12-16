@@ -1,0 +1,4 @@
+363927488d81c8ccda44087c7ec3672a3f9922fe4a87dfd97d500075481cb9be  fp.c
+ba7891bfd569cb854c202b0e935589a78d23539a60ab631ab1f5ce9049cb8370  fp_prod
+2d4ba4501f693348322313414b969edcabcb72b1449bb1622bd34c3eebc28a0f  thr_lean.txt
+fp.c above is smallexcess/search/fp.c at commit 8e27e57 (later commits only add the FP_SLACK positive-control option, default off).

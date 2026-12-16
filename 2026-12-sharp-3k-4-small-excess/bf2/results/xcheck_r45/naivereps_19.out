@@ -1,0 +1,21 @@
+=== p = 19 (naive: one A per orbit, all B, 844103680 pairs visited, filter=true, dp=true) ===
+affine orbits of subsets: 1610
+pairs with Hyp in some mode and excess <= 5: 35872; time 4.214s
+ORBITS p=19 total=1610
+mode 0: pairs visited with Hyp, by r=-1..5: 1216,5510,14440,13148,0,0,0; failing: 0,0,0,0,0,0,0
+COUNTS p=19 mode=0 N=268,1397,3856,3702,0,0,0 F=0,0,0,0,0,0,0
+mode 1: pairs visited with Hyp, by r=-1..5: 1216,5567,14592,14307,0,0,0; failing: 0,38,76,95,0,0,0
+  FAIL p=19 r=0 A={0,1,4} B={0,1,4}
+  FAIL p=19 r=0 A={0,1,4} B={0,15,16}
+  FAIL p=19 r=0 A={0,1,4} B={0,3,18}
+COUNTS p=19 mode=1 N=268,1406,3888,4007,0,0,0 F=0,6,16,25,0,0,0
+mode 2: pairs visited with Hyp, by r=-1..5: 1216,5510,14440,13338,0,0,0; failing: 0,0,0,19,0,0,0
+  FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,1,2,3,5,10}
+  FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,9,10,11,12,14}
+  FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,5,14,15,16,17}
+COUNTS p=19 mode=2 N=268,1397,3856,3762,0,0,0 F=0,0,0,6,0,0,0
+mode 3: pairs visited with Hyp, by r=-1..5: 1216,5510,14440,14269,0,0,0; failing: 0,0,0,38,0,0,0
+  FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,1,2,4,9}
+  FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,1,2,3,5,10}
+  FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,10,11,12,14}
+COUNTS p=19 mode=3 N=268,1397,3856,4007,0,0,0 F=0,0,0,11,0,0,0

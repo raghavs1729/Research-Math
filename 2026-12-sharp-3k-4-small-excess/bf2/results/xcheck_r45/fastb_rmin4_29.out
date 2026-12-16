@@ -1,0 +1,28 @@
+=== p = 29 ===
+affine orbits of subsets of Z/29: 662370 (Burnside: 662370, sizes 0..p agree: true)
+orbits by size a=0..29: 1,1,1,5,33,150,598,1936,5324,12371,24739,42679,64021,83686,95640,95640,83686,64021,42679,24739,12371,5324,1936,598,150,33,5,1,1,1
+search: split=false shift=0 altrep=false (non-minimal representative used for 0 orbits) workers=1 nodes=94982027 CD-checks=0 time=15.000s
+excess range treated: 4 <= r <= 5
+ORBITS p=29 total=662370
+mode0 (exact statement)
+  N(p,r) for r=-1,0,1,2,3,4,5: 0,0,0,0,0,832753,272944 (sum 1105697); pairs examined 1105697; orbits of A with a solution 3238
+  Concl failures: none
+COUNTS p=29 mode=0 N=0,0,0,0,0,832753,272944 F=0,0,0,0,0,0,0
+mode1 (switch 1: delta_B dropped from the first Hyp inequality)
+  N(p,r) for r=-1,0,1,2,3,4,5: 0,0,0,0,0,833278,274280 (sum 1107558); pairs examined 1107558; orbits of A with a solution 3291
+  Concl FAILURES: weighted count F(p,r) for r=-1..5: 0,0,0,0,0,147,280; pairs examined failing 427
+    FAIL p=29 r=4 A={0,1,2,3,8,9,10} B={0,1,2,3,8,9,10} |A|=7 |B|=7 A+B={0,1,2,3,4,5,6,8,9,10,11,12,13,16,17,18,19,20} C={1,2,3,4,5,6,7,8,14,15,22}
+    FAIL p=29 r=4 A={0,1,2,3,8,9,10} B={0,1,2,21,22,23,24} |A|=7 |B|=7 A+B={0,1,2,3,4,5,8,9,10,11,12,21,22,23,24,25,26,27} C={1,9,10,11,12,13,14,15,16,22,23}
+    FAIL p=29 r=4 A={0,1,2,3,8,9,10} B={0,1,2,7,8,9,28} |A|=7 |B|=7 A+B={0,1,2,3,4,5,7,8,9,10,11,12,15,16,17,18,19,28} C={2,3,4,5,6,7,8,9,15,16,23}
+COUNTS p=29 mode=1 N=0,0,0,0,0,833278,274280 F=0,0,0,0,0,147,280
+mode2 (switch 2: delta_C dropped from the second Hyp inequality)
+  N(p,r) for r=-1,0,1,2,3,4,5: 0,0,0,0,0,832753,297488 (sum 1130241); pairs examined 1130241; orbits of A with a solution 3272
+  Concl FAILURES: weighted count F(p,r) for r=-1..5: 0,0,0,0,0,0,280; pairs examined failing 280
+    FAIL p=29 r=5 A={0,1,2,3,8,9,10,11} B={0,1,2,3,4,5,13,21} |A|=8 |B|=8 A+B={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,21,22,23,24} C={1,2,3,4,9,10,11,12}
+    FAIL p=29 r=5 A={0,1,2,3,8,9,10,11} B={0,8,9,10,11,12,13,21} |A|=8 |B|=8 A+B={0,1,2,3,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24} C={1,2,3,4,22,23,24,25}
+    FAIL p=29 r=5 A={0,1,2,3,8,9,10,11} B={0,8,16,17,18,19,20,21} |A|=8 |B|=8 A+B={0,1,2,3,8,9,10,11,16,17,18,19,20,21,22,23,24,25,26,27,28} C={14,15,16,17,22,23,24,25}
+COUNTS p=29 mode=2 N=0,0,0,0,0,832753,297488 F=0,0,0,0,0,0,280
+mode3 (switch 3: clause with 2 <= r dropped from delta everywhere)
+  N(p,r) for r=-1,0,1,2,3,4,5: 0,0,0,0,0,832753,272944 (sum 1105697); pairs examined 1105697; orbits of A with a solution 3238
+  Concl failures: none
+COUNTS p=29 mode=3 N=0,0,0,0,0,832753,272944 F=0,0,0,0,0,0,0

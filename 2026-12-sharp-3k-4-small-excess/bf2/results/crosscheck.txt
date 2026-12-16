@@ -1,0 +1,55 @@
+p=17 counts   fast == fasta : OK
+p=17 classes  fast == fasta : OK (2243 lines)
+p=17 counts   fast == fastshift-3 : OK
+p=17 classes  fast == fastshift-3 : OK (2243 lines)
+p=17 counts   fast == fastshift-1 : OK
+p=17 classes  fast == fastshift-1 : OK (2243 lines)
+p=17 counts   fast == fastshift1 : OK
+p=17 classes  fast == fastshift1 : OK (2243 lines)
+p=17 counts   fast == fastshift3 : OK
+p=17 classes  fast == fastshift3 : OK (2243 lines)
+p=17 counts   fast == fastb : OK
+p=17 classes  fast == fastb : OK (2243 lines)
+p=17 counts   fast == naivereps : OK
+p=17 classes  fast == naivereps : OK (2243 lines)
+p=17 counts   fast == naivedp : OK
+p=17 classes  fast == naivedp : OK (2243 lines)
+p=19 counts   fast == fasta : OK
+p=19 classes  fast == fasta : OK (6415 lines)
+p=19 counts   fast == fastshift-3 : OK
+p=19 classes  fast == fastshift-3 : OK (6415 lines)
+p=19 counts   fast == fastshift-1 : OK
+p=19 classes  fast == fastshift-1 : OK (6415 lines)
+p=19 counts   fast == fastshift1 : OK
+p=19 classes  fast == fastshift1 : OK (6415 lines)
+p=19 counts   fast == fastshift3 : OK
+p=19 classes  fast == fastshift3 : OK (6415 lines)
+p=19 counts   fast == fastb : OK
+p=19 classes  fast == fastb : OK (6415 lines)
+p=19 counts   fast == naivereps : OK
+p=19 classes  fast == naivereps : OK (6415 lines)
+p=23 counts   fast == fasta : OK
+p=23 classes  fast == fasta : OK (49080 lines)
+p=23 counts   fast == fastshift-3 : OK
+p=23 classes  fast == fastshift-3 : OK (49080 lines)
+p=23 counts   fast == fastshift-1 : OK
+p=23 classes  fast == fastshift-1 : OK (49080 lines)
+p=23 counts   fast == fastshift1 : OK
+p=23 classes  fast == fastshift1 : OK (49080 lines)
+p=23 counts   fast == fastshift3 : OK
+p=23 classes  fast == fastshift3 : OK (49080 lines)
+p=23 counts   fast == fastb : OK
+p=23 classes  fast == fastb : OK (49080 lines)
+p=23 counts   fast == naivereps : OK
+p=23 classes  fast == naivereps : OK (49080 lines)
+p=29 counts   fast == fasta : OK
+p=29 classes  fast == fasta : OK (469712 lines)
+p=29 counts   fast == fastshift-3 : OK
+p=29 classes  fast == fastshift-3 : OK (469712 lines)
+p=29 counts   fast == fastshift-1 : OK
+p=29 classes  fast == fastshift-1 : OK (469712 lines)
+p=29 counts   fast == fastshift1 : OK
+p=29 classes  fast == fastshift1 : OK (469712 lines)
+p=29 counts   fast == fastshift3 : OK
+p=29 classes  fast == fastshift3 : OK (469712 lines)
+CROSSCHECK: ALL OK

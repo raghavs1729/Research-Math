@@ -1,0 +1,21 @@
+=== p = 7 ===
+affine orbits of subsets of Z/7: 10 (Burnside: 10, sizes 0..p agree: true)
+orbits by size a=0..7: 1,1,1,2,2,1,1,1
+search: split=true shift=0 altrep=true (non-minimal representative used for 7 orbits) workers=1 nodes=18 CD-checks=1 time=0.000s
+ORBITS p=7 total=10
+mode0 (exact statement)
+  N(p,r) for r=-1,0,1,2,3: 9,0,0,0,0 (sum 9); pairs examined 7; orbits of A with a solution 3
+  Concl failures: none
+COUNTS p=7 mode=0 N=9,0,0,0,0 F=0,0,0,0,0
+mode1 (switch 1: delta_B dropped from the first Hyp inequality)
+  N(p,r) for r=-1,0,1,2,3: 9,0,0,0,0 (sum 9); pairs examined 7; orbits of A with a solution 3
+  Concl failures: none
+COUNTS p=7 mode=1 N=9,0,0,0,0 F=0,0,0,0,0
+mode2 (switch 2: delta_C dropped from the second Hyp inequality)
+  N(p,r) for r=-1,0,1,2,3: 9,0,0,0,0 (sum 9); pairs examined 7; orbits of A with a solution 3
+  Concl failures: none
+COUNTS p=7 mode=2 N=9,0,0,0,0 F=0,0,0,0,0
+mode3 (switch 3: clause with 2 <= r dropped from delta everywhere)
+  N(p,r) for r=-1,0,1,2,3: 9,0,0,0,0 (sum 9); pairs examined 7; orbits of A with a solution 3
+  Concl failures: none
+COUNTS p=7 mode=3 N=9,0,0,0,0 F=0,0,0,0,0

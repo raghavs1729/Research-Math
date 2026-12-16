@@ -1,0 +1,3 @@
+p=29 part=0/3 orbits(A)=662369 hyp[r=-1]=342 hyp[r=0]=3353 hyp[r=1]=21110 hyp[r=2]=83293 hyp[r=3]=203161 hyp[r=4]=271147 hyp[r=5]=94512 failures=0
+p=29 part=1/3 orbits(A)=662369 hyp[r=-1]=246 hyp[r=0]=2826 hyp[r=1]=19459 hyp[r=2]=73500 hyp[r=3]=189675 hyp[r=4]=272092 hyp[r=5]=86848 failures=0
+p=29 part=2/3 orbits(A)=662369 hyp[r=-1]=400 hyp[r=0]=3889 hyp[r=1]=22973 hyp[r=2]=90945 hyp[r=3]=217616 hyp[r=4]=289514 hyp[r=5]=91584 failures=0

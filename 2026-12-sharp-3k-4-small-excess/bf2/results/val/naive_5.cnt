@@ -1,0 +1,5 @@
+ORBITS p=5 total=6
+COUNTS p=5 mode=0 N=2,0,0,0,0 F=0,0,0,0,0
+COUNTS p=5 mode=1 N=2,0,0,0,0 F=0,0,0,0,0
+COUNTS p=5 mode=2 N=2,0,0,0,0 F=0,0,0,0,0
+COUNTS p=5 mode=3 N=2,0,0,0,0 F=0,0,0,0,0

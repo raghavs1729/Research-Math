@@ -1,0 +1,21 @@
+=== p = 11 ===
+affine orbits of subsets of Z/11: 30 (Burnside: 30, sizes 0..p agree: true)
+orbits by size a=0..11: 1,1,1,2,4,6,6,4,2,1,1,1
+search: split=true shift=-3 altrep=false (non-minimal representative used for 0 orbits) workers=1 nodes=1232 CD-checks=182 time=0.001s
+ORBITS p=11 total=30
+mode0 (exact statement)
+  N(p,r) for r=-1,0,1,2,3: 46,54,0,0,0 (sum 100); pairs examined 38; orbits of A with a solution 10
+  Concl failures: none
+COUNTS p=11 mode=0 N=46,54,0,0,0 F=0,0,0,0,0
+mode1 (switch 1: delta_B dropped from the first Hyp inequality)
+  N(p,r) for r=-1,0,1,2,3: 46,57,0,0,0 (sum 103); pairs examined 39; orbits of A with a solution 10
+  Concl failures: none
+COUNTS p=11 mode=1 N=46,57,0,0,0 F=0,0,0,0,0
+mode2 (switch 2: delta_C dropped from the second Hyp inequality)
+  N(p,r) for r=-1,0,1,2,3: 46,54,0,0,0 (sum 100); pairs examined 38; orbits of A with a solution 10
+  Concl failures: none
+COUNTS p=11 mode=2 N=46,54,0,0,0 F=0,0,0,0,0
+mode3 (switch 3: clause with 2 <= r dropped from delta everywhere)
+  N(p,r) for r=-1,0,1,2,3: 46,54,0,0,0 (sum 100); pairs examined 38; orbits of A with a solution 10
+  Concl failures: none
+COUNTS p=11 mode=3 N=46,54,0,0,0 F=0,0,0,0,0

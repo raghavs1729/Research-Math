@@ -1,0 +1,5 @@
+ORBITS p=3 total=4
+COUNTS p=3 mode=0 N=0,0,0,0,0 F=0,0,0,0,0
+COUNTS p=3 mode=1 N=0,0,0,0,0 F=0,0,0,0,0
+COUNTS p=3 mode=2 N=0,0,0,0,0 F=0,0,0,0,0
+COUNTS p=3 mode=3 N=0,0,0,0,0 F=0,0,0,0,0

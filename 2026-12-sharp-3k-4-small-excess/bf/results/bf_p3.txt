@@ -1,0 +1,2 @@
+p=3 part=0/1 orbits(A)=3 failures=0
+seconds=.003591941

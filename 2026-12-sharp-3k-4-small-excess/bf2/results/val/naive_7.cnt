@@ -1,0 +1,5 @@
+ORBITS p=7 total=10
+COUNTS p=7 mode=0 N=9,0,0,0,0 F=0,0,0,0,0
+COUNTS p=7 mode=1 N=9,0,0,0,0 F=0,0,0,0,0
+COUNTS p=7 mode=2 N=9,0,0,0,0 F=0,0,0,0,0
+COUNTS p=7 mode=3 N=9,0,0,0,0 F=0,0,0,0,0

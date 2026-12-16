@@ -145,8 +145,9 @@ A shorter proof outline is in [`PROOF-OUTLINE.md`](PROOF-OUTLINE.md).
   certificate closes at 225 and stops near 219, and that a variant with one more parameter
   reaches about 195. Neither is formalised; only the constants in the table above are
   claimed.
-- **Excess r ≤ 3 at every prime.** A computer-assisted paper argument exists; it is not
-  formalised and is not claimed here.
+- **Excess r ≤ 3 at every prime.** Now published separately (16 December 2026) as a
+  computer-assisted result whose reduction is machine-checked:
+  [`../2026-12-sharp-3k-4-small-excess/`](../2026-12-sharp-3k-4-small-excess/).
 
 ## Known limits
 

@@ -1,0 +1,2 @@
+p=19 part=0/1 orbits(A)=1609 hyp[r=-1]=268 hyp[r=0]=1397 hyp[r=1]=3856 hyp[r=2]=3702 failures=0
+seconds=.062483378

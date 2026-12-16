@@ -1,0 +1,816 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\textwidth=15.5cm
+\oddsidemargin=0.3cm
+\evensidemargin=0.3cm
+\emergencystretch=2em
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% HEADLINE DATA.  Every count of the computations is defined here and nowhere
+% else, so that an update is mechanical.  "??" marks a value not yet final.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\Pcut}{29}            % FPsmall: primes p <= \Pcut; FP_r: primes p > \Pcut
+\newcommand{\Tmax}{622}           % largest search bound T(r,a,b)
+\newcommand{\Klow}{230}           % constant of the companion low-density theorem
+\newcommand{\Nlines}{48}          % rows of the threshold table
+\newcommand{\Nboxes}{1031}        % zeta-boxes in the per-size Fourier certificates
+\newcommand{\Kerneltime}{18}      % kernel seconds for those certificates
+\newcommand{\Njobs}{708}          % (r, a, p) jobs of the fast search
+\newcommand{\FPcpu}{17}           % hours of the fast search (sum of per-job wall-clock times, shared machine)
+\newcommand{\FPpairs}{28{,}584}   % pairs satisfying Q found by the fast search (canonical A; all solved)
+\newcommand{\RSpairs}{136{,}416}   % normalised pairs satisfying Q found by the second program (all solved)
+\newcommand{\RScpu}{8.6}          % CPU hours of the second program for r = 3
+% Draft status box: empty since both programs for FP_r finished and agree (16 Dec 2026).
+\newcommand{\draftnote}{}
+% Public artifact (to be filled in by the author).
+\newcommand{\artifacturl}{\leantext{[repository and commit to be inserted]}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% \lean{Name}: a Lean declaration or file name, in typewriter type, with line breaks allowed
+% after "." and "_".  \leantext{...}: other typewriter text.
+\makeatletter
+\newcommand{\leantext}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\lean}[1]{{\small\ttfamily\expandafter\lean@scan\detokenize{#1}\relax}}
+\def\lean@scan#1{\ifx#1\relax\else#1\if#1.\allowbreak\fi\if#1\string_\allowbreak\fi\expandafter\lean@scan\fi}
+\makeatother
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\Zp}{\ZZ/p\ZZ}
+\newcommand{\rr}{\mathsf{r}}
+\newcommand{\und}{\quad\text{and}\quad}
+\newcommand{\ov}{\iota}
+\newcommand{\runs}{\rho}
+\newcommand{\FP}{\mathrm{FP}}
+\newcommand{\FPsmall}{\mathrm{FP}_{\mathrm{small}}}
+
+\begin{document}
+
+\title[The $3k-4$ conjecture modulo a prime for excess at most three]{The $3k-4$ conjecture modulo a
+prime for excess at most three}
+
+\author{Raghav Sharma}
+\address{ORCID 0000-0002-1855-367X}
+
+\date{December 2026}
+
+\subjclass[2020]{11P70, 11B75, 11B25, 68V20, 68V15}
+\keywords{$3k-4$ theorem, sumset, critical pair, arithmetic progression, Vosper's theorem,
+computer-assisted proof, formal proof, Lean}
+
+\begin{abstract}
+Let $p$ be a prime and let $A,B\subseteq\Zp$ be nonempty with $|A|\ge|B|$ and $|A+B|=|A|+|B|+r$.
+A conjecture recorded by Grynkiewicz asserts that if
+$|A+B|\le\min\{|A|+2|B|-3-\delta_B,\ p-r-3-\delta_C\}$, where $C=-\bigl((\Zp)\setminus(A+B)\bigr)$
+and $\delta_B,\delta_C\in\{0,1\}$ are two correction terms, then $A$, $B$ and $C$ are contained in
+arithmetic progressions with a common difference and with at most $|A|+r+1$, $|B|+r+1$ and
+$|C|+r+1$ terms. The case $r=-1$ is Vosper's theorem. We prove the conjecture for every prime $p$
+when $r\le 3$. The proof is computer-assisted. In the Lean proof assistant we prove, with no
+unproved hypotheses, that the conjecture for $r\le3$ follows from two explicit finite propositions:
+the conjecture itself for $p\le\Pcut$, and a statement about structured pairs of sets for
+$\Pcut<p<\Tmax$. Each finite proposition is verified by two independent exhaustive computer searches.
+The reduction uses a formalised proof of a theorem of Serra and Z\'emor on sets with small sumsets
+that are unions of few arithmetic progressions (in which we repair several slips of the published
+proof), an analysis of extremal counterexamples, and size-dependent Fourier-analytic bounds that are
+checked by the Lean kernel. This paper has not been refereed by a human.
+\end{abstract}
+
+\maketitle
+
+\noindent\emph{This work was carried out with heavy use of AI systems; Raghav Sharma is the sole author.}
+
+\draftnote
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The conjecture}
+Throughout, $p$ is a prime and $G=\Zp$. For $X,Y\subseteq G$ we write $X+Y=\{x+y:x\in X,\ y\in Y\}$,
+$X-Y=\{x-y\}$, $-X=\{-x:x\in X\}$, and $X+t=\{x+t:x\in X\}$. The following conjecture is recorded by
+Grynkiewicz \cite[Conjecture 1.2]{Gry25} as the best statement of $3k-4$ type that could hold in
+$\Zp$; he remarks that the definitions of the corrections $\delta_B,\delta_C$ ``are still
+tentative''. We use it exactly as in the first arXiv version of \cite{Gry25}, with both corrections,
+as in the companion paper \cite{LD}.
+
+\begin{conjecture}[{\cite[Conjecture 1.2]{Gry25}}]\label{conj}
+Let $A,B\subseteq G$ be nonempty with $A+B\ne G$, and put $C=-\bigl(G\setminus(A+B)\bigr)$. Suppose
+$|A|\ge|B|$ and
+\begin{equation}\label{eq:hyp}
+|A+B|=|A|+|B|+r\le \min\{\,|A|+2|B|-3-\delta_B,\ \ p-r-3-\delta_C\,\},
+\end{equation}
+where, for $X\in\{A,B,C\}$ with $(X,Y,Z)$ a permutation of $(A,B,C)$,
+\[
+\delta_X=\begin{cases}
+1 & \text{if $r\ge 0$ and $X$ is a translate of $Y$ or of $Z$,}\\
+1 & \text{if $r\ge 2$, $Y$ and $Z$ are translates of each other, and $|Y|=|Z|=r+4$,}\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+Then there are arithmetic progressions $P_A,P_B,P_C\subseteq G$ with a common difference such that
+$X\subseteq P_X$ and $|P_X|\le |X|+r+1$ for all $X\in\{A,B,C\}$.
+\end{conjecture}
+
+Here $r$ is an integer, the \emph{excess}, and $r\ge-1$ by the Cauchy--Davenport theorem. The formal
+statement used here is the one of \cite{LD} (file \lean{Statement.lean}, definitions \lean{Hyp},
+\lean{Concl}, \lean{excess}); its correspondence with the text of \cite{Gry25} is discussed in
+\cite[Section~2]{LD}.
+
+\subsection{Earlier results for small excess}
+We recall what was known for small $r$, following the survey in \cite{Gry25} (see also
+\cite[Section~1.2]{LD} for the other ranges). For $r=-1$ the conjecture is Vosper's theorem
+\cite{Vos}. For $r=0$, Hamidoune and R{\o}dseth \cite{HamRod} proved it under the additional
+assumption $7\le|A|+|B|=|A+B|\le p-4$, and \cite{Gry25} states that it holds without restriction,
+deriving this from \cite[Theorem 4.1]{GryKST}. For $r=1$, Hamidoune, Serra and Z\'emor \cite{HSZ}
+proved it under the additional assumptions $p\ge53$, $|A+B|\le p-5$ (that is, $|C|\ge5$) and
+$\min\{|A|,|B|\}\ge4$, $\max\{|A|,|B|\}\ge5$. The companion paper
+\cite{LD} proves the conjecture for all $r$ whenever $p\ge\Klow\,(r+3)$, by a machine-checked proof.
+We know of no earlier proof of the conjecture, for any fixed $r\ge1$, at every prime.
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+Conjecture~\ref{conj} holds whenever $r\le3$, for every prime $p$.
+\end{theorem}
+
+The theorem is new for $r\in\{1,2,3\}$ (for $r=1$ it removes the additional assumptions of \cite{HSZ});
+for $r=0$ it gives a second proof, computer-assisted, whose reduction is machine-checked. Its proof has two parts of different nature.
+
+\begin{theorem}[Lean: \lean{SmallExcess.smallExcessTarget_of_FP}]\label{thm:reduction}
+Let $\FPsmall$ and $\FP_r$ $(0\le r\le3)$ be the finite propositions of
+Definition~\ref{def:fp}. If $\FPsmall$ holds and $\FP_r$ holds for $r=0,1,2,3$, then
+Conjecture~\ref{conj} holds whenever $r\le 3$, for every prime $p$.
+\end{theorem}
+
+\begin{theorem}[computation]\label{thm:computation}
+$\FPsmall$ holds, and $\FP_r$ holds for $r=0,1,2,3$.
+\end{theorem}
+
+Theorem~\ref{thm:reduction} is proved in Lean~4 with mathlib \cite{Lean4,mathlib}. The formal
+theorem has no hypotheses other than the two finite propositions; it depends only on the standard
+axioms of Lean (\leantext{propext}, \leantext{Classical.choice}, \leantext{Quot.sound}), and no
+proof in the development uses \leantext{sorry} or native code evaluation (\leantext{native_decide}).
+The finite propositions are stated in Lean (file \lean{SmallExcess/FP.lean}) but not proved there:
+$\FPsmall$ quantifies over all pairs of subsets of $\Zp$ for $p\le\Pcut$, and $\FP_r$ over pairs of
+subsets of $\Zp$ for primes up to $\Tmax$, which is far beyond what the Lean kernel can enumerate.
+Theorem~\ref{thm:computation} is established by exhaustive computer searches: each of $\FPsmall$
+and $\FP_r$ is checked by two programs written independently from the mathematical statement, in
+different programming languages, and the fast programs are validated against deliberately naive
+ones at small primes (Section~\ref{sec:computations}). Theorem~\ref{thm:main} follows from
+Theorems~\ref{thm:reduction} and~\ref{thm:computation}; it is a computer-assisted result in this
+precise sense.
+
+The size-dependent Fourier bounds also give a version that needs no computation outside Lean.
+
+\begin{theorem}[Lean: \lean{SmallExcess.smallExcess_ge_622}, \lean{SmallExcess.excess_le_four_ge},
+\lean{SmallExcess.excess_le_five_ge}]\label{thm:large}
+Conjecture~\ref{conj} holds if $r\le3$ and $p\ge622$; if $r\le4$ and $p\ge776$; and if $r\le5$ and
+$p\ge929$.
+\end{theorem}
+
+For $r=3,4,5$ this improves the range $p\ge\Klow(r+3)=1380$, $1610$, $1840$ of \cite{LD}.
+
+The finite proposition $\FP_r$ is about pairs $(A,B)$ that look like the two smallest sets of a
+minimal counterexample: among other things, $|A+B|=|A|+|B|+r$, $A$ is a union of at most $r+2$
+intervals, $|A|\le 2r+4$, $|B|\le 2r+5$ and $p<T(r,|A|,|B|)\le\Tmax$. The reduction of
+Theorem~\ref{thm:reduction} has three ingredients.
+\begin{itemize}
+\item \emph{Extremal failures} (Sections~\ref{sec:prelim} and~\ref{sec:local}). As in \cite{LD} we
+work with the symmetric trio form of the conjecture and with a counterexample that is extremal: it
+has least $r$, and then the largest sum of squares of the three cardinalities. Exchanging points
+between the three sets gives local constraints: bounds on self-overlaps $|X\cap(X+t)|$, relations
+between the numbers of runs of the three sets in each direction, and the absence of uniquely
+represented sums; the Cauchy--Davenport theorem gives connectivity.
+\item \emph{Few progressions} (Section~\ref{sec:runs}). A theorem of Serra and Z\'emor \cite{SZ00}
+shows that the smallest set is a union of at most $r+2$ arithmetic progressions with a common
+difference, once $p$ is large compared with $r^2$. We formalise its proof; the published proof
+contains a few slips, which we repair (Remark~\ref{rem:sz}).
+\item \emph{Size-dependent Fourier bounds} (Section~\ref{sec:fourier}). The analytic argument of
+\cite{LD}, applied at the actual sizes $(|A|,|B|)$ instead of uniformly, gives $p<T(r,|A|,|B|)$, with
+$T\le\Tmax$ for $r\le3$. These bounds are certified by \Nboxes\ rational boxes evaluated in the Lean
+kernel.
+\end{itemize}
+
+\subsection{What is not claimed}
+\begin{itemize}
+\item Theorem~\ref{thm:computation} is not proved in Lean. Its correctness rests on the two
+independent programs for each proposition and on the validation described in
+Section~\ref{sec:computations}.
+\item For $r\ge4$ nothing is claimed beyond Theorem~\ref{thm:large} and the check of $r=4,5$ at
+$p\le\Pcut$ (Section~\ref{sec:limits}), which also explains which parts of the method extend and what
+it would cost.
+\item No novelty is claimed for the results of \cite{LD} that we use (the trio form, extremal
+failures and the exchange lemma, Vosper's theorem, the implication $(3)\Rightarrow(1)$ of
+\cite[Proposition~2.11]{Gry25}, and the Fourier argument), nor for the theorem of Serra and
+Z\'emor, whose proof we formalise.
+\item This paper has not been refereed by a human. The literature search behind the comparison
+above was carried out up to 16 December 2026 (arXiv listings for the relevant keywords, citation
+lists of \cite{Gry25} and \cite{HSZ}, and general web search); it was not exhaustive, and the author
+would be grateful to learn of omissions.
+\end{itemize}
+
+\subsection{Lean names}
+Statements carry the names of the corresponding Lean declarations, relative to the namespace
+\lean{LowDensity}; names beginning with \lean{SmallExcess.} are new in this work and live in the
+folder \lean{LowDensity/SmallExcess/}. Names without that prefix are from \cite{LD}. The development
+and the programs are available at \artifacturl.
+
+\section{Trios and extremal failures}\label{sec:prelim}
+
+We recall the set-up of \cite[Sections~2, 6 and~7]{LD}. A \emph{trio} is a triple $(A,B,C)$ of
+nonempty subsets of $G$ with $0\notin A+B+C$; its excess is $\rr(A,B,C)=p-|A|-|B|-|C|$
+(\lean{trioR}). It is \emph{admissible} (\lean{Admissible}) if $|X|\ge \rr+3+\delta_X$ for each
+$X\in\{A,B,C\}$, with $\delta_X$ as in Conjecture~\ref{conj} for $r=\rr$ (\lean{delta}), and
+\emph{solved} (\lean{Solved}) if there is $d\ne0$ such that each $X$ lies in an arithmetic
+progression of difference $d$ with at most $|X|+\rr+1$ terms. A \emph{failure} (\lean{Bad}) is an
+admissible trio that is not solved.
+
+\begin{lemma}[\lean{SmallExcess.pair_iff_trio_le}]\label{lem:bridge}
+For every prime $p$ and integer $k$, Conjecture~\ref{conj} holds at $p$ for all pairs with $r\le k$
+if and only if every admissible trio in $\Zp$ with $\rr\le k$ is solved.
+\end{lemma}
+
+This is the trio form of \cite[Section~2]{LD}, restricted to excess at most $k$ (files
+\lean{Trio.lean} and \lean{SmallExcess/CheapBridge.lean}).
+
+A failure $(A,B,C)$ is \emph{extremal} (\lean{Extremal}) if $\rr(A,B,C)$ is least among all
+failures in $\Zp$ and, among the failures with that excess, $|A|^2+|B|^2+|C|^2$ is largest. If a
+failure exists, an extremal one exists, with no larger excess (\lean{exists_extremal}); extremality
+is invariant under permutations (\lean{Extremal.swap}, \lean{Extremal.rotate}). We use the following
+facts from \cite{LD}. Let $(A,B,C)$ be an extremal failure, $r=\rr(A,B,C)$ and $R=r+3$.
+\begin{enumerate}
+\item[(E1)] $r\ge0$ (\cite[Lemma~7.2]{LD}, \lean{Bad.zero_le_trioR}; this is Vosper's theorem).
+\item[(E2)] (\cite[Lemma~7.1]{LD}.) The trio is saturated: $C=-(G\setminus(A+B))$, $|A+B|=|A|+|B|+r$, and every $x\notin A$
+has $x+b+c=0$ for some $b\in B$, $c\in C$; likewise for $B$ and $C$ (\lean{Extremal.saturated},
+\lean{Extremal.eq_negCompl}, \lean{Extremal.card_add}).
+\item[(E3)] (Exchange lemma \cite[Proposition~6.6]{LD}; \lean{Extremal.exchange},
+\lean{Extremal.exchange_smallest}.) Let $X_1\subsetneq X$ be nonempty and $Y\subseteq Y_1$,
+$Z\subseteq Z_1$ with $0\notin X_1+Y_1+Z_1$, where $(X,Y,Z)$ is a permutation of $(A,B,C)$. Put
+$\ell=|X|-|X_1|$ and $g=|Y_1|-|Y|+|Z_1|-|Z|$. Then $g\le\ell-1+\max\{1,R-|X_1|\}$, and
+$g\le\ell-1+\max\{0,R-|X_1|\}$ if $X$ is a smallest of the three sets.
+\item[(E4)] (Overlap bound \cite[Proposition~7.4]{LD}; \lean{Extremal.overlap_le}.) If $|X|\le|Z|$
+for two members $X,Z$, then $|X\cap(X+t)|\le R$ for every $t\ne0$.
+\item[(E5)] \lean{Extremal.connected}: $A$ is connected in the graph on $A$ in which $x\sim x'$ if
+$x-x'\in B-B$ \cite[Lemma~8.6]{LD}; by symmetry the same holds with $A$ and $B$ exchanged.
+\item[(E6)] (Working form of \cite[Proposition~2.11]{Gry25}, $(3)\Rightarrow(1)$: \cite[Lemma~2.5]{LD},
+\lean{Prop211}, \lean{prop211_of_published'}; the case $r\ge0$ is \cite[Proposition~2.4]{LD} and the
+case $r=-1$ is Vosper's theorem.) If $(X,Y,Z)$ is admissible and there are progressions
+$P_Y\supseteq Y$, $P_Z\supseteq Z$ with a common nonzero difference and $|P_Y|+|P_Z|\le p+1$, then
+$(X,Y,Z)$ is solved.
+\end{enumerate}
+(The numbering of results in \cite{LD} refers to its version of December 2026.)
+
+For $X\subseteq G$ and $t\in G$ we write
+\[
+\ov_X(t)=|X\cap(X+t)|\quad(\text{\lean{SmallExcess.ov}}),\qquad \runs_X(t)=|(X+t)\setminus X|\quad
+(\text{\lean{SmallExcess.runs}}),
+\]
+so that $\ov_X(t)+\runs_X(t)=|X|$. If $\emptyset\ne X\ne G$ and $t\ne0$, then $\runs_X(t)$ is the
+number of maximal progressions of difference $t$ (``runs'') in $X$. We write
+$\mathrm{rep}(z)=|\{(x,y)\in A\times B: x+y=z\}|$.
+
+\section{Local consequences of extremality}\label{sec:local}
+
+Throughout this section $(A,B,C)$ is an extremal failure with $|A|\le|B|\le|C|$, $r=\rr(A,B,C)$,
+$R=r+3$, $a=|A|$, $b=|B|$, $c=|C|$ and $S=A+B$, so that $|S|=a+b+r$ by (E2).
+
+\begin{lemma}[Run relations; \lean{SmallExcess.Extremal.runs_le},
+\lean{SmallExcess.Extremal.runs_le_smallest}]\label{lem:runs}
+Let $(X,Y,Z)$ be a permutation of $(A,B,C)$ and $t\ne0$ with $\ov_X(t)\ge1$. Then
+\[
+\runs_Y(t),\ \runs_Z(t)\ \le\ \runs_X(t)-1+\max\{1,\,R-\ov_X(t)\},
+\]
+and the same holds with $\max\{0,\,R-\ov_X(t)\}$ if $X$ is a smallest member.
+\end{lemma}
+
+\begin{proof}
+Let $X_1=X\cap(X+t)$ and $Y_1=Y\cup(Y-t)$. If $x'\in X_1$, $y'\in Y_1$, $z\in Z$, then either
+$y'\in Y$, and $x'+y'+z\ne0$ since $x'\in X$; or $y'=y-t$ with $y\in Y$, and $x'=x+t$ with $x\in X$,
+so that $x'+y'+z=x+y+z\ne0$. Since $X\ne G$, we have $X_1\ne X$, and $X_1\ne\emptyset$ by assumption.
+So (E3) applies with $\ell=\runs_X(t)$, $|X_1|=\ov_X(t)$ and gain $|Y_1|-|Y|=\runs_Y(t)$. The same
+argument with $Z_1=Z\cup(Z-t)$ gives the bound for $Z$.
+\end{proof}
+
+\begin{lemma}[Caps; \lean{SmallExcess.Extremal.ov_le_smallest},
+\lean{SmallExcess.Extremal.ov_le_second}, \lean{SmallExcess.Extremal.ov_le_second_of_eq}]\label{lem:caps}
+For every $t\ne0$: $\ov_A(t)\le R-1$; $\ov_B(t)\le R$; and $\ov_B(t)\le R-1$ if $a=b$.
+\end{lemma}
+
+\begin{proof}
+The bound for $B$ is (E4) with $|B|\le|C|$, and if $a=b$ then $B$ is a smallest member and the first
+bound applies to it. Suppose $\ov_A(t)\ge R$. By Lemma~\ref{lem:runs} for the smallest member $A$,
+$\runs_B(t)\le\runs_A(t)-1$, that is $\ov_B(t)\ge \ov_A(t)+b-a+1\ge R+1$, and likewise
+$\ov_C(t)\ge R+1$. But (E4) applies to the smaller of $B$ and $C$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Coupling; in Lean inlined in \lean{SmallExcess.Extremal.q_of_normal}]\label{lem:coupling}
+For every $t\ne0$:
+\begin{enumerate}
+\item if $\ov_A(t)=j\ge1$, then $\ov_B(t)\ge j+b-a+1-\max\{0,R-j\}$;
+\item if $\ov_B(t)=x\ge1$, then $\ov_A(t)\ge x+a-b+1-\max\{e,R-x\}$, where $e=0$ if $a=b$ and
+$e=1$ otherwise;
+\item with $u=\runs_A(1)$ and $K=u-1+\max\{0,R-\ov_A(1)\}$, if $\ov_A(1)\ge1$ then
+$\runs_B(1)\le K$ and $\runs_C(1)\le K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are Lemma~\ref{lem:runs} rewritten with $\runs=|\cdot|-\ov$: (1) and (3) with $X=A$ (a
+smallest member); (2) with $X=B$, which is a smallest member when $a=b$.
+\end{proof}
+
+\begin{lemma}[\lean{SmallExcess.Extremal.connected_B}]\label{lem:conn}
+$B$ is connected in the graph on $B$ in which $y\sim y'$ if $y-y'\in A-A$.
+\end{lemma}
+
+\begin{proof}
+This is (E5) for the extremal failure $(B,A,C)$.
+\end{proof}
+
+\begin{lemma}[Unique representations; \lean{SmallExcess.Extremal.two_le_card_rep},
+\lean{SmallExcess.Extremal.isTranslate_erase}]\label{lem:unique}
+Let $z=x+y$ with $x\in A$, $y\in B$ and $\mathrm{rep}(z)=1$.
+\begin{enumerate}
+\item Then $a\le R$ and $b\le R+1$.
+\item If $a=R$ and $b=R+1$, then $B\setminus\{y\}$ is a translate of $A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $z$ has a unique representation, $z\notin(A\setminus\{x\})+B$ and $z\notin A+(B\setminus\{y\})$,
+so adding $-z$ to $C$ keeps the trio zero-avoiding when $x$ is removed from $A$, or when $y$ is
+removed from $B$.
+
+If $a\ge R+1$, the triple $(A\setminus\{x\},B,C\cup\{-z\})$ is an exchange of the smallest member
+$A$ with $\ell=g=1$ and $|X_1|=a-1\ge R$, contradicting the second bound of (E3).
+
+Now let $b\ge R+1$ and consider $T'=(A,\,B\setminus\{y\},\,C\cup\{-z\})$, a zero-avoiding trio
+with the same excess $r$. Its sum of squares exceeds that of $(A,B,C)$ by $2(c-b)+2>0$, so by
+extremality $T'$ is not a failure. It is not solved either: otherwise $A$ and $C\cup\{-z\}$ lie in
+progressions with a common difference and at most $a+r+1$ and $c+r+2$ terms, so $A$ and $C$ have a
+pair cover with $|P_A|+|P_C|\le a+c+2r+3=p-b+r+3\le p-1$, and (E6) would solve $(A,B,C)$. Hence $T'$
+is not admissible. Its members have sizes $a$, $b-1\ge R$ and $c+1$, and corrections at most $1$;
+the second clause of the correction of $A$ would need $|B\setminus\{y\}|=|C\cup\{-z\}|=r+4$, which
+is impossible since $c+1>b-1$. A short case check of the remaining corrections shows that $T'$ can fail to be admissible
+only if $a=R$ and $A$ is a translate of $B\setminus\{y\}$, which requires $b=a+1=R+1$. This proves
+(1) for $B$, and (2). (In Lean the non-admissibility of $T'$ is
+\lean{SmallExcess.Extremal.not_admissible_erase_right} and the case check is in
+\lean{SmallExcess.Extremal.not_unique_rep} and \lean{SmallExcess.Extremal.isTranslate_erase_of_unique};
+part (1) for $A$ is proved there through \lean{SmallExcess.Extremal.not_admissible_erase_left}.)
+\end{proof}
+
+\section{Few progressions}\label{sec:runs}
+
+\begin{theorem}[Serra and Z\'emor {\cite[Theorem~6]{SZ00}}; Lean:
+\lean{SmallExcess.serra_zemor}]\label{thm:sz}
+Let $m\ge0$ and let $S\subseteq\Zp$ with $2\le|S|<p-\binom{m+4}{2}$. If some $T\subseteq\Zp$ with
+$|T|\ge2$ satisfies $|S+T|\le\min\{p-2,\ |S|+|T|+m\}$, then $S$ is a union of at most $m+2$
+arithmetic progressions with a common difference $d\ne0$; that is, $\runs_S(d)\le m+2$.
+\end{theorem}
+
+The proof in \cite{SZ00} uses Hamidoune's isoperimetric method. Let $\kappa$ be the least value of
+$|X+S|-|X|$ over sets $X$ with $|X|\ge2$ and $|X+S|\le p-2$; sets attaining it are
+\emph{fragments}, and fragments of least size are \emph{atoms}. Since $T$ is admissible,
+$\kappa\le|T+S|-|T|\le|S|+m$. If an atom has two elements $\{x,x+d\}$, then
+$|S|+\runs_S(d)=|S+\{0,d\}|=\kappa+2\le|S|+m+2$. Otherwise one shows, using the intersection
+property of atoms (two distinct translates of an atom meet in at most one point), that an atom $A$
+with $0\in A$ is a Sidon-type set of at most $m+3$ elements, and a counting argument on the layers
+$S+nA$ then contradicts $|S|<p-\binom{m+4}2$.
+
+\begin{remark}[The formal proof]\label{rem:sz}
+Theorem~\ref{thm:sz} is proved in Lean in full, in about $700$ lines (file
+\lean{SerraZemor.lean} of the folder \lean{SmallExcess}), including the intersection theorem for $2$-atoms, which \cite{SZ00} quotes from Hamidoune's
+work; we prove it for all fragments, by submodularity and the observation that for a fragment $F$
+the set $-(G\setminus(F+S))$ is again a fragment of $S$. The published proof contains a few slips,
+none of which affects the statement; we record those that the formalisation had to repair.
+\begin{enumerate}
+\item The proof of Lemma~13(i) asserts $|A+S|=|(A'+S)\cup\{z\}|=|A'+S|+1$; in general
+$A+S=(A'+S)\cup(z'+S)$, and only $|A'+S|\le|A+S|-1$ holds. This weaker statement suffices, and
+part (i) is in fact not needed.
+\item In Lemma~13(ii) the displayed chain of inequalities has ``$\ge$'' where ``$\le$'' is meant,
+and the bound $|N_1^{\le U}(S)|\le|U|-1$ needs $U\ne\emptyset$. We prove the needed statement
+directly from one element $z$ of $N_2(S)$: if the set $U$ of the elements $a$ of the atom $A$ with
+$z-a\in S+A$ missed a nonzero element of $A$, then $A\setminus U$ would be a smaller fragment
+(\lean{SmallExcess.SZ.surj_one}).
+\item Proposition~10 proves its bound~(2) only for $k\le|S|$, but applies it for $k$ up to
+$2|S|-3$. We use the bound when $|A|\le|S|$ and, when $|A|>|S|$, the count of Proposition~8 with the
+roles of the atom and $S$ exchanged; no two-element set then needs to be admissible.
+\item In Theorem~15, case~1 should read $|N_1(S)|=|A|+m$ (only ``$\le$'' is needed), and case~2
+``$|N_{k-1}(S)|\ge h$''. We reorganise the count: $|N_1|\le|A|+m$; if $|A|=3$ then
+$|N_2|\le m+2$; if $|A|\ge4$ then $|A|\le m+3$ and Vosper's theorem gives $|N_2|\le m+1$; the
+Cauchy--Davenport theorem gives $|N_{i+1}|<|N_i|$ for $i\ge2$; and the potential
+$2\sum_{j\le i}|N_j|+|N_i|(|N_i|-1)$ does not increase for $i\ge2$, so that
+$\sum_i|N_i|\le\binom{m+4}2$.
+\end{enumerate}
+\end{remark}
+
+\begin{corollary}[in Lean inlined in \lean{SmallExcess.Extremal.q_of_normal} and
+\lean{SmallExcess.Extremal.false_of_FP}]\label{cor:sizes}
+Let $(A,B,C)$ be an extremal failure with $|A|\le|B|\le|C|$ and $r=\rr(A,B,C)\le3$, in $\Zp$ with
+$p>\Pcut$. Then there is $d\ne0$ with $\runs_A(d)\le r+2$, and $a\le 2r+4$, $b\le 2r+5$.
+\end{corollary}
+
+\begin{proof}
+By (E2), $|A+B|=a+b+r\le p-2$, as $c\ge R\ge3$. Since $3a\le a+b+c=p-r$, we have
+$a+\binom{r+4}2<p$ for $p\ge31$ and $r\le3$, and Theorem~\ref{thm:sz} with $(S,T,m)=(A,B,r)$ gives
+$d$. Then $a=\ov_A(d)+\runs_A(d)\le(R-1)+(r+2)=2r+4$ by Lemma~\ref{lem:caps}. Similarly
+$2b\le b+c=p-r-a\le p-2r-3$ gives $b+\binom{r+4}2<p$, except when $r=3$ and $p\le33$; then $p=31$
+and $2b\le22$ directly. Otherwise Theorem~\ref{thm:sz} with $(S,T,m)=(B,A,r)$ gives $d'$ with
+$\runs_B(d')\le r+2$, and $b\le R+(r+2)=2r+5$.
+\end{proof}
+
+\begin{lemma}[Normalisation; \lean{SmallExcess.Extremal.normalize},
+\lean{SmallExcess.Extremal.exists_normal}, \lean{SmallExcess.Extremal.exists_labelled}]\label{lem:normal}
+Let $(A,B,C)$ be as in Corollary~\ref{cor:sizes}. There is an extremal failure $(A',B',C')$ with the
+same excess and sizes, obtained from $(A,B,C)$ by a map $x\mapsto ux+v$ applied to each member
+(with $u\ne0$ common and translations $v_A+v_B+v_C=0$) and possibly by exchanging $A$ and $B$ when
+$a=b$, such that:
+$0\in A'$, $-1\notin A'$, $\runs_{A'}(1)\le r+2$, $\ov_{A'}(t)\le\ov_{A'}(1)$ for all $t\ne0$,
+$0\in B'$, and, if $a=b$, $\sum_{t\ne0}\ov_{B'}(t)^2\le\sum_{t\ne0}\ov_{A'}(t)^2$.
+\end{lemma}
+
+\begin{proof}
+Admissibility, excess, sums of squares and solvedness are invariant under such maps, so extremality
+is too (\lean{SmallExcess.Extremal.map_aff}). If $a=b$, first exchange $A$ and $B$ if necessary to
+get the last condition; the sums $\sum_{t\ne0}\ov_X(t)^2$ are invariant under $x\mapsto ux+v$. Then
+choose $d\ne0$ with $\ov_A(d)$ largest. Since $\runs_A=a-\ov_A$, this $d$ has
+$\runs_A(d)\le\runs_A(d')\le r+2$ for the $d'$ of Corollary~\ref{cor:sizes}. Choose $x_0\in A$ with $x_0-d\notin A$ (it exists since $A\ne G$) and
+$y_0\in B$, and apply $x\mapsto d^{-1}(x-x_0)$ to $A$, $x\mapsto d^{-1}(x-y_0)$ to $B$ and
+$x\mapsto d^{-1}(x+x_0+y_0)$ to $C$.
+\end{proof}
+
+\section{Size-dependent Fourier bounds}\label{sec:fourier}
+
+\begin{proposition}[Lean: \lean{SmallExcess.Extremal.p_lt_sizes}]\label{prop:fourier}
+Let $(A,B,C)$ be an extremal failure with $|A|=a\le|B|=b\le|C|$ and excess $r$. If $(r,a,b,T)$ is a
+row of Table~\ref{tab:T}, then $p<T$.
+\end{proposition}
+
+\begin{table}[ht]
+\caption{The bounds $T(r,a,b)$ of Proposition~\ref{prop:fourier}: \lean{SmallExcess.fourierTable},
+equal to the table \lean{SmallExcess.thrTable} used in Definition~\ref{def:fp}
+(\lean{SmallExcess.thr_mem_fourierTable}).
+They cover all $(r,a,b)$ with $0\le r\le3$, $r+3\le a\le b$, $a\le2r+4$ and $b\le2r+5$.}
+\label{tab:T}
+\small
+\begin{tabular}{ccc|ccc|ccc|ccc}
+$r$&$(a,b)$&$T$&$r$&$(a,b)$&$T$&$r$&$(a,b)$&$T$&$r$&$(a,b)$&$T$\\\hline
+0&(3,3)&119 & 1&(5,6)&187 & 2&(6,8)&291 & 3&(7,8)&417\\
+0&(3,4)&114 & 1&(5,7)&188 & 2&(6,9)&295 & 3&(7,9)&407\\
+0&(3,5)&122 & 1&(6,6)&161 & 2&(7,7)&256 & 3&(7,10)&410\\
+0&(4,4)&89  & 1&(6,7)&160 & 2&(7,8)&248 & 3&(7,11)&417\\
+0&(4,5)&92  & 2&(5,5)&459 & 2&(7,9)&249 & 3&(8,8)&361\\
+1&(4,4)&288 & 2&(5,6)&402 & 2&(8,8)&223 & 3&(8,9)&348\\
+1&(4,5)&253 & 2&(5,7)&379 & 2&(8,9)&222 & 3&(8,10)&346\\
+1&(4,6)&245 & 2&(5,8)&374 & 3&(6,6)&622 & 3&(8,11)&352\\
+1&(4,7)&246 & 2&(5,9)&382 & 3&(6,7)&550 & 3&(9,9)&313\\
+1&(5,5)&195 & 2&(6,6)&318 & 3&(6,8)&520 & 3&(9,10)&308\\
+  &      &    & 2&(6,7)&298 & 3&(6,9)&514 & 3&(9,11)&310\\
+  &      &    &  &      &    & 3&(6,10)&518& 3&(10,10)&284\\
+  &      &    &  &      &    & 3&(6,11)&533& 3&(10,11)&283\\
+  &      &    &  &      &    & 3&(7,7)&447 &  &       &   \\
+\end{tabular}
+\end{table}
+
+\begin{proof}[How the proposition is proved]
+The argument of \cite{LD} proves $p<K_0(r+3)$ for every extremal failure by refuting, at every
+point of a four-dimensional parameter domain, a system of inequalities that an extremal failure with
+$p\ge K_0(r+3)$ would satisfy (the engine inequalities of \cite[Section~11]{LD}). The parameters are
+$u=1/a$, $t=b/a$, $w=1-R/a$ and $\zeta=|Y-Y|/|Y|$ for a seed $Y\in\{A,B\}$; the refutation is a
+numerical certificate checked in the Lean kernel \cite[Section~12]{LD}. The core step
+(\lean{Extremal.coreG}) needs the certificate only at the actual point $(u,t,w)$ and for
+$\zeta\in[2-1/a,\ \sigma^2/t]$, where $\sigma=|S|/a$. For each row of Table~\ref{tab:T} we take
+$K_0=T/(r+3)$, fix $(u,t,w)=(1/a,b/a,1-(r+3)/a)$, and cover the $\zeta$-interval, for each seed, by
+consecutive rational intervals on which the checker of \cite{LD} (degree-$4$ filter with the
+seed-translate lemma, then degree-$3$ filter) succeeds, with the spectral ratio $q_{\mathrm{full}}$
+for $r\ge1$ and the elementary ratio $q_{\mathrm{basic}}$ for $r=0$ (files
+\lean{SmallExcess/FourierCheck.lean} and \lean{SmallExcess/FourierR0.lean} to
+\lean{SmallExcess/FourierR3.lean}). The \Nlines\ rows use \Nboxes\ intervals in total, at most 28
+for one row and seed, and are evaluated by the Lean kernel (\leantext{decide +kernel}) in about
+\Kerneltime\ seconds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+The same procedure was carried out for $r=4$ and $r=5$: all $(r,a,b)$ with $r+3\le a\le b$, $a\le 2r+4$,
+$b\le2r+5$ ($27$ rows for $r=4$ and $35$ for $r=5$), with largest bounds $T(4,7,7)=776$ and
+$T(5,8,8)=929$ (\lean{SmallExcess.Extremal.p_lt_sizes45}, files \lean{SmallExcess/FourierR4.lean},
+\lean{SmallExcess/FourierR5.lean}). Let $r_0\in\{3,4,5\}$ and let $p$ be at least $622$, $776$, $929$
+respectively. A failure with excess at most $r_0$ gives an extremal failure with excess
+$r\le r_0$, and $r\ge0$ by (E1). For $p\ge100$ the hypotheses of Theorem~\ref{thm:sz} hold for both
+smaller sets (as $2b\le p$ and $\binom{r+4}2\le36$), so $a\le2r+4$ and $b\le2r+5$ as in
+Corollary~\ref{cor:sizes}, and the row $(r,a,b)$ of the appropriate table gives $p<T(r,a,b)$, which
+is at most the stated bound. (Files \lean{SmallExcess/LargeR3.lean} and \lean{SmallExcess/LargeR45.lean}.)
+\end{proof}
+
+\begin{remark}
+The values in Table~\ref{tab:T} were chosen as the numerical suprema over $\zeta$, computed with
+the spectral ratio $q_{\mathrm{full}}$, plus a margin of at most about $3\%$, rounded up. For $r=0$
+the Lean proof can only use $q_{\mathrm{basic}}$, whose suprema are larger; there the margins are
+between $0.7\%$ and $2.6\%$, and for $(r,a,b)=(0,3,5)$ the value had to be raised from $121$ to $122$. Every row could be certified at
+$\lfloor\sup\rfloor+1$ (for example $604$ instead of $622$ for $(3,6,6)$) with about five times as
+many intervals; this would shorten the computations of Section~\ref{sec:computations} only slightly.
+\end{remark}
+
+\section{The finite propositions}\label{sec:fp}
+
+\begin{definition}[\lean{SmallExcess.Q}, \lean{SmallExcess.FP}, \lean{SmallExcess.FPsmall}]\label{def:fp}
+Let $0\le r\le3$, $R=r+3$, and let $A,B\subseteq\Zp$ with $a=|A|$, $b=|B|$, $S=A+B$ and
+$C=-(G\setminus S)$, $c=|C|$. The pair $(A,B)$ satisfies $Q_r$ if:
+\begin{enumerate}
+\item (sizes) $R\le a\le b\le c$, $|S|=a+b+r$, $a\le2r+4$, $b\le2r+5$ and $p<T(r,a,b)$ (with
+$T(r,a,b)=0$ for sizes not in Table~\ref{tab:T});
+\item (saturation) $A=\{x: x+B\subseteq S\}$ and $B=\{y: A+y\subseteq S\}$;
+\item (admissibility) the trio $(A,B,C)$ is admissible;
+\item (caps) $\ov_A(t)\le R-1$, $\ov_B(t)\le R$, and $\ov_B(t)\le R-1$ if $a=b$, for all $t\ne0$;
+\item (normalisation) $0\in A$, $-1\notin A$, $\runs_A(1)\le r+2$, $\ov_A(t)\le\ov_A(1)$ for all
+$t\ne0$, and $0\in B$;
+\item (two representations) if $a\ge R+1$ or $b\ge R+2$, then $\mathrm{rep}(z)\ge2$ for all $z\in S$;
+\item (step-one runs) $\runs_B(1),\runs_C(1)\le\runs_A(1)-1+\max\{0,R-\ov_A(1)\}$;
+\item (coupling) the inequalities (1) and (2) of Lemma~\ref{lem:coupling} hold for every $t\ne0$;
+\item (connectivity) $B$ is connected under steps in $A-A$;
+\item (labels) if $a=b$, then $\sum_{t\ne0}\ov_B(t)^2\le\sum_{t\ne0}\ov_A(t)^2$;
+\item (boundary) if $a=R$ and $b=R+1$, then for all $x\in A$, $y\in B$ with $\mathrm{rep}(x+y)=1$,
+the set $B\setminus\{y\}$ is a translate of $A$.
+\end{enumerate}
+$\FP_r$ is the statement: for every prime $p>\Pcut$ and every pair $(A,B)$ of subsets of $\Zp$
+satisfying $Q_r$, the trio $(A,B,C)$ is solved with excess $r$. $\FPsmall$ is the statement:
+Conjecture~\ref{conj} holds for every prime $p\le\Pcut$ and every pair with $r\le3$.
+\end{definition}
+
+Item~(1) bounds $p$ by $\Tmax$, so $\FP_r$ is a statement about finitely many primes and finitely
+many pairs of sets.
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+Let $p$ be a prime and $(A,B)$ a pair with $r\le3$ satisfying the hypotheses of
+Conjecture~\ref{conj}. If $p\le\Pcut$ we use $\FPsmall$. Otherwise, by Lemma~\ref{lem:bridge} it
+suffices to show that every admissible trio with $\rr\le3$ is solved. If not, there is an extremal
+failure $(A',B',C')$ with excess $r'\le3$, and $r'\ge0$ by (E1); permuting, $|A'|\le|B'|\le|C'|$.
+Normalise it by Lemma~\ref{lem:normal}; we keep the names $A',B',C'$. Each item of $Q_{r'}$ then holds: (1) by (E2), Corollary~\ref{cor:sizes} and
+Proposition~\ref{prop:fourier}; (2) by (E2); (3) because the trio is a failure; (4) by
+Lemma~\ref{lem:caps}; (5) by the normalisation; (6) and (11) by Lemma~\ref{lem:unique}; (7) and (8)
+by Lemma~\ref{lem:coupling} (note $\ov_A(1)=a-\runs_A(1)\ge1$); (9) by Lemma~\ref{lem:conn}; (10) by
+the normalisation. By $\FP_{r'}$ the trio is solved, a contradiction. In Lean this is
+\lean{SmallExcess.Extremal.q_of_normal} and \lean{SmallExcess.Extremal.false_of_FP}
+(file \lean{SmallExcess/Reduction.lean}), assembled in \lean{SmallExcess/Main.lean}.
+\end{proof}
+
+\section{The computations}\label{sec:computations}
+
+\subsection{Small primes}
+$\FPsmall$ is the plain conjecture, and it is checked by enumerating all pairs. Both programs use
+that Conjecture~\ref{conj} is invariant under applying $x\mapsto ux+v$ to $A$ and $x\mapsto ux+w$ to
+$B$ ($u\ne0$): they take one representative $A$ in each affine orbit and all $B\ni0$, pruning the
+search for $B$ only by conditions that are monotone as $B$ grows and implied by~\eqref{eq:hyp} (for
+example $|A+B'|\le3|A|-3$, from $|B|\le|A|$). For each pair satisfying the hypotheses the conclusion
+is checked directly. The first program is written in C, the second in Go; they were written
+independently from the Lean definitions in \lean{Statement.lean}. For each prime $p\le\Pcut$ and each
+$r\in\{-1,0,1,2,3\}$ both report the number
+\[
+N(p,r)=\sum_{\text{orbits } O\text{ of }A}\bigl|\{B\ni0:\ (A,B)\text{ satisfies \eqref{eq:hyp} with excess }r\}\bigr|
+\qquad(A\in O),
+\]
+which does not depend on the representatives; the two programs agree on all $50$ values
+(Table~\ref{tab:small}; there are no hypothesis pairs at $p=2,3$) and find no failure. The Go
+program also has a naive mode that enumerates all $2^p\cdot2^p$ pairs; it agrees with the fast mode on
+the counts and on the lists of classes at every $p\le13$ and at $p=17$. The whole check takes about
+$13$ seconds for the Go program. As positive controls, both find counterexamples to
+the weakened statements without $\delta_B$ (first at $p=13$: $A=B=\{0,1,4\}$, $r=0$), without
+$\delta_C$ (first at $p=17$, $r=2$, for example $A=\{0,2,3,4,8\}$, $B=\{0,3,4,5,9\}$, where
+$C=A-1$), and without the second clause of the corrections (first at $p=19$, $r=2$, for example
+$A=\{0,1,2,3,5,10\}$, $B=\{0,1,2,4,9\}$, where $C=A+1$); so both corrections are needed already at
+small primes.
+
+\begin{table}[ht]
+\caption{The counts $N(p,r)$, identical for the two programs; neither finds a failure.}\label{tab:small}
+\small
+\begin{tabular}{r|r|rrrrr}
+$p$ & orbits of $A$ & $r=-1$ & $r=0$ & $r=1$ & $r=2$ & $r=3$\\\hline
+5 & 6 & 2 & 0 & 0 & 0 & 0\\
+7 & 10 & 9 & 0 & 0 & 0 & 0\\
+11 & 30 & 46 & 54 & 0 & 0 & 0\\
+13 & 74 & 80 & 174 & 16 & 0 & 0\\
+17 & 522 & 189 & 794 & 1599 & 320 & 0\\
+19 & 1610 & 268 & 1397 & 3856 & 3702 & 0\\
+23 & 16770 & 485 & 3496 & 14733 & 33212 & 30253\\
+29 & 662370 & 988 & 10068 & 63542 & 247738 & 610452\\
+\end{tabular}
+\end{table}
+
+\subsection{The search for \texorpdfstring{$\FP_r$}{FP\_r}}
+The first program (in C) enumerates, for each $r$, each $a$ and each prime $\Pcut<p<\max_bT(r,a,b)$,
+all pairs satisfying $Q_r$, and tests each for solvedness. It uses only consequences of $Q_r$ to
+prune.
+\begin{itemize}
+\item \emph{The set $A$.} By item~(5), $A$ is a union of $U\le r+2$ maximal intervals with lengths
+$\ell_1,\dots,\ell_U$ and gaps $g_1,\dots,g_U\ge1$, the first interval starting at $0$. Translating
+$A$ to another interval start, or applying $x\mapsto-x$ followed by such a translation, preserves
+$Q_r$ (with $B$ and $C$ moved by the same affine maps and $B$ translated back to contain $0$) and
+solvedness, so only words $(\ell_1,g_1,\dots,\ell_U,g_U)$ that are least among their rotations and
+reversed rotations are searched. While the intervals are placed, the self-overlaps $\ov_A(t)$ are
+maintained incrementally and the caps $\ov_A(t)\le\min\{R-1,a-U\}$ (items (4), (5)) are enforced.
+\item \emph{Energy.} For a pair with $|S|=s=a+b+r$, the number of solutions of $x+y=x'+y'$ is
+$\sum_z\mathrm{rep}(z)^2=\sum_t\ov_A(t)\ov_B(t)$, and by convexity it is at least
+$E_{\min}(ab,s)$, the least value of $\sum_z x_z^2$ over nonnegative integers $x_1,\dots,x_s$ with sum
+$ab$. Given $A$, the values $\ov_B(t)$ are constrained by item~(8) to an interval depending on
+$\ov_A(t)$, and $\sum_{t\ne0}\ov_B(t)=b(b-1)$; the largest possible value of
+$\sum_{t\ne0}\ov_A(t)\ov_B(t)$ under these constraints is computed exactly by a greedy filling. If
+it is less than $E_{\min}(ab,s)-ab$, no partner $B$ of size $b$ exists. The same comparison bounds
+$|A-A|$ and $|B-B|$, which are also used to prune.
+\item \emph{The set $B$.} $B\ni0$ is grown one element at a time along steps in $A-A$, which by
+item~(9) loses nothing (every connected set containing $0$ can be built so; earlier siblings are
+excluded to avoid repetitions). Conditions that only get worse as $B'$ grows prune: $|A+B'|\le s$, the caps and the upper bounds
+of item~(8) on $\ov_{B'}(t)$, and $\sum_{t\ne0}\ov_{B'}(t)^2\le\sum_{t\ne0}\ov_A(t)^2$ when $a=b$.
+Two further necessary conditions use the number of elements still to be added: the least number of
+elements whose addition brings $B'$ (respectively $A+B'$) down to at most $K$ runs of step $1$
+(item~(7); note $\runs_C(1)=\runs_{A+B}(1)$) must not exceed $b-|B'|$ (respectively $s-|A+B'|$); and
+since each added element raises $\ov_{B'}(t)$ by at most $2$, the lower bounds of item~(8) must
+satisfy $\ov_{B'}(t)+2(b-|B'|)\ge$ the bound. When item~(6)
+applies, a sum with a single representation must receive a second one, and the search branches
+only over the elements that provide it; when $a=R$ and $b=R+1$, item~(11) is used in the same way.
+\item \emph{Leaves.} At each complete pair every item of $Q_r$ is checked literally, and the trio
+is tested for solvedness by computing, for each $d$, the shortest progressions of difference $d$
+containing $A$, $B$ and $C$.
+\end{itemize}
+The search was run for all \Njobs\ triples $(r,a,p)$ ($34$, $112$, $215$ and $347$ for
+$r=0,1,2,3$); it found \FPpairs\ pairs satisfying $Q_r$ (counted with the canonical choice of $A$),
+all of them solved. The jobs took about \FPcpu\ hours in total (sums of wall-clock times on a
+shared four-core machine, at low priority).
+
+\begin{remark}[The pairs satisfying $Q_r$]\label{rem:qpairs}
+The pairs found are rare and very regular. For every prime $p>\Pcut$ in the range they all have
+$a=R$, and their number does not depend on $p$: there are exactly $0$, $16$, $20$ and $252$ of them
+for $r=0,1,2,3$ (counted with the canonical choice of $A$ made by the search), forming $0$, $2$, $4$
+and $38$ classes under the symmetries of item~(5). All of them are
+solved, and none with room to spare: if the conjecture's bound $|X|+r+1$ is lowered to $|X|+r$,
+every one of them becomes unsolved (checked at $p=31$). For example, for $r=1$, at each prime we
+inspected, the two classes are the two normalisations (by the steps $1$ and $3$, both of maximal
+overlap) of the single pair $A=\{0,1,3,4\}$, $B=\{0,1,2,5\}$, which is solved with difference~$1$.
+\end{remark}
+
+The second program (in Rust) was written independently from the Lean definition of $Q_r$, without
+access to the first program. It also enumerates $A$ by its runs and reduces by the same symmetries,
+but grows $B$ differently: by include/exclude branching along steps in $A-A$, with a \emph{closure}
+rule from item~(2) (if $A+y\subseteq A+B'$, then $A+y\subseteq S$, so $y\in B$ must be added at
+once), with $B$ normalised to start a run at $0$ (translates restored afterwards), with interval
+covers for item~(7), and with energy bounds for partial sets. Every pair it finds is re-checked by a
+separate slow checker that evaluates the Lean definitions literally. It found \RSpairs\ normalised
+pairs satisfying $Q_r$ (not reduced by symmetry), all solved, using \RScpu\ CPU hours for $r=3$ and
+a few minutes for $r\le2$.
+
+The two programs agree completely. Both cover the same \Njobs\ jobs and find no unsolved pair. At
+every prime of the range the pairs satisfying $Q_r$ have $a=R$, and the first program finds $16$,
+$20$, $252$ of them (with its canonical choice of $A$) where the second finds $2$, $4$, $38$ classes
+for $r=1,2,3$; both find none for $r=0$ and none with $a>R$. The class lists, reduced to canonical
+forms by a common script, are identical at every prime for $r=1,2$ ($414$ classes) and, for $r=3$, at
+the $17$ primes at which the first program was rerun to list its pairs ($31$, $37$, $41$, $43$, $47$,
+$101$, $151$, $199$, $251$, $307$, $353$, $401$, $449$, $503$, $557$, $601$, $619$).
+
+\subsection{Validation}
+Fast searches can lose solutions through an incorrect pruning rule. To test this, a third,
+deliberately naive program enumerates every normalised $A$ (no symmetry reduction) and every $B\ni0$,
+pruning only by $|A+B'|\le s$ and $\ov_{B'}(t)\le R$, and checks every item of $Q_r$ literally; it was
+written from the Lean definition of $Q_r$. The pairs satisfying $Q_r$ found by the naive and by the
+fast programs were reduced to canonical forms under the symmetries above and compared as sets. They
+coincide in every case tested (Table~\ref{tab:valid}). Since for $p>\Pcut$ the pairs satisfying
+$Q_r$ all have $a=R$ (and $b=R$ at every prime where we listed them), two branching rules of the fast search (for items (6) and (11)) are
+not exercised by these comparisons; they were tested separately with a relaxed predicate (items
+(2), (3) and $b\le c$ dropped, so that thousands of pairs qualify, for example $4{,}771$ classes for
+$r=3$ at $p=17$), where the fast search with every rule, with any single rule switched off, and with
+all rules and the symmetry reduction switched off give identical results. A separate hostile review
+of the program found no error; the production binary is reproducible from the published source.
+
+\begin{table}[ht]
+\caption{Classes of pairs satisfying $Q_r$ found by the naive checker and by the fast search.}
+\label{tab:valid}
+\small
+\begin{tabular}{ccc|rr}
+$r$ & $p$ & $a$ & naive & fast\\\hline
+0 & 31, 37 & all & 0 & 0\\
+1 & 31, 37, 41, 43, 47 & all & 2 & 2\\
+1 & 101 & 4 & 2 & 2\\
+2 & 31, 37 & 5 & 4 & 4\\
+2 & 31 & 6, 7, 8 & 0 & 0\\
+2 & 37 & 6, 7, 8 & 0 & 0\\
+3 & 31 & 6 & 38 & 38\\
+3 & 31 & 7 & 0 & 0\\
+\end{tabular}
+\end{table}
+
+\section{What is verified, and limits}\label{sec:limits}
+
+\subsection{Trust base}
+Theorem~\ref{thm:reduction} is checked by the Lean kernel, together with everything it uses from
+\cite{LD}; this includes the formalisation of Kneser's theorem by Bak\v{s}ys and Dillies \cite{MiscYD},
+which \cite{LD} vendors and uses for the integer $3k-4$ theorem behind (E6). The per-size certificates
+of Proposition~\ref{prop:fourier} are evaluated by the kernel, not by compiled code. The new modules
+are not imported by the root file of \cite{LD}; they are checked with
+\leantext{lake build LowDensity.SmallExcess.Main} (and \leantext{LowDensity.SmallExcess.LargeR45} for
+Theorem~\ref{thm:large}), and each was re-checked with \leantext{leanchecker}. The statement of the conjecture is the formal statement of \cite{LD}, whose
+correspondence with \cite{Gry25} was audited there. Theorem~\ref{thm:computation} rests on the
+programs: for each finite proposition, two programs in different languages, written independently,
+agree, and the fast program for $\FP_r$ agrees with a naive enumeration in the cases of
+Table~\ref{tab:valid}. The statements that the programs check are the Lean definitions of
+Definition~\ref{def:fp}.
+
+\subsection{Larger excess}
+Every ingredient of the reduction except the threshold $\Pcut$ works for each fixed $r$: the local
+lemmas and the normalisation hold for all $r$, Theorem~\ref{thm:sz} applies to the smallest set once
+$\frac{p-r}3+\binom{r+4}2<p$ and to the middle set once $p>2\binom{r+4}2-2r-3$ ($33$ for $r=3$,
+$45$ for $r=4$), and the size-dependent Fourier bounds can be computed for any $(r,a,b)$; for
+$r=4,5$ they are proved, with the margins described above (Theorem~\ref{thm:large}). What remains for $r=4$ is
+$p<776$, and two obstacles stand in the way. First, the cost of the search grows quickly with $r$:
+with the present program a single prime near $100$ costs about ten times as much for $r=4$ as for
+$r=3$ (about $110$ and $150$ seconds for $a=7$ and $a=8$ at $p=101$, against $12$ seconds for
+$r=3$, $a=6$), and the range of primes is larger; we estimate more than $100$ CPU hours. Second, for
+$p\le43$ Theorem~\ref{thm:sz} does not apply to all admissible sizes when $r=4$, so the few-runs
+normalisation is unavailable there and a different finite check would be needed for
+$31\le p\le43$. (For $p\le\Pcut$ the plain enumeration suffices: both programs of
+Section~\ref{sec:computations} also check $r=4$ and $r=5$; hypothesis pairs with these excesses
+exist only at $p=29$, where both find $N(29,4)=832{,}753$ and $N(29,5)=272{,}944$, and no failure.)
+We leave $r\ge4$ open.
+
+The pairs satisfying $Q_r$ are few and very regular (Remark~\ref{rem:qpairs}); they all have
+$a=R$. A proof that every extremal failure with $p>\Pcut$ has $|A|=R$, or a sharper bound on $p$
+depending on the structure of $A$ (the Fourier argument uses $|Y-Y|/|Y|$ only through a parameter
+that is fixed by $A$ when $A$ is the seed), would cut the search substantially.
+
+\appendix
+\section{Correspondence with the Lean development}\label{app:lean}
+All names are relative to the namespace \lean{LowDensity}. Files are in the folder
+\lean{SmallExcess} of \lean{LowDensity} unless another folder is given.
+
+\medskip
+\small
+\begin{longtable}{p{0.27\textwidth}p{0.2\textwidth}p{0.45\textwidth}}
+Statement & File & Lean declaration(s)\\\hline
+Conjecture~\ref{conj} & \lean{Statement.lean} (in \lean{LowDensity/}) & \lean{Hyp}, \lean{Concl}, \lean{excess}, \lean{delta}, \lean{SmallExcessTarget}\\
+Theorem~\ref{thm:reduction} & \lean{Main.lean} & \lean{SmallExcess.smallExcessTarget_of_FP}\\
+Theorem~\ref{thm:large} & \lean{LargeR3.lean}, \lean{LargeR45.lean} & \lean{SmallExcess.smallExcess_ge_622}, \lean{SmallExcess.excess_le_four_ge}, \lean{SmallExcess.excess_le_five_ge}\\
+Lemma~\ref{lem:bridge} & \lean{CheapBridge.lean} & \lean{SmallExcess.pair_iff_trio_le}, \lean{SmallExcess.concl_of_trio}\\
+(E1)--(E6) & \cite{LD} & \lean{Bad.zero_le_trioR}, \lean{Extremal.saturated}, \lean{Extremal.eq_negCompl}, \lean{Extremal.card_add}, \lean{Extremal.exchange}, \lean{Extremal.exchange_smallest}, \lean{Extremal.overlap_le}, \lean{Extremal.connected}, \lean{Prop211}\\
+$\ov$, $\runs$ & \lean{Defs.lean} & \lean{SmallExcess.ov}, \lean{SmallExcess.runs}, \lean{SmallExcess.ov_add_runs}\\
+Lemma~\ref{lem:runs} & \lean{CheapOverlap.lean} & \lean{SmallExcess.Extremal.runs_le}, \lean{SmallExcess.Extremal.runs_le_smallest}\\
+Lemma~\ref{lem:caps} & \lean{CheapOverlap.lean} & \lean{SmallExcess.Extremal.ov_le_smallest}, \lean{SmallExcess.Extremal.ov_le_second}, \lean{SmallExcess.Extremal.ov_le_second_of_eq}\\
+Lemma~\ref{lem:coupling} & \lean{Reduction.lean} & inlined in \lean{SmallExcess.Extremal.q_of_normal}\\
+Lemma~\ref{lem:conn} & \lean{CheapConnected.lean} & \lean{SmallExcess.Extremal.connected_B}\\
+Lemma~\ref{lem:unique} & \lean{CheapUnique.lean} & \lean{SmallExcess.Extremal.two_le_card_rep}, \lean{SmallExcess.Extremal.isTranslate_erase}\\
+Theorem~\ref{thm:sz} & \lean{SerraZemor.lean} & \lean{SmallExcess.serra_zemor}\\
+Corollary~\ref{cor:sizes} & \lean{Reduction.lean} & inlined in \lean{SmallExcess.Extremal.q_of_normal}, \lean{SmallExcess.Extremal.false_of_FP}\\
+Lemma~\ref{lem:normal} & \lean{Normalize.lean}, \lean{Reduction.lean} & \lean{SmallExcess.Extremal.normalize}, \lean{SmallExcess.Extremal.map_aff}, \lean{SmallExcess.Extremal.exists_labelled}, \lean{SmallExcess.Extremal.exists_normal}\\
+Proposition~\ref{prop:fourier} & \lean{FourierCheck.lean}, \lean{FourierR0.lean}--\lean{FourierR3.lean}, \lean{FourierSizes.lean} & \lean{SmallExcess.Extremal.p_lt_sizes}, \lean{SmallExcess.fourierTable}\\
+rows for $r=4,5$ & \lean{FourierR4.lean}, \lean{FourierR5.lean}, \lean{FourierSizes45.lean} & \lean{SmallExcess.Extremal.p_lt_sizes45}\\
+Definition~\ref{def:fp} & \lean{FP.lean} & \lean{SmallExcess.Q}, \lean{SmallExcess.FP}, \lean{SmallExcess.FPsmall}, \lean{SmallExcess.thrTable}, \lean{SmallExcess.thr}\\
+Proof of Theorem~\ref{thm:reduction} & \lean{Reduction.lean}, \lean{Main.lean} & \lean{SmallExcess.Extremal.q_of_normal}, \lean{SmallExcess.Extremal.false_of_FP}, \lean{SmallExcess.thr_mem_fourierTable}\\
+\end{longtable}
+\normalsize
+
+\begin{thebibliography}{99}
+
+\bibitem{GryKST} D. J. Grynkiewicz, A step beyond Kemperman's structure theorem, \emph{Mathematika}
+55 (2009), no.~1--2, 67--114.
+
+\bibitem{Gry25} D. J. Grynkiewicz, The $3k-4$ theorem modulo a prime: high density for $A+B$,
+\emph{Mathematika} 71 (2025), no.~3, Paper No.~e70030, doi:10.1112/mtk.70030. Preprint:
+arXiv:2402.15028v1 (2024). References to numbered statements are to the arXiv version.
+
+\bibitem{HamRod} Y. O. Hamidoune and {\O}. J. R{\o}dseth, An inverse theorem mod $p$, \emph{Acta
+Arith.} 92 (2000), no.~3, 251--262.
+
+\bibitem{HSZ} Y. O. Hamidoune, O. Serra and G. Z\'emor, On the critical pair theory in $\ZZ/p\ZZ$,
+\emph{Acta Arith.} 121 (2006), no.~2, 99--115.
+
+\bibitem{MiscYD} M. Bak\v{s}ys and Y. Dillies, Formalisation of Kneser's addition theorem in Lean~4,
+repository \leantext{github.com/YaelDillies/MiscYD}, 2023.
+
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the
+9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, New York,
+2020, 367--381.
+
+\bibitem{Lean4} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, Cham, 2021,
+625--635.
+
+\bibitem{SZ00} O. Serra and G. Z\'emor, On a generalization of a theorem by Vosper, \emph{Integers}
+0 (2000), A10.
+
+\bibitem{LD} R. Sharma, The $3k-4$ conjecture modulo a prime for sets of density at most $1/230$: a
+machine-checked proof, preprint, Zenodo (2026), doi:10.5281/zenodo.25270429.
+
+\bibitem{Vos} A. G. Vosper, The critical pairs of subsets of a group of prime order, \emph{J. London
+Math. Soc.} 31 (1956), 200--205; Addendum, ibid., 280--282.
+
+\end{thebibliography}
+
+\end{document}

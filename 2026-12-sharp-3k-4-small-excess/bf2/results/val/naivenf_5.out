@@ -1,0 +1,13 @@
+=== p = 5 (naive: all pairs, 1024 pairs visited, filter=false, dp=false) ===
+affine orbits of subsets: 6
+per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+pairs with Hyp in some mode and excess <= 3: 50; time 0.001s
+ORBITS p=5 total=6
+mode 0: pairs visited with Hyp, by r=-1..3: 50,0,0,0,0; failing: 0,0,0,0,0
+COUNTS p=5 mode=0 N=2,0,0,0,0 F=0,0,0,0,0
+mode 1: pairs visited with Hyp, by r=-1..3: 50,0,0,0,0; failing: 0,0,0,0,0
+COUNTS p=5 mode=1 N=2,0,0,0,0 F=0,0,0,0,0
+mode 2: pairs visited with Hyp, by r=-1..3: 50,0,0,0,0; failing: 0,0,0,0,0
+COUNTS p=5 mode=2 N=2,0,0,0,0 F=0,0,0,0,0
+mode 3: pairs visited with Hyp, by r=-1..3: 50,0,0,0,0; failing: 0,0,0,0,0
+COUNTS p=5 mode=3 N=2,0,0,0,0 F=0,0,0,0,0

@@ -1,0 +1,30 @@
+=== p = 19 ===
+affine orbits of subsets of Z/19: 1610 (Burnside: 1610, sizes 0..p agree: true)
+orbits by size a=0..19: 1,1,1,4,14,36,86,154,228,280,280,228,154,86,36,14,4,1,1,1
+search: split=true shift=1 altrep=false (non-minimal representative used for 0 orbits) workers=1 nodes=108734 CD-checks=238 time=0.027s
+ORBITS p=19 total=1610
+mode0 (exact statement)
+  N(p,r) for r=-1,0,1,2,3: 268,1397,3856,3702,0 (sum 9223); pairs examined 7975; orbits of A with a solution 151
+  Concl failures: none
+COUNTS p=19 mode=0 N=268,1397,3856,3702,0 F=0,0,0,0,0
+mode1 (switch 1: delta_B dropped from the first Hyp inequality)
+  N(p,r) for r=-1,0,1,2,3: 268,1406,3888,4007,0 (sum 9569); pairs examined 8321; orbits of A with a solution 161
+  Concl FAILURES: weighted count F(p,r) for r=-1..3: 0,6,16,25,0; pairs examined failing 47
+    FAIL p=19 r=0 A={0,1,4} B={0,1,4} |A|=3 |B|=3 A+B={0,1,2,4,5,8} C={1,2,3,4,5,6,7,8,9,10,12,13,16}
+    FAIL p=19 r=0 A={0,1,4} B={0,15,16} |A|=3 |B|=3 A+B={0,1,4,15,16,17} C={1,5,6,7,8,9,10,11,12,13,14,16,17}
+    FAIL p=19 r=0 A={0,1,4} B={0,3,18} |A|=3 |B|=3 A+B={0,1,3,4,7,18} C={2,3,4,5,6,7,8,9,10,11,13,14,17}
+COUNTS p=19 mode=1 N=268,1406,3888,4007,0 F=0,6,16,25,0
+mode2 (switch 2: delta_C dropped from the second Hyp inequality)
+  N(p,r) for r=-1,0,1,2,3: 268,1397,3856,3762,0 (sum 9283); pairs examined 8035; orbits of A with a solution 152
+  Concl FAILURES: weighted count F(p,r) for r=-1..3: 0,0,0,6,0; pairs examined failing 6
+    FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,1,2,3,5,10} |A|=6 |B|=6 A+B={0,1,2,3,4,5,6,7,8,10,11,12,13,15} C={1,2,3,5,10}
+    FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,9,10,11,12,14} |A|=6 |B|=6 A+B={0,1,2,3,5,9,10,11,12,13,14,15,16,17} C={1,11,12,13,15}
+    FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,5,14,15,16,17} |A|=6 |B|=6 A+B={0,1,2,3,5,6,7,8,10,14,15,16,17,18} C={6,7,8,10,15}
+COUNTS p=19 mode=2 N=268,1397,3856,3762,0 F=0,0,0,6,0
+mode3 (switch 3: clause with 2 <= r dropped from delta everywhere)
+  N(p,r) for r=-1,0,1,2,3: 268,1397,3856,4007,0 (sum 9528); pairs examined 8280; orbits of A with a solution 152
+  Concl FAILURES: weighted count F(p,r) for r=-1..3: 0,0,0,11,0; pairs examined failing 11
+    FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,1,2,4,9} |A|=6 |B|=5 A+B={0,1,2,3,4,5,6,7,9,10,11,12,14} C={1,2,3,4,6,11}
+    FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,10,11,12,14} |A|=6 |B|=5 A+B={0,1,2,3,5,10,11,12,13,14,15,16,17} C={1,10,11,12,13,15}
+    FAIL p=19 r=2 A={0,1,2,3,5,10} B={0,5,15,16,17} |A|=6 |B|=5 A+B={0,1,2,3,5,6,7,8,10,15,16,17,18} C={5,6,7,8,10,15}
+COUNTS p=19 mode=3 N=268,1397,3856,4007,0 F=0,0,0,11,0

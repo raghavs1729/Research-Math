@@ -1,0 +1,7 @@
+jobs planned 708, finished 708, missing 0
+jobs with nonzero exit: []
+r=0 jobs=34 max_p=113 A_enumerated=5012 Q_pairs=0 unsolved=0 B_nodes=109221 wall_seconds=0
+r=1 jobs=112 max_p=283 A_enumerated=790261 Q_pairs=816 unsolved=0 B_nodes=64939311 wall_seconds=11
+r=2 jobs=215 max_p=457 A_enumerated=28813196 Q_pairs=1560 unsolved=0 B_nodes=2376861673 wall_seconds=419
+r=3 jobs=347 max_p=619 A_enumerated=2709647068 Q_pairs=26208 unsolved=0 B_nodes=33850594823 wall_seconds=61179
+total wall seconds 61609 (= 17.11 hours; jobs ran at nice 10 on a shared 4-core machine)

@@ -1,0 +1,90 @@
+p=2 naive vs fast        counts  OK
+p=2 naive vs fast        classes OK (0 lines)
+p=2 naive vs fast B-only counts  OK
+p=2 naive vs fast B-only classes OK (0 lines)
+p=2 naive vs naive -nofilter counts  OK
+p=2 naive vs naive -nofilter classes OK (0 lines)
+p=2 naive: per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+p=2 r<=3 counts unchanged OK
+p=2 r<=3 classes unchanged OK
+p=2 naive r<=3 counts unchanged OK
+p=3 naive vs fast        counts  OK
+p=3 naive vs fast        classes OK (0 lines)
+p=3 naive vs fast B-only counts  OK
+p=3 naive vs fast B-only classes OK (0 lines)
+p=3 naive vs naive -nofilter counts  OK
+p=3 naive vs naive -nofilter classes OK (0 lines)
+p=3 naive: per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+p=3 r<=3 counts unchanged OK
+p=3 r<=3 classes unchanged OK
+p=3 naive r<=3 counts unchanged OK
+p=5 naive vs fast        counts  OK
+p=5 naive vs fast        classes OK (4 lines)
+p=5 naive vs fast B-only counts  OK
+p=5 naive vs fast B-only classes OK (4 lines)
+p=5 naive vs naive -nofilter counts  OK
+p=5 naive vs naive -nofilter classes OK (4 lines)
+p=5 naive: per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+p=5 r<=3 counts unchanged OK
+p=5 r<=3 classes unchanged OK
+p=5 naive r<=3 counts unchanged OK
+p=7 naive vs fast        counts  OK
+p=7 naive vs fast        classes OK (16 lines)
+p=7 naive vs fast B-only counts  OK
+p=7 naive vs fast B-only classes OK (16 lines)
+p=7 naive vs naive -nofilter counts  OK
+p=7 naive vs naive -nofilter classes OK (16 lines)
+p=7 naive: per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+p=7 r<=3 counts unchanged OK
+p=7 r<=3 classes unchanged OK
+p=7 naive r<=3 counts unchanged OK
+p=11 naive vs fast        counts  OK
+p=11 naive vs fast        classes OK (113 lines)
+p=11 naive vs fast B-only counts  OK
+p=11 naive vs fast B-only classes OK (113 lines)
+p=11 naive vs naive -nofilter counts  OK
+p=11 naive vs naive -nofilter classes OK (113 lines)
+p=11 naive: per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+p=11 r<=3 counts unchanged OK
+p=11 r<=3 classes unchanged OK
+p=11 naive r<=3 counts unchanged OK
+p=13 naive vs fast        counts  OK
+p=13 naive vs fast        classes OK (273 lines)
+p=13 naive vs fast B-only counts  OK
+p=13 naive vs fast B-only classes OK (273 lines)
+p=13 naive: per-A counts #{B : 0 in B, Hyp, excess=r} (and failures) constant on orbits: true
+p=13 r<=3 counts unchanged OK
+p=13 r<=3 classes unchanged OK
+p=13 naive r<=3 counts unchanged OK
+p=17 fast vs fast B-only counts  OK
+p=17 fast vs fast B-only classes OK (2243 lines)
+p=17 fast vs naive -reps counts  OK
+p=17 fast vs naive -reps classes OK (2243 lines)
+p=17 r<=3 counts unchanged OK
+p=17 r<=3 classes unchanged OK
+p=19 fast vs fast B-only counts  OK
+p=19 fast vs fast B-only classes OK (6415 lines)
+p=19 fast vs naive -reps counts  OK
+p=19 fast vs naive -reps classes OK (6415 lines)
+p=19 r<=3 counts unchanged OK
+p=19 r<=3 classes unchanged OK
+p=23 fast vs fast B-only counts  OK
+p=23 fast vs fast B-only classes OK (49080 lines)
+p=23 r<=3 counts unchanged OK
+p=23 r<=3 classes unchanged OK
+p=29 r<=3 counts unchanged OK
+p=29 r<=3 classes unchanged OK
+p=29 fast vs fast -altrep counts  OK
+p=29 fast vs fast -altrep classes OK (1013807 lines)
+p=29 fast vs fast -shift=-3 counts  OK
+p=29 fast vs fast -shift=-3 classes OK (1013807 lines)
+p=29 fast vs fast -shift=-1 counts  OK
+p=29 fast vs fast -shift=-1 classes OK (1013807 lines)
+p=29 fast vs fast -shift=1 counts  OK
+p=29 fast vs fast -shift=1 classes OK (1013807 lines)
+p=29 fast vs fast -shift=3 counts  OK
+p=29 fast vs fast -shift=3 classes OK (1013807 lines)
+p=29 r=4,5 counts fast vs B-only -rmin 4 OK
+p=29 r=4,5 classes fast vs B-only -rmin 4 OK (544095 lines)
+CHECKFILE p=29 results/xcheck_r45/fast_p29.txt: 1013668 V lines (r=-1:676 r=0:4824 r=1:32516 r=2:124678 r=3:306970 r=4:411359 r=5:132645) and 139 X lines re-checked literally, 255535 distinct pairs, 0 errors
+VALIDATION r<=5: ALL OK
