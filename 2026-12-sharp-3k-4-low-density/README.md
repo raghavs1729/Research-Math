@@ -133,8 +133,10 @@ constant 3000 (about two minutes), run `lake build LowDensity.Final`.
 - **No human expert has refereed this.** The guarantee offered is the Lean check of the
   statement in `Statement.lean`.
 
-A paper with a human-readable account of the formalised proof (50 pages) is in
-[`paper/main.pdf`](paper/main.pdf), with LaTeX source [`paper/main.tex`](paper/main.tex).
+A paper with a human-readable account of the formalised proof (50 pages) is deposited on Zenodo,
+[doi:10.5281/zenodo.25270429](https://doi.org/10.5281/zenodo.25270429) (16 December 2026), together
+with a copy of this folder. The same files are in [`paper/main.pdf`](paper/main.pdf) and
+[`paper/main.tex`](paper/main.tex).
 A shorter proof outline is in [`PROOF-OUTLINE.md`](PROOF-OUTLINE.md).
 
 ## In progress (not claimed as verified)
@@ -166,5 +168,6 @@ A shorter proof outline is in [`PROOF-OUTLINE.md`](PROOF-OUTLINE.md).
 | 2026-12-16 | **Unconditional.** The integer 3k − 4 theorem (`Int/`, using a third-party proof of Kneser's theorem) gives Proposition 2.11 (3) ⇒ (1); the case r = 0 is handled by the main argument with its own certificate (`MainZ.lean`, `CertificateZ.lean`). Final theorems `lowDensity_230_unconditional`, `smallSet_230_unconditional`; 54 Lean files, about 16,800 lines (955 of them third-party) |
 | 2026-12-16 | Outdated wording corrected in three Lean comments (no declaration changed; rebuilt); sixth audit recorded; earlier Isabelle/HOL formalisations of classical ingredients cited |
 | 2026-12-16 | Paper added (`paper/`), describing the Lean sources at commit `aeade8b7101ca6769dc33139a60e9ed902ed6edf` |
+| 2026-12-16 | Paper and this folder deposited on Zenodo: [doi:10.5281/zenodo.25270429](https://doi.org/10.5281/zenodo.25270429). The deposit links commit `72efe008371f62c3b3dfb74949a83e552019a113`, which adds the paper; its Lean files are identical to those of `aeade8b7…` cited in the paper |
 
 Corrections are welcome (address in the top-level README).
