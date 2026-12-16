@@ -72,9 +72,9 @@ namespace LowDensity
 def Conjecture12 (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ A B : Finset (ZMod p), Hyp A B → Concl A B
 
-/-- TARGET 1: the conjecture whenever `p ≥ K (r+3)`.  Proved, assuming two published inputs, for
-`K = 3000` (`Final.lean`), `1200` and `1040` (`Final2.lean`), `600` and `570` (`Final3.lean`),
-`230` (`Final4.lean`). -/
+/-- TARGET 1: the conjecture whenever `p ≥ K (r+3)`.  Proved with no hypotheses for `K = 230`
+(`lowDensity_230_unconditional`, `MainZ.lean`).  The files `Final.lean` … `Final6.lean` contain
+earlier, conditional versions (`K = 3000`, `1200`, `1040`, `600`, `570`, `230`). -/
 def LowDensityTarget (K : ℕ) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (A B : Finset (ZMod p)),
     Hyp A B → (K : ℤ) * (excess A B + 3) ≤ p → Concl A B

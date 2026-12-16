@@ -4,8 +4,14 @@ FINAL THEOREMS with Proposition 2.11 proved.
 The integer 3k-4 theorem (`Int/Main.lean`, `intThreeKFour`) gives Proposition 2.11, (3) ⇒ (1), of
 arXiv:2402.15028v1 for excess r ≥ 0 (`IntThreeKFour.lean`), and Vosper's theorem gives the case
 r = -1 (`Vosper.lean`).  Hence Conjecture 1.2 of that paper (both tentative corrections included,
-statement in `Statement.lean`) holds whenever p ≥ 230 (r + 3), assuming only:
-* `KnownExcessZero p` — Conjecture 1.2 for r = 0, as asserted on p. 6 of arXiv:2402.15028v1.
+statement in `Statement.lean`) holds whenever p ≥ 230 (r + 3).
+
+This file contains:
+* `prop211Published` — Proposition 2.11, (3) ⇒ (1), for r ≥ 0: an unconditional theorem;
+* `lowDensity_230_of_excessZero`, `smallSet_230_of_excessZero` — intermediate versions that still
+  assume `KnownExcessZero p` (Conjecture 1.2 for r = 0, as asserted on p. 6 of arXiv:2402.15028v1).
+  That last assumption is removed in `MainZ.lean` (`lowDensity_230_unconditional`,
+  `smallSet_230_unconditional`), which are the final theorems, with no hypotheses.
 -/
 import LowDensity.Final5
 import LowDensity.Int.Main

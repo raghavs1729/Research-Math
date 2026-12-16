@@ -108,8 +108,20 @@ published, reports no defect.
   to the upstream `LICENSE`. The file is compiled and kernel-checked like every other file.
 - **Trust scan repeated on all 54 files:** no `sorry`, `admit`, `axiom` declaration,
   `native_decide`, `Lean.ofReduceBool`, `implemented_by`, `extern`, `unsafe`, `opaque`.
-- **Not yet done when this version was published:** the formalisation's own hostile audit of
-  the new files (integer theorem, r = 0 route) was still running.
+- **Sixth hostile audit (of the unconditional claim), by the formalisation.** Result: no
+  defect. It rebuilt a fresh copy of all modules (18,539 jobs), confirmed the types and axioms
+  of the final theorems, checked that the statement files had not drifted, re-read the new
+  files (integer theorem, the reduction, the r = 0 certificate and its domain, the final
+  assembly), and reports 18.2 million concrete instances of the hypotheses (primes up to
+  2069, r ≤ 5) with no violation of the conclusion; this last test is a consistency check, not
+  evidence about large r. It noted outdated wording in three comments, since corrected, and
+  that `IntThreeKFour` asks for some common difference g > 0 (not the gcd) and uses the
+  corrected length bound \|B\| + r + 1 for B.
+- **Comment-only update.** The three corrected comments (`Statement.lean` docstring of
+  `LowDensityTarget`, header of `Final6.lean`, header of `IntThreeKFour.lean`) were compared
+  by diff with the previous public version: no declaration changed. Because a docstring is
+  stored with its declaration, every module was recompiled; the build completed successfully
+  with the same axiom reports.
 
 ## 5. Independent rebuild
 

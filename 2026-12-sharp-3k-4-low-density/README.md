@@ -66,7 +66,7 @@ are now proved here:
 
 | Earlier hypothesis | Published statement | How it is discharged |
 |---|---|---|
-| `Prop211Published p` | Proposition 2.11, implication (3) ⇒ (1), of arXiv:2402.15028v1, for trios of excess r ≥ 0: if two of the three sets lie in progressions of a common difference with lengths summing to at most p + 1, the conclusion of the conjecture holds | `LowDensity.prop211Published` (`Final6.lean`). The integer 3k − 4 theorem for two distinct summands, with the refinement for translates and the long progression inside the sumset (Theorem 1.1 of the source paper; Freiman, Lev–Smeliansky, Stanchescu, Bardaji–Grynkiewicz), is proved in Lean as `LowDensity.intThreeKFour` (`Int/Main.lean` and the files under `lean/LowDensity/Int/`), using Kneser's theorem; the proposition follows by a Freiman isomorphism (`IntThreeKFour.lean`) |
+| `Prop211Published p` | Proposition 2.11, implication (3) ⇒ (1), of arXiv:2402.15028v1, for trios of excess r ≥ 0: if two of the three sets lie in progressions of a common difference with lengths summing to at most p + 1, the conclusion of the conjecture holds | `LowDensity.prop211Published` (`Final6.lean`). The integer 3k − 4 theorem for two distinct summands, with the refinement for translates and the long progression inside the sumset (a form of Theorem 1.1 of the source paper, with "some common difference g > 0" in place of the gcd; Freiman, Lev–Smeliansky, Stanchescu, Bardaji–Grynkiewicz), is proved in Lean as `LowDensity.intThreeKFour` (`Int/Main.lean` and the files under `lean/LowDensity/Int/`), using Kneser's theorem; the proposition follows by a Freiman isomorphism (`IntThreeKFour.lean`) |
 | `KnownExcessZero p` (earlier: `KnownSmallExcess p`) | Conjecture 1.2 for r = 0 (and r = −1), as asserted on p. 6 of arXiv:2402.15028v1 | r = −1: Vosper's theorem, proved in Lean (`Vosper.lean`, `VosperNeg.lean`). r = 0: no longer needed as an input. The main argument is run from r = 0 on: a minimal failure of excess 0 with p ≥ 690 is refuted by the same method, with the basic spectral bound and a separate certificate on the line r = 0 (`CertStatementZ.lean`, `CertificateZ.lean`, `MainZ.lean`) |
 
 So the theorem of this folder does not rely on the passage of the source paper about r = 0
@@ -80,6 +80,14 @@ The numeric certificates (exact rational interval arithmetic; box counts in the 
 are evaluated in the Lean kernel by a checker whose soundness is proved in Lean
 (`lean/LowDensity/Certificate.lean`, `Certificate2.lean`, `Certificate3.lean`,
 `Certificate4.lean`, `CertificateZ.lean`).
+
+**Related formalisations.** Some of the classical ingredients have been formalised before in
+another proof assistant, Isabelle/HOL (Archive of Formal Proofs): Kneser's theorem (Bakšys and
+Koutsoukou-Argyraki, 2022), Vosper's theorem (Ramos, Hulak and de Queiroz, June 2026) and
+Freiman's 3k − 4 theorem for one set of integers, \|A + A\| ≤ 3\|A\| − 4 (same authors, June
+2026). We found no earlier Lean formalisation of Vosper's theorem or of the two-summand
+integer theorem used here; the search was not exhaustive. No claim of priority is made for
+these classical formalisations: the claim of this folder is the theorem for p ≥ 230(r + 3).
 
 **Third-party code.** One file, `lean/LowDensity/Int/Kneser.lean` (Kneser's addition theorem,
 955 lines), is a copy of two files of the public repository
@@ -155,5 +163,6 @@ in preparation.
 | 2026-12-15 | Constant 230 added (degree-3 filter; 32 Lean files, about 12,400 lines); earlier proofs unchanged apart from one doc-comment |
 | 2026-12-16 | Vosper's theorem proved in Lean (`Vosper.lean`); the case r = −1 is no longer assumed (`Final5.lean`); 34 Lean files, about 12,900 lines; fourth audit (230 chain) recorded |
 | 2026-12-16 | **Unconditional.** The integer 3k − 4 theorem (`Int/`, using a third-party proof of Kneser's theorem) gives Proposition 2.11 (3) ⇒ (1); the case r = 0 is handled by the main argument with its own certificate (`MainZ.lean`, `CertificateZ.lean`). Final theorems `lowDensity_230_unconditional`, `smallSet_230_unconditional`; 54 Lean files, about 16,800 lines (955 of them third-party) |
+| 2026-12-16 | Outdated wording corrected in three Lean comments (no declaration changed; rebuilt); sixth audit recorded; earlier Isabelle/HOL formalisations of classical ingredients cited |
 
 Corrections are welcome (address in the top-level README).

@@ -3,8 +3,8 @@ Input (H1): reduction of Proposition 2.11, (3) ⇒ (1), to the integer 3k-4 theo
 
 `IntThreeKFour` is the integer 3k-4 theorem for two distinct summands, with the refinement for
 translates and with the long progression inside the sumset (Freiman; Lev–Smeliansky; Stanchescu;
-Bardaji–Grynkiewicz; stated as Theorem 1.1 in arXiv:2402.15028v1).  It is a `Prop` here; it is to
-be proved separately.  `prop211Published_of_int` shows that it implies `Prop211Published p`:
+Bardaji–Grynkiewicz; stated as Theorem 1.1 in arXiv:2402.15028v1).  It is stated as
+a `Prop` here and proved in `Int/Main.lean` (`intThreeKFour`).  `prop211Published_of_int` shows that it implies `Prop211Published p`:
 two sets inside progressions with a common difference whose lengths sum to at most `p + 1` are
 Freiman-isomorphic to sets of integers.
 -/
