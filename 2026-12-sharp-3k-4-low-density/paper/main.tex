@@ -1,0 +1,2950 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+
+\textwidth=15.5cm
+\oddsidemargin=0.3cm
+\evensidemargin=0.3cm
+\emergencystretch=2em
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% HEADLINE DATA.  Every constant, count and Lean name of the headline result
+% is defined here and nowhere else, so that an update is mechanical.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\Kbest}{230}          % headline constant (Final4.lean): degree-3 and degree-4 filters
+\newcommand{\Kfour}{570}          % degree-4 filter with the seed-translate lemma (Final3.lean)
+\newcommand{\Kfouralt}{600}       % second constant of that route
+\newcommand{\Kmid}{1040}          % degree-4 filter without the seed-translate lemma (Final2.lean)
+\newcommand{\Kmidalt}{1200}       % second constant of that route
+\newcommand{\Kbasic}{3000}        % elementary spectral bound only (Final.lean)
+\newcommand{\BoxesBest}{9052}     % terminal boxes, certificate for \Kbest
+\newcommand{\BoxesBestB}{7892}    %   of which seed Y = B
+\newcommand{\BoxesBestA}{1160}    %   of which seed Y = A
+\newcommand{\KernelBest}{693}     % kernel evaluations for \Kbest
+\newcommand{\PieceBest}{24}       % max terminal boxes per kernel evaluation
+\newcommand{\DepthBest}{50}       % depth bound of the bisection
+\newcommand{\ThreshBest}{218.8}   % pointwise numerical threshold, two filters
+\newcommand{\ThreshFour}{563.6}   % pointwise numerical threshold, degree 4 with seed-translate lemma
+\newcommand{\ThreshMid}{1013.7}   % pointwise numerical threshold, degree 4 without it
+\newcommand{\WitnessP}{929}       % prime of the non-vacuity example
+\newcommand{\WitnessPsmall}{1151} % prime of the non-vacuity example, small-set form
+\newcommand{\FilesChecked}{53}    % Lean files imported by the root file
+\newcommand{\LinesChecked}{16798} % their total number of lines
+\newcommand{\BoxesZero}{32}       % terminal boxes, certificate for r = 0 (16 per side)
+\newcommand{\DepthZero}{40}       % its depth bound
+% Build time: see the sentence in Section "What is and is not verified".
+% Public artifact.
+\newcommand{\artifactrepo}{\leantext{github.com/raghavs1729/Research-Math}}
+\newcommand{\artifactfolder}{\leantext{2026-12-sharp-3k-4-low-density}}
+\newcommand{\artifactcommit}{\leantext{aeade8b7101ca6769dc33139a60e9ed902ed6edf}}
+\newcommand{\artifacturl}{repository \artifactrepo, folder \artifactfolder, commit \artifactcommit}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% \lean{Name}: a Lean declaration or file name (no spaces), relative to the namespace
+% LowDensity, in typewriter type, with line breaks allowed after "." and "_".
+% \leantext{...}: other typewriter text (may contain spaces; no line breaks added).
+% (If \lean misbehaves with some TeX installation, replace its definition by that of \leantext.)
+\makeatletter
+\newcommand{\leantext}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\lean}[1]{{\small\ttfamily\expandafter\lean@scan\detokenize{#1}\relax}}
+\def\lean@scan#1{\ifx#1\relax\else#1\if#1.\allowbreak\fi\if#1\string_\allowbreak\fi\expandafter\lean@scan\fi}
+\makeatother
+% Lean names of the headline result.
+\newcommand{\leanBest}{\lean{lowDensity_230_unconditional}}
+\newcommand{\leanBestSmall}{\lean{smallSet_230_unconditional}}
+\newcommand{\leanTrio}{\lean{trio_lowDensity_unconditional}}
+\newcommand{\leanCertBest}{\lean{Cert.certFor4_230}}
+\newcommand{\leanRootBest}{\lean{Cert.cover4_root_230}}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Zp}{\ZZ/p\ZZ}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\und}{\quad\text{and}\quad}
+\newcommand{\rr}{\mathsf{r}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\sy}{\mathsf{y}}
+\newcommand{\sv}{\mathsf{v}}
+\newcommand{\sx}{\mathsf{x}}
+\newcommand{\sj}{\mathsf{j}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cE}{\mathcal{E}}
+
+\begin{document}
+
+\title[The $3k-4$ conjecture modulo a prime at low density]{The $3k-4$ conjecture modulo a prime for
+sets of density at most $1/\Kbest$: a machine-checked proof}
+
+\author{Raghav Sharma}
+
+\date{December 2026}
+
+\subjclass[2020]{11P70, 11B75, 11B25, 68V20}
+\keywords{$3k-4$ theorem, sumset, small doubling, arithmetic progression, formal proof, Lean}
+
+\begin{abstract}
+Let $p$ be a prime and let $A,B\subseteq \Zp$ be nonempty with $|A|\ge |B|$ and $|A+B|=|A|+|B|+r$.
+A conjecture recorded by Grynkiewicz asserts that if
+$|A+B|\le \min\{|A|+2|B|-3-\delta_B,\ p-r-3-\delta_C\}$, where $C=-\bigl((\Zp)\setminus(A+B)\bigr)$ and
+$\delta_B,\delta_C\in\{0,1\}$ are two correction terms, then $A$, $B$ and $C$ are contained in arithmetic
+progressions with a common difference and with at most $|A|+r+1$, $|B|+r+1$ and $|C|+r+1$ terms.
+We show that the conjecture holds whenever
+$p\ge \Kbest\,(r+3)$, and hence whenever $|B|\le p/\Kbest$.
+The proof has been formalised in Lean~4 with mathlib, and the formal theorem has no unproved
+hypotheses: it depends only on the standard axioms of Lean and on mathlib. The formalisation includes
+Vosper's theorem, the $3k-4$ theorem in the integers for two summands, the implication of
+Proposition~2.11 of Grynkiewicz's paper that the argument uses, and numerical certificates evaluated
+in the Lean kernel; Kneser's theorem is used in the formalisation of Bak\v{s}ys and Dillies.
+This paper gives a human-readable account of the formalised argument; it has not been refereed by a
+human.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Disclaimer.} This work was carried out with heavy use of AI systems: the mathematical arguments, the formalisation in Lean~4 with mathlib, the audits and the text of this paper were produced by AI systems under the author's direction. It has not been refereed by a human.
+
+The following statements are machine-checked: Theorem~\ref{thm:main} and
+Corollary~\ref{cor:small}, in the form of the Lean theorems \leanBest{} and \leanBestSmall, and
+their trio form \leanTrio{} (Theorem~\ref{thm:trio}); Vosper's theorem (Theorem~\ref{thm:vosper});
+the $3k-4$ theorem in the integers in the form of Theorem~\ref{thm:int}; and the implication
+$(3)\Rightarrow(1)$ of Proposition~2.11 of \cite{Gry25} for $r\ge0$ (Proposition~\ref{prop:211}).
+These Lean theorems have no hypotheses other than those of the statements themselves, and nothing is
+assumed beyond Lean's standard axioms and mathlib; Kneser's theorem is taken from a third-party
+formalisation, which is compiled and checked together with the rest (Section~\ref{sec:kneser}).
+The following is not covered: primes $p<\Kbest\,(r+3)$, for which nothing is proved; and the
+exposition in this paper, including the claim that it describes the formal proof correctly, which is
+not machine-checked. Section~\ref{sec:verified} says precisely what was checked and how.
+
+\medskip
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The \texorpdfstring{$3k-4$}{3k-4} theorem and the conjecture modulo a prime}
+For subsets $A,B$ of an abelian group we write $A+B=\{a+b: a\in A,\ b\in B\}$,
+$A-B=\{a-b: a\in A,\ b\in B\}$ and $-A=\{-a:a\in A\}$. The following is the form of Freiman's
+$3k-4$ theorem for two summands stated as Theorem~1.1 in \cite{Gry25}; see \cite{Gry25} and
+\cite{GryBook} for its history, which goes back to Freiman \cite{Fre59,Fre62} and includes contributions
+of Lev and Smeliansky \cite{LevSme}, Stanchescu \cite{Stan}, Freiman \cite{Fre09} and Bardaji and
+Grynkiewicz \cite{BarGry}. A form of it is proved in Lean as part of this work
+(Theorem~\ref{thm:int}) and is used to prove Proposition~\ref{prop:211}.
+
+\begin{theorem}[$3k-4$ theorem in $\ZZ$; see {\cite[Theorem 1.1]{Gry25}}]\label{thm:3k4Z}
+Let $A,B\subseteq\ZZ$ be finite and nonempty with $|A|\ge|B|$ and
+\[
+|A+B|=|A|+|B|+r\le |A|+2|B|-3-\delta,
+\]
+where $\delta=1$ if $A$ is a translate of $B$ and $\delta=0$ otherwise. Then there are arithmetic
+progressions $P_A,P_B,P_{A+B}\subseteq\ZZ$ with a common difference such that $X\subseteq P_X$ and
+$|P_X|\le |X|+r+1$ for $X\in\{A,B\}$, while $P_{A+B}\subseteq A+B$ and
+$|P_{A+B}|\ge |A|+|B|-1$.\footnote{This statement differs from the text printed as Theorem~1.1 in the
+first arXiv version of \cite{Gry25} in three places. (i) The source prints the bound
+``$|P_X|\le|A|+r+1$ for all $X\in\{A,B\}$''; we write $|P_X|\le|X|+r+1$, which is the bound in the
+abstract of \cite{Gry25} and in its Conjecture~1.2, and which the source's own Example after the
+theorem ($P_B=[0,n]$ with $|B|=n-r$) attains. (ii) The source prints ``$|P_C|\ge|A|+|B|-1$'' although
+no set $P_C$ occurs in the theorem; we write $|P_{A+B}|$, as in the discussion following
+Conjecture~1.2 of \cite{Gry25}. (iii) The source specifies the common difference as
+$d=\gcd(A-A+B-B)$; we omit this, since it plays no role here. We regard (i) and (ii) as misprints.
+The form that is formalised and used here is Theorem~\ref{thm:int}, which is stated
+independently of the source; nothing in this paper depends on the corrections.}
+\end{theorem}
+
+Throughout the paper $p$ is a prime and $G=\Zp$. Grynkiewicz \cite[Conjecture 1.2]{Gry25} records the
+following conjecture as the best statement of this kind that could hold in $\Zp$. He remarks that the
+definitions of the two corrections $\delta_B$ and $\delta_C$ ``are still tentative''. We state the
+conjecture exactly as in the first arXiv version of \cite{Gry25}, with both corrections.
+
+\begin{conjecture}[{\cite[Conjecture 1.2]{Gry25}}]\label{conj}
+Let $G=\Zp$ with $p\ge 2$ prime, let $A,B\subseteq G$ be nonempty subsets with $A+B\ne G$, and set
+$C=-\bigl(G\setminus(A+B)\bigr)$. Suppose $|A|\ge|B|$ and
+\begin{equation}\label{eq:hyp}
+|A+B|=|A|+|B|+r\le \min\{\,|A|+2|B|-3-\delta_B,\ \ p-r-3-\delta_C\,\},
+\end{equation}
+where, for $X\in\{A,B,C\}$ with $(X,Y,Z)$ a permutation of $(A,B,C)$,
+\[
+\delta_X=\begin{cases}
+1 & \text{if $r\ge 0$ and $X$ is a translate of either $Y$ or $Z$,}\\
+1 & \text{if $r\ge 2$, $Y$ and $Z$ are translates of each other, and $|Y|=|Z|=r+4$,}\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+Then there are arithmetic progressions $P_A,P_B,P_C\subseteq G$, all having a common difference, such that
+\[
+X\subseteq P_X\und |P_X|\le |X|+r+1\qquad\text{for all } X\in\{A,B,C\}.
+\]
+\end{conjecture}
+
+Here $r$ is an integer, and $r\ge -1$ by the Cauchy--Davenport theorem \cite{Cau,Dav}. As explained in
+\cite{Gry25}, the conclusion about $P_C$ is equivalent to $A+B$ containing a progression with the same
+difference and at least $|A|+|B|-1$ terms, and the examples given there show that neither inequality
+in~\eqref{eq:hyp} can be weakened by more than the corrections.
+
+\subsection{Earlier results}
+We recall the ranges in which Conjecture~\ref{conj} was known, as they are surveyed in the introduction
+of \cite{Gry25}; we quote the ranges from that survey and refer to it for precise statements. Write the
+small doubling hypothesis as $r\le \alpha|B|-3$, so that $\alpha=1$ is the full range of the conjecture.
+
+\emph{Small $r$.} For $r=-1$ the conjecture holds without restriction by Vosper's theorem \cite{Vos}.
+For $r=0$, Hamidoune and R{\o}dseth \cite{HamRod} proved it under the additional assumption
+$7\le|A|+|B|=|A+B|\le p-4$, and \cite{Gry25} states that it is true without restriction for $r=0$,
+deriving this from \cite[Theorem 4.1]{GryKST}. For $r=1$, Hamidoune, Serra and Z\'emor \cite{HSZ}
+proved it additionally assuming $|A|,|C|\ge 5$, $|B|\ge 4$ and $p\ge 53$.
+
+\emph{Full range $\alpha=1$, very low density.} The rectification results of Bilu, Lev and Ruzsa
+\cite{BLR}, and later of Lev \cite{LevRect} (combined with \cite[Theorem 20.2]{GryBook}), give the
+conjecture when $|A\cup B|\le\log_4 p$ and when $|A\cup B|\le\lceil\log_2 p\rceil$, respectively.
+For $A=B$, rectification arguments of Green and Ruzsa \cite{GreRuz} give it when $|A|<cp$ with
+$c=(1/96)^{108}$. For general sumsets $A+B$, according to \cite{Gry25}, the assumption $r\le cp-1.2$
+suffices, where $c=1.4\cdot 10^{-63\,951}$ \cite[Theorem 21.8]{GryBook}; \cite{Gry25} adds that the
+constant is misprinted in the explicit statement in \cite{GryBook}.\footnote{We have not consulted
+\cite{GryBook} and quote the value given in \cite{Gry25}. Candela and de Roton \cite{CdR} quote the
+same theorem of \cite{GryBook} with $c=3.1\cdot10^{-1549}$. We do not know which value is correct;
+both are smaller than $1/\Kbest$ by more than a thousand orders of magnitude, so the comparison below
+is unaffected.} Also according to \cite{Gry25}, the logarithmic bound
+$r+2\le\frac{5}{16}\lceil\log_2 p\rceil$ suffices \cite[Theorem 21.7]{GryBook}.
+
+\emph{Partial range of $\alpha$, explicit density.} For $A=B$: Freiman's theorem \cite{Fre61,Nat}
+in the form $|2A|\le 2.4|A|-3$ and $|A|\le p/35$, improved by R{\o}dseth \cite{Rod} to $|A|\le p/10.7$;
+Candela, Serra and Spiegel \cite{CSS} with $|2A|\le 2.48|A|-7$ and $|A|<p/10^{10}$; Lev and Shkredov
+\cite{LevShk} with $|2A|<2.59|A|-3$ and $101\le|A|<0.0045p$; Lev and Serra \cite{LevSer} with
+$|2A|<2.7652|A|-3$ and $10\le |A|<1.25\times 10^{-6}p$; Candela, Gonz\'alez-S\'anchez and Grynkiewicz
+\cite{CGG} with $|2A|\le 2.136|A|-3$ and $|2A|\le\frac34 p$; and Serra and Z\'emor \cite{SerZem} with
+$|2A|\le 2.0001|A|$, $p>2^{94}$ and $|A|\ge4$, the last with no density restriction beyond that of the
+conjecture. For general sumsets $A+B$, \cite{Gry25} proves the conclusion of the conjecture under
+\[
+|A+B|\le\min\{|A|+1.0527|B|-3,\ p-9(r+3)\}\qquad\text{\cite[Theorem 1.3]{Gry25}}
+\]
+and under
+\[
+|A+B|\le\min\{|A|+1.01|B|-3,\ p-r-3\}\qquad\text{\cite[Theorem 1.4]{Gry25}};
+\]
+earlier results for general $A+B$, under constraints on the relative sizes of $|A|$ and $|B|$, are
+given in \cite[Chapter 19]{GryBook} and by Huicochea \cite{Hui22}.
+
+\subsection{Results}
+\begin{theorem}[Lean: \leanBest]\label{thm:main}
+Let $p$ be a prime and let $A,B\subseteq\Zp$ satisfy the hypotheses of
+Conjecture~\ref{conj}, with both corrections $\delta_B$ and $\delta_C$ as defined there. If
+\[
+p\ \ge\ \Kbest\,(r+3),
+\]
+then the conclusion of Conjecture~\ref{conj} holds: there are a nonzero $d\in\Zp$ and arithmetic
+progressions $P_A,P_B,P_C$ with difference $d$ such that $X\subseteq P_X$ and $|P_X|\le|X|+r+1$ for
+$X\in\{A,B,C\}$, where $C=-\bigl((\Zp)\setminus(A+B)\bigr)$.
+\end{theorem}
+
+\begin{corollary}[Lean: \leanBestSmall]\label{cor:small}
+Let $p$ be a prime and let $A,B\subseteq\Zp$ satisfy the hypotheses of
+Conjecture~\ref{conj}. If $|B|\le p/\Kbest$, then the conclusion of Conjecture~\ref{conj} holds.
+\end{corollary}
+
+The corollary follows from the theorem because the first inequality in~\eqref{eq:hyp} gives
+$r+3\le|B|-\delta_B\le|B|$.
+
+Both statements are machine-checked, and the Lean theorems have no hypotheses beyond those of the
+statements; in particular they
+assume no result from the literature. Three ingredients that could have been quoted are proved in
+Lean as part of this work:
+\begin{itemize}
+\item the case $r=-1$, which is Vosper's theorem (Section~\ref{sec:vosper});
+\item the implication $(3)\Rightarrow(1)$ of \cite[Proposition 2.11]{Gry25} for trios with $r\ge0$
+(Proposition~\ref{prop:211}), which is deduced in Section~\ref{sec:p211} from the $3k-4$ theorem in
+the integers; the latter is proved in Section~\ref{sec:int}, using Kneser's theorem in the
+formalisation of Bak\v{s}ys and Dillies \cite{MiscYD};
+\item the case $r=0$ in the range $p\ge3\cdot\Kbest$, which needs no separate input: it is
+handled by the method used for $r\ge1$, with the elementary spectral bound and a small certificate of
+its own (Sections~\ref{sec:certzero} and~\ref{sec:assembly}).
+\end{itemize}
+The proof of Theorem~\ref{thm:main} uses two filters, of degrees $3$ and $4$
+(Section~\ref{sec:engine}).
+
+\begin{remark}[Earlier, conditional versions]\label{rem:history}
+The Lean development also contains earlier versions of the result, which are still compiled. They
+are stated with hypotheses: Proposition~\ref{prop:211} at every prime (\lean{Prop211Published}), and
+Conjecture~\ref{conj} at every prime for all $r\le0$ (\lean{KnownSmallExcess}) or for $r=0$
+(\lean{KnownExcessZero}). Under such hypotheses they give the conclusion of Theorem~\ref{thm:main}
+with the constant $\Kbest$ (\lean{lowDensity_230}, \lean{lowDensity_230_vosper},
+\lean{lowDensity_230_of_excessZero}) and, by shorter proofs, with $\Kbest$ replaced by
+\begin{enumerate}
+\item $\Kfour$ (\lean{lowDensity_570}, \lean{smallSet_570}), by a proof that uses the degree-$4$
+filter only (Theorem~\ref{thm:engine}), with the seed-translate lemma (Lemma~\ref{lem:seed});
+\item $\Kmid$ (\lean{lowDensity_1040}, \lean{smallSet_1040}), by a proof that uses the degree-$4$
+filter only and does not use the seed-translate lemma;
+\item $\Kbasic$ (\lean{lowDensity_3000}, \lean{smallSet_3000}), by a proof as in \textup{(2)} that
+moreover does not use the two spectral bounds of Section~\ref{sec:finer}, but only the elementary
+spectral bound of Proposition~\ref{prop:basic}.
+\end{enumerate}
+Routes \textup{(1)} and \textup{(2)} also give the constants $\Kfouralt$ and $\Kmidalt$
+(\lean{lowDensity_600}, \lean{lowDensity_1200}). All of these statements are implied by
+Theorem~\ref{thm:main} and play no role in its proof. We mention them because the corresponding
+certificates and the corresponding cases of Proposition~\ref{prop:dense} are part of the formal
+development and were audited separately (Section~\ref{sec:verified}), and because the constants show
+what each ingredient contributes.
+\end{remark}
+
+\subsection{What is new and what is not claimed}
+The new feature of Theorem~\ref{thm:main} is that it covers the full small doubling range of
+Conjecture~\ref{conj}, that is $|A+B|\le|A|+2|B|-3-\delta_B$, for general summands $A\ne B$, under the
+explicit density condition $r+3\le p/\Kbest$. In the survey of \cite{Gry25} recalled above, the results
+for general $A+B$ with the full range require $r\le cp-1.2$ with an extremely small $c$, or a
+logarithmic bound on $r$ or on $|A\cup B|$, and the results for general $A+B$ with explicit density
+require $|A+B|\le|A|+1.0527|B|-3$ or less.
+
+This comparison rests on the survey in \cite{Gry25}, which dates from 2024, and on a literature search
+carried out up to the date of writing, 15 December 2026 (arXiv listings for the relevant keywords,
+citation lists of \cite{Gry25} and \cite{CGG}, and general web search). The search found no later
+result on the full range for general $A+B$ in $\Zp$ and no overlapping claim; it was not exhaustive
+(in particular it did not cover reviewing databases), and the author would be grateful to learn of
+omissions. We repeat that this paper has not been refereed by a human.
+
+The following are not claimed.
+\begin{itemize}
+\item Nothing is proved when $p<\Kbest\,(r+3)$. In particular Theorem~\ref{thm:main} does not address
+the high density range $|A+B|\le p-O(r)$ treated in \cite{Gry25}, and Conjecture~\ref{conj} remains
+open there in the full range of small doubling.
+\item For $r=0$ and $r=-1$ the theorem gives nothing new: these cases are known without the
+restriction on $p$ (see above; for $r=0$ we quote \cite{Gry25}). For $r=0$ our formal proof covers
+only $p\ge3\cdot\Kbest$.
+\item The formal proof of Kneser's theorem is not ours (Section~\ref{sec:kneser}), and no novelty is
+claimed for the proofs of the $3k-4$ theorem in the integers and of Vosper's theorem, which follow
+the literature, nor for being the first to formalise them: Vosper's theorem and the case $A=B$ of the
+integer theorem were formalised earlier in Isabelle/HOL \cite{AFPVosper,AFPFreiman}.
+\item The constant $\Kbest$ is what the present argument gives with the ingredients used
+(Section~\ref{sec:verified} discusses how far these ingredients go). No claim is made that it is
+natural.
+\end{itemize}
+
+\subsection{Outline of the proof}
+Apart from the proof of Proposition~\ref{prop:211}, which passes to the integers
+(Sections~\ref{sec:int} and~\ref{sec:p211}), the argument takes place in $\Zp$ and works with the symmetric \emph{trio} form of the
+conjecture (Section~\ref{sec:statements}). Suppose the trio form fails for some $p$ and $r$ with
+$p\ge K_0(r+3)$. Among all failures at the prime $p$ choose one with least $r$, and among those one with
+the largest sum of squares of the three cardinalities (Section~\ref{sec:extremal}). For such an
+\emph{extremal failure} $(A,B,C)$, with $|A|\le|B|\le|C|$, $R=r+3$ and $S=A+B$:
+\begin{itemize}
+\item removing points from one set and adding points to the other two cannot gain too much
+(the exchange lemma, Proposition~\ref{prop:exchange}); as consequences the trio is saturated, $r\ge0$
+(by Vosper's theorem), every nontrivial self-overlap $|B\cap(B+e)|$ is at most $R$, and $|B|\le2|A|$, $|B|<3R$
+(Section~\ref{sec:density});
+\item $A$ is connected under steps from $B-B$, by the Cauchy--Davenport theorem, and deleting points
+of $B$ loses few sums; an induction along the connectivity graph then bounds $|X\pm S|$ in terms of
+$|X\pm B|$ for all signed sums $X$ of copies of $A$ and $B$ (Section~\ref{sec:growth}), which bounds
+$|2(S-S)|$ and $|(Y-Y)+2(S-S)|$ for $Y\in\{A,B\}$;
+\item for a nontrivial character $\chi$, the images $\chi(A)$ and $\chi(B)$ cannot lie in two arcs of
+total length less than $2\pi$, because two such arcs give a pair of progressions to which Proposition~\ref{prop:211} applies
+(Section~\ref{sec:arcs}); this gives $|\widehat S(\chi)|\le |S|-|A|$, and, with more work,
+two sharper bounds (Section~\ref{sec:finer});
+\item a measure obtained from the uniform measure on $D=Y-Y$ by a degree-$4$ Chebyshev polynomial in
+the operator of convolution with $S-S$ has small $\ell^2$ norm by Parseval's identity, is supported in
+$D+2(S-S)$, and has most of its mass in $2(S-S)$; the last point uses a count of pairs in $S\times S$
+with difference in $V-V$ and, for the constants $\Kfour$ and $\Kbest$, the observation that a fixed
+proportion $|Y|/|D|$ of the translates involved lie in $2(S-S)$ for a trivial reason
+(Lemma~\ref{lem:seed}); a Cauchy--Schwarz inequality for nested supports turns this into a single
+inequality between $p$, $|D|$ and the two growth bounds, the \emph{engine inequality}
+(Section~\ref{sec:engine}). For the constant $\Kbest$ a second filter is used as well: a degree-$3$
+Chebyshev polynomial, supported in $D+(S-S)+S$ with most of its mass in $(S-S)+S$; it involves
+smaller sets and a different count, and gives a second engine inequality.
+\end{itemize}
+After normalising by $|A|$ the engine inequalities involve four real parameters. A numerical certificate,
+proved by a bisection over rational boxes whose soundness is established in Lean and which is evaluated
+by the Lean kernel, shows that at every admissible parameter point at least one of the engine
+inequalities fails when $p\ge K_0R$ (Section~\ref{sec:cert}). This is done separately for $r\ge1$,
+where the sharper spectral bounds are available, and for $r=0$, where $3\le|A|\le|B|\le8$ and the
+elementary spectral bound suffices. Hence $p<K_0R$ for every extremal failure, which proves the theorem
+(Section~\ref{sec:assembly}). The certificates are the one part of the proof that can only be checked
+by computer.
+
+\subsection{Lean names and notation}
+Every definition and statement below carries the name of the corresponding Lean declaration, printed in
+typewriter type, relative to the namespace \lean{LowDensity}. Appendix~\ref{app:table} lists them with
+their files. Where the formal proof and an informal shortcut differ, the text follows the formal proof.
+The letter $d$ is reserved for the common difference of progressions, $R$ for $r+3$, $S$ for a sumset
+(or a set containing one), and $z$ for elements of $S$. The Lean certificate has real variables named
+\leantext{u t w z}; in this paper the fourth is written $\zeta$.
+The declarations of Section~\ref{sec:int} are in the sub-namespace \lean{Int}, and the third-party
+formalisation of Kneser's theorem is in mathlib's namespace \leantext{Finset}. Section~\ref{sec:int}
+uses its own notation for sets of integers, which is local to that section.
+
+\section{Statements and the trio form}\label{sec:statements}
+
+\subsection{The formal statement}
+Sets are finite subsets of $\Zp$ (Lean: \leantext{Finset (ZMod p)}). The Lean definitions, in the file
+\lean{Statement.lean}, are as follows.
+\begin{itemize}
+\item \lean{IsTranslate}: $X$ is a translate of $Y$ if $X=Y+e$ for some $e\in\Zp$.
+\item \lean{CoveredBy}: for $d\in\Zp$ and an integer $L$, the set $X$ is \emph{covered with difference
+$d$ and length at most $L$} if there are $x_0\in\Zp$ and a natural number $n\le L$ with
+$X\subseteq\{x_0+id:\ 0\le i<n\}$.
+\item \lean{excess}: $r=|A+B|-|A|-|B|\in\ZZ$. \quad \lean{negCompl}: $C=-\bigl((\Zp)\setminus(A+B)\bigr)$.
+\item \lean{delta}: $\delta_X$, as a function of $r$ and the ordered triple $(X,Y,Z)$, is $1$ if
+($r\ge0$ and $X$ is a translate of $Y$ or of $Z$) or ($r\ge2$, $Y$ is a translate of $Z$ and
+$|Y|=|Z|=r+4$), and $0$ otherwise.
+\item \lean{Hyp}: $A$ and $B$ are nonempty, $A+B\ne\Zp$, $|B|\le|A|$,
+$|A+B|\le|A|+2|B|-3-\delta_B$ and $|A+B|\le p-r-3-\delta_C$.
+\item \lean{Concl}: there is $d\ne0$ such that $A$, $B$, $C$ are covered with difference $d$ and lengths
+at most $|A|+r+1$, $|B|+r+1$, $|C|+r+1$.
+\item \lean{Conjecture12}: at the prime $p$, \lean{Hyp} implies \lean{Concl} for all $A,B$.
+\item \lean{LowDensityTarget}~$K_0$: for all primes $p$ and all $A,B$, \lean{Hyp} and $K_0(r+3)\le p$ imply
+\lean{Concl}. \quad \lean{SmallSetTarget}~$K_0$: the same with $K_0|B|\le p$ in place of $K_0(r+3)\le p$.
+\end{itemize}
+The common difference is required to be nonzero. Under \lean{Hyp} each of $A,B,C$ has at least two
+elements (Lemma~\ref{lem:trio} below and $r\ge-1$), so no set is contained in a one-point progression and
+this requirement does not change the conjecture. A set covered with $n\ge p$ terms is covered by all of
+$\Zp$, which is a progression with $p$ terms; so \lean{CoveredBy} with length at most $L$ agrees with
+``contained in an arithmetic progression $P$ with difference $d$ and $|P|\le L$''.
+
+\subsection{Trios}
+\begin{definition}\label{def:trio}
+Let $A,B,C\subseteq\Zp$.
+\begin{itemize}
+\item \lean{Avoids}: the triple is \emph{zero-avoiding} if $0\notin A+B+C$.
+\item \lean{trioR}: $\rr(A,B,C)=p-|A|-|B|-|C|$.
+\item \lean{Admissible}: $(A,B,C)$ is an \emph{admissible trio} if $A,B,C$ are nonempty, the triple is
+zero-avoiding, and, with $r=\rr(A,B,C)$,
+\[
+|X|\ge r+3+\delta_X\qquad\text{for each } X\in\{A,B,C\},
+\]
+where $\delta_X$ is computed from $r$ and the other two sets as in Conjecture~\ref{conj}.
+\item \lean{Solved}: the trio is \emph{solved} if there is $d\ne0$ such that $A,B,C$ are covered with
+difference $d$ and lengths at most $|A|+r+1$, $|B|+r+1$, $|C|+r+1$.
+\item \lean{Bad}: a \emph{failure} is an admissible trio that is not solved.
+\end{itemize}
+\end{definition}
+The value of $\delta_X$ does not depend on the order of the other two sets (\lean{delta_swap}), so
+admissibility, being solved, and $\rr$ are invariant under permutations of $(A,B,C)$
+(\lean{Admissible.rotate}, \lean{Admissible.swap}, \lean{Bad.rotate}, \lean{Bad.swap}).
+This is the symmetric formulation of the hypotheses described around display~(8) of \cite{Gry25}.
+We always write $R=r+3$.
+
+\begin{lemma}[\lean{trioR_ge_neg_one}]\label{lem:cd}
+If $A,B,C$ are nonempty and zero-avoiding, then $\rr(A,B,C)\ge-1$.
+\end{lemma}
+\begin{proof}
+The sets $A+B$ and $-C$ are disjoint, so $|A+B|+|C|\le p$. By the Cauchy--Davenport theorem,
+$|A+B|\ge\min\{p,|A|+|B|-1\}$. Since $|C|\ge1$ the minimum is not $p$, and
+$|A|+|B|-1+|C|\le p$.
+\end{proof}
+
+\begin{lemma}[\lean{lowDensityTarget_of_trio}, \lean{smallSetTarget_of_lowDensityTarget}]\label{lem:trio}
+Let $K_0$ be a natural number. Suppose that for every prime $p$, every admissible trio $(A,B,C)$ in $\Zp$
+with $K_0(\rr(A,B,C)+3)\le p$ is solved. Then Conjecture~\ref{conj} holds for all $p$, $A$, $B$ with
+$K_0(r+3)\le p$, and hence for all $p$, $A$, $B$ with $K_0|B|\le p$.
+\end{lemma}
+\begin{proof}
+Let $A,B$ satisfy the hypotheses of the conjecture and let $C=-(G\setminus(A+B))$. Then
+$|C|=p-|A+B|$ (\lean{card_negCompl}), so $\rr(A,B,C)=r$; $C$ is nonempty because $A+B\ne G$; and
+$0\notin A+B+C$ by the definition of $C$. The first inequality of~\eqref{eq:hyp} is
+$|B|\ge r+3+\delta_B$ and the second is $|C|\ge r+3+\delta_C$. For $A$: if $\delta_A=0$ then
+$|A|\ge|B|\ge r+3$. If $\delta_A=1$ because $r\ge 0$ and $A$ is a translate of $B$, then $\delta_B=1$ and
+$|A|\ge|B|\ge r+4$; if because $r\ge0$ and $A$ is a translate of $C$, then $\delta_C=1$ and
+$|A|=|C|\ge r+4$; if because of the second clause, then $|A|\ge|B|=r+4$. So $(A,B,C)$ is admissible, and
+``solved'' for this trio is the conclusion of the conjecture. The last assertion holds because
+$r+3\le|B|-\delta_B\le|B|$.
+\end{proof}
+
+\subsection{Pair covers and Proposition 2.11}
+For $d\ne0$ and sets $Y,Z$, say that $(Y,Z)$ has a \emph{pair cover with difference $d$}
+(\lean{PairCover}) if there are $y_0,z_0\in\Zp$ and natural numbers $n,m$ with $n+m\le p+1$,
+$Y\subseteq\{y_0+id:0\le i<n\}$ and $Z\subseteq\{z_0+id:0\le i<m\}$.
+
+\begin{proposition}[Lean: \lean{Prop211Published}, proved as \lean{prop211Published};
+{\cite[Proposition 2.11, $(3)\Rightarrow(1)$]{Gry25}}]\label{prop:211}
+Let $p$ be a prime and let $(A,B,C)$ be an admissible trio in $\Zp$ with $\rr(A,B,C)\ge0$. If $(B,C)$
+has a pair cover with some nonzero difference, then $(A,B,C)$ is solved.
+\end{proposition}
+
+The proof is given in Section~\ref{sec:p211}; it reduces the statement to the $3k-4$ theorem in the
+integers, which is proved in Section~\ref{sec:int}. The proposition is an instance of the cited
+implication for the following reasons. Proposition~2.11 of \cite{Gry25}
+concerns triples of nonempty sets with $A+B+C\ne G$ and $|X|\ge r+3+\delta'_X$, where $\delta'_X=1$ if
+$X$ is a translate of one of the other two sets and $\delta'_X=0$ otherwise. A zero-avoiding triple is
+such a triple. For $r\ge0$ the first clause of the definition of $\delta_X$ is the definition of
+$\delta'_X$, so $\delta_X\ge\delta'_X$ and admissibility implies the size condition of the proposition.
+Writing $\ell_d(X)$ for the least number of terms of a progression with difference $d$ containing $X$,
+a pair cover for $(B,C)$ gives $\ell_d(B)+\ell_d(C)\le n+m\le p+1$, which is statement~(3) of the
+proposition for the pair $(B,C)$; and statement~(1) is that $\ell_{d'}(X)\le|X|+r+1$ for some nonzero
+$d'$ and all $X\in\{A,B,C\}$, which is ``solved''. For $r=-1$ the two corrections differ in the
+other direction ($\delta_X=0$ while $\delta'_X$ may be $1$), which is why the proposition is stated
+for $r\ge0$; the case $r=-1$ is covered by Vosper's theorem. Our proof of
+Proposition~\ref{prop:211} does not use \cite{Gry25}.
+
+\begin{lemma}[\lean{prop211_of_published'}]\label{lem:working}
+The following \emph{working form} \textup{(WF)} holds at every prime $p$
+(Lean: \lean{Prop211}): if $(A,B,C)$ is an admissible trio in $\Zp$ and $(B,C)$ has a pair cover with
+some nonzero difference, then $(A,B,C)$ is solved.
+\end{lemma}
+\begin{proof}
+If $\rr(A,B,C)\ge0$ this is Proposition~\ref{prop:211}. Otherwise $\rr(A,B,C)=-1$ by
+Lemma~\ref{lem:cd}, and the trio is solved by Lemma~\ref{lem:rneg} below, without using the pair
+cover.
+\end{proof}
+
+By Lemma~\ref{lem:trio}, Theorem~\ref{thm:main} and Corollary~\ref{cor:small} follow from:
+
+\begin{theorem}[\leanTrio]\label{thm:trio}
+Let $p$ be a prime. Every admissible trio $(A,B,C)$ in $\Zp$ with
+$\Kbest\,(\rr(A,B,C)+3)\le p$ is solved.
+\end{theorem}
+
+The rest of the paper is organised as follows. Section~\ref{sec:vosper} proves Vosper's theorem
+and deals with $r=-1$. Sections~\ref{sec:int} and~\ref{sec:p211} prove the $3k-4$ theorem in the
+integers and Proposition~\ref{prop:211}. Sections~\ref{sec:extremal}--\ref{sec:assembly} prove
+Theorem~\ref{thm:trio}; there $p$ is a fixed prime. In Lean the statements of
+Sections~\ref{sec:extremal}--\ref{sec:assembly} that use the working form (WF) take it as an
+explicit hypothesis (\leantext{P : Prop211 p}), which is discharged by Lemma~\ref{lem:working} in the
+final assembly; in the text we simply use Lemma~\ref{lem:working}.
+
+\section{Vosper's theorem}\label{sec:vosper}
+
+Say that $X\subseteq\Zp$ is a \emph{progression
+with difference $d$} (Lean: \lean{IsAP}) if $X=\{x_0+id:\ 0\le i<|X|\}$ for some $x_0$.
+
+\begin{theorem}[Vosper \cite{Vos}; Lean: \lean{vosper}]\label{thm:vosper}
+Let $A,B\subseteq\Zp$ with $|A|,|B|\ge2$ and $|A+B|=|A|+|B|-1\le p-2$. Then there is $d\ne0$ such
+that $A$ and $B$ are progressions with difference $d$.
+\end{theorem}
+
+The formal proof follows the classical argument by the Dyson transform. We give its steps; each is
+a Lean lemma and uses only the Cauchy--Davenport theorem (from mathlib) and counting.
+
+\emph{Step 1} (\lean{isAP_of_pair_add}). \emph{If $X$ is nonempty, $|X|<p$, $d\ne0$ and
+$|\{0,d\}+X|\le|X|+1$, then $X$ is a progression with difference $d$.} If two distinct
+$x,y\in X$ had $x-d\notin X$ and $y-d\notin X$, then $X\cup\{x-d,y-d\}$, a set of $|X|+2$ elements,
+would be contained in $(\{0,d\}+X)-d$. So at most one $x\in X$ has $x-d\notin X$; since
+$X\ne\Zp$ there is exactly one, and following the steps of length $d$ from it shows that $X$ is a
+progression (\lean{isAP_of_card_sdiff_le_one}).
+
+\emph{Step 2} (\lean{isAP_right}). \emph{If $A$ is a progression with difference $d\ne0$, $|A|\ge2$,
+$B$ is nonempty and $|A+B|=|A|+|B|-1<p$, then $B$ is a progression with difference $d$.} Write
+$A=A_0+\{0,d\}$ with $A_0$ a progression with $|A|-1$ terms. By the Cauchy--Davenport theorem,
+$|A+B|=|A_0+(\{0,d\}+B)|\ge|A|-1+|\{0,d\}+B|-1$, so $|\{0,d\}+B|\le|B|+1$, and Step~1 applies.
+
+\emph{Step 3} (\lean{isAP_of_add}). \emph{If $|A|,|B|\ge2$, $|A+B|=|A|+|B|-1\le p-2$ and $A+B$ is a
+progression with difference $d\ne0$, then so are $A$ and $B$.} The complement $C'$ of $A+B$ is a
+progression with difference $d$ and $p-|A+B|\ge2$ terms (\lean{apSet_compl}). Since $C'-A$ is
+disjoint from $B$, we have $|C'-A|\le p-|B|=|C'|+|A|-1$, with equality by the Cauchy--Davenport
+theorem. Step~2 applied to the pair $(C',-A)$ shows that $-A$, hence $A$, is a progression with
+difference $d$, and Step~2 applied to $(A,B)$ gives the same for $B$.
+
+\emph{Step 4} (\lean{vosper_aux}): induction on $|B|$. If $B=\{b,b'\}$, put $d=b'-b$; then
+$|\{0,d\}+A|\le|A+B|=|A|+1$, so $A$ is a progression by Step~1 and $B$ by Step~2. Let $|B|\ge3$ and
+fix $b_0\in B$. For $a\in A$ put $e=a-b_0$ and consider the Dyson transform
+\[
+B_a=\{b\in B:\ b+e\in A\}\ni b_0,\qquad A_a=A\cup(B+e),
+\]
+for which $|A_a|+|B_a|=|A|+|B|$ and $A_a+B_a\subseteq A+B$. If some $a$ has $2\le|B_a|<|B|$, the
+Cauchy--Davenport theorem forces $A_a+B_a=A+B$ and $|A_a+B_a|=|A_a|+|B_a|-1$; by induction $A_a$ and
+$B_a$ are progressions with a common difference $d$, so $A+B=A_a+B_a$ is one too, and Step~3
+finishes. Otherwise every $a\in A$ has $B_a=B$ or $B_a=\{b_0\}$; let $A'$ and $A''$ be the
+corresponding subsets of $A$. The set $A''+(B\setminus\{b_0\})$ is contained in $A+B$ and disjoint
+from $A+b_0$, so if $|A''|\ge2$ the Cauchy--Davenport theorem gives
+$|A''|+|B|-2\le|A+B|-|A|=|B|-1$, a contradiction; hence $|A''|\le1$ and $A'\ne\emptyset$. But
+$A'+B\subseteq A+b_0$ gives $|A'|+|B|-1\le|A|\le|A'|+1$, i.e.\ $|B|\le2$, a contradiction.
+
+\begin{lemma}[\lean{concl_of_excess_neg}, \lean{solved_of_trioR_neg'},
+\lean{Bad.zero_le_trioR}]\label{lem:rneg}
+\begin{enumerate}
+\item Conjecture~\ref{conj} holds for all $A,B\subseteq\Zp$ satisfying its hypotheses with $r=-1$.
+\item Every admissible trio $(A,B,C)$ in $\Zp$ with $\rr(A,B,C)=-1$ is solved. Consequently every
+failure has $\rr\ge0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) For $r=-1$ the corrections vanish, and~\eqref{eq:hyp} gives
+$|A|\ge|B|\ge2$ and $|A+B|\le p-2$. By Theorem~\ref{thm:vosper}, $A$ and $B$ are progressions with a
+common difference $d\ne0$. Then $A+B$ is a progression with difference $d$
+(\lean{apSet_add_apSet}), so is its complement, and so is $C=-\bigl((\Zp)\setminus(A+B)\bigr)$
+(\lean{neg_apSet}). The three progressions have $|A|$, $|B|$, $|C|$ terms, which is the conclusion
+of the conjecture for $r=-1$.
+
+(2) By symmetry we may assume $|B|\le|A|$.
+Zero-avoidance gives $C\subseteq -(G\setminus(A+B))$, and the Cauchy--Davenport theorem gives
+$|A+B|\ge|A|+|B|-1=p-|C|$, so $C=-(G\setminus(A+B))$ and $|A+B|=|A|+|B|-1$. Since $r<0$ all corrections
+vanish, and admissibility gives $|B|\ge2$ and $|C|\ge2$, which are the two inequalities
+of~\eqref{eq:hyp} with $r=-1$. So (1) applies to $(A,B)$, and its conclusion is that the trio is
+solved. The last assertion follows from Lemma~\ref{lem:cd}.
+\end{proof}
+
+Vosper's theorem was formalised earlier in Isabelle/HOL, by Ramos, Hulak and de Queiroz
+\cite{AFPVosper}, with a different proof. We found no earlier formalisation of it in Lean: it is not
+in mathlib at the commit used, nor in the public Lean projects on additive combinatorics that were
+searched. The search was limited to a number of repositories and was not exhaustive.
+
+\section{The \texorpdfstring{$3k-4$}{3k-4} theorem in the integers}\label{sec:int}
+
+This section proves the form of the $3k-4$ theorem that is used in Section~\ref{sec:p211}. It is
+independent of the rest of the paper. In this section only, $A$ and $B$ are finite sets of integers,
+$[i,j]$ denotes the set of integers $x$ with $i\le x\le j$, and for a finite set $X\subseteq\ZZ$ we
+write $c_X[i,j]=|X\cap[i,j]|$.
+
+\begin{theorem}[Lean: \lean{IntThreeKFour}, proved as \lean{intThreeKFour}]\label{thm:int}
+Let $A,B\subseteq\ZZ$ be finite and nonempty with $|A|\ge|B|$, let $r=|A+B|-|A|-|B|$, and suppose
+\[
+r\le|B|-3-\delta,
+\]
+where $\delta=1$ if $A=B+t$ for some $t\in\ZZ$ and $\delta=0$ otherwise. Then there are integers
+$g>0$, $a_0$, $b_0$, $c_0$ and natural numbers $n_A\le|A|+r+1$, $n_B\le|B|+r+1$ and
+$n_C\ge|A|+|B|-1$ such that
+\[
+A\subseteq\{a_0+ig:0\le i<n_A\},\quad B\subseteq\{b_0+ig:0\le i<n_B\},\quad
+\{c_0+ig:0\le i<n_C\}\subseteq A+B .
+\]
+\end{theorem}
+
+This is Theorem~\ref{thm:3k4Z} with one difference, which we state explicitly: the formal statement
+asserts the existence of \emph{some} common difference $g>0$, and does not assert that
+$g=\gcd(A-A+B-B)$ as in the source. (The proof below takes for $g$ the greatest common divisor of
+$(A-\min A)\cup(B-\min B)$, but the Lean statement does not record this.) The weaker form is all
+that Section~\ref{sec:p211} needs.
+
+The theorem has a long history: Freiman \cite{Fre59} ($A=B$) and \cite{Fre62}, with the arguments
+of Stanchescu \cite{Stan}, for the diameters; Lev and Smeliansky \cite{LevSme} for the now standard
+proof (with $B$ of smaller diameter); Freiman \cite{Fre09} ($A=B$) and Bardaji and Grynkiewicz
+\cite{BarGry} for the progression in $A+B$; \cite{GryBook} for the refinement involving $\delta$.
+See \cite{Gry25,GryBook} for a full account,
+and Steinig \cite{Ste} for an exposition of Freiman's proof. The case $A=B$ of the theorem, with the
+containment in a short progression only, was formalised earlier in Isabelle/HOL by Ramos, Hulak and
+de Queiroz \cite{AFPFreiman}. To our knowledge the form for two summands used here, with the
+refinement for translates and the long progression in $A+B$, has not been formalised before; our
+search was not exhaustive. The formalised proof is assembled from
+these sources as follows: a normalisation (Lemma~\ref{lem:scale}); an elementary count showing that
+each set separately has greatest common divisor~$1$ (Lemma~\ref{lem:gcd}; compare \cite{Ste}); a
+lower bound for $|A+B|$ in terms of the diameter of the longer set, proved by reduction modulo
+that diameter and Kneser's theorem, in the manner of Lev and Smeliansky \cite{LevSme}
+(Proposition~\ref{prop:core}); and the hole-counting argument of Bardaji and Grynkiewicz
+\cite{BarGry} for the shorter set and for the progression in $A+B$
+(Lemmas~\ref{lem:holes}--\ref{lem:interval}). The attribution of the individual steps is our
+reading of these sources; the proofs below are complete and do not rely on them.
+
+\subsection{Kneser's theorem: third-party formalisation}\label{sec:kneser}
+\begin{theorem}[Kneser \cite{Kne}; Lean: \leantext{Finset.add_kneser}, formalised by M.~Bak\v{s}ys and
+Y.~Dillies \cite{MiscYD}]\label{thm:kneser}
+Let $S,T$ be finite nonempty subsets of an abelian group and let
+$H=\{x:\ x+(S+T)=S+T\}$ be the stabiliser of $S+T$. Then
+\[
+|S+H|+|T+H|\le|S+T|+|H| .
+\]
+\end{theorem}
+
+Kneser's theorem is the one result not in mathlib whose formal proof is not part of this work. It is
+not in mathlib at the commit used. (An earlier formalisation in Isabelle/HOL is due to Bak\v{s}ys
+and Koutsoukou-Argyraki \cite{AFPKneser}.) We use the formalisation by Mantas Bak\v{s}ys and Ya\"el Dillies
+from the public repository \leantext{MiscYD} \cite{MiscYD}, which is distributed under the Apache
+License, version~2.0. The file \lean{Int/Kneser.lean} of our development is a copy of the two
+files \leantext{MiscYD/AddCombi/Kneser/MulStab.lean} and \leantext{MiscYD/AddCombi/Kneser/Kneser.lean}
+of that repository (at its commit \leantext{f2f1d413b681dfd7a0f0e8481aee3ab7e0bae7ba}),
+concatenated (only the module header and import lines were changed, and a note on the provenance
+was added). No statement or proof was modified. The copyright notice of the authors is kept in the file,
+and the licence text and a third-party notice accompany the sources. The copied file is compiled and
+checked by the Lean kernel together with the rest of the development, so Theorem~\ref{thm:kneser}
+is machine-checked here in the same sense as everything else; the credit for its formal proof belongs
+to its authors.
+
+We use Kneser's theorem through the following statements (file \lean{Int/Stab.lean}). Call a finite
+subset $H$ of an abelian group $G$ a \emph{finite subgroup} (\lean{Int.FinSubgroup}) if $0\in H$ and
+$H$ is closed under addition and negation.
+
+\begin{lemma}[\lean{Int.exists_stabilizer}, \lean{Int.card_coset_inter_ge}, \lean{Int.exists_escape},
+\lean{Int.finSubgroup_eq_univ}]\label{lem:stab}
+Let $G$ be an abelian group and let $S,T\subseteq G$ be finite and nonempty.
+\begin{enumerate}
+\item There is a finite subgroup $H$ with $(S+T)+H=S+T$, such that every $x\in G$ with
+$x+(S+T)\subseteq S+T$ lies in $H$, and such that $|S+H|+|T+H|\le|S+T|+|H|$.
+\item If $H$ is a finite subgroup and $x\in S$, then $|H|+|S|\le|S+H|+|\{y\in S:\ y-x\in H\}|$.
+\item Let $H$ be a finite subgroup with $(S+T)+H=S+T$ that contains every $x$ with
+$x+(S+T)\subseteq S+T$. If $S\not\subseteq H$, there are $x\in S$ and $y\in T$ such that
+$x+y-y'\notin H$ for all $y'\in T$.
+\item Let $n\ge1$, let $H\subseteq\ZZ/n\ZZ$ be a finite subgroup and let $X\subseteq\ZZ$ be a finite set
+such that the only common divisors of the elements of $X$ are $\pm1$. If the residue of every element
+of $X$ lies in $H$, then $H=\ZZ/n\ZZ$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Take for $H$ the stabiliser of $S+T$ (Lean: \leantext{Finset.addStab}); it is a finite
+subgroup, the first two properties hold by definition (a translation mapping the finite set $S+T$
+into itself maps it onto itself), and the inequality is Theorem~\ref{thm:kneser}.
+
+(2) The coset $x+H$ has $|H|$ elements and is contained in $S+H$. Its intersection with $S$ is
+$\{y\in S:\ y-x\in H\}$, and the rest of it lies in $(S+H)\setminus S$, which has $|S+H|-|S|$ elements
+because $S\subseteq S+H$.
+
+(3) Suppose not: for all $x\in S$, $y\in T$ there is $y'\in T$ with $x+y-y'\in H$. Then every
+$c\in S+T$ can be written $c=y'+\eta$ with $y'\in T$ and $\eta\in H$. For $x_1\in S$ we get
+$x_1+c=(x_1+y')+\eta\in(S+T)+H=S+T$. So $x_1+(S+T)\subseteq S+T$ and $x_1\in H$; thus $S\subseteq H$.
+
+(4) The integers whose residue lies in $H$ form a subgroup $d\ZZ$ of $\ZZ$. Then $d$ divides every
+element of $X$, so $d=\pm1$, and every residue lies in $H$.
+\end{proof}
+
+\subsection{Normalisation}
+\begin{definition}[\lean{Int.Normal}, \lean{Int.Primitive}]\label{def:normal}
+For integers $m\le\ell$, the pair $(A,B)$ is \emph{normal with tops $\ell,m$} if
+$0,\ell\in A\subseteq[0,\ell]$ and $0,m\in B\subseteq[0,m]$. A finite set $X\subseteq\ZZ$ is
+\emph{primitive} if the only integers dividing every element of $X$ are $\pm1$. For a normal pair we
+write $h_A=\ell+1-|A|$ for the number of elements of $[0,\ell]$ missing from $A$.
+\end{definition}
+
+\begin{lemma}[\lean{Int.exists_normalization}, \lean{Int.card_image_affine},
+\lean{Int.image_affine_add}]\label{lem:scale}
+Let $A,B\subseteq\ZZ$ be finite with $|A|\ge2$ and $B\ne\emptyset$. There are integers $g>0$, $a_0$,
+$b_0$ and finite sets $A',B'$ of nonnegative integers, both containing $0$, such that
+$A=a_0+gA'$, $B=b_0+gB'$, and the only common divisors of the elements of $A'\cup B'$ are $\pm1$.
+Moreover $|A'|=|A|$, $|B'|=|B|$ and $A+B=(a_0+b_0)+g(A'+B')$, so $|A'+B'|=|A+B|$.
+\end{lemma}
+\begin{proof}
+Let $a_0=\min A$, $b_0=\min B$, and let $g$ be the greatest common divisor of the elements of
+$(A-a_0)\cup(B-b_0)$; it is positive because $A-a_0$ has a nonzero element. Put $A'=(A-a_0)/g$ and
+$B'=(B-b_0)/g$. If $d$ divides every element of $A'\cup B'$, then $dg$ divides every element of
+$(A-a_0)\cup(B-b_0)$, so $dg$ divides $g$ and $d=\pm1$. The remaining assertions hold because
+$x\mapsto a_0+gx$ is injective and $(a_0+gx)+(b_0+gy)=(a_0+b_0)+g(x+y)$.
+\end{proof}
+
+\begin{lemma}[\lean{Int.card_add_ge_of_dvd}]\label{lem:gcd}
+Let $X,Y\subseteq\ZZ$ be finite and $d\in\ZZ$. Suppose $0\in X$, every element of $X$ is nonnegative
+and divisible by $d$, $0\in Y$, and some element of $Y$ is not a multiple of $d$. Then
+$|X+Y|\ge|Y|+2|X|-2$.
+\end{lemma}
+\begin{proof}
+Let $u$ be the largest multiple of $d$ in $Y$ (there is one, namely $0$ or larger), let $v$ be the
+largest element of $Y$ that is not a multiple of $d$, and let $X^+=X\setminus\{0\}$, a set of
+positive integers divisible by $d$. The sets $Y$, $u+X^+$ and $v+X^+$ are contained in $X+Y$. They are
+pairwise disjoint: an element of $u+X^+$ is a multiple of $d$ larger than $u$, so it is not in $Y$;
+an element of $v+X^+$ is a non-multiple of $d$ larger than $v$, so it is not in $Y$; and the last
+two sets are separated by divisibility by $d$. Hence $|X+Y|\ge|Y|+2(|X|-1)$.
+\end{proof}
+
+\subsection{Reduction modulo the diameter}
+Let $n\ge1$. For a finite set $X\subseteq\ZZ$ let $\overline X\subseteq\ZZ/n\ZZ$ be its set of residues
+(Lean: \lean{Int.red}), and for $x\in\ZZ$ let $\bar x$ be its residue. For a finite set
+$C\subseteq\ZZ$ let
+\[
+\mathrm{dbl}(C)=\overline{C\cap(-\infty,n)}\ \cap\ \overline{C\cap[n,2n)}\qquad(\text{Lean: \lean{Int.dbl}}),
+\]
+the set of residues represented in $C$ both below $n$ and in $[n,2n)$.
+
+\begin{lemma}[\lean{Int.red_add}, \lean{Int.card_red_of_subset_Ico}, \lean{Int.mem_dbl_of_mem},
+\lean{Int.fold_card_le}, \lean{Int.card_le_card_add_card_dbl_inter}]\label{lem:fold}
+Let $n\ge1$ and let $X,Y,C\subseteq\ZZ$ be finite.
+\begin{enumerate}
+\item $\overline{X+Y}=\overline X+\overline Y$.
+\item If $X\subseteq[c,c+n)$ for some $c$, then $x\mapsto\bar x$ is injective on $X$, so
+$|\overline X|=|X|$.
+\item If $0\le x<n$ and $x,\,x+n\in C$, then $\bar x\in\mathrm{dbl}(C)$.
+\item If $C\subseteq[0,2n]$ and ($2n\in C$ implies $0\in C$), then
+$|\overline C|+|\mathrm{dbl}(C)|+\epsilon\le|C|$, where $\epsilon=1$ if $2n\in C$ and $\epsilon=0$
+otherwise.
+\item If $X\subseteq C\cap[0,2n)$ and $\overline X\subseteq T$ for a set $T\subseteq\ZZ/n\ZZ$, then
+$|X|\le|T|+|\mathrm{dbl}(C)\cap T|$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) and (3) are immediate, and (2) holds because two integers at distance less than $n$ with the
+same residue are equal. For (4) let $C_0=C\cap[0,n)$ and $C_1=C\cap[n,2n)$. By (2),
+$|C_0|+|C_1|=|\overline{C_0}|+|\overline{C_1}|=|\overline{C_0}\cup\overline{C_1}|+|\mathrm{dbl}(C)|$,
+and $\overline{C_0}\cup\overline{C_1}=\overline C$, since the only other possible element of $C$ is
+$2n$, whose residue is that of $0\in C_0$. As $|C|=|C_0|+|C_1|+\epsilon$, this gives (4), with
+equality. For (5) split $X=X_0\cup X_1$ in the same way: then
+$|X|=|\overline{X_0}\cup\overline{X_1}|+|\overline{X_0}\cap\overline{X_1}|$, the union is contained
+in $T$, and the intersection in $\mathrm{dbl}(C)\cap T$.
+\end{proof}
+
+Now let $(A,B)$ be normal with tops $n,m$, where $n\ge1$, and reduce modulo $n$. Put
+$A_0=A\setminus\{n\}$ and $B_0=B\setminus\{n\}$; both are subsets of $[0,n)$ containing $0$, and
+$B_0=B$ unless $m=n$. Let $\epsilon=1$ if $m=n$ and $\epsilon=0$ otherwise.
+
+\begin{lemma}[\lean{Int.red_add_eq}, \lean{Int.card_red_erase_left}, \lean{Int.card_red_erase_right},
+\lean{Int.card_add_ge_fold}, \lean{Int.red_erase_right_subset_dbl},
+\lean{Int.red_erase_left_subset_dbl}, \lean{Int.card_add_card_le_dbl_inter}]\label{lem:res}
+With this notation:
+\begin{enumerate}
+\item $\overline{A+B}=\overline{A_0}+\overline{B_0}$, \ $|\overline{A_0}|=|A|-1$ and
+$|\overline{B_0}|=|B|-\epsilon$;
+\item $|\overline{A+B}|+|\mathrm{dbl}(A+B)|+\epsilon\le|A+B|$;
+\item $\overline{B_0}\subseteq\mathrm{dbl}(A+B)$, and if $m=n$ also
+$\overline{A_0}\subseteq\mathrm{dbl}(A+B)$;
+\item if $A'\subseteq A_0$ and $B'\subseteq B_0$ are nonempty and
+$\overline{A'}+\overline{B'}\subseteq T$, then $|A'|+|B'|\le|T|+|\mathrm{dbl}(A+B)\cap T|+1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Since $\bar n=\bar 0$ and $0\in A_0\cap B_0$, we have $\overline A=\overline{A_0}$ and
+$\overline B=\overline{B_0}$; use Lemma~\ref{lem:fold}(1),(2), and note that $n\in B$ if and only if
+$m=n$. (2) is Lemma~\ref{lem:fold}(4) for $C=A+B\subseteq[0,2n]$: here $2n\in A+B$ if and only if
+$m=n$, and $0\in A+B$. (3) For $b\in B_0$ both $b=0+b$ and $b+n=n+b$ lie in $A+B$, and for $a\in A_0$,
+if $m=n$, both $a=a+0$ and $a+n=a+m$ do; apply Lemma~\ref{lem:fold}(3). (4) The set $X=A'+B'$ is
+contained in $(A+B)\cap[0,2n)$, has at least $|A'|+|B'|-1$ elements, and
+$\overline X\subseteq T$; apply Lemma~\ref{lem:fold}(5).
+\end{proof}
+
+\begin{proposition}[\lean{Int.dbl_inter_coset_ge}, \lean{Int.dbl_card_ge}]\label{prop:dbl}
+Let $(A,B)$ be normal with tops $n,m$, $n\ge1$, with $A$ primitive. Let
+$S=\overline{A_0}+\overline{B_0}$ and $D=\mathrm{dbl}(A+B)$, and let $H\ne\ZZ/n\ZZ$ be a finite subgroup
+of $\ZZ/n\ZZ$ with $S+H=S$ that contains every $x$ with $x+S\subseteq S$. Put
+\[
+\varpi_H=\bigl(|\overline{A_0}+H|-|\overline{A_0}|\bigr)+\bigl(|\overline{B_0}+H|-|\overline{B_0}|\bigr)\ \ge0 .
+\]
+Then $|D|\ge|\overline{B_0}|+|H|-1-\varpi_H$. If moreover $m=n$ and $A\not\subseteq B$, then
+$|D|\ge|\overline{B_0}|+|H|-\varpi_H$.
+\end{proposition}
+\begin{proof}
+First, $\overline{A_0}\not\subseteq H$: otherwise the residue of every element of $A$ lies in $H$
+(recall $\bar n=0$), and Lemma~\ref{lem:stab}(4) gives $H=\ZZ/n\ZZ$. By Lemma~\ref{lem:stab}(3) there
+are $a\in A_0$ and $b\in B_0$ with $\bar a+\bar b-\bar y\notin H$ for all $y\in B_0$. Let
+$T=\bar a+\bar b+H$, a set of $|H|$ residues. Then $T\cap\overline{B_0}=\emptyset$.
+
+Let $A'=\{x\in A_0:\ \bar x-\bar a\in H\}$ and $B'=\{y\in B_0:\ \bar y-\bar b\in H\}$. They are
+nonempty, and $\overline{A'}+\overline{B'}\subseteq T$. Since reduction is injective on $A_0$ and on
+$B_0$, Lemma~\ref{lem:stab}(2) gives
+$|A'|\ge|H|-(|\overline{A_0}+H|-|\overline{A_0}|)$ and
+$|B'|\ge|H|-(|\overline{B_0}+H|-|\overline{B_0}|)$. By Lemma~\ref{lem:res}(4),
+\[
+|D\cap T|\ \ge\ |A'|+|B'|-1-|H|\ \ge\ |H|-1-\varpi_H .
+\]
+By Lemma~\ref{lem:res}(3), $\overline{B_0}\subseteq D$, and it is disjoint from $D\cap T$. This
+proves the first inequality.
+
+Now let $m=n$ and let $z\in A\setminus B$. Then $z\ne n$ because $n=m\in B$; so $z\in A_0$,
+$\bar z\in D$ by Lemma~\ref{lem:res}(3), and $\bar z\notin\overline{B_0}$ because reduction is
+injective on $[0,n)$. If $\bar z\notin T$, then $\overline{B_0}$, $D\cap T$ and $\{\bar z\}$ are
+pairwise disjoint subsets of $D$, and the claim follows. If $\bar z\in T$, then $T=\bar z+H$; the
+set $A''=\{x\in A_0:\ \bar x-\bar z\in H\}$ has $\overline{A''}\subseteq T\cap D$ and, as before,
+$|A''|\ge|H|-(|\overline{A_0}+H|-|\overline{A_0}|)\ge|H|-\varpi_H$. So $|D\cap T|\ge|H|-\varpi_H$
+and again $|D|\ge|\overline{B_0}|+|H|-\varpi_H$.
+\end{proof}
+
+\begin{proposition}[\lean{Int.core_nat}, \lean{Int.core}]\label{prop:core}
+Let $(A,B)$ be normal with tops $\ell,m$ and let $A$ be primitive. Then
+\[
+|A+B|\ge\min\{\ell+|B|,\ |A|+2|B|-3\},
+\]
+and if $A\not\subseteq B$ then $|A+B|\ge\min\{\ell+|B|,\ |A|+2|B|-2\}$.
+\end{proposition}
+\begin{proof}
+We have $\ell\ge1$, since $A=\{0\}$ is not primitive. Reduce modulo $n=\ell$ and use the notation
+above. Let $H$ be the subgroup given by Lemma~\ref{lem:stab}(1) for the sets $\overline{A_0}$ and
+$\overline{B_0}$, so that $S+H=S$ and
+$|S|\ge|\overline{A_0}|+|\overline{B_0}|+\varpi_H-|H|$.
+
+If $H=\ZZ/n\ZZ$, then $S=\ZZ/n\ZZ$, and Lemma~\ref{lem:res} gives
+$|A+B|\ge n+|D|+\epsilon\ge n+|\overline{B_0}|+\epsilon=n+|B|$.
+
+Otherwise Proposition~\ref{prop:dbl} applies, and with Lemma~\ref{lem:res}(1),(2),
+\[
+|A+B|\ \ge\ |S|+|D|+\epsilon\ \ge\ |\overline{A_0}|+2|\overline{B_0}|-1+\epsilon
+\ =\ |A|+2|B|-2-\epsilon ,
+\]
+which is at least $|A|+2|B|-3$. If $A\not\subseteq B$ and $\epsilon=0$ this is the second claim; if
+$A\not\subseteq B$ and $\epsilon=1$, the second inequality of Proposition~\ref{prop:dbl} improves
+the bound by $1$.
+\end{proof}
+
+\subsection{Hole counting}
+Throughout this subsection $(A,B)$ is normal with tops $\ell,m$.
+
+\begin{lemma}\label{lem:holes}
+\textup{(Lean: \lean{Int.mem_add_of_card_lt}, \lean{Int.Icc_subset_add}, \lean{Int.left_count},
+\lean{Int.right_count}.)}
+\begin{enumerate}
+\item For arbitrary finite $A,B\subseteq\ZZ$ and integers $i\le j$ and $x$: if
+$c_A[i,j]+c_B[x-j,x-i]>j-i+1$, then $x\in A+B$.
+\item If $h_A\le|B|-1$, then $[m,\ell]\subseteq A+B$.
+\item If $0\le x\le m$ and $x\notin A+B$, then $c_A[0,x]+c_B[0,x]\le x+1$.
+\item If $0\le y\le m$ and $y+\ell\notin A+B$, then $c_A[y+\ell-m,\ell]+c_B[y,m]\le m-y+1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The sets $A\cap[i,j]$ and $\{x-b:\ b\in B\cap[x-j,x-i]\}$ are subsets of $[i,j]$ whose sizes add up
+to more than $j-i+1$, so they have a common element $a=x-b$. (2) For $x\in[m,\ell]$ apply (1) with
+$[i,j]=[x-m,x]\subseteq[0,\ell]$: $c_A[x-m,x]\ge m+1-h_A$ and $c_B[0,m]=|B|$. (3) and (4) are the
+contrapositive of (1) with $[i,j]=[0,x]$, and with $x=y+\ell$ and $[i,j]=[y+\ell-m,\ell]$.
+\end{proof}
+
+\begin{lemma}[\lean{Int.mem_or_add_top_mem}, \lean{Int.mem_or_add_top_mem'},
+\lean{Int.card_add_ge_card_add_top}]\label{lem:short}
+Suppose $h_A\le|B|-2$.
+\begin{enumerate}
+\item If $1\le x\le m$, then $x\in A+B$ or $x+\ell\in A+B$.
+\item If $0\le x\le\ell$, then $x\in A+B$ or $x+m\in A+B$.
+\item $|A+B|\ge|A|+m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) If both fail, add Lemma~\ref{lem:holes}(3) for $x$ and~(4) for $y=x$. We have
+$c_B[0,x]+c_B[x,m]\ge|B|$, and the elements of $A$ outside $[0,x]\cup[x+\ell-m,\ell]$ lie strictly
+between $x$ and $x+\ell-m$, so there are at most $\ell-m-1$ of them, in particular at most $\ell-m$. Hence
+$|A|-(\ell-m)+|B|\le m+2$, that is $h_A\ge|B|-1$.
+
+(2) If both fail, then $x<m$ and $x+m>\ell$ by Lemma~\ref{lem:holes}(2). Add
+Lemma~\ref{lem:holes}(3) for $x$ and~(4) for $y=x+m-\ell\in(0,m)$, which reads
+$c_A[x,\ell]+c_B[x+m-\ell,m]\le\ell-x+1$. Since $c_A[0,x]+c_A[x,\ell]\ge|A|$ and
+$[0,x]\cup[x+m-\ell,m]=[0,m]$, we get $|A|+|B|\le\ell+2$, that is $h_A\ge|B|-1$.
+
+(3) Define $f(z)=z$ for $z<m$ and $f(z)=z-m$ for $z\ge m$. If $z\in[0,\ell+m]\setminus(A+B)$ then
+$z\notin[m,\ell]$ by Lemma~\ref{lem:holes}(2); if $z<m$ then $z\notin A$ because $0\in B$; if
+$z>\ell$ then $z-m\notin A$ because $m\in B$. So $f$ maps $[0,\ell+m]\setminus(A+B)$ into
+$[0,\ell]\setminus A$. It is injective there: a collision would be $z<m$ and $z'=z+m>\ell$ with
+$z,z'\notin A+B$, which (2) excludes. As $A+B\subseteq[0,\ell+m]$, this gives
+$\ell+m+1-|A+B|\le\ell+1-|A|$.
+\end{proof}
+
+Let (Lean: \lean{Int.leftHoles}, \lean{Int.rightHoles})
+\[
+L=\{x\in[0,m):\ x\notin A+B\},\qquad R_\ast=\{y\in[1,m]:\ y+\ell\notin A+B\}.
+\]
+
+\begin{lemma}[\lean{Int.card_holes}, \lean{Int.left_lt_right}]\label{lem:nocross}
+Suppose $h_A\le|B|-2$.
+\begin{enumerate}
+\item $L\cap R_\ast=\emptyset$, \ $L\cup R_\ast\subseteq[0,m]\setminus B$, and
+$|L|+|R_\ast|=\ell+m+1-|A+B|$.
+\item Suppose moreover $|A+B|\le|A|+2|B|-3$, and $|A+B|\le|A|+2|B|-4$ if $A\subseteq B$. Then $x<y$ for
+all $x\in L$ and $y\in R_\ast$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Disjointness is Lemma~\ref{lem:short}(1). If $x\in L$ then $x\notin B$
+because $0\in A$; if $y\in R_\ast$ then $y\notin B$ because $\ell\in A$. Finally
+$[0,\ell+m]\setminus(A+B)$ is the disjoint union of $L$ and $R_\ast+\ell$ by
+Lemma~\ref{lem:holes}(2).
+
+(2) Suppose not, and among the pairs $(x,y)\in L\times R_\ast$ with $y\le x$ choose one with $x-y$
+least. Then $y<x$ by (1), and no element of $L\cup R_\ast$ lies strictly between $y$ and $x$ (an
+element of $L$ there would give a closer pair with $y$, an element of $R_\ast$ a closer pair with
+$x$). Let $\Omega=([0,m]\setminus B)\setminus(L\cup R_\ast)$. By (1),
+\[
+|\Omega|=(m+1-|B|)-(\ell+m+1-|A+B|)=|A+B|-|B|-\ell .
+\]
+The elements of $[y,x]$ missing from $B$ are $x$, $y$ and elements of $\Omega$, so
+$c_B[y,x]\ge(x-y+1)-2-|\Omega\cap(y,x)|$. Adding Lemma~\ref{lem:holes}(3) for $x$ and~(4) for $y$, and
+using $c_B[0,x]+c_B[y,m]=|B|+c_B[y,x]$, we get
+\begin{equation}\label{eq:cross}
+c_A[0,x]+c_A[y+\ell-m,\ell]+|B|+c_B[y,x]\ \le\ x-y+m+2 .
+\end{equation}
+
+\emph{Case $y+\ell-m>x$.} Then $c_A[0,x]+c_A[y+\ell-m,\ell]\ge|A|-(y+\ell-m-x-1)$,
+and~\eqref{eq:cross} gives $|A|+|B|+c_B[y,x]\le\ell+1$, so $h_A\ge|B|$, a contradiction.
+
+\emph{Case $y+\ell-m\le x$.} Then $c_A[0,x]+c_A[y+\ell-m,\ell]=|A|+c_A[y+\ell-m,x]$,
+and~\eqref{eq:cross} with the bound for $c_B[y,x]$ gives, after adding $|\Omega|$ to both sides,
+\[
+c_A[y+\ell-m,x]+\bigl(|\Omega|-|\Omega\cap(y,x)|\bigr)\ \le\ \bigl(|A+B|-|A|-2|B|+3\bigr)-(\ell-m) .
+\]
+The left-hand side is nonnegative and the right-hand side is nonpositive. So both vanish:
+$\ell=m$, $|A+B|=|A|+2|B|-3$ (hence $A\not\subseteq B$), $c_A[y,x]=0$ and $\Omega\subseteq(y,x)$.
+Take $z\in A\setminus B$. Then $z\in[0,m]\setminus B$ and $z\notin[y,x]$, so $z\notin\Omega$ and
+therefore $z\in L\cup R_\ast$. But $z\in L$ contradicts $z=z+0\in A+B$, and $z\in R_\ast$ contradicts
+$z+\ell=z+m\in A+B$.
+\end{proof}
+
+\begin{lemma}[\lean{Int.card_add_card_le_of_counts}, \lean{Int.exists_Icc_subset_add}]\label{lem:interval}
+\begin{enumerate}
+\item Let $-1\le e<c\le m+1$ with $c_A[0,e]+c_B[0,e]\le e+1$ and
+$c_A[c+\ell-m,\ell]+c_B[c,m]\le m-c+1$. Then $|A|+|B|\le\ell+c-e$.
+\item Under the hypotheses of Lemma~\ref{lem:nocross}(2), there is $c_0$ with
+$[c_0,\ c_0+|A|+|B|-2]\subseteq A+B$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The elements of $A$ outside $[0,e]\cup[c+\ell-m,\ell]$ lie strictly between $e$ and $c+\ell-m$,
+so there are at most $c+\ell-m-e-1$ of them; those of $B$ outside $[0,e]\cup[c,m]$ number at most
+$c-e-1$. Add.
+
+(2) Let $e=\max L$, or $e=-1$ if $L=\emptyset$, and let $c=\min R_\ast$, or $c=m+1$ if
+$R_\ast=\emptyset$. By Lemma~\ref{lem:nocross}(2), $e<c$. The interval $J=[e+1,\ \ell+c-1]$ is
+contained in $A+B$: for $z\in J$, if $z<m$ then $z\notin L$; if $m\le z\le\ell$ use
+Lemma~\ref{lem:holes}(2); and if $z>\ell$ then $1\le z-\ell<c$, so $z-\ell\notin R_\ast$. The
+hypotheses of (1) hold by Lemma~\ref{lem:holes}(3) for $x=e$ and~(4) for $y=c$ (both are trivial in
+the degenerate cases $e=-1$, $c=m+1$). So $|J|=\ell+c-e-1\ge|A|+|B|-1$, and we take $c_0=e+1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:int}}
+\begin{proposition}[\lean{Int.normal_main}, \lean{Int.normalized_main}]\label{prop:normalmain}
+\begin{enumerate}
+\item Let $(A,B)$ be normal with tops $\ell,m$, with $A$ primitive, and let $r=|A+B|-|A|-|B|$. If
+$r\le|B|-3$, and $r\le|B|-4$ in case $A\subseteq B$, then $\ell\le|A|+r$, $m\le|B|+r$, and
+$A+B$ contains an interval of $|A|+|B|-1$ consecutive integers.
+\item Let $A,B$ be finite sets of nonnegative integers, both containing $0$, such that the only common
+divisors of the elements of $A\cup B$ are $\pm1$. Let $|A|\ge|B|$ and $r=|A+B|-|A|-|B|$. If $r\le|B|-3$,
+and $r\le|B|-4$ in case $A=B$, then $\max A\le|A|+r$, $\max B\le|B|+r$, and $A+B$ contains an interval
+of $|A|+|B|-1$ consecutive integers.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) The hypotheses say that $|A+B|<|A|+2|B|-3$ if $A\subseteq B$ and $|A+B|<|A|+2|B|-2$ otherwise. So
+Proposition~\ref{prop:core} gives $\ell+|B|\le|A+B|$, that is $\ell\le|A|+r$ and
+$h_A\le r+1\le|B|-2$. Then $m\le|B|+r$ by Lemma~\ref{lem:short}(3), and the interval is given by
+Lemma~\ref{lem:interval}(2).
+
+(2) $A$ is primitive: if some $d\ne\pm1$ divided every element of $A$, it would not divide some
+element of $B$, and Lemma~\ref{lem:gcd} with $(X,Y)=(A,B)$ would give
+$|A+B|\ge|B|+2|A|-2>|A|+2|B|-3\ge|A+B|$. In the same way $B$ is primitive, using $(X,Y)=(B,A)$. If
+$\max B\le\max A$, apply (1) to $(A,B)$; note that $A\subseteq B$ and $|A|\ge|B|$ force $A=B$.
+Otherwise apply (1) to $(B,A)$: here $r\le|B|-3\le|A|-3$, and $B\subseteq A$ is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:int}]
+Since $|A+B|\ge|A|+|B|-1$ for finite nonempty sets of integers, $r\ge-1$, so $|A|\ge|B|\ge r+3\ge2$.
+Let $g,a_0,b_0,A',B'$ be as in Lemma~\ref{lem:scale}. Cardinalities and the excess $r$ are the same
+for $(A',B')$, and if $A'=B'$ then $A=B+(a_0-b_0)$, so that $\delta=1$ and $r\le|B|-4$.
+Proposition~\ref{prop:normalmain}(2) gives $\max A'\le|A|+r$, $\max B'\le|B|+r$ and an interval
+$[c_0',c_0'+|A|+|B|-2]\subseteq A'+B'$. The theorem holds with this $g$, with $a_0$, $b_0$,
+$c_0=a_0+b_0+gc_0'$, and with $n_A=|A|+r+1$, $n_B=|B|+r+1$, $n_C=|A|+|B|-1$.
+\end{proof}
+
+\section{Proposition 2.11 for \texorpdfstring{$r\ge0$}{r >= 0}}\label{sec:p211}
+
+We now prove Proposition~\ref{prop:211}. The idea is that two sets contained in
+progressions with a common difference whose lengths add up to at most $p+1$ behave, as far as their
+sumset is concerned, like sets of integers.
+
+\begin{lemma}[\lean{intCast_inj_of_abs_lt}, \lean{exists_pull}]\label{lem:pull}
+Two integers at distance less than $p$ with the same residue modulo $p$ are equal. Consequently, if
+$d\ne0$, $n\le p$ and $X\subseteq\{x_0+id:\ 0\le i<n\}\subseteq\Zp$, there is a set
+$X'\subseteq[0,n)$ of integers with $|X'|=|X|$ and $X=\{x_0+id:\ i\in X'\}$.
+\end{lemma}
+\begin{proof}
+If $p$ divides $i-j$ and $|i-j|<p$ then $i=j$. For the second statement take
+$X'=\{i\in[0,n):\ x_0+id\in X\}$; the map $i\mapsto x_0+id$ is injective on $[0,n)$ by the first
+statement, because $d\ne0$ and $n\le p$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:211}]
+The Lean names are \lean{solved_of_int_aux},\\ \lean{prop211Published_of_int} and
+\lean{prop211Published}.
+Let $(A,B,C)$ be an admissible trio with $r=\rr(A,B,C)\ge0$, and let $B\subseteq\{y_0+id:0\le i<n\}$
+and $C\subseteq\{z_0+id:0\le i<m\}$ with $d\ne0$ and $n+m\le p+1$. Exchanging the roles of $B$ and $C$
+if necessary (the hypotheses and the conclusion are symmetric in them), we may assume $|C|\le|B|$. As
+$B$ and $C$ are nonempty, $n,m\ge1$, hence $n,m\le p$.
+
+\emph{Integer models.} Let $B'\subseteq[0,n)$ and $C'\subseteq[0,m)$ be given by
+Lemma~\ref{lem:pull}. Then $B'+C'\subseteq[0,n+m-2]\subseteq[0,p)$, and
+$B+C=\{y_0+z_0+kd:\ k\in B'+C'\}$; by Lemma~\ref{lem:pull} again, $|B'+C'|=|B+C|$.
+
+\emph{The hypothesis of Theorem~\ref{thm:int}.} Zero-avoidance says that $B+C$ is disjoint from $-A$,
+so $|B+C|+|A|\le p$. Hence the excess $r'=|B'+C'|-|B'|-|C'|$ satisfies
+$r'\le p-|A|-|B|-|C|=r$. Admissibility gives $|C|\ge r+3+\delta_C$. If $B'=C'+t$ for some integer
+$t$, then $B=C+(y_0-z_0+td)$, so $B$ is a translate of $C$, and since $r\ge0$ the definition of
+$\delta$ gives $\delta_C=1$ and $|C|\ge r+4$. In both cases
+$r'\le|C'|-3-\delta'$, where $\delta'$ is the correction of Theorem~\ref{thm:int} for the pair
+$(B',C')$, and $|B'|\ge|C'|$. Theorem~\ref{thm:int} gives $g>0$, integers $b_0,c_0,e_0$ and natural
+numbers $n_B\le|B|+r'+1$, $n_C\le|C|+r'+1$, $n_S\ge|B|+|C|-1$ with
+\[
+B'\subseteq\{b_0+ig:i<n_B\},\qquad C'\subseteq\{c_0+ig:i<n_C\},\qquad\{e_0+ig:i<n_S\}\subseteq B'+C' .
+\]
+
+\emph{The difference.} Let $d'=\bar g\,d\in\Zp$, where $\bar g$ is the residue of $g$. Then
+$d'\ne0$: the set $B'$ has two distinct elements $x,y$ (as $|B|\ge|C|\ge3$), and if $p$ divided
+$g$ then $x\equiv b_0\equiv y$ modulo $p$ with $|x-y|<p$, contradicting Lemma~\ref{lem:pull}.
+
+\emph{The covers.} Mapping back, $B\subseteq\{y_0+b_0d+id':i<n_B\}$ and
+$C\subseteq\{z_0+c_0d+id':i<n_C\}$, with $n_B\le|B|+r+1$ and $n_C\le|C|+r+1$. Also $B+C$ contains the
+progression $P=\{y_0+z_0+e_0d+id':\ i<n_S\}$, which therefore has $n_S\le|B+C|\le p-|A|<p$ distinct
+terms. By zero-avoidance $-A$ is disjoint from $B+C$, so $-A$ is contained in the complement of $P$,
+which is a progression with difference $d'$ and $p-n_S$ terms (\lean{apSet_compl}); hence so is $A$,
+with the terms in the reverse order (\lean{neg_apSet}), and
+\[
+p-n_S\le p-|B|-|C|+1=|A|+r+1 .
+\]
+So $(A,B,C)$ is solved with difference $d'$.
+\end{proof}
+
+\section{Extremal failures and the exchange lemma}\label{sec:extremal}
+
+\begin{definition}[\lean{squares}, \lean{Extremal}]\label{def:extremal}
+A failure $(A,B,C)$ is \emph{extremal} if $\rr(A,B,C)\le\rr(A',B',C')$ for every failure $(A',B',C')$
+in $\Zp$, and $|A'|^2+|B'|^2+|C'|^2\le|A|^2+|B|^2+|C|^2$ for every failure $(A',B',C')$ with
+$\rr(A',B',C')=\rr(A,B,C)$.
+\end{definition}
+
+Extremality is invariant under permutations of the three sets (\lean{Extremal.rotate},
+\lean{Extremal.swap}). Since there are finitely many triples of subsets of $\Zp$:
+
+\begin{lemma}[\lean{exists_extremal}]\label{lem:exists}
+If $(A,B,C)$ is a failure, there is an extremal failure $(A',B',C')$ with
+$\rr(A',B',C')\le\rr(A,B,C)$.
+\end{lemma}
+
+\begin{definition}[\lean{Exchange}, \lean{gain}]\label{def:exchange}
+Let $(X,Y,Z)$ be a triple of sets. An \emph{exchange} of $(X,Y,Z)$ is a triple $(X_1,Y_1,Z_1)$ with
+$\emptyset\ne X_1\subsetneq X$, $Y\subseteq Y_1$, $Z\subseteq Z_1$ and $0\notin X_1+Y_1+Z_1$. Its
+\emph{deficit} is $\ell=|X|-|X_1|\ge1$ and its \emph{gain} is
+$g=(|Y_1|-|Y|)+(|Z_1|-|Z|)\ge0$.
+\end{definition}
+Thus $\rr(X_1,Y_1,Z_1)=\rr(X,Y,Z)+\ell-g$.
+
+\begin{lemma}[\lean{Exchange.bad}]\label{lem:exbad}
+Let $(X,Y,Z)$ be a failure with $r=\rr(X,Y,Z)$, and let $(X_1,Y_1,Z_1)$ be an
+exchange with $r_1=\rr(X_1,Y_1,Z_1)$ such that $r_1+3\le|X_1|$ and either
+\textup{(a)} $r_1<r$, or \textup{(b)} $r_1=r$ and $|X|\le|Y|$, $|X|\le|Z|$.
+Then $(X_1,Y_1,Z_1)$ is a failure.
+\end{lemma}
+\begin{proof}
+In case (a), $|Y|\ge r+3\ge r_1+4$ and likewise $|Z|\ge r_1+4$, and $g=\ell+r-r_1>0$. In case (b),
+$|Y|\ge|X|>|X_1|\ge r_1+3$, likewise for $Z$, and $g=\ell>0$. So in both cases
+\[
+|Y|\ge r_1+4,\qquad |Z|\ge r_1+4,\qquad |Y_1|+|Z_1|>|Y|+|Z| .
+\]
+\emph{Admissibility.} The sets $X_1,Y_1,Z_1$ are nonempty and zero-avoiding. We have
+$|Y_1|\ge|Y|\ge r_1+4$ and $|Z_1|\ge r_1+4$, which covers the size conditions for $Y_1$ and $Z_1$
+since corrections are at most $1$. For $X_1$ we have $|X_1|\ge r_1+3$, which suffices if the
+correction of $X_1$ in $(X_1,Y_1,Z_1)$ is $0$. If it is $1$ because $X_1$ is a translate of $Y_1$ or
+of $Z_1$, then $|X_1|\ge\min\{|Y_1|,|Z_1|\}\ge r_1+4$. It cannot be $1$ because of the second clause,
+since that would require $|Y_1|=|Z_1|=r_1+4$, contradicting $|Y_1|+|Z_1|>|Y|+|Z|\ge 2r_1+8$.
+
+\emph{Not solved.} Suppose $(X_1,Y_1,Z_1)$ is solved with difference $d$. Then $Y_1$ and $Z_1$ are
+covered with difference $d$ by progressions with $n\le|Y_1|+r_1+1$ and $m\le|Z_1|+r_1+1$ terms, and
+\[
+n+m\le|Y_1|+|Z_1|+2r_1+2=p-|X_1|+r_1+2\le p-1 .
+\]
+Since $Y\subseteq Y_1$ and $Z\subseteq Z_1$, the pair $(Y,Z)$ has a pair cover with difference $d$, and
+\textup{(WF)} shows that $(X,Y,Z)$ is solved, a contradiction.
+\end{proof}
+
+\begin{lemma}[\lean{Exchange.increase}]\label{lem:increase}
+Let $(X_1,Y_1,Z_1)$ be an exchange of $(X,Y,Z)$ with $\rr(X_1,Y_1,Z_1)=\rr(X,Y,Z)$, and suppose
+$|X|\le|Y|$ and $|X|\le|Z|$. Then $|X_1|^2+|Y_1|^2+|Z_1|^2>|X|^2+|Y|^2+|Z|^2$.
+\end{lemma}
+\begin{proof}
+Put $g_1=|Y_1|-|Y|\ge0$ and $g_2=|Z_1|-|Z|\ge0$, so that $\ell=g_1+g_2\ge1$. Then
+\begin{align*}
+|X_1|^2+|Y_1|^2+|Z_1|^2-|X|^2-|Y|^2-|Z|^2
+&=-\ell(|X|+|X_1|)+g_1(|Y_1|+|Y|)+g_2(|Z_1|+|Z|)\\
+&>-2\ell|X|+2g_1|X|+2g_2|X|=0,
+\end{align*}
+using $|X_1|<|X|$, $|Y_1|+|Y|\ge2|Y|\ge2|X|$ and $|Z_1|+|Z|\ge2|Z|\ge2|X|$.
+\end{proof}
+
+\begin{proposition}[Exchange lemma; \lean{Extremal.exchange},
+\lean{Extremal.exchange_smallest}]\label{prop:exchange}
+Let $(X,Y,Z)$ be an extremal failure, $R=\rr(X,Y,Z)+3$, and let
+$(X_1,Y_1,Z_1)$ be an exchange of it with deficit $\ell$ and gain $g$. Then
+\begin{equation}\label{eq:ex1}
+g\le \ell-1+\max\{1,\ R-|X_1|\}.
+\end{equation}
+If moreover $|X|\le|Y|$ and $|X|\le|Z|$, then
+\begin{equation}\label{eq:ex2}
+g\le \ell-1+\max\{0,\ R-|X_1|\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $r=\rr(X,Y,Z)$ and $r_1=\rr(X_1,Y_1,Z_1)=r+\ell-g$. Suppose~\eqref{eq:ex1} fails, so
+$g\ge\ell+\max\{1,R-|X_1|\}$. Then $r_1\le r-1$ and $r_1+3\le R-(R-|X_1|)=|X_1|$. By
+Lemma~\ref{lem:exbad}(a), $(X_1,Y_1,Z_1)$ is a failure with $r_1<r$, contradicting the minimality of
+$r$. Suppose $X$ is a smallest member and~\eqref{eq:ex2} fails, so $g\ge\ell+\max\{0,R-|X_1|\}$. Then
+$r_1\le r$ and $r_1+3\le|X_1|$. If $r_1<r$ we conclude as before. If $r_1=r$, then $(X_1,Y_1,Z_1)$ is
+a failure by Lemma~\ref{lem:exbad}(b), with the same value of $\rr$ and, by
+Lemma~\ref{lem:increase}, a larger sum of squares, contradicting the second condition in
+Definition~\ref{def:extremal}.
+\end{proof}
+
+\section{First consequences of extremality}\label{sec:density}
+
+\begin{lemma}[\lean{Extremal.saturated}, \lean{Extremal.eq_negCompl}, \lean{Extremal.card_add}]\label{lem:sat}
+Let $(A,B,C)$ be an extremal failure and $r=\rr(A,B,C)$. For every $x\notin A$ there are $b\in B$ and
+$c\in C$ with $x+b+c=0$. Consequently $C=-(G\setminus(A+B))$ and $|A+B|=|A|+|B|+r$, and the same holds
+for every permutation of $(A,B,C)$.
+\end{lemma}
+\begin{proof}
+If the first assertion fails for $x$, then $(A\cup\{x\},B,C)$ is zero-avoiding with
+$\rr=r-1$. It is admissible: each size is at least $r+3+\delta\ge(r-1)+3+\delta'$ for the old
+correction $\delta\ge0$ and the new correction $\delta'\le1$. It is not solved: progressions with a
+common difference and at most $|A|+1+(r-1)+1$, $|B|+r$, $|C|+r$ terms covering $A\cup\{x\}$, $B$, $C$
+would show that $(A,B,C)$ is solved. This contradicts the minimality of $r$. Applying the first
+assertion to $C$ in the trio $(C,A,B)$ gives $-(G\setminus(A+B))\subseteq C$; the reverse inclusion is
+zero-avoidance. The cardinality follows.
+\end{proof}
+
+\begin{lemma}[\lean{Bad.zero_le_trioR}]\label{lem:rge0}
+If $(A,B,C)$ is a failure then $\rr(A,B,C)\ge0$. Consequently $R\ge3$ and $|A|,|B|,|C|\ge R$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:rneg}(2) and admissibility.
+\end{proof}
+
+Statements below that need $r\ge1$ say so. In Lean the bounds $0\le r$ and $1\le r$ are explicit
+hypotheses of the lemmas that use them. (In the conditional versions of Remark~\ref{rem:history},
+$r\ge1$ for extremal failures was derived from the hypothesis on $r\le0$:
+\lean{Extremal.one_le_trioR}.)
+
+\begin{lemma}[\lean{card_inter_image_lt}, \lean{card_union_image_sub}]\label{lem:shift}
+Let $X\subseteq\Zp$ and $e\ne0$. If $\emptyset\ne X\ne\Zp$ then $|X\cap(X+e)|<|X|$. Moreover
+$|X\cup(X-e)|=2|X|-|X\cap(X+e)|$.
+\end{lemma}
+\begin{proof}
+If $|X\cap(X+e)|=|X|$ then $X+e=X$, so $X$ contains $x+ke$ for all $k$ and some $x$, hence $X=\Zp$ as
+$p$ is prime. The second statement is inclusion--exclusion together with
+$(X\cap(X-e))+e=X\cap(X+e)$.
+\end{proof}
+
+\begin{proposition}[Overlap bound; \lean{Extremal.overlap_le}]\label{prop:overlap}
+Let $(X,Y,Z)$ be an extremal failure with $|X|\le|Z|$ and $R=\rr(X,Y,Z)+3$.
+Then for every $e\ne0$,
+\[
+|X\cap(X+e)|\le R .
+\]
+\end{proposition}
+\begin{proof}
+Let $r=\rr(X,Y,Z)$ and put
+\[
+X_1=X\cap(X+e),\qquad Z_0=Z\cap(Z+e),\qquad Z_1=Z\cup(Z-e),\qquad X_2=X\cup(X-e),
+\]
+and suppose $|X_1|>R$. Neither $X$ nor $Z$ is all of $\Zp$, since the trio is zero-avoiding with
+nonempty members.
+
+The triple $(X_1,Y,Z_1)$ is an exchange of $(X,Y,Z)$ (\lean{overlap_exchange}): $X_1$ is nonempty,
+$X_1\ne X$ by Lemma~\ref{lem:shift}, and if $x'\in X_1$, $y\in Y$, $z'\in Z_1$ then either $z'\in Z$,
+or $z'=z-e$ with $z\in Z$ and $x'=x+e$ with $x\in X$, so that $x'+y+z'=x+y+z\ne0$. Its deficit is
+$|X|-|X_1|$ and its gain is $|Z_1|-|Z|=|Z|-|Z_0|$ by Lemma~\ref{lem:shift}. Since $|X_1|>R$, the
+bound~\eqref{eq:ex1} gives
+\[
+|Z|-|Z_0|\le|X|-|X_1| .
+\]
+Hence $|Z_0|\ge|Z|-|X|+|X_1|\ge|X_1|>R$. The trio $(Z,Y,X)$ is also extremal, and the same argument
+applied to its exchange $(Z_0,Y,X_2)$ gives $|X|-|X_1|\le|Z|-|Z_0|$. Therefore
+\[
+\ell:=|X|-|X_1|=|Z|-|Z_0|\ge1,\qquad |Z_1|=|Z|+\ell,\qquad \rr(X_1,Y,Z_1)=r .
+\]
+We claim that $(X_1,Y,Z_1)$ is a failure. (Lemma~\ref{lem:exbad}(b) does not apply directly, because
+$X$ is not assumed to be a smallest member; the formal proof checks the conditions again.) We have
+$|X_1|\ge R+1$ and $|Z_1|\ge|Z|+1\ge R+1$, which covers the size conditions for $X_1$ and $Z_1$. For
+$Y$ we know $|Y|\ge R+\delta$ with $\delta$ the correction of $Y$ in $(X,Y,Z)$; this suffices unless
+the correction of $Y$ in $(X_1,Y,Z_1)$ is $1$. If it is $1$ because $Y$ is a translate of $X_1$ or of
+$Z_1$, then $|Y|\ge R+1$. The second clause would require $|X_1|=|Z_1|=r+4$, but
+$|Z_1|=|Z|+\ell\ge|X|+\ell=|X_1|+2\ell>|X_1|$. So $(X_1,Y,Z_1)$ is admissible. If it were solved with
+difference $d$, then $Y$ and $Z_1$ would be covered by progressions with difference $d$ and
+$n\le|Y|+r+1$, $m\le|Z_1|+r+1$ terms, where $n+m\le p-|X_1|+r+2\le p+1$; as $Z\subseteq Z_1$, the pair
+$(Y,Z)$ would have a pair cover and \textup{(WF)} would show that $(X,Y,Z)$ is solved. So
+$(X_1,Y,Z_1)$ is a failure with the same value of $\rr$, and the second condition of extremality gives
+\[
+(|X|-\ell)^2+|Y|^2+(|Z|+\ell)^2\le|X|^2+|Y|^2+|Z|^2,
+\]
+that is $2\ell(|Z|-|X|)+2\ell^2\le0$. This contradicts $\ell\ge1$ and $|X|\le|Z|$.
+\end{proof}
+
+For finite sets $A,B$ let $\mathsf E(A,B)$ be the number of quadruples $(x,x',y,y')\in A\times A\times B\times B$
+with $x+y=x'+y'$ (mathlib: \lean{Finset.addEnergy}).
+
+\begin{lemma}[\lean{addEnergy_le_of_overlap}]\label{lem:energy}
+If $|B\cap(B+e)|\le R$ for all $e\ne0$, then $\mathsf E(A,B)\le|A||B|+|A|(|A|-1)R$.
+\end{lemma}
+\begin{proof}
+For fixed $(x,x')$ with $x=x'$ the equation forces $y=y'$, giving $|B|$ solutions. For $x\ne x'$ it
+forces $y'=y+(x-x')$, so $y'\in B\cap(B+(x-x'))$, giving at most $R$ solutions.
+\end{proof}
+
+\begin{proposition}[\lean{Extremal.sq_le}, \lean{Extremal.card_le_two_mul}, \lean{Extremal.card_lt_three_mul}]\label{prop:sizes}
+Let $(A,B,C)$ be an extremal failure with $a=|A|\le b=|B|\le|C|$,
+$r=\rr(A,B,C)$ and $R=r+3$. Then
+\[
+b^2\le R\,(a+b+r)+2b,\qquad b\le2a,\qquad b<3R .
+\]
+\end{proposition}
+\begin{proof}
+Since $|B|\le|C|$, Proposition~\ref{prop:overlap} applied to the extremal failure $(B,A,C)$ gives
+$|B\cap(B+e)|\le R$ for all $e\ne0$. By the Cauchy--Schwarz inequality
+$|A|^2|B|^2\le|A+B|\,\mathsf E(A,B)$ (mathlib: \lean{Finset.le_card_add_mul_addEnergy}; see also \cite{TaoVu}),
+and by Lemmas~\ref{lem:sat} and~\ref{lem:energy}, with $s=a+b+r$,
+\[
+a^2b^2\le s\,\bigl(ab+a(a-1)R\bigr),\qquad\text{so}\qquad ab^2\le s\,b+(a-1)Rs .
+\]
+Subtracting $b^2$ and using $s-b=a+r\le2(a-1)$, which holds because $a\ge r+3$, we get
+$(a-1)b^2\le 2(a-1)b+(a-1)Rs$. Dividing by $a-1>0$ gives the first inequality.
+
+Suppose $b\ge2a+1$. Since $R\le a$ and $r\le a-3$, the first inequality gives
+$b^2\le a(2a+b-3)+2b$, i.e.\ $b(b-a-2)\le2a^2-3a$. But $b(b-a-2)\ge(2a+1)(a-1)=2a^2-a-1>2a^2-3a$,
+a contradiction.
+
+Suppose $b\ge3R$. Since $a\le b$, the first inequality gives $b^2\le R(2b+r)+2b$, and $b^2\ge3Rb$
+gives $(R-2)b\le Rr$, i.e.\ $(r+1)b\le(r+3)r$. But $(r+1)b\ge3(r+1)(r+3)>(r+3)r$ since $r\ge0$
+(Lemma~\ref{lem:rge0}), a contradiction.
+\end{proof}
+
+\section{Connectivity, losses and growth of signed sums}\label{sec:growth}
+
+\subsection{Growth in an abelian group}
+The statements of this subsection hold for finite subsets of an arbitrary abelian group and are
+formalised in that generality (file \lean{Growth.lean}, namespace \lean{Growth}); cardinalities are
+compared in an ordered field.
+
+\begin{definition}[\lean{Growth.Step}, \lean{Growth.Connected}, \lean{Growth.Loss}]\label{def:conn}
+Let $X,B$ be finite sets. Two points $x,y\in X$ are \emph{joined by a $B$-step} if $y-x\in B-B$,
+equivalently if $(x+B)\cap(y+B)\ne\emptyset$. The set $X$ is \emph{$B$-connected} if any two of its
+points are joined by a chain of $B$-steps inside $X$. For a real number $\alpha$, the pair $(A,B)$ has
+\emph{loss slope $\alpha$ in $B$} if
+\[
+|A+B|-|A+F|\le\alpha\,(|B|-|F|)\qquad\text{for every nonempty } F\subseteq B .
+\]
+\end{definition}
+
+\begin{lemma}[\lean{Growth.growth}, \lean{Growth.growth_sub}]\label{lem:growth}
+Let $X$ be nonempty and $B$-connected, and let $(A,B)$ have loss slope $\alpha$ in $B$. Then
+\[
+|X+A+B|\le\alpha\,|X+B|+|A+B|-\alpha|B|\und
+|X-A-B|\le\alpha\,|X-B|+|A+B|-\alpha|B| .
+\]
+\end{lemma}
+\begin{proof}
+We prove $|Y+A+B|\le\alpha|Y+B|+|A+B|-\alpha|B|$ for a growing family of nonempty $Y\subseteq X$. For
+$Y=\{x\}$ both sides equal $|A+B|$. Suppose it holds for $Y\ne X$. By connectivity there are
+$x\in X\setminus Y$ and $b\in B$ with $x+b\in Y+B$ (\lean{Growth.Connected.cross}). Let
+$F=\{b\in B: x+b\in Y+B\}$, a nonempty subset of $B$. Then
+\[
+|(Y\cup\{x\})+B|-|Y+B|=|B|-|F| .
+\]
+If $a\in A$ and $b\in F$ then $x+a+b\in Y+A+B$, so the set of $c\in A+B$ with $x+c\in Y+A+B$ contains
+$A+F$, and therefore
+\[
+|(Y\cup\{x\})+A+B|-|Y+A+B|\le|A+B|-|A+F|\le\alpha(|B|-|F|) .
+\]
+Adding this to the inequality for $Y$ gives the inequality for $Y\cup\{x\}$. No sign condition on
+$\alpha$ is used. The second statement follows by applying the first to $-X$, which is also
+$B$-connected, and negating.
+\end{proof}
+
+\begin{definition}[\lean{Growth.Signed}, \lean{Growth.Pair}]\label{def:pair}
+The \emph{signed sums} of $A$ and $B$ are the sets obtained from $\{0\}$, $A$ and $B$ by repeatedly
+forming $X+Y$ and $-X$. The pair $(A,B)$ is a \emph{growth pair with slopes $(\alpha,\beta)$} if $A$ and
+$B$ are nonempty, $A$ is $B$-connected, $B$ is $A$-connected, $(A,B)$ has loss slope $\alpha$ in $B$,
+and $(B,A)$ has loss slope $\beta$ in $A$, that is $|A+B|-|F+B|\le\beta(|A|-|F|)$ for nonempty
+$F\subseteq A$.
+\end{definition}
+
+\begin{lemma}[\lean{Growth.Signed.data}]\label{lem:signedconn}
+If $(A,B)$ is a growth pair, every signed sum of $A$ and $B$ is nonempty, $A$-connected and
+$B$-connected.
+\end{lemma}
+\begin{proof}
+A one-point set is connected. $A$ is $A$-connected because $x+y=y+x$ shows that any two points of $A$
+are joined by one $A$-step; $A$ is $B$-connected by hypothesis; symmetrically for $B$. If $X$ and $Y$
+are $B$-connected so are $X+Y$ (move one summand at a time) and $-X$
+(\lean{Growth.Connected.add}, \lean{Growth.Connected.neg}).
+\end{proof}
+
+Write $S=A+B$, $s=|S|$, and for a sign $\varepsilon\in\{+,-\}$ write $\varepsilon X$ for $X$ or $-X$.
+
+\begin{proposition}[\lean{Growth.Pair.signed_growth}, \lean{Growth.Pair.add_S_le}, \lean{Growth.Pair.step},
+\lean{Growth.Pair.four}]\label{prop:signed}
+Let $(A,B)$ be a growth pair with slopes $(\alpha,\beta)$, let $X$ be a signed sum of $A$ and $B$, and
+let $\varepsilon$ be a sign. Then:
+\begin{enumerate}
+\item $|X+\varepsilon S|\le\alpha\,|X+\varepsilon B|+s-\alpha|B|$ and
+$|X+\varepsilon S|\le\beta\,|X+\varepsilon A|+s-\beta|A|$.
+\item If $\beta\ge0$, then with $c_\Gamma=\beta(s-\alpha|B|)+s-\beta|A|$,
+\[
+|X+\varepsilon B+\varepsilon S|\le\alpha\beta\,|X+\varepsilon B|+c_\Gamma .
+\]
+\item If $\beta\ge0$ and $D=B-B$, then $|D+X+\varepsilon S|\le\alpha\beta\,|D+X|+c_\Gamma$.
+\item If $\beta\ge0$ and $\alpha\beta>1$, then with $\Gamma(n)=\alpha\beta\,n+c_\Gamma$,
+\[
+|D+(S-S)+(S-S)|\le\Gamma(\Gamma(\Gamma(\Gamma(|D|)))) .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) is Lemma~\ref{lem:growth} applied to $X$, which is $B$-connected and $A$-connected by
+Lemma~\ref{lem:signedconn}, with the roles of $A$ and $B$ as stated and then exchanged.
+(2) By the second inequality of (1) for the signed sum $X+\varepsilon B$, and then the first inequality
+of (1) for $X$,
+\[
+|X+\varepsilon B+\varepsilon A+\varepsilon B|\le\beta\,|X+\varepsilon B+\varepsilon A|+s-\beta|A|
+\le\beta\bigl(\alpha|X+\varepsilon B|+s-\alpha|B|\bigr)+s-\beta|A| .
+\]
+(3) follows from (2) applied to the signed sum $X-\varepsilon B$, since
+$(X-\varepsilon B)+\varepsilon B=D+X$. (4) is four applications of (3), adding $S$, $-S$, $S$, $-S$ in
+turn starting from $X=\{0\}$; at each step the bound obtained so far is inserted into $\Gamma$, which
+is legitimate because $\Gamma$ is nondecreasing ($\alpha\beta>0$). The Lean statement is the closed
+form $(\alpha\beta)^4(|D|+c_\Gamma/(\alpha\beta-1))-c_\Gamma/(\alpha\beta-1)$ of the iterate
+(\lean{Growth.Pair.word_bound}), which is where $\alpha\beta>1$ is used.
+\end{proof}
+
+\subsection{Extremal failures are growth pairs}
+
+\begin{lemma}[\lean{Extremal.connected}]\label{lem:connected}
+Let $(A,B,C)$ be an extremal failure. Then $A$ is $B$-connected.
+\end{lemma}
+\begin{proof}
+Otherwise $A$ is the disjoint union of nonempty sets $A_1,A_2$ with no $B$-step between them, which
+means that $A_1+B$ and $A_2+B$ are disjoint. Since $|A+B|<p$, the Cauchy--Davenport theorem gives
+\[
+|A+B|=|A_1+B|+|A_2+B|\ge|A_1|+|A_2|+2|B|-2 .
+\]
+With $|A+B|=|A|+|B|+r$ (Lemma~\ref{lem:sat}) this gives $|B|\le r+2$, contradicting $|B|\ge r+3$.
+\end{proof}
+
+\begin{lemma}[\lean{Extremal.loss}, \lean{Extremal.loss_slope}]\label{lem:loss}
+Let $(A,B,C)$ be an extremal failure, $r=\rr(A,B,C)$, $R=r+3$, and let $F$ be a
+nonempty subset of $B$. Then
+\begin{equation}\label{eq:loss}
+|A+B|-|A+F|\le|B|-|F|+\max\{0,\ R-|F|-1\}.
+\end{equation}
+Moreover $|A+B|-|A+F|\le\alpha\,(|B|-|F|)$ with
+$\alpha=1+\dfrac{r+1}{|B|-1}$.
+\end{lemma}
+\begin{proof}
+If $F=B$ there is nothing to prove. Otherwise $(F,\,A,\,-(G\setminus(A+F)))$ is an exchange of the
+extremal failure $(B,A,C)$: we have $C=-(G\setminus(A+B))\subseteq-(G\setminus(A+F))$ and
+$0\notin F+A-(G\setminus(A+F))$. Its deficit is $|B|-|F|$ and its gain is
+$|G\setminus(A+F)|-|C|=|A+B|-|A+F|$, so~\eqref{eq:ex1} gives~\eqref{eq:loss}.
+For the second statement write $f=|F|$, $b=|B|$; we need
+$\max\{0,r+2-f\}\,(b-1)\le(r+1)(b-f)$. If the maximum is $0$ this holds because $r\ge0$ (Lemma~\ref{lem:rge0}) and $f\le b$.
+Otherwise
+\[
+(r+1)(b-f)-(r+2-f)(b-1)=(f-1)(b-r-2)\ge0,
+\]
+since $f\ge1$ and $b\ge r+3$.
+\end{proof}
+
+\begin{corollary}[\lean{Extremal.growthPair}]\label{cor:pair}
+If $(A,B,C)$ is an extremal failure with $r=\rr(A,B,C)$, then $(A,B)$
+is a growth pair with slopes
+\[
+\alpha=1+\frac{r+1}{|B|-1},\qquad\beta=1+\frac{r+1}{|A|-1}.
+\]
+\end{corollary}
+\begin{proof}
+Lemmas~\ref{lem:connected} and~\ref{lem:loss}, applied to $(A,B,C)$ and to $(B,A,C)$.
+\end{proof}
+
+\section{Arcs, the elementary spectral bound, and a pair count}\label{sec:arcs}
+
+For $k\in\Zp$ let $\chi_k(x)=e^{2\pi i kx/p}$ (Lean: \lean{chi}, defined through mathlib's
+\lean{ZMod.stdAddChar}), and for a set $X$ write $\widehat X(k)=\sum_{x\in X}\chi_k(x)$. A \emph{closed
+arc with centre $\eta$ and half-angle $\theta$}, where $|\eta|=1$ and $0\le\theta\le\pi$, is the set of
+unit complex numbers $\gamma$ with $\re(\conj\eta\gamma)\ge\cos\theta$.
+
+\begin{lemma}[\lean{arc_cover}]\label{lem:arccover}
+Let $k\ne0$, $|\eta|=1$, $0\le\theta<\pi$, and let $X\subseteq\Zp$ be such that $\chi_k(X)$ lies in
+the closed arc with centre $\eta$ and half-angle $\theta$. Then $X$ is contained in a progression
+$\{x_0+ik^{-1}:0\le i<n\}$ with difference $k^{-1}$ and $n\le\theta p/\pi+1$ terms.
+\end{lemma}
+\begin{proof}
+Write $\eta=e^{i\varphi}$. For $x\in X$ let $j\in\{0,\dots,p-1\}$ represent $kx$. Then
+$\cos(2\pi j/p-\varphi)\ge\cos\theta$, so there is an integer $m$ with
+$|2\pi j/p-\varphi-2\pi m|\le\theta$ (\lean{cos_ge_near}). The integer $J=j-pm$ satisfies
+$J\equiv kx\pmod p$ and
+\[
+\frac{p(\varphi-\theta)}{2\pi}\le J\le\frac{p(\varphi+\theta)}{2\pi}.
+\]
+The integers in this interval are $J_0,J_0+1,\dots,J_0+n-1$ with $n\le\theta p/\pi+1$, and
+$x=k^{-1}J$.
+\end{proof}
+
+\begin{proposition}[No two short arcs; \lean{Extremal.no_arcs}, \lean{Extremal.no_arcs'}]\label{prop:noarcs}
+Let $(A,B,C)$ be an extremal failure and $k\ne0$.
+\begin{enumerate}
+\item There are no closed arcs with half-angles $\theta_A,\theta_B\ge0$, $\theta_A+\theta_B<\pi$,
+containing $\chi_k(A)$ and $\chi_k(B)$ respectively.
+\item There are no unit complex numbers $\eta,\gamma$ and reals $c_2<c_1$ with
+$\re(\conj\eta\chi_k(x))\ge c_1$ for all $x\in A$ and $\re(\conj\gamma\chi_k(y))\le c_2$ for all $y\in B$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) By Lemma~\ref{lem:arccover}, $A$ and $B$ are contained in progressions with difference $k^{-1}$
+having $n$ and $m$ terms, where $n+m\le(\theta_A+\theta_B)p/\pi+2<p+2$, so $n+m\le p+1$. Thus $(A,B)$
+has a pair cover, and \textup{(WF)} applied to the admissible trio $(C,A,B)$ shows that it is solved,
+a contradiction.
+(2) Necessarily $c_1\le1$ and $c_2\ge-1$. Then $\chi_k(A)$ lies in the arc with centre $\eta$ and
+half-angle $\arccos c_1$, and $\chi_k(B)$ lies in the arc with centre $-\gamma$ and half-angle
+$\pi-\arccos c_2$. Since $\arccos c_1<\arccos c_2$, this contradicts (1).
+\end{proof}
+
+\begin{lemma}[\lean{arc_of_sum}]\label{lem:arcsum}
+Let $k\in\Zp$, $|\omega|=1$, and let $X,Y,S\subseteq\Zp$ with $X+Y\subseteq S$. Suppose
+$\sum_{z\in S}\bigl(1-\re(\omega\chi_k(z))\bigr)\le\Delta$ for some real $\Delta<|Y|$. Then there is a
+unit complex number $\eta$ with
+\[
+\re(\conj\eta\chi_k(x))\ge\frac{|Y|-\Delta}{|Y|}\qquad\text{for all } x\in X .
+\]
+\end{lemma}
+\begin{proof}
+We may assume $X\ne\emptyset$. Fix $x\in X$. The terms of the sum are nonnegative and $x+Y\subseteq S$,
+so
+\[
+|Y|-\re\bigl(\omega\widehat Y(k)\chi_k(x)\bigr)=\sum_{y\in Y}\bigl(1-\re(\omega\chi_k(x+y))\bigr)\le\Delta .
+\]
+Hence $\re(\omega\widehat Y(k)\chi_k(x))\ge|Y|-\Delta>0$; in particular $\widehat Y(k)\ne0$. Take
+$\eta=\conj{\omega\widehat Y(k)}/|\widehat Y(k)|$ and use $|\widehat Y(k)|\le|Y|$.
+\end{proof}
+
+\begin{proposition}[Elementary spectral bound; \lean{Extremal.spectral_basic}]\label{prop:basic}
+Let $(A,B,C)$ be an extremal failure with $|A|\le|B|$ and let $S=A+B$. For
+every $k\ne0$,
+\[
+|\widehat S(k)|\le|S|-|A| .
+\]
+\end{proposition}
+\begin{proof}
+Suppose $\Delta:=|S|-|\widehat S(k)|<|A|$. Then $\widehat S(k)\ne0$; let
+$\omega=\conj{\widehat S(k)}/|\widehat S(k)|$, so that
+$\sum_{z\in S}(1-\re(\omega\chi_k(z)))=\Delta$. By Lemma~\ref{lem:arcsum} with $(X,Y)=(A,B)$ and with
+$(X,Y)=(B,A)$, the set $\chi_k(A)$ lies in an arc of half-angle $\arccos((|B|-\Delta)/|B|)<\pi/2$ and
+$\chi_k(B)$ in an arc of half-angle $\arccos((|A|-\Delta)/|A|)<\pi/2$. This contradicts
+Proposition~\ref{prop:noarcs}(1).
+\end{proof}
+
+\begin{proposition}[Pair count; \lean{Extremal.pairs_ge}]\label{prop:pairs}
+Let $(Y,V,C)$ be an extremal failure with $|V|\le|C|$ and let $S=Y+V$. Then
+\[
+\#\{(z,z')\in S\times S:\ z-z'\in V-V\}\ \ge\ |S|+(|Y|-3)\,(|V-V|-1)+2\,|V|\,(|V|-1).
+\]
+\end{proposition}
+\begin{proof}
+Let $r=\rr(Y,V,C)$ and $R=r+3$. For $e\in V-V$ put $F_e=V\cap(V+e)\ne\emptyset$ and let $m_e$ be the
+number of pairs $(z,z')\in S\times S$ with $z-z'=e$. If $z=y+f$ with $y\in Y$ and $f\in F_e$, then
+$f=v'+e$ with $v'\in V$ and $z-e=y+v'\in S$; hence $m_e\ge|Y+F_e|$. For $e=0$ this gives $m_0=|S|$.
+For $e\ne0$ we have $|F_e|\le R$ by Proposition~\ref{prop:overlap} applied to $(V,Y,C)$, and
+by~\eqref{eq:loss} for the trio $(Y,V,C)$ and $F=F_e$, together with $|S|=|Y|+|V|+r$,
+\[
+|Y+F_e|\ge|Y|+r+|F_e|-\max\{0,R-|F_e|-1\}\ge|Y|-3+2|F_e| ,
+\]
+where the last step is checked separately for $|F_e|\le R-1$ and for $|F_e|=R$. Finally
+$\sum_{e\in V-V}|F_e|=|V|^2$, since each pair $(v,v')\in V\times V$ contributes to exactly one $e$.
+Summing over $e\in V-V$,
+\[
+\sum_{e\in V-V}m_e\ge|S|+(|Y|-3)(|V-V|-1)+2(|V|^2-|V|).
+\]
+\end{proof}
+
+\section{Two sharper spectral bounds}\label{sec:finer}
+
+Throughout this section $(A,B,C)$ is an extremal failure with $a=|A|\le b=|B|\le|C|$, $S=A+B$, $s=|S|$,
+and we assume
+\[
+r=\rr(A,B,C)\ge1 ;
+\]
+in Lean this is an explicit hypothesis of each statement of this section. Then $a\ge R\ge4$, and by
+Lemma~\ref{lem:sat} (\lean{Extremal.card_facts}),
+\begin{equation}\label{eq:cardfacts}
+a\ge4,\qquad a+b+1\le p,\qquad s\ge a+b+1 .
+\end{equation}
+The two results are Theorem~\ref{thm:cov}, $|\widehat S(k)|<s-\frac{17}{16}a$, and
+Theorem~\ref{thm:spt}, $|\widehat S(k)|\le s-a(1+\phi(b/a))$ with
+$\phi(t)=(t-1)^2/(t^2+2(t-1))$. The proof of the first uses $a\ge4$; this is why the case $r=0$,
+where $a=3$ is possible, is treated separately with the elementary bound of
+Proposition~\ref{prop:basic} (Proposition~\ref{prop:dense0}). Neither result is needed for
+Remark~\ref{rem:history}(3).
+
+\subsection{A Pollard-type count}
+For $U,V\subseteq\Zp$ let $\rho_{U,V}(z)$ be the number of pairs $(x,y)\in U\times V$ with $x+y=z$
+(Lean: \lean{repCount}). Pollard's theorem \cite{Pol} states that
+$\sum_{z}\min\{j,\rho_{U,V}(z)\}\ge j\min\{p,\,|U|+|V|-j\}$ for $1\le j\le\min\{|U|,|V|\}$. We need
+only the case $|U|+|V|\le p$, in which the minimum on the right is $|U|+|V|-j$; the formal development
+proves this case directly, as follows.
+
+\begin{proposition}[\lean{pollard_min}, \lean{pollard_aux}]\label{prop:pollard}
+Let $U,V\subseteq\Zp$ with $V$ nonempty, $|V|\le|U|$ and $|U|+|V|\le p$, and let $1\le j\le|V|$. Then
+\[
+\sum_{z\in\Zp}\min\{j,\rho_{U,V}(z)\}\ \ge\ j\,(|U|+|V|-j).
+\]
+\end{proposition}
+\begin{proof}
+We prove, by induction on $|V|$, that $j(|U|+|V|)\le\sum_z\min\{j,\rho_{U,V}(z)\}+j^2$ whenever
+$|U|+|V|\le p$, $j\le|V|$ and $j\le|U|$. This is trivial for $j=0$, and for $|V|=1$, $j=1$ the sum is
+$|U|$. Let $|V|\ge2$ and $j\ge1$. Then $U$ is nonempty and $|U|<p$, so some translate $V'$ of $V$ meets
+$U$ without being contained in it (\lean{exists_translate}): otherwise $U+(y'-y)\subseteq U$ for two
+distinct $y,y'\in V$, forcing $U=\Zp$. Translating $V$ permutes the values of $\rho_{U,V}$, so we may
+replace $V$ by $V'$. Put $I=U\cap V'$, $J=U\cup V'$, $P=U\setminus V'$, $Q=V'\setminus U$ and $i=|I|$,
+so $0<i<|V'|$. Expanding both sides and using $\rho_{I,Q}=\rho_{Q,I}$ gives (\lean{repCount_decomp})
+\[
+\rho_{U,V'}=\rho_{J,I}+\rho_{P,Q} .
+\]
+If $j\le i$, the induction hypothesis for $(J,I)$, where $|J|+|I|=|U|+|V|$, gives the claim since
+$\rho_{U,V'}\ge\rho_{J,I}$. If $j>i$, then $\rho_{J,I}\le i$, so
+$\min\{j,\rho_{U,V'}\}\ge\rho_{J,I}+\min\{j-i,\rho_{P,Q}\}$; here $\sum_z\rho_{J,I}(z)=|J|\,i$, and the
+induction hypothesis for $(P,Q)$ and $j-i$ gives
+$(j-i)(|P|+|Q|)\le\sum_z\min\{j-i,\rho_{P,Q}(z)\}+(j-i)^2$. With $|P|+|Q|=|U|+|V|-2i$ and
+$|J|=|U|+|V|-i$ these combine to the claim (\lean{pollard_arith}).
+\end{proof}
+
+Write $\rho(z)=\rho_{B,A}(z)$, so $\rho(z)\le a$, $\rho$ vanishes outside $S$, and
+$\sum_z\rho(z)=ab$.
+
+\begin{corollary}[\lean{sum_trunc_le}, \lean{sum_trunc_sq_le}]\label{cor:trunc}
+For every integer $0\le\kappa<a$,
+\[
+\sum_{z}\pos{\rho(z)-(a-\kappa)}\le\kappa\,(b-a+\kappa)\und
+\sum_{z}\pos{\rho(z)-(a-\kappa)}^2\le(b-a)\kappa^2+\frac{2\kappa^3+\kappa}{3}.
+\]
+\end{corollary}
+\begin{proof}
+For $\kappa=0$ the first sum is $0$. For $\kappa\ge1$ put $j=a-\kappa$; then
+$\pos{\rho-j}=\rho-\min\{j,\rho\}$ and Proposition~\ref{prop:pollard} (applicable
+by~\eqref{eq:cardfacts}) gives $\sum_z\pos{\rho(z)-j}\le ab-j(a+b-j)=(a-j)(b-j)$. For the second, for
+every integer $n\le a$ (\lean{trunc_sq})
+\[
+\pos{n-(a-\kappa)}^2=\pos{n-(a-\kappa)}+2\sum_{i=0}^{\kappa-1}\pos{n-(a-i)},
+\]
+because the terms of the sum run through $0,1,\dots,m-1$ (and zeros) when $m=\pos{n-(a-\kappa)}$. Summing
+over $z$ and using the first bound for each $i\le\kappa$ gives
+$\kappa(b-a+\kappa)+2\sum_{i<\kappa}i(b-a+i)=(b-a)\kappa^2+(2\kappa^3+\kappa)/3$.
+\end{proof}
+
+\subsection{Convex hulls of character values}
+For $k\ne0$ and $X\subseteq\Zp$ let $H_k(X)\subseteq\CC$ be the convex hull of $\chi_k(X)$ (Lean:
+\lean{hull}). Its points are exactly the sums $\sum_{x\in X}\mu(x)\chi_k(x)$ with $\mu$ a probability
+weight on $X$ (\lean{IsProb}, \lean{exists_prob_of_mem_hull}). We use the nearest-point property of
+closed convex sets: if $\varsigma^*$ is the point of $H_k(X)$ nearest to $\varsigma\in\CC$, then
+$\re\bigl(\conj{(\varsigma-\varsigma^*)}(\varsigma'-\varsigma^*)\bigr)\le0$ for all
+$\varsigma'\in H_k(X)$ (\lean{hull_nearest}).
+
+\begin{lemma}[\lean{disk_subset_hull}]\label{lem:disk}
+Let $h\in\RR$ and suppose that for every unit complex number $\gamma$ there is $y\in Y$ with
+$\re(\conj\gamma\chi_k(y))\ge h$. Then every $\varsigma\in\CC$ with $|\varsigma|\le h$ lies in
+$H_k(Y)$.
+\end{lemma}
+\begin{proof}
+Let $\varsigma^*$ be the point of $H_k(Y)$ nearest to $\varsigma$ and suppose
+$\varsigma^*\ne\varsigma$. With $\gamma=(\varsigma-\varsigma^*)/|\varsigma-\varsigma^*|$ choose $y$
+as in the hypothesis. The nearest-point property with $\varsigma'=\chi_k(y)$ gives
+\[
+0\ge\re\bigl(\conj{(\varsigma-\varsigma^*)}\chi_k(y)\bigr)
+-\re\bigl(\conj{(\varsigma-\varsigma^*)}\varsigma\bigr)+|\varsigma-\varsigma^*|^2
+\ge h|\varsigma-\varsigma^*|-h|\varsigma-\varsigma^*|+|\varsigma-\varsigma^*|^2,
+\]
+a contradiction.
+\end{proof}
+
+\begin{definition}[\lean{Good}]\label{def:good}
+For $k\ne0$, sets $X,Y$ and $h\ge0$, say that $(X,Y)$ is \emph{$h$-good at $k$} if
+(a) $H_k(X)$ contains a point of modulus $h$; (b) $h|X|\le|\widehat X(k)|$; and (c) every
+$\varsigma\in\CC$ with $|\varsigma|=h$ lies in $H_k(Y)$.
+\end{definition}
+
+\begin{lemma}[\lean{Extremal.geom}]\label{lem:geom}
+For every $k\ne0$ there is $h\ge0$ such that $(A,B)$ or $(B,A)$ is $h$-good at $k$.
+\end{lemma}
+\begin{proof}
+Let $\varsigma_A$, $\varsigma_B$ be the points of $H_k(A)$, $H_k(B)$ nearest to $0$. If both are $0$,
+then $(A,B)$ is $0$-good. Otherwise let $X\in\{A,B\}$ be one with $\varsigma_X\ne0$ and $Y$ the other;
+put $h=|\varsigma_X|$ and $\eta=\varsigma_X/h$. The nearest-point property gives
+$\re(\conj\eta\chi_k(x))\ge h$ for all $x\in X$ (\lean{Extremal.good_aux}). This gives (a) and,
+summing over $x$, (b). For (c), by Lemma~\ref{lem:disk} it suffices that every direction $\gamma$ has
+some $y\in Y$ with $\re(\conj\gamma\chi_k(y))\ge h$. If not,
+$c_2:=\max_{y\in Y}\re(\conj\gamma\chi_k(y))<h$, which contradicts
+Proposition~\ref{prop:noarcs}(2), applied to the extremal failure $(X,Y,C)$ with $c_1=h$.
+\end{proof}
+
+\subsection{The covariance inequality}
+In the rest of this section, for given $k\in\Zp$ and $|\omega|=1$ we write
+\[
+\psi(z)=1-\re(\omega\chi_k(z))\in[0,2]\qquad(z\in\Zp).
+\]
+
+\begin{lemma}[\lean{cov_core}, \lean{pointwise_bounds}]\label{lem:covcore}
+Let $U,V,S\subseteq\Zp$ with $U+V\subseteq S$, let $\mu$ be a probability weight on $V$, and put
+\[
+m=\sum_{y\in V}\mu(y)\chi_k(y),\quad \Delta=\sum_{z\in S}\psi(z),\quad
+\vartheta=\re\bigl(\omega\,m\,\widehat U(k)\bigr),\quad \cE=\Delta-|U|+\vartheta .
+\]
+Then $|m|\le1$, $\cE\ge0$ and
+\[
+(1-|m|^2)^2\,|\widehat U(k)|^2\le \cE\,\Bigl((1-|m|^2)(|U|+\vartheta)+(1+|m|)^2\cE\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+For $z\in\Zp$ let
+\[
+\Pi(z)=\sum_{y\in V}\mu(y)\,1_{U}(z-y)\in[0,1],\qquad
+\Phi(z)=\sum_{y\in V}\mu(y)\,1_{U}(z-y)\,(\chi_k(y)-m).
+\]
+\emph{Pointwise bounds.} Since $\sum_y\mu(y)(\chi_k(y)-m)=0$, we have
+$\Phi(z)=\sum_y\mu(y)(1_U(z-y)-\Pi(z))(\chi_k(y)-m)$, and the Cauchy--Schwarz inequality with
+$\sum_y\mu(y)(1_U(z-y)-\Pi(z))^2=\Pi(z)(1-\Pi(z))$ and $\sum_y\mu(y)|\chi_k(y)-m|^2=1-|m|^2$ gives
+$|\Phi(z)|^2\le(1-|m|^2)\,\Pi(z)(1-\Pi(z))$. Also
+$\Phi(z)=-\sum_y\mu(y)(1-1_U(z-y))(\chi_k(y)-m)$, so $|\Phi(z)|\le(1+|m|)(1-\Pi(z))$.
+
+\emph{Sums over $S$.} Since $U+y\subseteq S$ for $y\in V$, for any function $f$ we have
+$\sum_{z\in S}f(z)\Pi(z)=\sum_y\mu(y)\sum_{x\in U}f(x+y)$, and similarly for $\Phi$. This gives
+\begin{gather*}
+\sum_{z\in S}\Pi(z)=|U|,\qquad\sum_{z\in S}\psi(z)\Pi(z)=|U|-\vartheta,\\
+\sum_{z\in S}\Phi(z)=0,\qquad
+\sum_{z\in S}\Phi(z)\,\conj{\omega\chi_k(z)}=(1-|m|^2)\,\conj{\omega\widehat U(k)} .
+\end{gather*}
+Hence $\sum_{z\in S}\psi(z)(1-\Pi(z))=\cE$, so $\cE\ge0$, and, writing $c_0=1-|m|^2$,
+\[
+c_0\,|\widehat U(k)|=\Bigl|\sum_{z\in S}\Phi(z)\bigl(\conj{\omega\chi_k(z)}-1\bigr)\Bigr|
+\le\sum_{z\in S}|\Phi(z)|\sqrt{2\psi(z)},
+\]
+because $|\conj{\omega\chi_k(z)}-1|^2=2\psi(z)$.
+
+\emph{Conclusion.} Put
+$Q(z)=(1-\tfrac{\psi(z)}2)\,c_0\Pi(z)+\tfrac{\psi(z)}2\,(1+|m|)^2(1-\Pi(z))$. As
+$0\le\psi(z)/2\le1$, the two pointwise bounds give $|\Phi(z)|^2\le(1-\Pi(z))\,Q(z)$. By the
+Cauchy--Schwarz inequality,
+\[
+c_0^2|\widehat U(k)|^2\le\Bigl(\sum_{z\in S}2\psi(z)(1-\Pi(z))\Bigr)\Bigl(\sum_{z\in S}Q(z)\Bigr)
+=2\cE\cdot\Bigl(\tfrac{c_0}{2}(|U|+\vartheta)+\tfrac{(1+|m|)^2}{2}\cE\Bigr).\qedhere
+\]
+\end{proof}
+
+The next lemma is the real-variable part of the argument. Its proof is elementary; we give it in
+full because it replaces a longer geometric argument and its margin is small.
+
+\begin{lemma}[\lean{real_prod}, \lean{real_h316}, \lean{real_MJ}]\label{lem:realprod}
+Let $h,\xi_X,\xi_Y$ be reals with $0\le h\le\xi_X$, $h\xi_X\le\frac1{16}$ and
+$\xi_Y\ge0$, and suppose
+\begin{align}
+(1-h^2)^2\xi_X^2&\le\bigl(\tfrac1{16}-h\xi_X\bigr)\Bigl((1-h^2)(1-h\xi_X)+(1+h)^2\bigl(\tfrac1{16}-h\xi_X\bigr)\Bigr),\label{eq:I}\\
+(1-h^2)^2\xi_Y^2&\le\bigl(\tfrac1{16}+h\xi_Y\bigr)\Bigl((1-h^2)(1+h\xi_Y)+(1+h)^2\bigl(\tfrac1{16}+h\xi_Y\bigr)\Bigr).\label{eq:II}
+\end{align}
+Then $\xi_X\xi_Y\le\frac5{64}$.
+\end{lemma}
+\begin{proof}
+First $h^2\le h\xi_X\le\frac1{16}$, so $0\le h\le\frac14$. Let
+\[
+\cJ=1-h-3h^2+h^3,\qquad \cK=\tfrac{19}{16}h-\tfrac{15}{16}h^2,\qquad \cM=\tfrac{17}{256}-\tfrac{15}{256}h .
+\]
+On $[0,\frac14]$ we have $\cJ\ge1-\frac14-\frac3{16}>0$ and $\cK=\frac h{16}(19-15h)\ge0$. Expanding,
+the right-hand side of~\eqref{eq:I} minus its left-hand side equals
+$-(1+h)\,(\cJ\xi_X^2+\cK\xi_X-\cM)$, and the same for~\eqref{eq:II} equals
+$-(1+h)\,(\cJ\xi_Y^2-\cK\xi_Y-\cM)$; these are polynomial identities in $(h,\xi)$, which
+use $(1-h^2)=(1-h)(1+h)$ to extract the factor $1+h$. Hence
+\begin{equation}\label{eq:JKM}
+\cJ\xi_X^2+\cK\xi_X\le \cM\und \cJ\xi_Y^2-\cK\xi_Y\le \cM .
+\end{equation}
+
+\emph{Step 1: $h\le\frac3{16}$.} Since $\xi_X\ge h$ and $\cJ,\cK\ge0$, the first inequality
+of~\eqref{eq:JKM} gives $\cJ h^2+\cK h-\cM\le0$, that is
+\[
+h^5-3h^4-\tfrac{31}{16}h^3+\tfrac{35}{16}h^2+\tfrac{15}{256}h-\tfrac{17}{256}\le0 .
+\]
+For $0\le h\le\frac14$ we have $h^5\ge0$ and $3h^4\le\frac34h^3$, so the left-hand side is at least
+$c(h):=-\tfrac{43}{16}h^3+\tfrac{35}{16}h^2+\tfrac{15}{256}h-\tfrac{17}{256}$. Now
+$c(\frac3{16})=\frac{247}{65536}>0$ and
+\[
+c(h)-c(\tfrac3{16})=\bigl(h-\tfrac3{16}\bigr)\Bigl(-\tfrac{43}{16}\bigl(h^2+\tfrac3{16}h+\tfrac9{256}\bigr)
++\tfrac{35}{16}\bigl(h+\tfrac3{16}\bigr)+\tfrac{15}{256}\Bigr),
+\]
+where the second factor is positive on $[0,\frac14]$ (it is at least
+$-\frac{43}{16}\cdot\frac{37}{256}+\frac{35}{16}\cdot\frac3{16}+\frac{15}{256}>0$). So $c(h)>0$ for
+$\frac3{16}<h\le\frac14$, and therefore $h\le\frac3{16}$.
+
+\emph{Step 2: $\cM\le\frac5{64}\cJ$.} We have
+$\frac5{64}\cJ-\cM=\frac3{256}-\frac5{256}h-\frac{15}{64}h^2+\frac5{64}h^3=:e(h)$, with
+$e(\frac3{16})=\frac{87}{262144}>0$ and
+\[
+e(h)-e(\tfrac3{16})=\bigl(\tfrac3{16}-h\bigr)\Bigl(\tfrac5{256}+\tfrac{15}{64}\bigl(h+\tfrac3{16}\bigr)
+-\tfrac5{64}\bigl(h^2+\tfrac3{16}h+\tfrac9{256}\bigr)\Bigr),
+\]
+where the second factor is positive for $0\le h\le\frac3{16}$. So $e(h)>0$ on $[0,\frac3{16}]$.
+
+\emph{Step 3: $\cJ\xi_X\xi_Y\le\cM$.} Otherwise~\eqref{eq:JKM} gives
+$\xi_X(\cJ\xi_X+\cK-\cJ\xi_Y)<0$ and $\xi_Y(\cJ\xi_Y-\cK-\cJ\xi_X)<0$; as
+$\xi_X,\xi_Y\ge0$, both brackets are negative, but they sum to $0$. Hence
+$\xi_X\xi_Y\le\cM/\cJ\le\frac5{64}$.
+\end{proof}
+
+\begin{remark}
+The margin in Step~2 is small: at $h=\frac3{16}$ one has $\frac5{64}\cJ-\cM=\frac{87}{262144}$.
+\end{remark}
+
+\begin{lemma}[\lean{cov_prod}]\label{lem:covprod}
+Let $X,Y,S\subseteq\Zp$ be nonempty with $X+Y\subseteq S$, let $k\ne0$ and $|\omega|=1$, and suppose
+$\Delta=\sum_{z\in S}\psi(z)$ satisfies $\Delta\le\frac{17}{16}|X|$ and $\Delta\le\frac{17}{16}|Y|$. If
+$(X,Y)$ is $h$-good at $k$ for some $h\ge0$, then
+\[
+|\widehat X(k)|\,|\widehat Y(k)|\le\tfrac{5}{64}\,|X|\,|Y| .
+\]
+\end{lemma}
+\begin{proof}
+We may assume $\widehat X(k)\ne0$. Put $\xi_X=|\widehat X(k)|/|X|$ and
+$\xi_Y=|\widehat Y(k)|/|Y|$. Note $h\le1$, and $h\le\xi_X$ by (b). We verify the hypotheses
+of Lemma~\ref{lem:realprod}.
+
+\emph{Inequality~\eqref{eq:I}.} By (c) there is a probability weight $\mu'$ on $Y$ with
+$\sum_y\mu'(y)\chi_k(y)=-h\,\conj{\omega\widehat X(k)}/|\widehat X(k)|$. Apply
+Lemma~\ref{lem:covcore} with $(U,V,\mu)=(X,Y,\mu')$. Then $|m|=h$ and
+$\vartheta=-h|\widehat X(k)|$, so $0\le \cE=\Delta-|X|-h|\widehat X(k)|\le|X|/16-h|\widehat X(k)|$; in
+particular $h\xi_X\le\frac1{16}$. The right-hand side of Lemma~\ref{lem:covcore} is nondecreasing
+in $\cE\ge0$ (\lean{mono_aux}), and division by $|X|^2$ gives~\eqref{eq:I}.
+
+\emph{Inequality~\eqref{eq:II}.} By (a) there is a probability weight $\mu$ on $X$ with
+$|\sum_x\mu(x)\chi_k(x)|=h$. Apply Lemma~\ref{lem:covcore} with $(U,V)=(Y,X)$ and this $\mu$. Then
+$|m|=h$, $|\vartheta|\le h|\widehat Y(k)|$ and $0\le \cE\le|Y|/16+h|\widehat Y(k)|$. Since the
+right-hand side is nondecreasing in $\cE$ and in $\vartheta$, and $|Y|+\vartheta\ge0$, division by
+$|Y|^2$ gives~\eqref{eq:II}.
+\end{proof}
+
+\subsection{The bound with constant \texorpdfstring{$17/16$}{17/16}}
+
+\begin{lemma}[\lean{num_even}, \lean{num_odd}]\label{lem:num}
+Let $\kappa\ge2$ and $\mathsf g\ge0$ be reals and $N=\mathsf g\kappa^2+(2\kappa^3+\kappa)/3$. Then
+\[
+\tfrac{51}{32}\cdot2\kappa\cdot N<\Bigl(\frac{\kappa(59\mathsf g+50\kappa)}{32}\Bigr)^2
+\und
+\tfrac{51}{32}(2\kappa+1)N<\Bigl(\frac{(2\kappa+1)(59\mathsf g+50\kappa-9)}{64}\Bigr)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Multiplying the first inequality by $1024/\kappa^2$, it becomes
+$3264\,\mathsf g\kappa+2176\kappa^2+1088<(59\mathsf g+50\kappa)^2$, and
+\[
+(59\mathsf g+50\kappa)^2-3264\,\mathsf g\kappa-2176\kappa^2-1088
+=3481\,\mathsf g^2+2636\,\mathsf g\kappa+324\kappa^2-1088,
+\]
+which is positive because $324\kappa^2\ge1296$. Multiplying the second by $4096/(2\kappa+1)$, it
+becomes $6528N<(2\kappa+1)(59\mathsf g+50\kappa-9)^2$, and
+\begin{multline*}
+(2\kappa+1)(59\mathsf g+50\kappa-9)^2-6528N\\
+=3481(2\kappa+1)\mathsf g^2+(5272\kappa^2+3776\kappa-1062)\,\mathsf g+\kappa\,(648\kappa^2+700\kappa-2914)+81 .
+\end{multline*}
+For $\kappa\ge2$ the coefficient of $\mathsf g$ is positive and
+$648\kappa^2+700\kappa-2914\ge2592+1400-2914>0$.
+\end{proof}
+
+\begin{proposition}[\lean{Extremal.cov_max}]\label{prop:covmax}
+Let $k\ne0$ be such that $|\widehat S(2k)|\le|\widehat S(k)|$. Then
+$|\widehat S(k)|<s-\frac{17}{16}a$.
+\end{proposition}
+\begin{proof}
+Suppose $\Delta:=s-|\widehat S(k)|\le\frac{17}{16}a$. By~\eqref{eq:cardfacts}, $s>\frac{17}{16}a$, so
+$\widehat S(k)\ne0$. Let $\omega=\conj{\widehat S(k)}/|\widehat S(k)|$, so that
+$\sum_{z\in S}\psi(z)=\Delta$.
+
+\emph{Step 1.} $|\widehat A(k)|\,|\widehat B(k)|\le\frac5{64}ab$. This is Lemma~\ref{lem:covprod} for
+the pair given by Lemma~\ref{lem:geom}, since $\Delta\le\frac{17}{16}a\le\frac{17}{16}b$.
+
+\emph{Step 2.} $\sum_{z\in S}\psi(z)^2\le\frac32\Delta$. Indeed, for real $\theta$,
+$(1-\cos\theta)^2=\frac32-2\cos\theta+\frac12\cos2\theta$; applying this with
+$e^{i\theta}=\omega\chi_k(z)$, so that $e^{2i\theta}=\omega^2\chi_{2k}(z)$, and summing
+(\lean{sum_w_sq}),
+\[
+\sum_{z\in S}\psi(z)^2=\tfrac32s-2|\widehat S(k)|+\tfrac12\re\bigl(\omega^2\widehat S(2k)\bigr)
+\le\tfrac32s-2|\widehat S(k)|+\tfrac12|\widehat S(k)|=\tfrac32\Delta .
+\]
+\emph{Step 3.} Since $\sum_{z\in S}\rho(z)\psi(z)=\sum_{x\in A,y\in B}\psi(x+y)
+=ab-\re(\omega\widehat A(k)\widehat B(k))$, Step~1 gives
+$\sum_{z\in S}\rho(z)\psi(z)\ge\frac{59}{64}ab$.
+
+\emph{Step 4.} Let $\kappa=\lfloor a/2\rfloor$, so $2\le\kappa<a$, and
+$\rho_\kappa(z)=\pos{\rho(z)-(a-\kappa)}$. Then $\rho\le(a-\kappa)+\rho_\kappa$, and with
+$\Theta=\sum_{z\in S}\rho_\kappa(z)\psi(z)\ge0$,
+\[
+\tfrac{59}{64}ab\le(a-\kappa)\Delta+\Theta,\qquad
+\Theta^2\le\Bigl(\sum_z\rho_\kappa(z)^2\Bigr)\Bigl(\sum_{z\in S}\psi(z)^2\Bigr)\le\tfrac32\,N\,\Delta,
+\]
+where $N=(b-a)\kappa^2+(2\kappa^3+\kappa)/3$ by Corollary~\ref{cor:trunc}.
+
+\emph{Step 5} (\lean{final_num}). Using $\Delta\le\frac{17}{16}a$ we get
+$\Theta\ge\frac{59}{64}ab-\frac{17}{16}a(a-\kappa)$ and $\Theta^2\le\frac{51}{32}aN$. Write
+$\mathsf g=b-a\ge0$. If $a=2\kappa$ the lower bound is
+$\Theta\ge\kappa(59\mathsf g+50\kappa)/32>0$; if $a=2\kappa+1$ it is
+$\Theta\ge(2\kappa+1)(59\mathsf g+50\kappa-9)/64>0$. Squaring and comparing with
+$\Theta^2\le\frac{51}{32}aN$ contradicts Lemma~\ref{lem:num} in either case.
+\end{proof}
+
+\begin{theorem}[\lean{Extremal.spectral_covariance}]\label{thm:cov}
+For every $k\ne0$, $|\widehat S(k)|<s-\frac{17}{16}a$.
+\end{theorem}
+\begin{proof}
+Choose $k_0\ne0$ maximising $|\widehat S(k_0)|$. Since $p\ge9$ by~\eqref{eq:cardfacts}, $2k_0\ne0$, so
+$|\widehat S(2k_0)|\le|\widehat S(k_0)|$ and Proposition~\ref{prop:covmax} applies to $k_0$.
+\end{proof}
+
+\subsection{A bound depending on \texorpdfstring{$b/a$}{b/a}}
+
+\begin{theorem}[\lean{Extremal.spectral_t}, \lean{spectral_t_real}]\label{thm:spt}
+Let $t=b/a$. For every $k\ne0$,
+\[
+|\widehat S(k)|\le s-a\Bigl(1+\frac{(t-1)^2}{t^2+2(t-1)}\Bigr).
+\]
+\end{theorem}
+\begin{proof}
+Let $\Delta=s-|\widehat S(k)|$; by Proposition~\ref{prop:basic}, $\Delta\ge a$. If $\Delta\ge b$ we are
+done, because $(t-1)^2/(t^2+2(t-1))\le t-1$ for $t\ge1$. So let $a\le\Delta<b$, and define $\omega$
+as in the proof of Proposition~\ref{prop:covmax}. By Lemma~\ref{lem:arcsum} with
+$(X,Y)=(A,B)$, there is a unit $\eta$ with
+$\re(\conj\eta\chi_k(x))\ge c_*:=(b-\Delta)/b>0$ for all $x\in A$. Summing over $x$ gives
+$|\widehat A(k)|\ge c_*a$. By Proposition~\ref{prop:noarcs}(2), for every direction $\gamma$ there is
+$y\in B$ with $\re(\conj\gamma\chi_k(y))\ge c_*$, so by Lemma~\ref{lem:disk} the point
+$-c_*\,\conj{\omega\widehat A(k)}/|\widehat A(k)|$ equals $\sum_{y\in B}\mu'(y)\chi_k(y)$ for a
+probability weight $\mu'$ on $B$. For each $y\in B$,
+\[
+a-\re\bigl(\omega\chi_k(y)\widehat A(k)\bigr)=\sum_{x\in A}\psi(x+y)\le\Delta .
+\]
+Averaging with respect to $\mu'$ gives $a+c_*|\widehat A(k)|\le\Delta$, hence $a+c_*^2a\le\Delta$,
+that is
+\[
+\Bigl(\frac{b-\Delta}{b}\Bigr)^2a\le\Delta-a .
+\]
+With $\epsilon=\Delta/a-1\in[0,t-1)$ this reads $(t-1-\epsilon)^2\le\epsilon t^2$, which gives
+$(t-1)^2\le\epsilon\,(t^2+2(t-1))-\epsilon^2\le\epsilon\,(t^2+2(t-1))$.
+\end{proof}
+
+Combining Theorems~\ref{thm:cov} and~\ref{thm:spt}: for every $k\ne0$,
+\begin{equation}\label{eq:qfull}
+|\widehat S(k)|\le s-a\,\max\Bigl\{\tfrac{17}{16},\ 1+\frac{(t-1)^2}{t^2+2(t-1)}\Bigr\},\qquad t=b/a .
+\end{equation}
+
+\section{The filter and the engine inequality}\label{sec:engine}
+
+\subsection{Nested supports}
+
+\begin{lemma}[\lean{nested_support}]\label{lem:nested}
+Let $f$ be a real function on a finite set with $\sum_xf(x)=1$, vanishing outside a set
+$\mathrm{Out}$, and let $\mathrm{In}\subseteq\mathrm{Out}$. Let $\iota\le1$ with
+$\iota\le\sum_{x\in\mathrm{In}}f(x)$, and let $0<W<H$ be reals with $|\mathrm{In}|\le W$ and
+$|\mathrm{Out}|\le H$. Then
+\[
+1+\frac{\pos{\iota H-W}^2}{W(H-W)}\ \le\ H\sum_xf(x)^2 .
+\]
+\end{lemma}
+\begin{proof}
+For $\lambda\in[0,1]$ let $\varphi$ be $1$ on $\mathrm{In}$, $\lambda$ on
+$\mathrm{Out}\setminus\mathrm{In}$ and $0$ elsewhere. With $m_0=\sum_{\mathrm{In}}f\ge\iota$ we have
+$\sum f\varphi=(1-\lambda)m_0+\lambda\ge\iota+\lambda(1-\iota)$ and
+$\sum\varphi^2=(1-\lambda^2)|\mathrm{In}|+\lambda^2|\mathrm{Out}|\le W+\lambda^2(H-W)$. If
+$\iota+\lambda(1-\iota)\ge0$, the Cauchy--Schwarz inequality gives
+\[
+\bigl(\iota+\lambda(1-\iota)\bigr)^2\le\Bigl(\sum_xf(x)^2\Bigr)\bigl(W+\lambda^2(H-W)\bigr).
+\]
+If $\iota H\le W$ take $\lambda=1$. Otherwise $\iota>0$ and
+$\lambda=W(1-\iota)/(\iota(H-W))\in[0,1]$, for which
+\[
+\Bigl(1+\frac{(\iota H-W)^2}{W(H-W)}\Bigr)\bigl(W+\lambda^2(H-W)\bigr)=H\,\bigl(\iota+\lambda(1-\iota)\bigr)^2 .\qedhere
+\]
+\end{proof}
+The cardinalities are allowed to be over-estimated by $W$ and $H$; this is used in
+Section~\ref{sec:cert}.
+
+\subsection{The seed-translate lemma}
+The following observation is what improves the constant from $\Kmid$ to $\Kfour$; it is also used
+for $\Kbest$.
+
+\begin{lemma}[Seed-translate lemma; Lean: inside the proof of \lean{Extremal.core3}]\label{lem:seed}
+Let $Y,V$ be nonempty finite subsets of an abelian group, $S=Y+V$ and $D=Y-Y$. For every $z\in S$
+there is a set $T_z\subseteq D$ with $|T_z|=|Y|$ such that
+\[
+e+z-z'\in S-S\qquad\text{for all }e\in T_z\text{ and all }z'\in S .
+\]
+\end{lemma}
+\begin{proof}
+Write $z=y_0+v_0$ with $y_0\in Y$, $v_0\in V$, and let $T_z=Y-y_0\subseteq D$. For $e=y-y_0$
+with $y\in Y$ we have $e+z-z'=(y+v_0)-z'\in S-S$.
+\end{proof}
+
+In words: if $e$ is uniform on $D$, then $e+z-z'$ lies in $S-S$ with probability at least
+$|Y|/|D|$, for a reason that depends on $z$ only and not on $z'$.
+
+\subsection{The degree-\texorpdfstring{$4$}{4} filter}
+Let $T_4(x)=8x^4-8x^2+1$ be the Chebyshev polynomial of degree $4$. For $0<q<1$ and reals $c,\tau$ put
+(Lean: \lean{cheb4}, \lean{innerMass3}, \lean{innerMass})
+\[
+K(q)=T_4(1/q)=\frac8{q^4}-\frac8{q^2}+1,\qquad
+\iota(q,c,\tau)=1-\frac{8\,(1-\tau)\,(1-c)^2}{q^4K(q)} .
+\]
+Note $K(q)>1$ and $q^4K(q)=8-8q^2+q^4$. The Lean function \lean{innerMass} is
+$\iota(q,c,0)$.
+
+\begin{proposition}[\lean{filter43}; for $\tau=0$: \lean{filter4}]\label{prop:filter}
+Let $S,D,M\subseteq\Zp$ with $S\ne\emptyset$ and, writing $E=S-S$,
+\[
+0\in D\subseteq E,\qquad D+M\subseteq E .
+\]
+Let $0<q<1$ with $|\widehat S(k)|\le q|S|$ for all $k\ne0$, and let $0\le c\le1$ with
+\[
+c\,|S|^2\le\#\{(z,z')\in S\times S:\ z-z'\in M\}.
+\]
+Let $0\le\tau\le1$ and suppose that for every $z\in S$ there is $T_z\subseteq D$ with
+$|T_z|\ge\tau|D|$ such that $e+z-z'\in E$ for all $e\in T_z$ and $z'\in S$. (For $\tau=0$
+this is no condition.) Then there is $f:\Zp\to\RR$ such that
+\begin{enumerate}
+\item $\sum_xf(x)=1$;
+\item $f$ vanishes outside $D+E+E$;
+\item $\sum_{x\in E+E}f(x)\ge\iota(q,c,\tau)$;
+\item $\displaystyle\sum_xf(x)^2\le\frac1p+\Bigl(\frac1{|D|}-\frac1p\Bigr)\frac1{K(q)^2}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $g:\Zp\to\RR$ let (\lean{avg})
+\[
+(\mathcal Pg)(x)=\frac1{|S|^2}\sum_{z,z'\in S}g\bigl(x-(z-z')\bigr),
+\]
+let $\mu$ be the uniform probability measure on $D$, and with $K=K(q)$ let
+\[
+f=\frac1K\Bigl(\frac8{q^4}\,\mathcal P^2\mu-\frac8{q^2}\,\mathcal P\mu+\mu\Bigr).
+\]
+(1) $\mathcal P$ preserves total mass, and the coefficients sum to $1$ by the definition of $K$.
+(2) If $g$ vanishes outside a set $X$ then $\mathcal Pg$ vanishes outside $X+E$; and $0\in E$.
+
+(3) Since $D\subseteq E\subseteq E+E$ and $D+E\subseteq E+E$, both $\mu$ and $\mathcal P\mu$ have
+total mass $1$ on $E+E$. Next,
+\[
+\sum_{x\in E+E}(\mathcal P^2\mu)(x)=\frac1{|S|^4}\sum_{z_1,z_1',z_2,z_2'\in S}\Lambda(z_1,z_1',z_2,z_2'),
+\]
+where $\Lambda(z_1,z_1',z_2,z_2')\in[0,1]$ is the proportion of $e\in D$ with
+$e+(z_1-z_1')+(z_2-z_2')\in E+E$. We claim
+\begin{equation}\label{eq:Lambda}
+\Lambda(z_1,z_1',z_2,z_2')\ \ge\ 1-(1-\tau)\,\bigl(1-1_M(z_1-z_1')\bigr)\bigl(1-1_M(z_2-z_2')\bigr).
+\end{equation}
+If $z_1-z_1'\in M$, then $D+(z_1-z_1')\subseteq E$ by $D+M\subseteq E$, so
+$e+(z_1-z_1')+(z_2-z_2')\in E+E$ for every $e\in D$ and $\Lambda=1$; likewise if
+$z_2-z_2'\in M$. In the remaining case the right-hand side of~\eqref{eq:Lambda} is $\tau$, and for
+every $e\in T_{z_1}$ we have $e+z_1-z_1'\in E$, hence
+$e+(z_1-z_1')+(z_2-z_2')\in E+E$; so $\Lambda\ge|T_{z_1}|/|D|\ge\tau$. This
+proves~\eqref{eq:Lambda}. Summing~\eqref{eq:Lambda} over the two independent pairs, and writing
+$c'\ge c$ for the proportion of pairs $(z,z')\in S\times S$ with $z-z'\in M$,
+\[
+\sum_{x\in E+E}(\mathcal P^2\mu)(x)\ge1-(1-\tau)(1-c')^2\ge1-(1-\tau)(1-c)^2 .
+\]
+Since the coefficient of $\mathcal P^2\mu$ in $f$ is positive,
+$\sum_{E+E}f\ge\frac8{q^4K}\bigl(1-(1-\tau)(1-c)^2\bigr)+1-\frac8{q^4K}=\iota(q,c,\tau)$.
+
+(4) Let $\widehat g(k)=\sum_xg(x)\chi_k(x)$ (\lean{ft}). Then
+$\widehat{\mathcal Pg}(k)=q^2\lambda_k\,\widehat g(k)$ with
+$\lambda_k=|\widehat S(k)|^2/(q|S|)^2$ (\lean{ft_avg}), so
+\[
+\widehat f(k)=\frac1K\bigl(8\lambda_k^2-8\lambda_k+1\bigr)\widehat\mu(k) .
+\]
+For $k\ne0$ the spectral hypothesis gives $0\le\lambda_k\le1$, hence
+$|8\lambda_k^2-8\lambda_k+1|\le1$ and $|\widehat f(k)|\le|\widehat\mu(k)|/K$; and
+$\widehat f(0)=\widehat\mu(0)=1$. By Parseval's identity
+$\sum_k|\widehat g(k)|^2=p\sum_xg(x)^2$ (\lean{parseval}), applied to $f$ and to $\mu$,
+\[
+p\sum_xf(x)^2\le1+\frac1{K^2}\sum_{k\ne0}|\widehat\mu(k)|^2=1+\frac1{K^2}\Bigl(\frac p{|D|}-1\Bigr).\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Engine inequality; \lean{engine3}; for $\tau=0$: \lean{engine}]\label{thm:engine}
+In the situation of Proposition~\ref{prop:filter}, let $0<W<H$ be reals with
+\[
+|(S-S)+(S-S)|\le W\und|D+(S-S)+(S-S)|\le H .
+\]
+Then
+\[
+1+\frac{\pos{\iota(q,c,\tau)\,H-W}^2}{W(H-W)}\ \le\ H\,\Bigl(\frac1p+\Bigl(\frac1{|D|}-\frac1p\Bigr)\frac1{K(q)^2}\Bigr).
+\]
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:nested} to the function $f$ of Proposition~\ref{prop:filter} with
+$\mathrm{In}=E+E$, $\mathrm{Out}=D+E+E$ and $\iota=\iota(q,c,\tau)\le1$; then use
+Proposition~\ref{prop:filter}(4).
+\end{proof}
+
+\subsection{The degree-\texorpdfstring{$3$}{3} filter}
+Let $T_3(x)=4x^3-3x$ be the Chebyshev polynomial of degree $3$. For $0<q<1$ and reals
+$c,\tau,\nu$ put (Lean: \lean{cheb3}, \lean{innerMassDeg3})
+\[
+K_3(q)=T_3(1/q)=\frac4{q^3}-\frac3q,\qquad
+\iota_3(q,c,\tau,\nu)=1-\frac{4\,(1-\tau)\,(1-c)\,(1-\nu)}{q^3K_3(q)} .
+\]
+Note $q^3K_3(q)=4-3q^2$ and $K_3(q)>1$.
+
+\begin{proposition}[\lean{filterDeg3}]\label{prop:filter3}
+Let $S,D,M,q,c,\tau$ and the sets $T_z$ be as in Proposition~\ref{prop:filter}, and write $E=S-S$.
+Let $0\le\nu\le1$ be such that
+\[
+\#\{z\in S:\ z-z'\in M\}\ \ge\ \nu\,|S|\qquad\text{for every } z'\in S .
+\]
+Then there is $f:\Zp\to\RR$ such that
+\begin{enumerate}
+\item $\sum_xf(x)=1$;
+\item $f$ vanishes outside $D+E+S$;
+\item $\sum_{x\in E+S}f(x)\ge\iota_3(q,c,\tau,\nu)$;
+\item $\displaystyle\sum_xf(x)^2\le\frac1p+\Bigl(\frac1{|D|}-\frac1p\Bigr)\frac1{K_3(q)^2}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In addition to $\mathcal P$ let (\lean{avg1})
+\[
+(\mathcal Qg)(x)=\frac1{|S|}\sum_{z\in S}g(x-z),
+\]
+let $\mu$ be the uniform probability measure on $D$, and with $K_3=K_3(q)$ let
+\[
+f=\frac1{K_3}\Bigl(\frac4{q^3}\,\mathcal P\mathcal Q\mu-\frac3q\,\mathcal Q\mu\Bigr).
+\]
+(1) $\mathcal P$ and $\mathcal Q$ preserve total mass, and the coefficients sum to $1$.
+(2) If $g$ vanishes outside $X$ then $\mathcal Qg$ vanishes outside $X+S$; so $\mathcal Q\mu$
+vanishes outside $D+S\subseteq D+E+S$ and $\mathcal P\mathcal Q\mu$ vanishes outside $D+S+E$.
+
+(3) Since $D+S\subseteq E+S$, $\mathcal Q\mu$ has total mass $1$ on $E+S$. Next,
+\[
+\sum_{x\in E+S}(\mathcal P\mathcal Q\mu)(x)=\frac1{|S|^3}\sum_{z_1,z_1',z_2\in S}\Lambda_3(z_1,z_1',z_2),
+\]
+where $\Lambda_3(z_1,z_1',z_2)\in[0,1]$ is the proportion of $e\in D$ with
+$e+(z_1-z_1')+z_2\in E+S$. We claim
+\begin{equation}\label{eq:Lambda3}
+\Lambda_3(z_1,z_1',z_2)\ \ge\ 1-(1-\tau)\,\bigl(1-1_M(z_1-z_1')\bigr)\bigl(1-1_M(z_2-z_1')\bigr).
+\end{equation}
+If $z_1-z_1'\in M$, then $e+(z_1-z_1')\in E$ for every $e\in D$, so $\Lambda_3=1$. If
+$z_2-z_1'\in M$, then $e+(z_1-z_1')+z_2=\bigl(e+(z_2-z_1')\bigr)+z_1\in E+S$ for every $e\in D$, so
+again $\Lambda_3=1$. Otherwise the right-hand side of~\eqref{eq:Lambda3} is $\tau$, and for
+$e\in T_{z_1}$ we have $e+z_1-z_1'\in E$, so $\Lambda_3\ge|T_{z_1}|/|D|\ge\tau$.
+
+To sum~\eqref{eq:Lambda3}, for $z'\in S$ let $n(z')=\#\{z\in S:\ z-z'\notin M\}$. For fixed $z_1'$ the
+number of pairs $(z_1,z_2)$ for which both indicators vanish is $n(z_1')^2$. By the hypothesis on
+$\nu$, $n(z')\le(1-\nu)|S|$, and by the hypothesis on $c$, $\sum_{z'\in S}n(z')\le(1-c)|S|^2$. Hence
+$\sum_{z'}n(z')^2\le(1-\nu)(1-c)|S|^3$ and
+\[
+\sum_{x\in E+S}(\mathcal P\mathcal Q\mu)(x)\ge1-(1-\tau)(1-c)(1-\nu).
+\]
+Since the coefficient $4/(q^3K_3)$ of $\mathcal P\mathcal Q\mu$ in $f$ is positive and the two
+coefficients sum to $1$, this gives $\sum_{E+S}f\ge\iota_3(q,c,\tau,\nu)$.
+
+(4) We have $\widehat{\mathcal Qg}(k)=\bigl(\widehat S(k)/|S|\bigr)\widehat g(k)$ (\lean{ft_avg1}).
+With $\lambda_k$ as in the proof of Proposition~\ref{prop:filter} and $x_k=\lambda_k^{1/2}
+=|\widehat S(k)|/(q|S|)$, it follows that $|\widehat f(k)|=K_3^{-1}\,|4x_k^3-3x_k|\,|\widehat\mu(k)|$.
+For $k\ne0$ we have $0\le x_k\le1$, hence $|4x_k^3-3x_k|\le1$; and $\widehat f(0)=1$. Parseval's
+identity gives (4) exactly as before.
+\end{proof}
+
+\begin{theorem}[Degree-$3$ engine inequality; \lean{engineDeg3}]\label{thm:engine3}
+In the situation of Proposition~\ref{prop:filter3}, let $0<W<H$ be reals with
+\[
+|(S-S)+S|\le W\und|D+(S-S)+S|\le H .
+\]
+Then
+\[
+1+\frac{\pos{\iota_3(q,c,\tau,\nu)\,H-W}^2}{W(H-W)}\ \le\ H\,\Bigl(\frac1p+\Bigl(\frac1{|D|}-\frac1p\Bigr)\frac1{K_3(q)^2}\Bigr).
+\]
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:nested} with $\mathrm{In}=E+S$, $\mathrm{Out}=D+E+S$ (note $0\in D$) and
+$\iota=\iota_3(q,c,\tau,\nu)\le1$, and Proposition~\ref{prop:filter3}(4).
+\end{proof}
+
+Compared with the degree-$4$ filter, the sets $E+S$ and $D+E+S$ are smaller than $E+E$ and $D+E+E$,
+the factor $K_3(q)$ is smaller than $K(q)$, and the failure probability in (3) is
+$(1-c)(1-\nu)$ in place of $(1-c)^2$. The certificate of Section~\ref{sec:cert} is allowed to use
+either inequality; numerically, the degree-$3$ alternative alone sufficed at every tested point for
+the constant $\Kbest$ (Section~\ref{sec:verified}).
+
+\section{The numerical certificate}\label{sec:cert}
+
+The theorems of this section are inequalities between explicit functions of four real variables
+(three for $r=0$) on an explicit domain. We know of no proof of them that a person could check by hand: they are established
+by a computation, and the role of Lean is to guarantee that the computation proves what is claimed.
+
+In the application (Section~\ref{sec:assembly}) the four variables are
+\begin{equation}\label{eq:params}
+u=\frac1a,\qquad t=\frac ba,\qquad w=1-\frac Ra,\qquad \zeta=\frac{|Y-Y|}{|Y|},
+\end{equation}
+where $a=|A|\le b=|B|$, $R=r+3$ and $Y\in\{A,B\}$ is the \emph{seed}. A Boolean \emph{side} records
+the choice of seed; we write $(\sy,\sv)=(t,1)$ if $Y=B$ and $(\sy,\sv)=(1,t)$ if $Y=A$ (Lean:
+\lean{Cert.yv}), so that $\sy=|Y|/a$ and $\sv=|V|/a$ for the other set $V$.
+
+\subsection{Statement}
+The following functions of $(u,t,w,\zeta)$ and the side are defined in the Lean files
+\lean{CertStatement.lean}, \lean{CertStatement2.lean}, \lean{CertStatement3.lean} and
+\lean{CertStatement4.lean} (the last for $\mathsf e_{W,3}$, $\mathsf e_{H,3}$ and
+Definition~\ref{def:refutes3}), namespace \lean{Cert}.
+\begin{itemize}
+\item $\sigma=2+t-w-3u$ \ (\lean{Cert.sig}; equals $s/a$) and $\varrho=1-w-2u$ \ (\lean{Cert.rho};
+equals $(r+1)/a$).
+\item $\mathrm{sl}(\mathsf h)=1+\dfrac{\varrho}{\mathsf h-u}$ \ (\lean{Cert.slope}) and
+$\mathrm{ic}(\mathsf h,\mathsf h')=\mathsf h'-u\,\mathrm{sl}(\mathsf h)$ \ (\lean{Cert.icpt}); we put
+$\sx=\mathrm{sl}(\sy)$ and $\sj=\mathrm{sl}(\sv)$.
+\item $\mathsf e_E=\sx^2+\dfrac{(\sx+1)\,\mathrm{ic}(\sy,\sv)}{\sy\zeta}$ \ (\lean{Cert.eE}).
+\item $\mathsf G(n)=\sx\sj\,n+\dfrac{\sx\,\mathrm{ic}(\sv,\sy)+\mathrm{ic}(\sy,\sv)}{\sy\zeta}$ \
+(\lean{Cert.stepG}).
+\item $\mathsf e_W=\mathsf G(\mathsf G(\mathsf e_E))$ \ (\lean{Cert.eW}) and
+$\mathsf e_H=\mathsf G(\mathsf G(\mathsf G(\mathsf G(1))))$ \ (\lean{Cert.eH}), for the degree-$4$ filter.
+\item $\mathsf e_{W,3}=\mathsf G(\mathsf e_E)$ \ (\lean{Cert.eW3}) and
+$\mathsf e_{H,3}=\mathsf G(\mathsf G(\mathsf G(1)))$ \ (\lean{Cert.eH3}), for the degree-$3$ filter.
+\item $\mathsf c=\dfrac{(\sy-3u)\,\sv\,\zeta+2\sv^2-u\,(\sv-1+w)}{\sigma^2}$ \ (\lean{Cert.cLow}).
+\item $\mathsf n_{K_0}=\dfrac{\sy\zeta}{K_0\,(1-w)}$ \ (\lean{Cert.nBound}).
+\item $q_{\mathrm{basic}}=1-\dfrac1\sigma$ \ (\lean{Cert.qBasic}).
+\item $q_{\mathrm{full}}=1-\dfrac1\sigma\max\Bigl\{\dfrac{17}{16},\ 1+\dfrac{(t-1)^2}{t^2+2(t-1)}\Bigr\}$ \
+(\lean{Cert.qFull}).
+\end{itemize}
+The parameter domain (\lean{Cert.Dom}) is the set of $(u,t,w,\zeta)\in\RR^4$ with
+\begin{gather*}
+0<u\le\tfrac14,\qquad1\le t\le2,\qquad0\le w\le\tfrac23,\\
+w\le1-4u,\qquad \zeta\ge2-u,\qquad \zeta t\le\sigma^2 .
+\end{gather*}
+
+\begin{definition}[\lean{Cert.Refutes3}, \lean{Cert.CertFor3}, \lean{Cert.Refutes},
+\lean{Cert.CertFor}]\label{def:refutes}
+Let $K_0>0$, let $q$ be a real number, and let $\tau\in\{0,1/\zeta\}$. For a side and a point
+$(u,t,w,\zeta)$, the statement $\mathrm{Refutes}_\tau(K_0,q)$ is: there are reals $W,H$ with
+\[
+\mathsf e_W\le W,\qquad\mathsf e_H\le H,\qquad0<W<H,
+\]
+\[
+H\,\Bigl(\mathsf n_{K_0}+\frac{1-\mathsf n_{K_0}}{K(q)^2}\Bigr)<1+\frac{\pos{\iota(q,\mathsf c,\tau)\,H-W}^2}{W(H-W)} .
+\]
+For a function $q=q(u,t,w)$, the certificate $\mathrm{Cert}_\tau(K_0,q)$ states that, for both sides and
+every point of the domain at which $\mathsf c\le1$, the statement
+$\mathrm{Refutes}_\tau(K_0,q(u,t,w))$ holds. The Lean names are those with the suffix \leantext{3} for $\tau=1/\zeta$ and
+those without suffix for $\tau=0$.
+\end{definition}
+
+\begin{definition}[\lean{Cert.RefutesDeg3}, \lean{Cert.CertFor4}]\label{def:refutes3}
+Let $K_0>0$ and let $q$ be a real number. For a side and a point $(u,t,w,\zeta)$, the statement
+$\mathrm{Refutes}^{(3)}(K_0,q)$ is: there are reals $W,H$ with
+$\mathsf e_{W,3}\le W$, $\mathsf e_{H,3}\le H$, $0<W<H$ and
+\[
+H\,\Bigl(\mathsf n_{K_0}+\frac{1-\mathsf n_{K_0}}{K_3(q)^2}\Bigr)<1+\frac{\pos{\iota_3(q,\mathsf c,1/\zeta,\sv/\sigma)\,H-W}^2}{W(H-W)} .
+\]
+For a function $q=q(u,t,w)$, the two-filter certificate $\mathrm{Cert}^{(3,4)}(K_0,q)$ is the
+statement that for both sides and every point of the domain at which $\mathsf c\le1$, at least one
+of $\mathrm{Refutes}_{1/\zeta}(K_0,q(u,t,w))$ and $\mathrm{Refutes}^{(3)}(K_0,q(u,t,w))$ holds.
+\end{definition}
+
+\begin{theorem}[\leanCertBest]\label{thm:cert4}
+The two-filter certificate $\mathrm{Cert}^{(3,4)}(\Kbest,q_{\mathrm{full}})$ holds.
+\end{theorem}
+
+\begin{theorem}[\lean{Cert.certFor3_570}, \lean{Cert.certFor3_600}]\label{thm:cert}
+The certificates $\mathrm{Cert}_{1/\zeta}(\Kfour,q_{\mathrm{full}})$ and
+$\mathrm{Cert}_{1/\zeta}(\Kfouralt,q_{\mathrm{full}})$ hold.
+\end{theorem}
+
+\begin{theorem}[\lean{Cert.certFull1040}, \lean{Cert.certFull1200},
+\lean{Cert.certBasic3000}]\label{thm:cert0}
+The certificates $\mathrm{Cert}_{0}(\Kmid,q_{\mathrm{full}})$,
+$\mathrm{Cert}_{0}(\Kmidalt,q_{\mathrm{full}})$ and $\mathrm{Cert}_{0}(\Kbasic,q_{\mathrm{basic}})$
+hold.
+\end{theorem}
+
+\subsection{The certificate for \texorpdfstring{$r=0$}{r = 0}}\label{sec:certzero}
+For an extremal failure with $r=0$ we have $R=3$, hence $w=1-3u$, and $3\le a\le b\le8$
+(Section~\ref{sec:assembly}). Such points lie outside the domain above, which requires $w\le1-4u$,
+and the spectral ratio $q_{\mathrm{full}}$ is not available for them. They are covered by a separate
+certificate in the three variables $(u,t,\zeta)$, with the elementary spectral ratio
+$q_{\mathrm{basic}}$ (file \lean{CertStatementZ.lean}).
+
+\begin{definition}[\lean{Cert.DomZ}, \lean{Cert.CertZero}]\label{def:certzero}
+Let $\mathrm{Dom}_0$ be the set of $(u,t,\zeta)\in\RR^3$ with
+\[
+\tfrac18\le u\le\tfrac13,\qquad1\le t\le2,\qquad t\le8u,\qquad\zeta\ge2-u,\qquad
+\zeta t\le\sigma(u,t,1-3u)^2 .
+\]
+For $K_0>0$, the certificate $\mathrm{Cert}^{(3,4)}_{r=0}(K_0)$ is the statement that for both sides
+and every $(u,t,\zeta)\in\mathrm{Dom}_0$ at which $\mathsf c\le1$, at least one of
+$\mathrm{Refutes}_{1/\zeta}(K_0,q_{\mathrm{basic}})$ and $\mathrm{Refutes}^{(3)}(K_0,q_{\mathrm{basic}})$
+holds at the point $(u,t,1-3u,\zeta)$.
+\end{definition}
+
+\begin{theorem}[\lean{Cert.certZero_230}]\label{thm:certzero}
+The certificate $\mathrm{Cert}^{(3,4)}_{r=0}(\Kbest)$ holds.
+\end{theorem}
+
+\subsection{How the certificates are proved}
+Theorems~\ref{thm:cert4}, \ref{thm:cert} and~\ref{thm:cert0} are statements about real numbers. They
+are proved by a verified computation with rational numbers, in three parts (files
+\lean{Certificate.lean}, \lean{Certificate2.lean}, \lean{Certificate3.lean},
+\lean{Certificate4.lean}).
+
+\emph{The checker.} A \emph{box} (\lean{Cert.Box}) is a product of four closed intervals with rational
+endpoints, for $u,t,w,\zeta$. A computable Boolean function (\lean{Cert.checkBox},
+\lean{Cert.checkBox2}, \lean{Cert.checkBox3}, \lean{Cert.checkBox4} for the four families of
+certificates) examines a box
+as follows. It first shrinks the box using the constraints $w\le1-4u$ and $\zeta\ge2-u$ and accepts
+if the result is empty. It accepts if the box lies outside the constraint $\zeta t\le\sigma^2$,
+tested with the lower endpoints of $\zeta,t$ and an upper bound for $\sigma$. Otherwise it computes
+one-sided rational bounds valid on the whole box: upper bounds for $\sx$, $\sj$,
+$\mathrm{ic}(\sy,\sv)$, $\mathrm{ic}(\sv,\sy)$ and $\sigma$, lower bounds for $\sy\zeta$ and
+$\mathsf c$, an upper bound $q^{\uparrow}$ for $q$, upper and lower bounds for $\mathsf n_{K_0}$, and
+(for $\tau=1/\zeta$) the upper bound $1-1/\zeta^{\uparrow}$ for $1-\tau$, where $\zeta^{\uparrow}$ is
+the upper endpoint of $\zeta$. These use the monotonicity of each expression in each variable; for
+$\mathrm{ic}$ this needs a sign condition, which is part of the check. If the lower bound for
+$\mathsf c$ exceeds $1$ the box is accepted (the certificate assumes $\mathsf c\le1$). Otherwise the
+checker takes for $W$ and $H$ the values of $\mathsf e_W$ and $\mathsf e_H$ computed from the upper
+bounds, replaces $q^4K(q)$ and $K(q)$ by their values at $q^{\uparrow}$ (both are decreasing in $q$ on
+$(0,1]$), and accepts if $0<W<H$ and the inequality of Definition~\ref{def:refutes} holds for these
+rational quantities with every term bounded in the unfavourable direction. For $q_{\mathrm{full}}$ the
+bound $q^{\uparrow}$ is computed from the lower endpoint of $t$ and the upper bound for $\sigma$, using
+that $(t-1)^2/(t^2+2(t-1))$ is nondecreasing for $t\ge1$ (\lean{Cert.phi_mono}). For the two-filter
+certificate the checker performs this final test for the degree-$4$ inequality and, if it fails, the
+analogous test for the degree-$3$ inequality of Definition~\ref{def:refutes3}, with $W,H$ computed
+from $\mathsf e_{W,3},\mathsf e_{H,3}$, with $q^3K_3(q)=4-3q^2$ and $K_3(q)$ evaluated at
+$q^{\uparrow}$ (both are decreasing in $q$), and with the lower bound for $\nu=\sv/\sigma$ obtained
+from the lower endpoint of $\sv$ and the upper bound for $\sigma$; it accepts the box if either test
+succeeds.
+
+\emph{Bisection.} A recursive function (\lean{Cert.cover}, \lean{Cert.cover2}, \lean{Cert.cover3},
+\lean{Cert.cover4})
+with a depth bound accepts a box if the checker accepts it or if it accepts both halves, where the box
+is cut in the coordinate with the largest width after the widths of $u,t,w,\zeta$ are multiplied by
+$7,2,2,\frac14$ (\lean{Cert.splitL}, \lean{Cert.splitR}). The root box (\lean{Cert.root}) is
+$[0,\frac14]\times[1,2]\times[0,\frac23]\times[\frac74,9]$; it contains the domain, because
+$\zeta\ge2-u\ge\frac74$ and $\zeta\le\sigma^2/t\le(2+t)^2/t\le9$ (\lean{Cert.root_mem}).
+
+\emph{Soundness.} Lean proves (\lean{Cert.checkBox4_sound}, \lean{Cert.cover4_sound},
+\lean{Cert.certFor4_of_cover}, and the corresponding statements with the suffix \leantext{3},
+\leantext{2} or none): if the bisection accepts a box, then the relevant statement
+($\mathrm{Refutes}_\tau$, or the disjunction of Definition~\ref{def:refutes3}) holds at
+every point of the box that lies in the domain and has $\mathsf c\le1$. The proof follows the
+description above: each one-sided rational bound is shown to bound the corresponding real expression
+on the box, and the final rational inequality is shown to imply the real one, with the checker's $W$
+and $H$ as witnesses. That $W$ and $H$ may be any upper bounds, rather than the exact values
+$\mathsf e_W,\mathsf e_H$, is what makes a one-sided computation sufficient; it is the reason
+Lemma~\ref{lem:nested} and Theorem~\ref{thm:engine} are stated for upper bounds.
+
+\emph{Evaluation.} It remains to know that the bisection accepts the root box for each side. This is a
+closed Boolean statement about a computable function on rational numbers, and it is proved by
+evaluating that function in the Lean kernel (tactic \leantext{decide +kernel}); the compiler-based
+tactic \lean{native_decide} is not used. The numbers of terminal boxes, as reported by the program
+that generated the bisection trees, are:
+\begin{center}
+\begin{tabular}{lcrrrr}
+certificate & depth bound & $Y=B$ & $Y=A$ & total & kernel evaluations\\
+\hline
+$\mathrm{Cert}^{(3,4)}(\Kbest,\,q_{\mathrm{full}})$ & \DepthBest & \BoxesBestB & \BoxesBestA & \BoxesBest & \KernelBest\\
+$\mathrm{Cert}_{1/\zeta}(\Kfour,\,q_{\mathrm{full}})$ & 50 & 2557 & 1154 & 3711 & 301\\
+$\mathrm{Cert}_{1/\zeta}(\Kfouralt,\,q_{\mathrm{full}})$ & 50 & 1697 & 756 & 2453 & 197\\
+$\mathrm{Cert}_{0}(\Kmid,\,q_{\mathrm{full}})$ & 45 & 1994 & 325 & 2319 & 125\\
+$\mathrm{Cert}_{0}(\Kmidalt,\,q_{\mathrm{full}})$ & 45 & 639 & 201 & 840 & 46\\
+$\mathrm{Cert}_{0}(\Kbasic,\,q_{\mathrm{basic}})$ & 40 & 319 & 85 & 404 & 2
+\end{tabular}
+\end{center}
+For $\mathrm{Cert}_0(\Kbasic,q_{\mathrm{basic}})$ the evaluation is a single kernel computation for
+each side (\lean{Cert.cover_root}). For the others, to bound the kernel's memory use, the bisection
+tree is cut into subtrees with a bounded number of terminal boxes (at most \PieceBest{} for
+$\Kbest$, at most $24$ for $\Kfour$ and $\Kfouralt$, at most $50$ for $\Kmid$ and $\Kmidalt$); each
+subtree is evaluated by the kernel in a separate theorem, and the results are combined by a lemma
+(\lean{Cert.cover4_step}, \lean{Cert.cover3_step}, \lean{Cert.cover2_step}) that restates one step
+of the recursion. This gives \KernelBest{} kernel evaluations for $\Kbest$ (\leanRootBest), $498$ for
+$\Kfour$ and $\Kfouralt$ together (\lean{Cert.cover3_root_570}, \lean{Cert.cover3_root_600}) and
+$171$ for $\Kmid$ and $\Kmidalt$ together (\lean{Cert.cover_root_1040},
+\lean{Cert.cover_root_1200}). The box
+counts in the table are not themselves theorems; what Lean proves is that the bisection accepts the
+root box.
+
+\emph{The certificate for $r=0$.} Theorem~\ref{thm:certzero} is proved in the same way (file
+\lean{CertificateZ.lean}). The boxes are products of intervals for $u,t,\zeta$; on a box, $w=1-3u$ is
+enclosed by the interval between $1-3u^{\uparrow}$ and $1-3u_{\downarrow}$, where $u_\downarrow$ and
+$u^\uparrow$ are the endpoints of $u$, and the final test is the one used for the two-filter
+certificate (\lean{Cert.mainCheck4}), with $q^{\uparrow}=1-1/\sigma^{\uparrow}$
+(\lean{Cert.checkBoxZ}, \lean{Cert.coverZ}). The root box (\lean{Cert.rootZ}) is
+$[\frac18,\frac13]\times[1,2]\times[\frac53,\frac92]$, and it contains $\mathrm{Dom}_0$
+(\lean{Cert.rootZ_mem}). Soundness is \lean{Cert.checkBoxZ_sound}, \lean{Cert.coverZ_sound} and
+\lean{Cert.certZero_of_cover}. With depth bound $\DepthZero$ the bisection accepts the root box for
+each side, by a single kernel evaluation per side (\lean{Cert.coverZ_root_230}); the generating
+program reports $\BoxesZero$ terminal boxes in total, $16$ for each side.
+
+Bisections of the same kind were also run by independently written programs in Python, using exact
+rational arithmetic, with the same outcome. These programs are not part of the proof.
+
+\section{Assembly}\label{sec:assembly}
+
+\begin{proposition}[\lean{Extremal.dense_lt4}, \lean{Extremal.core4}, \lean{real_core4}; degree $4$
+only: \lean{Extremal.dense_lt3}, \lean{Extremal.core3}, \lean{real_core3}; without
+Lemma~\ref{lem:seed}: \lean{Extremal.dense_lt2}, \lean{Extremal.core2}, \lean{real_core2}; for
+$q_{\mathrm{basic}}$: \lean{Extremal.dense_lt}, \lean{Extremal.core}, \lean{real_core}]\label{prop:dense}
+Let $(A,B,C)$ be an extremal failure with $|A|\le|B|\le|C|$ and
+$r=\rr(A,B,C)\ge1$, let $R=r+3$, and let $K_0>0$. If one of the certificates
+\[
+\mathrm{Cert}^{(3,4)}(K_0,q_{\mathrm{full}}),\qquad
+\mathrm{Cert}_{1/\zeta}(K_0,q_{\mathrm{full}}),\qquad
+\mathrm{Cert}_{0}(K_0,q_{\mathrm{full}}),\qquad
+\mathrm{Cert}_{0}(K_0,q_{\mathrm{basic}})
+\]
+holds, then $p<K_0R$. (In Lean the last case is stated for $K_0=\Kbasic$ only.)
+\end{proposition}
+\begin{proof}
+Suppose $p\ge K_0R$. Let $a=|A|$, $b=|B|$, $S=A+B$, $s=|S|$. By hypothesis, Lemma~\ref{lem:sat},
+admissibility and Proposition~\ref{prop:sizes},
+\begin{equation}\label{eq:facts}
+r\ge1,\qquad R\le a\le b\le2a,\qquad b<3R,\qquad s=a+b+r .
+\end{equation}
+
+\emph{Choice of seed.} If $|B-B|\,|A|\le|A-A|\,|B|$ let $(Y,V)=(B,A)$, otherwise let $(Y,V)=(A,B)$,
+and put $D=Y-Y$ and $M=V-V$. In both cases $(Y,V,C)$ is an extremal failure, $|Y|,|V|\le|C|$,
+$Y+V=S$, and
+\begin{equation}\label{eq:seed}
+|D|\,|V|\le|M|\,|Y| .
+\end{equation}
+Moreover $0\in D\subseteq S-S$ and $D+M\subseteq S-S$.
+
+\emph{The parameter point.} Define $(u,t,w,\zeta)$ by~\eqref{eq:params}. Then $\sigma=s/a$,
+$\varrho=(r+1)/a$, $\sy\zeta=|D|/a$, and with
+\[
+\alpha=1+\frac{r+1}{|V|-1},\qquad\beta=1+\frac{r+1}{|Y|-1}
+\]
+we have $\sx=\mathrm{sl}(\sy)=\beta$, $\sj=\mathrm{sl}(\sv)=\alpha$,
+$\mathrm{ic}(\sy,\sv)=(s-\beta|Y|)/a$ and $\mathrm{ic}(\sv,\sy)=(s-\alpha|V|)/a$ (\lean{Cert.sig_eq},
+\lean{Cert.slope_eq}, \lean{Cert.icpt_eq}). The point lies in the domain: $0<u\le\frac14$ since
+$a\ge R\ge4$; $1\le t\le2$ and $0\le w\le\frac23$ by~\eqref{eq:facts}, the last because $a\le b<3R$;
+$w\le1-4u$ since $R\ge4$; $\zeta\ge2-u$ because $|D|\ge2|Y|-1$ by the Cauchy--Davenport theorem (note
+$2|Y|-1\le p$) and $|Y|\ge a$; and $\zeta t\le\sigma^2$ because $\zeta t=|D|\,|V|/a^2$ and
+$|D|\,|V|\le s^2$ by the Ruzsa triangle inequality $|Y-Y|\,|V|\le|Y+V|^2$ (mathlib:
+\lean{Finset.ruzsa_triangle_inequality_sub_add_add}; see \cite{TaoVu}).
+
+\emph{Growth.} By Corollary~\ref{cor:pair}, $(Y,V)$ is a growth pair with slopes $(\alpha,\beta)$:
+deleting from $V$ has slope $\alpha$ and deleting from $Y$ has slope $\beta$. Both exceed $1$. Let
+$c_\Gamma=\beta(s-\alpha|V|)+s-\beta|Y|$; one checks from
+$(\alpha-1)(|V|-1)=(\beta-1)(|Y|-1)=r+1$ that also $c_\Gamma=\alpha(s-\beta|Y|)+s-\alpha|V|$. Let
+$\Gamma(n)=\alpha\beta\,n+c_\Gamma$, a nondecreasing function. The second inequality of
+Proposition~\ref{prop:signed}(1), applied twice (to $X=Y$ with sign $-$, and to $X=-Y-V$ with sign
+$+$), gives
+\[
+|Y-Y-V|\le\beta\,|D|+s-\beta|Y|,\qquad
+|S-S|\le\beta\,|Y-Y-V|+s-\beta|Y| .
+\]
+Proposition~\ref{prop:signed}(2), applied twice (to $X=Y-S$ with sign $+$, and to $X=S-Y+S$ with sign
+$-$), gives
+\[
+|S-S+S|\le\Gamma(|S-S|),\qquad|(S-S)+(S-S)|\le\Gamma(|S-S+S|) .
+\]
+Proposition~\ref{prop:signed}(4), applied to the growth pair $(V,Y)$, gives
+$|D+(S-S)+(S-S)|\le\Gamma^4(|D|)$. Since $\Gamma(|D|\,n)=|D|\,\mathsf G(n)$ for all $n$, and $\Gamma$
+is nondecreasing, these read
+\begin{equation}\label{eq:WH}
+\begin{gathered}
+|S-S|\le|D|\,\mathsf e_E,\qquad|(S-S)+(S-S)|\le|D|\,\mathsf e_W,\\
+|D+(S-S)+(S-S)|\le|D|\,\mathsf e_H .
+\end{gathered}
+\end{equation}
+
+\emph{Pair count.} By Proposition~\ref{prop:pairs} for $(Y,V,C)$, by~\eqref{eq:seed} in the form
+$|M|\ge\zeta|V|$, and by $s=|Y|+|V|+r$,
+\[
+\#\{(z,z')\in S\times S:\ z-z'\in M\}\ \ge\ (|Y|-3)\,|V|\,\zeta+2|V|^2-|V|+R\ =\ \mathsf c\,s^2 .
+\]
+In particular $0\le\mathsf c\le1$.
+
+\emph{Spectral ratio.} Let $q=q_{\mathrm{full}}(u,t,w)$. Then $0<q<1$ and, by~\eqref{eq:qfull},
+$|\widehat S(k)|\le qs$ for all $k\ne0$ (\lean{qFull_facts}). In the last case,
+$q=q_{\mathrm{basic}}(u,t,w)=1-a/s$ and the same holds by Proposition~\ref{prop:basic}.
+
+\emph{The density $\tau$.} In the first two cases let $\tau=1/\zeta=|Y|/|D|$; then $0<\tau\le1$, and
+by Lemma~\ref{lem:seed} the hypothesis of Proposition~\ref{prop:filter} about the sets $T_z$ holds
+with this $\tau$. In the other two cases let $\tau=0$.
+
+\emph{Contradiction from the degree-$4$ inequality.} Suppose first that we are not in the first case,
+or that we are and the first alternative of Definition~\ref{def:refutes3} holds at our point. Then
+there are $W,H$ with $\mathsf e_W\le W$,
+$\mathsf e_H\le H$, $0<W<H$ and
+\begin{equation}\label{eq:ref}
+H\,\Bigl(\mathsf n_{K_0}+\frac{1-\mathsf n_{K_0}}{K(q)^2}\Bigr)<1+\frac{\pos{\iota(q,\mathsf c,\tau)H-W}^2}{W(H-W)} .
+\end{equation}
+By~\eqref{eq:WH}, Theorem~\ref{thm:engine} applies to $S,D,M,q,\mathsf c,\tau$ with the bounds
+$|D|W$ and $|D|H$. Its left-hand side is unchanged when $W,H$ are replaced by $|D|W,|D|H$, and
+$|D|H\bigl(\frac1p+(\frac1{|D|}-\frac1p)K^{-2}\bigr)=H\bigl(\frac{|D|}p+(1-\frac{|D|}p)K^{-2}\bigr)$, so
+\[
+1+\frac{\pos{\iota(q,\mathsf c,\tau)H-W}^2}{W(H-W)}\le H\,\Bigl(\frac{|D|}p+\frac{1-|D|/p}{K(q)^2}\Bigr).
+\]
+Now $\mathsf n_{K_0}=|D|/(K_0R)\ge|D|/p$ because $p\ge K_0R$, and $n\mapsto n+(1-n)K^{-2}$ is
+nondecreasing because $K(q)\ge1$. So the right-hand side is at most the left-hand side
+of~\eqref{eq:ref}, a contradiction (\lean{final_contra}).
+
+\emph{Contradiction from the degree-$3$ inequality.} It remains to treat the first case when
+$\mathrm{Refutes}^{(3)}(K_0,q)$ holds at our point. Put $\nu=|V|/s=\sv/\sigma\in(0,1]$. The hypothesis
+of Proposition~\ref{prop:filter3} on $\nu$ holds: if $z'=y'+v'$ with $y'\in Y$, $v'\in V$, then the
+$|V|$ elements $z=y'+v$, $v\in V$, of $S$ satisfy $z-z'=v-v'\in M$. For the sizes, the bound
+$|S-S+S|\le\Gamma(|S-S|)$ obtained above and three applications of
+Proposition~\ref{prop:signed}(3) to the growth pair $(V,Y)$ (adding $S$, $-S$, $S$; Lean:
+\lean{Growth.Pair.word_bound}) give
+\[
+|(S-S)+S|\le|D|\,\mathsf e_{W,3},\qquad|D+(S-S)+S|\le\Gamma^3(|D|)=|D|\,\mathsf e_{H,3} .
+\]
+Let $W,H$ be as in Definition~\ref{def:refutes3}. Theorem~\ref{thm:engine3}, applied with the bounds
+$|D|W$ and $|D|H$, gives as before
+\[
+1+\frac{\pos{\iota_3(q,\mathsf c,\tau,\nu)H-W}^2}{W(H-W)}\le H\,\Bigl(\frac{|D|}p+\frac{1-|D|/p}{K_3(q)^2}\Bigr)
+\le H\,\Bigl(\mathsf n_{K_0}+\frac{1-\mathsf n_{K_0}}{K_3(q)^2}\Bigr),
+\]
+using $K_3(q)\ge1$ (\lean{cheb3_ge_one}). This contradicts the inequality of
+Definition~\ref{def:refutes3}.
+\end{proof}
+
+\begin{proposition}[\lean{Extremal.dense_lt_zero}, \lean{Extremal.coreG}, \lean{real_coreG},
+\lean{qBasic_facts}]\label{prop:dense0}
+Let $(A,B,C)$ be an extremal failure with $|A|\le|B|\le|C|$ and $\rr(A,B,C)=0$, and let $K_0\ge1$ be
+an integer. If the certificate $\mathrm{Cert}^{(3,4)}_{r=0}(K_0)$ holds, then $p<3K_0$.
+\end{proposition}
+\begin{proof}
+Suppose $p\ge3K_0$, and use the notation of the proof of Proposition~\ref{prop:dense}. In the first
+case of that proof the assumption $r\ge1$ was used in two places only: to show that the parameter
+point lies in the domain (through $u\le\frac14$ and $w\le1-4u$), and for the spectral ratio
+$q_{\mathrm{full}}$, which rests on Theorems~\ref{thm:cov} and~\ref{thm:spt}. The choice of seed, the
+growth bounds (Corollary~\ref{cor:pair} and Proposition~\ref{prop:signed} hold for $r\ge0$), the pair
+count, the choice $\tau=1/\zeta$, and the two derivations of a contradiction from
+Theorems~\ref{thm:engine} and~\ref{thm:engine3} do not use it. In Lean this is expressed by
+\lean{Extremal.coreG} and \lean{real_coreG}: they are the statements \lean{Extremal.core4} and
+\lean{real_core4} with the hypothesis $r\ge0$ in place of $r\ge1$, with an arbitrary spectral ratio
+$q\in(0,1)$ such that $|\widehat S(k)|\le qs$ for $k\ne0$, and with the certificate replaced by the
+hypothesis that the disjunction of Definition~\ref{def:refutes3} holds at the points
+$(u,t,w,\zeta')$, for the given $u,t,w$, with $\zeta'\ge2-u$, $\zeta't\le\sigma^2$ and $\mathsf c\le1$.
+
+Now let $r=0$. Then $R=3$; $a\ge3$ by admissibility; and $b\le2a$ and $b<3R=9$ by
+Proposition~\ref{prop:sizes}. So $3\le a\le b\le8$, and the parameters~\eqref{eq:params} satisfy
+\[
+\tfrac18\le u\le\tfrac13,\qquad 1\le t\le2,\qquad t=bu\le8u,\qquad w=1-3u ,
+\]
+while $\zeta\ge2-u$ and $\zeta t\le\sigma^2$ hold as before. Thus $(u,t,\zeta)\in\mathrm{Dom}_0$. Take
+$q=q_{\mathrm{basic}}(u,t,w)=1-a/s$; then $0<q<1$, and $|\widehat S(k)|\le s-a=qs$ for $k\ne0$ by
+Proposition~\ref{prop:basic}, which holds for every extremal failure. The certificate gives one of
+the two alternatives at our point, and each leads to a contradiction with $p\ge K_0R$ exactly as in
+the proof of Proposition~\ref{prop:dense}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trio} \textup{(\leanTrio)}]
+Suppose $(A,B,C)$ is an admissible trio with $\Kbest\,(\rr(A,B,C)+3)\le p$ that is not solved. By
+Lemma~\ref{lem:exists} there is an extremal failure $(A',B',C')$ with
+$r'=\rr(A',B',C')\le\rr(A,B,C)$, and after a permutation $|A'|\le|B'|\le|C'|$
+(\lean{Extremal.exists_sorted}). By Lemma~\ref{lem:rge0}, that is by Vosper's theorem, $r'\ge0$.
+If $r'=0$, Proposition~\ref{prop:dense0} and Theorem~\ref{thm:certzero} give
+$p<3\cdot\Kbest=\Kbest\,(r'+3)$. If $r'\ge1$, the first case of Proposition~\ref{prop:dense}
+(\lean{Extremal.dense_lt4_of_one_le}) and Theorem~\ref{thm:cert4} give $p<\Kbest\,(r'+3)$. In both
+cases $p<\Kbest\,(r'+3)\le\Kbest\,(\rr(A,B,C)+3)\le p$, a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:main} and Corollary~\ref{cor:small} follow by Lemma~\ref{lem:trio}
+(\leanBest, \leanBestSmall). The conditional theorems of Remark~\ref{rem:history} are obtained in
+the same way from the other cases of Proposition~\ref{prop:dense}, with their hypothesis on $r\le0$
+used to exclude $r'\le0$ (\lean{trio_lowDensity4}, \lean{trio_lowDensity3},
+\lean{trio_lowDensity_full}, \lean{trio_lowDensity}; \lean{lowDensityTarget_of_cert4},
+\lean{lowDensityTarget_of_cert3}, \lean{lowDensityTarget_of_certFull},
+\lean{lowDensityTarget_3000_of_cert}).
+
+\begin{remark}\label{rem:onlyuse}
+For $r=0$ the certificate has a wide margin (Section~\ref{sec:verified}): the constant $\Kbest$ is
+determined by the range $r\ge1$. Among the conditional versions of Remark~\ref{rem:history}, the only
+difference between the proofs for $\Kbest$ and for $\Kfour$ is the additional use of the
+degree-$3$ filter; between those for $\Kfour$ and for $\Kmid$, the value of $\tau$; and between those
+for $\Kmid$ and for $\Kbasic$, the spectral ratio $q$. The constants are determined by the
+certificates. Section~\ref{sec:verified} reports numerical estimates of how far
+each certificate could be pushed.
+\end{remark}
+
+\section{What is and is not verified}\label{sec:verified}
+
+\subsection{The formal development}
+The development is a single Lean library \lean{LowDensity}, built against Lean
+\leantext{v4.37.0-rc2} and mathlib \cite{mathlib,Lean4} at commit
+\begin{center}
+\leantext{efb448445f31fa215b43ce9f0d58418a72679e45}
+\end{center}
+which is pinned in the project's \leantext{lake-manifest.json}. Its root file imports
+\lean{MainZ.lean}, which contains the final theorems, and the files \lean{Final.lean},
+\lean{Final2.lean}, \lean{Final3.lean}, \lean{Final4.lean}, \lean{Final5.lean} and
+\lean{Final6.lean} of the conditional versions (Remark~\ref{rem:history}; \lean{Final6.lean} also
+contains the unconditional theorem \lean{prop211Published}); these and the files they
+depend on are \FilesChecked{} files with \LinesChecked{} lines in total (not counting the root file), and these are the files
+listed in Appendix~\ref{app:table}. Much of this is the machine-generated list of kernel
+evaluations, and one file, \lean{Int/Kneser.lean} ($955$ lines), is the third-party formalisation
+of Kneser's theorem described in Section~\ref{sec:kneser}. Files of the
+repository that are not imported by the root file are not part of the result and are not described
+here. To check the development, fetch the mathlib build cache (\leantext{lake exe cache get}) and run
+\leantext{lake build}. From a fresh copy of the sources, with the prebuilt mathlib cache, this
+takes about half an hour on four cores (about $35$ minutes in an independent rebuild from a clean
+export, about $29$ minutes in the rebuild of the sixth audit below). Most of the time is the kernel evaluation of the certificates. The
+sources are available in the \artifacturl; the Lean files are in the subfolder
+\leantext{lean/LowDensity/} of that folder.
+
+The final theorems are, in Lean syntax,
+\begin{center}
+\begin{tabular}{l}
+\leantext{theorem }\leanBest\leantext{ : LowDensityTarget }\Kbest\\
+\leantext{theorem }\leanBestSmall\leantext{ : SmallSetTarget }\Kbest\\
+\leantext{theorem }\leanTrio\leantext{ (A B C : Finset (ZMod p))}\\
+\quad\leantext{(hadm : Admissible A B C) (hdense : (}\Kbest\leantext{ : }$\ZZ$\leantext{) * (trioR A B C + 3) }$\le$\leantext{ p) :}\\
+\quad\leantext{Solved (trioR A B C) A B C}
+\end{tabular}
+\end{center}
+(the last for a prime $p$). They have no hypotheses other than those displayed. The same is true of
+Vosper's theorem (\lean{vosper}), of the $3k-4$ theorem in the integers
+(\lean{intThreeKFour}, of type \lean{IntThreeKFour}) and of Proposition~\ref{prop:211}
+(\lean{prop211Published}). For each of these, and for the conditional theorems of
+Remark~\ref{rem:history}, the command {\small\ttfamily\#print axioms} reports exactly
+\begin{center}
+\leantext{propext, Classical.choice, Quot.sound},
+\end{center}
+the three standard axioms of Lean with classical logic. No file of the library, the third-party
+file included, uses \lean{sorry}, \lean{native_decide} or an \lean{axiom} declaration (the string
+\lean{native_decide} occurs only in comments). In particular the numerical
+certificates do not depend on the Lean compiler: they are evaluated by the kernel.
+
+\subsection{What the machine check establishes}
+The Lean kernel has checked Theorem~\ref{thm:main} and Corollary~\ref{cor:small}, for the formal
+statement of Conjecture~\ref{conj} given in Section~\ref{sec:statements}, with no hypothesis and no
+axiom beyond the three standard ones. This includes every lemma of
+Sections~\ref{sec:statements}--\ref{sec:assembly}: Vosper's theorem, Kneser's theorem (in the
+third-party formalisation), the $3k-4$ theorem in the integers, Proposition~\ref{prop:211}, and
+Theorems~\ref{thm:cert4}, \ref{thm:cert}, \ref{thm:cert0} and~\ref{thm:certzero}.
+The certificate theorems can only be checked by computer. All other steps are also proved in this
+paper in a form intended to be checkable by a reader, with the following exceptions. For Kneser's theorem
+we give no proof and refer to \cite{Kne} and to the formal proof \cite{MiscYD}. Standard results are
+quoted without proof: the Cauchy--Davenport theorem, the Ruzsa triangle inequality and the inequality
+$|A|^2|B|^2\le|A+B|\,\mathsf E(A,B)$ (all three taken from mathlib in the formalisation), and
+Parseval's identity on $\Zp$ (proved in the formalisation, \lean{parseval}).
+
+What remains to be trusted is the Lean kernel, the pinned version of mathlib (for the definitions
+that the statement uses: finite sets, $\ZZ/p\ZZ$, primes, sumsets), and the reading of the formal
+statement. The machine check does not establish the following.
+\begin{itemize}
+\item That the formal definitions express Conjecture~\ref{conj}. This is a matter of reading; see
+the comparison below. Note that \cite{Gry25} itself calls the two corrections tentative; the formal
+statement follows the first arXiv version.
+\item Anything for $p<\Kbest\,(r+3)$.
+\item The exposition in this paper.
+\end{itemize}
+
+\subsection{Audits that were performed}
+The following checks were carried out by AI systems, partly by
+independent instances that were given only the material stated. They are reported here so that a
+reader can judge them; they are not proofs, and they are not a substitute for refereeing.
+
+\emph{Statement.} The Lean statement file was compared with the \TeX\ source of the first arXiv version
+of \cite{Gry25}. Two transcriptions of the conjecture were written separately, one following the
+printed text (progressions as sets, the minimum in~\eqref{eq:hyp}, $\delta$ by cases) and one
+following the Lean definitions, and compared by exhaustive enumeration of all pairs $(A,B)$ for
+$p\le11$ and of all pairs with $0\in A\cap B$ for $p=13$: the hypotheses and conclusions agreed in
+every case. The exhaustive runs reach only $r\le1$; the second clause of $\delta$ was exercised on the
+example with $p=19$, $r=2$ from \cite{Gry25} and on random pairs for $p\in\{17,19,23\}$. No mismatch
+was found. The journal version of \cite{Gry25} was not compared with the arXiv version.
+
+\emph{Checks from the conditional versions.} In earlier versions Proposition~\ref{prop:211} and
+the conjecture for $r\le0$ were hypotheses (Remark~\ref{rem:history}), and they were tested as such:
+the working form (WF) of Lemma~\ref{lem:working}, as transcribed from the Lean definition, was
+tested exhaustively for every prime $p\le23$ (for $p\ge17$ after reduction by the affine symmetries
+of the statement), and the conjecture for $r\le0$ for every prime $p\le19$. No violation was found.
+The first audit also compared the hypotheses with the cited statements and found one discrepancy:
+the working form (WF) was then assumed directly, and for $r=-1$ it is not an instance of
+\cite[Proposition 2.11]{Gry25}, whose correction term has no condition on $r$. This is why
+Proposition~\ref{prop:211} is stated for $r\ge0$ and the case $r=-1$ is taken from Vosper's theorem
+(Lemma~\ref{lem:working}). Since both statements are now Lean theorems, these checks are of
+historical interest only.
+
+\emph{Integrity of the build.} Four audits, one for each of the constants $\Kbasic$, $\Kmid$ (with
+$\Kmidalt$), $\Kfour$ (with $\Kfouralt$) and $\Kbest$, rebuilt the library (all but the first from a
+fresh copy of the sources, to exclude stale build products), searched all files for \lean{sorry},
+\lean{axiom}, \lean{native_decide} and other mechanisms that could weaken the check, printed the
+axioms and the elaborated statements of the final theorems, and ran the external checker
+\lean{leanchecker} on the modules concerned. The third and fourth audits also checked that the
+machine-generated parts of the certificate files consist only of kernel evaluations and
+applications of the gluing lemma. No defect was found. A fifth, smaller audit covered the two files added last, \lean{Vosper.lean} and
+\lean{Final5.lean}: it re-elaborated them, printed the axioms, ran \lean{leanchecker}, compared the
+statement of Vosper's theorem with the literature, and tested that statement exhaustively for
+$p\le 13$ and the conjecture for $r=0$ for $p\le 17$ (no violation; these are sanity checks only).
+It found no defect.
+
+A sixth audit covered the unconditional theorems. It rebuilt the whole library from a fresh copy of
+the sources (no error and no warning about \lean{sorry}); checked that every
+{\small\ttfamily\#print axioms} line of the build reports the three standard axioms; ran
+\lean{leanchecker} on the new modules; repeated the search for \lean{sorry}, \lean{axiom},
+\lean{native_decide} and similar mechanisms over all files, including the third-party file; checked
+that the files \lean{Statement.lean} and \lean{Trio.lean} are identical to the copies examined by
+the earlier audits (for the former, apart from one comment); compared the statement \lean{IntThreeKFour} with Theorem~1.1 of \cite{Gry25};
+compared the third-party file with its upstream source; and re-read the changes made to the lemmas
+of Sections~\ref{sec:density}--\ref{sec:assembly} when the hypothesis on $r\le0$ was replaced by
+explicit bounds on $r$. It found no defect. It noted the difference between
+Theorem~\ref{thm:int} and Theorem~\ref{thm:3k4Z} that is stated after Theorem~\ref{thm:int}, and
+some outdated wording in comments of the Lean files.
+
+\emph{The final theorem (empirical test).} The sixth audit also tested the statement of
+Theorem~\ref{thm:main} directly, with a separately written program: on $18{,}216{,}511$ pairs
+$(A,B)$ satisfying the hypotheses of Conjecture~\ref{conj} with $\Kbest\,(r+3)\le p$, at $14$ primes
+between $461$ and $2069$ and for every $r$ from $-1$ to $5$, the conclusion held in every case. The
+pairs came from several families (all pairs of subsets of a short interval, progressions with holes,
+unions of two progressions, translates, the examples of \cite{Gry25}, random sets), and
+$2{,}145{,}088$ of them satisfy the first inequality of~\eqref{eq:hyp} with equality. On examples
+from \cite{Gry25} in which the hypotheses fail, the program found the conclusion to fail, so the
+test is able to detect failures. The test reaches only $r\le5$ and consists mostly of structured
+families; it is a consistency check of the statement, not a proof and not evidence about large $r$.
+
+\emph{The integer theorem.} The statement of Theorem~\ref{thm:int}, transcribed from the Lean
+definition, was tested on all pairs of subsets of $\{0,\dots,11\}$ containing $0$: $230{,}345$ pairs
+satisfy the hypothesis, with $r$ from $-1$ to $5$, and the conclusion held for all of them. The
+intermediate lemmas of Section~\ref{sec:int} were tested exhaustively on small normal pairs while
+the formal proof was being written.
+
+\emph{The third-party file.} The file \lean{Int/Kneser.lean} was compared with the concatenation of
+the two upstream files: the only differences are the provenance note, the module header and the
+import lines; no statement or proof line differs.
+
+\emph{The filters.} The third audit tested the inner-mass bound of
+Proposition~\ref{prop:filter}(3) with $\tau=|Y|/|D|$, in exact arithmetic, on $12{,}519$ instances
+$S=Y+V$, $D=Y-Y$, $M=V-V$ in $\ZZ/N\ZZ$ with $N\le61$ prime, of which $3{,}571$ had inner mass less
+than $1$. The fourth audit tested the four conclusions of Proposition~\ref{prop:filter3} in exact
+arithmetic on $11{,}104$ instances of the same form in $\ZZ/N\ZZ$, $N\le61$ (in $4{,}218$ of them
+the inner set $(S-S)+S$ is not the whole group), and on $2{,}500$ random instances of the
+hypotheses ($1{,}444$ of them not vacuous). No violation was found.
+
+\emph{The certificate statements (numerical observations).} The second, third and fourth audits
+re-implemented the real-variable certificate statements of Definitions~\ref{def:refutes}
+and~\ref{def:refutes3} from the Lean definitions, in floating-point arithmetic with $W,H$ equal to
+the exact values $\mathsf e_W,\mathsf e_H$ (respectively $\mathsf e_{W,3},\mathsf e_{H,3}$), and
+sampled them on several million points of the domain, including its boundary. The following are
+numerical observations, not theorems.
+\begin{itemize}
+\item For $\mathrm{Cert}^{(3,4)}(\Kbest,q_{\mathrm{full}})$ no failing point was found. At every
+tested point the degree-$3$ alternative alone held. The smallest margin observed in its inequality
+was about $0.049$, for the seed $Y=B$ near $u\to0$, $t=2$, $w=0$, $\zeta\approx3.2$. At $K_0=210$
+the same code finds failing points; the estimated threshold below which the statement fails at some
+point is $K_0\approx\ThreshBest$.
+\item For $\mathrm{Cert}_{1/\zeta}(\Kfour,q_{\mathrm{full}})$ no failing point was found. The smallest
+margin was about $0.041$, near $u\to0$, $t=1$, $w=0$, $\zeta=7$, a point where $\mathsf c=1$ and
+Lemma~\ref{lem:seed} gives no gain. At $K_0=555$ the same code finds failing points; the estimated
+threshold is $K_0\approx\ThreshFour$.
+\item For $\mathrm{Cert}_{0}(\Kmid,q_{\mathrm{full}})$ no failing point was found; the smallest margin
+was about $0.014$, for the seed $Y=B$ near $u\to0$, $t\approx1.424$, $w=0$, $\zeta=2$. At $K_0=1000$
+the same code finds failing points; the estimated threshold is $K_0\approx\ThreshMid$.
+\end{itemize}
+This is evidence that the certificates say what is intended and that the constants are close to what
+the statements allow; the proofs are the Lean ones.
+
+The sixth audit evaluated the statement of the certificate for $r=0$
+(Definition~\ref{def:certzero}) in the same way on about $3.8$ million points of $\mathrm{Dom}_0$,
+including all $19$ pairs $(a,b)$ with $3\le a\le b\le\min\{8,2a\}$. No failing point was found, and
+the smallest margin observed was about $1.0$; with $K_0=30$ the same code finds failing points. So
+for $r=0$ the method has room to spare at $K_0=\Kbest$ (again a numerical observation).
+
+\emph{Non-vacuity.} The hypotheses of Theorem~\ref{thm:main} are satisfiable with $r\ge1$: for $A=\{0,1,2,3,4,6\}$ and $B=\{0,1,2,3,6\}$ in $\Zp$ with $p=\WitnessP$ one
+has $|A+B|=12$, $r=1$, $\delta_B=\delta_C=0$, the hypotheses of Conjecture~\ref{conj} hold and
+$\Kbest\,(r+3)\le p$; with $p=\WitnessPsmall$ also $\Kbest\,|B|\le p$. (This was checked by direct
+computation, not in Lean.)
+
+\subsection{Limits}
+\emph{The constant.} With the ingredients used here (the two filters, the pair count of
+Proposition~\ref{prop:pairs}, the spectral bound~\eqref{eq:qfull} and the seed-translate lemma), the
+method stops slightly below $\Kbest$: by the pointwise numerical estimate reported above, the
+certificate statement fails for $K_0$ below about $\ThreshBest$. With the degree-$4$ filter alone the
+corresponding estimate is about $\ThreshFour$; without the seed-translate lemma, about $\ThreshMid$;
+and with the elementary spectral bound only, the bisection was observed not to close at
+$K_0=2600$. These estimates are floating-point observations, not theorems.
+
+\emph{Possible improvements, not verified.} Experiments in exact rational arithmetic, which have not
+been formalised or checked and are not claimed, suggest the following. The two-filter certificate
+as stated here still closes at $K_0=225$, with about $13{,}100$ boxes. Treating the two ratios
+$|A-A|/|A|$ and $|B-B|/|B|$ as separate variables, instead of choosing one seed, would reach about
+$195$; beyond that the growth bounds of Section~\ref{sec:growth} dominate.
+
+\emph{The range.} For $p<\Kbest\,(r+3)$ nothing is proved here, and Conjecture~\ref{conj}, with or
+without its tentative corrections, remains open for such primes, in the range not covered by the
+results recalled in Section~\ref{sec:intro}.
+
+\emph{Small excess, not verified.} For a fixed small $r$ one can feed the exact integer parameters
+into the two engine inequalities instead of using the certificate. An experiment of this kind in
+exact rational arithmetic, which has not been formalised or checked and is not claimed, indicates
+that the inequalities then exclude all admissible parameters from $p=233$, $389$ and $577$ on for
+$r=1,2,3$ (Theorem~\ref{thm:main} needs $p\ge920$, $1150$, $1380$), and that below these values
+parameters survive at every prime. So the present inequalities do not settle any fixed $r\ge1$, and
+the remaining primes would require a different argument or a search that appears to be out of reach.
+
+\appendix
+\section{Correspondence between the paper and the Lean development}\label{app:table}
+
+All declarations are in the namespace \lean{LowDensity}; files are in the directory
+\leantext{lean/LowDensity/} of the folder named in Section~\ref{sec:verified}.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.1cm}}
+\textbf{Paper} & \textbf{File} & \textbf{Declarations}\\
+\hline
+\endhead
+Conjecture~\ref{conj} & \lean{Statement.lean} & \lean{IsTranslate}, \lean{CoveredBy}, \lean{excess}, \lean{negCompl}, \lean{delta}, \lean{Hyp}, \lean{Concl}, \lean{Conjecture12}\\
+Theorem~\ref{thm:main}, Cor.~\ref{cor:small} (statements) & \lean{Statement.lean} & \lean{LowDensityTarget}, \lean{SmallSetTarget}\\
+Theorems~\ref{thm:main}, \ref{thm:trio}, Cor.~\ref{cor:small} & \lean{MainZ.lean} & \leanBest, \leanBestSmall, \leanTrio\\
+Remark~\ref{rem:history} (constant $\Kbest$) & \lean{Final4.lean}, \lean{Final5.lean}, \lean{Final6.lean} & \lean{lowDensity_230}, \lean{smallSet_230}, \lean{lowDensity_230_at}, \lean{lowDensity_230_vosper}, \lean{smallSet_230_vosper}, \lean{lowDensity_230_of_excessZero}, \lean{smallSet_230_of_excessZero}\\
+Remark~\ref{rem:history}(1) & \lean{Final3.lean} & \lean{lowDensity_570}, \lean{smallSet_570}, \lean{lowDensity_570_at}, \lean{lowDensity_600}\\
+Remark~\ref{rem:history}(2) & \lean{Final2.lean} & \lean{lowDensity_1040}, \lean{smallSet_1040}, \lean{lowDensity_1040_at}, \lean{lowDensity_1200}\\
+Remark~\ref{rem:history}(3) & \lean{Final.lean} & \lean{lowDensity_3000}, \lean{smallSet_3000}, \lean{lowDensity_3000_at}\\
+Definition~\ref{def:trio} & \lean{Trio.lean} & \lean{Avoids}, \lean{trioR}, \lean{Admissible}, \lean{Solved}, \lean{TrioConjecture}\\
+Definition~\ref{def:trio} (failure) & \lean{Extremal.lean} & \lean{Bad}, \lean{delta_swap}, \lean{Admissible.rotate}, \lean{Admissible.swap}\\
+Lemma~\ref{lem:cd} & \lean{Density.lean} & \lean{trioR_ge_neg_one}\\
+Lemma~\ref{lem:trio} & \lean{Trio.lean} & \lean{card_negCompl}, \lean{lowDensityTarget_of_trio}, \lean{smallSetTarget_of_lowDensityTarget}\\
+Proposition~\ref{prop:211} (statement) & \lean{Inputs.lean} & \lean{Prop211Published}\\
+Lemma~\ref{lem:pull}, Prop.~\ref{prop:211} (proof) & \lean{IntThreeKFour.lean}, \lean{Final6.lean} & \lean{intCast_inj_of_abs_lt}, \lean{exists_pull}, \lean{solved_of_int_aux}, \lean{prop211Published_of_int}, \lean{prop211Published}\\
+Hypotheses of Remark~\ref{rem:history} & \lean{Vosper.lean}, \lean{Density.lean}, \lean{Inputs.lean} & \lean{KnownExcessZero}, \lean{KnownSmallExcess}, \lean{knownSmallExcess_of_excessZero}, \lean{Extremal.one_le_trioR}, \lean{solved_of_trioR_neg}, \lean{prop211_of_published}\\
+Theorem~\ref{thm:vosper} & \lean{Vosper.lean} & \lean{IsAP}, \lean{apSet}, \lean{isAP_of_card_sdiff_le_one}, \lean{isAP_of_pair_add}, \lean{apSet_add_apSet}, \lean{apSet_compl}, \lean{neg_apSet}, \lean{isAP_right}, \lean{isAP_of_add}, \lean{vosper_aux}, \lean{vosper}\\
+Lemmas~\ref{lem:rneg}, \ref{lem:rge0}, \ref{lem:working} & \lean{VosperNeg.lean} & \lean{concl_of_excess_neg}, \lean{solved_of_trioR_neg'}, \lean{Bad.zero_le_trioR}, \lean{prop211_of_published'}\\
+Pair cover, (WF) (statements) & \lean{Extremal.lean} & \lean{PairCover}, \lean{Prop211}\\
+Theorem~\ref{thm:int} (statement) & \lean{IntThreeKFour.lean} & \lean{IntThreeKFour}\\
+Theorem~\ref{thm:kneser} (third party) & \lean{Int/Kneser.lean} & \leantext{Finset.add_kneser}, \leantext{Finset.addStab}\\
+Lemma~\ref{lem:stab} & \lean{Int/Stab.lean} & \lean{Int.FinSubgroup}, \lean{Int.exists_stabilizer}, \lean{Int.card_coset_inter_ge}, \lean{Int.exists_escape}, \lean{Int.finSubgroup_eq_univ}\\
+Definition~\ref{def:normal} & \lean{Int/Defs.lean} & \lean{Int.Normal}, \lean{Int.Primitive}\\
+Lemma~\ref{lem:scale} & \lean{Int/Scale.lean} & \lean{Int.exists_normalization}, \lean{Int.card_image_affine}, \lean{Int.image_affine_add}\\
+Lemma~\ref{lem:gcd} & \lean{Int/GcdBound.lean} & \lean{Int.card_add_ge_of_dvd}\\
+Lemma~\ref{lem:fold} & \lean{Int/Fold.lean} & \lean{Int.red}, \lean{Int.dbl}, \lean{Int.red_add}, \lean{Int.card_red_of_subset_Ico}, \lean{Int.mem_dbl_of_mem}, \lean{Int.fold_card_le}, \lean{Int.card_le_card_add_card_dbl_inter}\\
+Lemma~\ref{lem:res} & \lean{Int/Residues.lean} & \lean{Int.red_add_eq}, \lean{Int.card_red_erase_left}, \lean{Int.card_red_erase_right}, \lean{Int.card_add_ge_fold}, \lean{Int.red_erase_right_subset_dbl}, \lean{Int.red_erase_left_subset_dbl}, \lean{Int.card_add_card_le_dbl_inter}\\
+Propositions~\ref{prop:dbl}, \ref{prop:core} & \lean{Int/Core.lean} & \lean{Int.dbl_inter_coset_ge}, \lean{Int.dbl_card_ge}, \lean{Int.core_nat}, \lean{Int.core}\\
+Lemmas~\ref{lem:holes}, \ref{lem:short} & \lean{Int/Holes.lean} & \lean{Int.mem_add_of_card_lt}, \lean{Int.Icc_subset_add}, \lean{Int.left_count}, \lean{Int.right_count}, \lean{Int.mem_or_add_top_mem}, \lean{Int.mem_or_add_top_mem'}, \lean{Int.card_add_ge_card_add_top}\\
+Lemma~\ref{lem:nocross} & \lean{Int/NoCross.lean} & \lean{Int.leftHoles}, \lean{Int.rightHoles}, \lean{Int.card_holes}, \lean{Int.left_lt_right}\\
+Lemma~\ref{lem:interval} & \lean{Int/Interval.lean} & \lean{Int.card_add_card_le_of_counts}, \lean{Int.exists_Icc_subset_add}\\
+Proposition~\ref{prop:normalmain} & \lean{Int/Normalized.lean} & \lean{Int.normal_main}, \lean{Int.normalized_main}\\
+Theorem~\ref{thm:int} (proof) & \lean{Int/Main.lean} & \lean{intThreeKFour}\\
+Remark~\ref{rem:history} (trio forms) & \lean{Main4.lean}, \lean{Main3.lean}, \lean{Main2.lean}, \lean{Main.lean} & \lean{trio_lowDensity4}, \lean{trio_lowDensity3}, \lean{trio_lowDensity_full}, \lean{trio_lowDensity}\\
+Definition~\ref{def:extremal}, Lemma~\ref{lem:exists} & \lean{Extremal.lean} & \lean{squares}, \lean{Extremal}, \lean{Extremal.rotate}, \lean{Extremal.swap}, \lean{exists_extremal}\\
+Definition~\ref{def:exchange} & \lean{Extremal.lean} & \lean{Exchange}, \lean{gain}\\
+Lemmas~\ref{lem:exbad}, \ref{lem:increase} & \lean{Extremal.lean} & \lean{Exchange.bad}, \lean{Exchange.increase}\\
+Proposition~\ref{prop:exchange} & \lean{Extremal.lean} & \lean{Extremal.exchange}, \lean{Extremal.exchange_smallest}\\
+Lemma~\ref{lem:sat} & \lean{Density.lean} & \lean{Extremal.saturated}, \lean{Extremal.eq_negCompl}, \lean{Extremal.card_add}\\
+Lemma~\ref{lem:shift} & \lean{Density.lean} & \lean{eq_univ_of_image_add_eq}, \lean{card_inter_image_lt}, \lean{card_union_image_sub}\\
+Proposition~\ref{prop:overlap} & \lean{Density.lean} & \lean{overlap_exchange}, \lean{Extremal.overlap_le}\\
+Lemma~\ref{lem:energy} & \lean{Density.lean} & \lean{addEnergy_le_of_overlap}\\
+Proposition~\ref{prop:sizes} & \lean{Density.lean} & \lean{Extremal.sq_le}, \lean{Extremal.card_le_two_mul}, \lean{Extremal.card_lt_three_mul}\\
+Definition~\ref{def:conn} & \lean{Growth.lean} & \lean{Growth.Step}, \lean{Growth.Connected}, \lean{Growth.Loss}\\
+Lemma~\ref{lem:growth} & \lean{Growth.lean} & \lean{Growth.Connected.cross}, \lean{Growth.growth}, \lean{Growth.growth_sub}\\
+Definition~\ref{def:pair}, Lemma~\ref{lem:signedconn} & \lean{Growth.lean} & \lean{Growth.Signed}, \lean{Growth.Pair}, \lean{Growth.Connected.add}, \lean{Growth.Connected.neg}, \lean{Growth.Signed.data}\\
+Proposition~\ref{prop:signed} & \lean{Growth.lean} & \lean{Growth.Pair.signed_growth}, \lean{Growth.Pair.add_A_le}, \lean{Growth.Pair.add_B_le}, \lean{Growth.Pair.add_S_le}, \lean{Growth.Pair.step}, \lean{Growth.Pair.word_bound}, \lean{Growth.Pair.four}\\
+Lemma~\ref{lem:connected} & \lean{Loss.lean} & \lean{Extremal.connected}\\
+Lemma~\ref{lem:loss}, Cor.~\ref{cor:pair} & \lean{Loss.lean} & \lean{Extremal.loss}, \lean{Extremal.loss_slope}, \lean{Extremal.growthPair}\\
+Lemma~\ref{lem:arccover} & \lean{Arcs.lean} & \lean{chi}, \lean{cos_ge_near}, \lean{arc_cover}\\
+Proposition~\ref{prop:noarcs} & \lean{Arcs.lean}, \lean{Covariance.lean} & \lean{Extremal.no_arcs}, \lean{Extremal.no_arcs'}\\
+Lemma~\ref{lem:arcsum}, Prop.~\ref{prop:basic} & \lean{Spectral.lean} & \lean{arc_of_sum}, \lean{Extremal.spectral_basic}\\
+Proposition~\ref{prop:pairs} & \lean{Spectral.lean} & \lean{Extremal.pairs_ge}\\
+Proposition~\ref{prop:pollard} & \lean{Pollard.lean} & \lean{repCount}, \lean{repCount_decomp}, \lean{exists_translate}, \lean{pollard_arith}, \lean{pollard_aux}, \lean{pollard_min}\\
+Corollary~\ref{cor:trunc} & \lean{Covariance.lean} & \lean{trunc_sq}, \lean{sum_trunc_le}, \lean{sum_trunc_sq_le}\\
+Lemma~\ref{lem:disk}, Def.~\ref{def:good}, Lemma~\ref{lem:geom} & \lean{Covariance.lean} & \lean{hull}, \lean{IsProb}, \lean{exists_prob_of_mem_hull}, \lean{hull_nearest}, \lean{disk_subset_hull}, \lean{Good}, \lean{Extremal.good_aux}, \lean{Extremal.geom}\\
+Lemma~\ref{lem:covcore} & \lean{Covariance.lean} & \lean{pointwise_bounds}, \lean{cov_core}\\
+Lemma~\ref{lem:realprod} & \lean{Covariance.lean} & \lean{real_h316}, \lean{real_MJ}, \lean{real_prod}\\
+Lemma~\ref{lem:covprod} & \lean{Covariance.lean} & \lean{mono_aux}, \lean{cov_prod}\\
+Lemma~\ref{lem:num} & \lean{Covariance.lean} & \lean{num_even}, \lean{num_odd}\\
+Proposition~\ref{prop:covmax}, Theorem~\ref{thm:cov} & \lean{Covariance.lean} & \lean{Extremal.card_facts}, \lean{sum_w_sq}, \lean{final_num}, \lean{Extremal.cov_max}, \lean{Extremal.spectral_covariance}\\
+Theorem~\ref{thm:spt} & \lean{Spectral2.lean} & \lean{spectral_t_real}, \lean{Extremal.spectral_t}\\
+Lemma~\ref{lem:nested} & \lean{Nested.lean} & \lean{nested_support}\\
+Lemma~\ref{lem:seed} & \lean{Main3.lean} & inside the proof of \lean{Extremal.core3}\\
+Proposition~\ref{prop:filter}, Theorem~\ref{thm:engine} & \lean{Filter3.lean} & \lean{innerMass3}, \lean{filter43}, \lean{engine3}\\
+Proposition~\ref{prop:filter3}, Theorem~\ref{thm:engine3} & \lean{Filter4.lean} & \lean{cheb3}, \lean{innerMassDeg3}, \lean{avg1}, \lean{ft_avg1}, \lean{filterDeg3}, \lean{engineDeg3}\\
+Prop.~\ref{prop:filter}, Thm.~\ref{thm:engine} for $\tau=0$ & \lean{Filter.lean} & \lean{cheb4}, \lean{innerMass}, \lean{avg}, \lean{ft}, \lean{ft_avg}, \lean{parseval}, \lean{filter4}, \lean{engine}\\
+Certificate functions, Def.~\ref{def:refutes} ($\tau=0$) & \lean{CertStatement.lean}, \lean{CertStatement2.lean} & \lean{Cert.sig}, \lean{Cert.yv}, \lean{Cert.rho}, \lean{Cert.slope}, \lean{Cert.icpt}, \lean{Cert.eE}, \lean{Cert.stepG}, \lean{Cert.eW}, \lean{Cert.eH}, \lean{Cert.cLow}, \lean{Cert.qBasic}, \lean{Cert.qFull}, \lean{Cert.nBound}, \lean{Cert.Dom}, \lean{Cert.Refutes}, \lean{Cert.CertFor}, \lean{Cert.CertBasic3000}, \lean{Cert.CertFull1200}, \lean{Cert.CertFull1040}\\
+Definition~\ref{def:refutes} ($\tau=1/\zeta$) & \lean{CertStatement3.lean} & \lean{Cert.Refutes3}, \lean{Cert.CertFor3}\\
+Definition~\ref{def:refutes3} & \lean{CertStatement4.lean} & \lean{Cert.eW3}, \lean{Cert.eH3}, \lean{Cert.RefutesDeg3}, \lean{Cert.CertFor4}\\
+Theorem~\ref{thm:cert4} & \lean{Certificate4.lean} & \lean{Cert.checkBox4}, \lean{Cert.cover4}, \lean{Cert.checkBox4_sound}, \lean{Cert.cover4_sound}, \lean{Cert.certFor4_of_cover}, \lean{Cert.cover4_step}, \leanRootBest, \leanCertBest\\
+Theorem~\ref{thm:cert} & \lean{Certificate3.lean} & \lean{Cert.checkBox3}, \lean{Cert.cover3}, \lean{Cert.checkBox3_sound}, \lean{Cert.cover3_sound}, \lean{Cert.certFor3_of_cover}, \lean{Cert.cover3_step}, \lean{Cert.cover3_root_570}, \lean{Cert.cover3_root_600}, \lean{Cert.certFor3_570}, \lean{Cert.certFor3_600}\\
+Theorem~\ref{thm:cert0} ($\Kbasic$) & \lean{Certificate.lean} & \lean{Cert.Box}, \lean{Cert.checkBox}, \lean{Cert.splitL}, \lean{Cert.splitR}, \lean{Cert.cover}, \lean{Cert.root}, \lean{Cert.checkBox_sound}, \lean{Cert.cover_sound}, \lean{Cert.root_mem}, \lean{Cert.cover_root}, \lean{Cert.certBasic3000}\\
+Theorem~\ref{thm:cert0} ($\Kmid$, $\Kmidalt$) & \lean{Certificate2.lean} & \lean{Cert.checkBox2}, \lean{Cert.cover2}, \lean{Cert.phi_mono}, \lean{Cert.checkBox2_sound}, \lean{Cert.cover2_sound}, \lean{Cert.certFor_of_cover}, \lean{Cert.cover2_step}, \lean{Cert.cover_root_1200}, \lean{Cert.cover_root_1040}, \lean{Cert.certFull1200}, \lean{Cert.certFull1040}\\
+Proposition~\ref{prop:dense} (two filters) & \lean{Main4.lean} & \lean{cheb3_ge_one}, \lean{real_core4}, \lean{Extremal.core4}, \lean{Extremal.dense_lt4}, \lean{Extremal.dense_lt4_of_one_le}\\
+Definition~\ref{def:certzero} & \lean{CertStatementZ.lean} & \lean{Cert.DomZ}, \lean{Cert.CertZero}\\
+Theorem~\ref{thm:certzero} & \lean{CertificateZ.lean}, \lean{Certificate4.lean} & \lean{Cert.mainCheck4}, \lean{Cert.checkBoxZ}, \lean{Cert.coverZ}, \lean{Cert.rootZ}, \lean{Cert.checkBoxZ_sound}, \lean{Cert.coverZ_sound}, \lean{Cert.rootZ_mem}, \lean{Cert.certZero_of_cover}, \lean{Cert.coverZ_root_230}, \lean{Cert.certZero_230}\\
+Proposition~\ref{prop:dense0} & \lean{MainZ.lean} & \lean{real_coreG}, \lean{Extremal.coreG}, \lean{qBasic_facts}, \lean{Extremal.dense_lt_zero}\\
+Proposition~\ref{prop:dense} (degree $4$, $\tau=1/\zeta$) & \lean{Main3.lean} & \lean{real_core3}, \lean{Extremal.core3}, \lean{Extremal.dense_lt3}\\
+Proposition~\ref{prop:dense} ($\tau=0$, $q_{\mathrm{full}}$) & \lean{Main2.lean} & \lean{qFull_facts}, \lean{real_core2}, \lean{Extremal.core2}, \lean{Extremal.dense_lt2}\\
+Proposition~\ref{prop:dense} ($q_{\mathrm{basic}}$) & \lean{Main.lean} & \lean{Cert.sig_eq}, \lean{Cert.slope_eq}, \lean{Cert.icpt_eq}, \lean{final_contra}, \lean{real_core}, \lean{Extremal.core}, \lean{Extremal.dense_lt}, \lean{Extremal.exists_sorted}\\
+Assembly & \lean{Main4.lean}, \lean{Main3.lean}, \lean{Main2.lean}, \lean{Main.lean} & \lean{lowDensityTarget_of_cert4}, \lean{lowDensityTarget_of_cert3}, \lean{lowDensityTarget_of_certFull}, \lean{lowDensityTarget_3000_of_cert}\\
+\end{longtable}
+
+\begin{thebibliography}{99}
+
+\bibitem{AFPKneser} M. Bak\v{s}ys and A. Koutsoukou-Argyraki, Kneser's Theorem and the
+Cauchy--Davenport Theorem, \emph{Archive of Formal Proofs}, November 2022,
+\leantext{isa-afp.org/entries/Kneser_Cauchy_Davenport.html}, formal proof development.
+
+\bibitem{MiscYD} M. Bak\v{s}ys and Y. Dillies, Formalisation of Kneser's addition theorem in Lean~4,
+files \leantext{MiscYD/AddCombi/Kneser/MulStab.lean} and
+\leantext{MiscYD/AddCombi/Kneser/Kneser.lean} of the repository
+\leantext{github.com/YaelDillies/MiscYD}, 2023, commit
+\leantext{f2f1d413b681dfd7a0f0e8481aee3ab7e0bae7ba}; Apache License, version 2.0.
+
+\bibitem{BarGry} I. Bardaji and D. J. Grynkiewicz, Long arithmetic progressions in small sumsets,
+\emph{Integers} 10 (2010), A28, 335--350.
+
+\bibitem{BLR} Y. F. Bilu, V. F. Lev and I. Z. Ruzsa, Rectification principles in additive number
+theory, \emph{Discrete Comput. Geom.} 19 (1998), no.~3, 343--353.
+
+\bibitem{CdR} P. Candela and A. de Roton, On sets with small sumset in the circle, \emph{Q. J. Math.}
+70 (2019), no.~1, 49--69.
+
+\bibitem{CGG} P. Candela, D. Gonz\'alez-S\'anchez and D. J. Grynkiewicz, On sets with small sumset and
+$m$-sum-free sets in $\ZZ/p\ZZ$, \emph{Bull. Soc. Math. France} 149 (2021), no.~1, 155--177.
+
+\bibitem{CSS} P. Candela, O. Serra and C. Spiegel, A step beyond Freiman's theorem for set addition
+modulo a prime, \emph{J. Th\'eor. Nombres Bordeaux} 32 (2020), no.~1, 275--289.
+
+\bibitem{Cau} A. L. Cauchy, Recherches sur les nombres, \emph{J. \'Ecole Polytech.} 9 (1813), 99--116.
+
+\bibitem{Dav} H. Davenport, On the addition of residue classes, \emph{J. London Math. Soc.} 10
+(1935), 30--32.
+
+\bibitem{Fre59} G. A. Freiman, The addition of finite sets.~I (Russian), \emph{Izv. Vys\v{s}.
+U\v{c}ebn. Zaved. Matematika} 1959, no.~6~(13), 202--213.
+
+\bibitem{Fre61} G. A. Freiman, Inverse problems in additive number theory. Addition of sets of
+residues modulo a prime (Russian), \emph{Dokl. Akad. Nauk SSSR} 141 (1961), 571--573.
+
+\bibitem{Fre62} G. A. Freiman, Inverse problems of additive number theory.~VI. On the addition of
+finite sets.~III (Russian), \emph{Izv. Vys\v{s}. U\v{c}ebn. Zaved. Matematika} 1962, no.~3, 151--157.
+
+\bibitem{Fre09} G. A. Freiman, On the detailed structure of sets with small additive property, in
+\emph{Combinatorial Number Theory and Additive Group Theory}, Advanced Courses in Mathematics CRM
+Barcelona, Birkh\"auser, Basel, 2009, 233--239.
+
+\bibitem{GreRuz} B. Green and I. Z. Ruzsa, Sets with small sumset and rectification, \emph{Bull.
+London Math. Soc.} 38 (2006), no.~1, 43--52.
+
+\bibitem{GryKST} D. J. Grynkiewicz, A step beyond Kemperman's structure theorem, \emph{Mathematika}
+55 (2009), no.~1--2, 67--114.
+
+\bibitem{GryBook} D. J. Grynkiewicz, \emph{Structural Additive Theory}, Developments in Mathematics
+30, Springer, Cham, 2013.
+
+\bibitem{Gry25} D. J. Grynkiewicz, The $3k-4$ theorem modulo a prime: high density for $A+B$,
+\emph{Mathematika} 71 (2025), no.~3, Paper No.~e70030, doi:10.1112/mtk.70030. Preprint:
+arXiv:2402.15028v1 (2024). References to numbered statements and pages are to the arXiv version.
+
+\bibitem{HamRod} Y. O. Hamidoune and {\O}. J. R{\o}dseth, An inverse theorem mod $p$, \emph{Acta
+Arith.} 92 (2000), no.~3, 251--262.
+
+\bibitem{HSZ} Y. O. Hamidoune, O. Serra and G. Z\'emor, On the critical pair theory in $\ZZ/p\ZZ$,
+\emph{Acta Arith.} 121 (2006), no.~2, 99--115.
+
+\bibitem{Hui22} M. Huicochea, A Freiman's $2.4$ theorem-type result for different subsets, \emph{Acta
+Math. Hungar.} 166 (2022), no.~2, 393--406.
+
+\bibitem{Kne} M. Kneser, Absch\"atzung der asymptotischen Dichte von Summenmengen, \emph{Math. Z.}
+58 (1953), 459--484.
+
+\bibitem{LevRect} V. F. Lev, The rectifiability threshold in abelian groups, \emph{Combinatorica} 28
+(2008), no.~4, 491--497.
+
+\bibitem{LevSer} V. F. Lev and O. Serra, Towards $3n-4$ in groups of prime order, \emph{Electron. J.
+Combin.} 30 (2023), no.~2, Paper No.~2.48.
+
+\bibitem{LevShk} V. F. Lev and I. D. Shkredov, Small doubling in prime-order groups: from $2.4$ to
+$2.6$, \emph{J. Number Theory} 217 (2020), 278--291.
+
+\bibitem{LevSme} V. F. Lev and P. Y. Smeliansky, On addition of two distinct sets of integers,
+\emph{Acta Arith.} 70 (1995), no.~1, 85--91.
+
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the
+9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, New York,
+2020, 367--381.
+
+\bibitem{Lean4} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, Cham, 2021,
+625--635.
+
+\bibitem{Nat} M. B. Nathanson, \emph{Additive Number Theory: Inverse Problems and the Geometry of
+Sumsets}, Graduate Texts in Mathematics 165, Springer, New York, 1996.
+
+\bibitem{Pol} J. M. Pollard, A generalisation of the theorem of Cauchy and Davenport, \emph{J. London
+Math. Soc.} (2) 8 (1974), 460--462.
+
+\bibitem{AFPFreiman} A. F. Ramos, D. B. Hulak and R. J. G. B. de Queiroz, Freiman's $3k-4$ Theorem,
+\emph{Archive of Formal Proofs}, June 2026, \leantext{isa-afp.org/entries/Freiman_3k_4.html},
+formal proof development.
+
+\bibitem{AFPVosper} A. F. Ramos, D. B. Hulak and R. J. G. B. de Queiroz, Vosper's Theorem and the
+Cauchy--Davenport Theorem via the Polynomial Method, \emph{Archive of Formal Proofs}, June 2026,
+\leantext{isa-afp.org/entries/Cauchy_Davenport_Vosper.html}, formal proof development.
+
+\bibitem{Rod} {\O}. J. R{\o}dseth, On Freiman's 2.4-Theorem, \emph{Skr. K. Nor. Vidensk. Selsk.}
+2006, no.~4, 11--18.
+
+\bibitem{SerZem} O. Serra and G. Z\'emor, Large sets with small doubling modulo $p$ are well covered
+by an arithmetic progression, \emph{Ann. Inst. Fourier (Grenoble)} 59 (2009), no.~5, 2043--2060.
+
+\bibitem{Stan} Y. Stanchescu, On addition of two distinct sets of integers, \emph{Acta Arith.} 75
+(1996), no.~2, 191--194.
+
+\bibitem{Ste} J. Steinig, On Freiman's theorems concerning the sum of two finite sets of integers,
+in \emph{Structure theory of set addition}, \emph{Ast\'erisque} 258 (1999), 129--140.
+
+\bibitem{TaoVu} T. Tao and V. Vu, \emph{Additive Combinatorics}, Cambridge Studies in Advanced
+Mathematics 105, Cambridge University Press, Cambridge, 2006.
+
+\bibitem{Vos} A. G. Vosper, The critical pairs of subsets of a group of prime order, \emph{J. London
+Math. Soc.} 31 (1956), 200--205; Addendum, ibid., 280--282.
+
+\end{thebibliography}
+
+\end{document}

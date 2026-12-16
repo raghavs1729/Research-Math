@@ -128,7 +128,7 @@ published, reports no defect.
 The Lean sources were built from a clean export in a separate container (Lean v4.37.0-rc2,
 mathlib from the pinned manifest and its prebuilt cache, `lake build`, every project module
 compiled): build completed successfully (18,539 jobs, 35 minutes on 4 cores); the build
-prints `#print axioms` for 105 theorems, among them `lowDensity_230_unconditional`,
+prints 110 `#print axioms` reports (106 distinct theorems), among them `lowDensity_230_unconditional`,
 `smallSet_230_unconditional`, `trio_lowDensity_unconditional`, `intThreeKFour`,
 `prop211Published`, `vosper`, the two certificates `certFor4_230` and `certZero_230`, and all
 earlier final theorems; every one of them gave only `propext`, `Classical.choice`,
