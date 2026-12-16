@@ -118,9 +118,7 @@ constant 3000 (about two minutes), run `lake build LowDensity.Final`.
 
 ## How it was produced and checked
 
-- This work was carried out with heavy use of AI systems: the mathematical arguments, the
-  formalisation in Lean 4, the audits and the text of this folder were produced by AI systems
-  under the direction of Raghav Sharma, who is the sole author.
+- This work was carried out with heavy use of AI systems. Raghav Sharma is the sole author.
 - Independent checks are listed in [`AUDIT.md`](AUDIT.md): a line-by-line comparison of the
   Lean statement with the paper, a check that the theorem is not vacuous, a scan for
   unproved steps, and a rebuild from a clean export in a separate container.

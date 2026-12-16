@@ -25,7 +25,7 @@ What is new here: the integral rank argument (an integral matrix congruent to th
 
 ## How it was produced and checked
 
-- The argument was found by an AI system (an OpenAI model) working from the cited preprints, then rewritten as a paper, re-derived and checked by a second AI system (Anthropic's Claude). Raghav Sharma directed the work and is the sole author.
+- This work was carried out with heavy use of AI systems. Raghav Sharma is the sole author.
 - Two independent AI referee passes, each without access to the other's reasoning: one on the working argument, one on the finished paper. Neither found a mathematical error. The second asked for twelve fixes (mostly wording and notation); all were applied. See [`REFEREE-REPORTS.md`](REFEREE-REPORTS.md).
 - Small finite identities used in the proofs were tested by the referees' own scripts in [`checks/`](checks/) (standard-library Python).
 - **No human expert has refereed this.** Nothing here is formalized except the external input of Theorem A, by its own authors.
