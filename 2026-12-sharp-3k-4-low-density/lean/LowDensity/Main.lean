@@ -255,7 +255,7 @@ theorem pair_cast {A B : Finset (ZMod p)} {α β : ℚ} (h : Growth.Pair A B α 
 
 /-- The seed-independent core: `(Y, V)` is `(B, A)` (`side = true`) or `(A, B)`. -/
 theorem Extremal.core {Y V C : Finset (ZMod p)} (h : Extremal Y V C) (P : Prop211 p)
-    (K : KnownSmallExcess p) (hC : Cert.CertBasic3000) (side : Bool) (a b : ℕ)
+    (hr1 : 1 ≤ trioR Y V C) (hC : Cert.CertBasic3000) (side : Bool) (a b : ℕ)
     (hcase : (side = true ∧ Y.card = b ∧ V.card = a) ∨ (side = false ∧ Y.card = a ∧ V.card = b))
     (hab : a ≤ b) (hb2 : b ≤ 2 * a) (hb3 : (b : ℤ) < 3 * (trioR Y V C + 3))
     (hYC : Y.card ≤ C.card) (hVC : V.card ≤ C.card)
@@ -264,7 +264,6 @@ theorem Extremal.core {Y V C : Finset (ZMod p)} (h : Extremal Y V C) (P : Prop21
     (p : ℤ) < 3000 * (trioR Y V C + 3) := by
   by_contra hcon
   rw [not_lt] at hcon
-  have hr1 := h.one_le_trioR K
   obtain ⟨hYne, hVne, hCne, hav, cY, cV, cC⟩ := h.bad.1
   have dY := delta_nonneg (trioR Y V C) Y V C
   have dV := delta_nonneg (trioR Y V C) V Y C
@@ -304,7 +303,7 @@ theorem Extremal.core {Y V C : Finset (ZMod p)} (h : Extremal Y V C) (P : Prop21
   obtain ⟨α, hα⟩ : ∃ α : ℝ, α = 1 + ((trioR Y V C : ℝ) + 1) / ((V.card : ℝ) - 1) := ⟨_, rfl⟩
   obtain ⟨β, hβ⟩ : ∃ β : ℝ, β = 1 + ((trioR Y V C : ℝ) + 1) / ((Y.card : ℝ) - 1) := ⟨_, rfl⟩
   have hpair : Growth.Pair Y V α β := by
-    have := pair_cast (h.growthPair P K)
+    have := pair_cast (h.growthPair P (le_trans zero_le_one hr1))
     push_cast at this
     rw [hα, hβ]; exact this
   have hrR : (1 : ℝ) ≤ (trioR Y V C : ℝ) := by exact_mod_cast hr1
@@ -387,18 +386,18 @@ theorem Extremal.core {Y V C : Finset (ZMod p)} (h : Extremal Y V C) (P : Prop21
 
 /-- An extremal failure with `|A| ≤ |B| ≤ |C|` has `p < 3000 (r + 3)`. -/
 theorem Extremal.dense_lt {A B C : Finset (ZMod p)} (h : Extremal A B C) (P : Prop211 p)
-    (K : KnownSmallExcess p) (hC : Cert.CertBasic3000)
+    (hr1 : 1 ≤ trioR A B C) (hC : Cert.CertBasic3000)
     (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card) :
     (p : ℤ) < 3000 * (trioR A B C + 3) := by
-  have hb2 := h.card_le_two_mul P K hab hbc
-  have hb3 := h.card_lt_three_mul P K hab hbc
+  have hb2 := h.card_le_two_mul P (le_trans zero_le_one hr1) hab hbc
+  have hb3 := h.card_lt_three_mul P (le_trans zero_le_one hr1) hab hbc
   have hsw : trioR B A C = trioR A B C := by unfold trioR; ring
   by_cases hz : (B - B).card * A.card ≤ (A - A).card * B.card
-  · have := h.swap.core P K hC true A.card B.card (Or.inl ⟨rfl, rfl, rfl⟩) hab hb2
+  · have := h.swap.core P (by rw [hsw]; exact hr1) hC true A.card B.card (Or.inl ⟨rfl, rfl, rfl⟩) hab hb2
       (by rw [hsw]; exact hb3) hbc (hab.trans hbc) hz
       (fun k hk => by rw [add_comm B A]; exact h.spectral_basic P hab k hk)
     rwa [hsw] at this
-  · exact h.core P K hC false A.card B.card (Or.inr ⟨rfl, rfl, rfl⟩) hab hb2 hb3
+  · exact h.core P hr1 hC false A.card B.card (Or.inr ⟨rfl, rfl, rfl⟩) hab hb2 hb3
       (hab.trans hbc) hbc (le_of_lt (not_le.1 hz)) (fun k hk => h.spectral_basic P hab k hk)
 
 theorem Extremal.exists_sorted {A B C : Finset (ZMod p)} (h : Extremal A B C) :
@@ -421,7 +420,7 @@ theorem trio_lowDensity (P : Prop211 p) (K : KnownSmallExcess p) (hC : Cert.Cert
   by_contra hns
   obtain ⟨A', B', C', hext, hle⟩ := exists_extremal (⟨hadm, hns⟩ : Bad A B C)
   obtain ⟨A'', B'', C'', hext', hr, h1, h2⟩ := hext.exists_sorted
-  have := hext'.dense_lt P K hC h1 h2
+  have := hext'.dense_lt P (hext'.one_le_trioR K) hC h1 h2
   rw [hr] at this
   linarith
 

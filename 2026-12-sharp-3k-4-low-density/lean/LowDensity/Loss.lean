@@ -105,11 +105,10 @@ theorem Extremal.loss {A B C : Finset (ZMod p)} (h : Extremal A B C) (P : Prop21
 
 /-- S10, smoothed (GROWTH (1)): slope `1 + (r+1)/(|B|-1)`. -/
 theorem Extremal.loss_slope {A B C : Finset (ZMod p)} (h : Extremal A B C) (P : Prop211 p)
-    (K : KnownSmallExcess p) (F : Finset (ZMod p)) (hF : F ⊆ B) (hne : F.Nonempty) :
+    (hr : 0 ≤ trioR A B C) (F : Finset (ZMod p)) (hF : F ⊆ B) (hne : F.Nonempty) :
     (((A + B).card : ℚ) - (A + F).card) ≤
       (1 + ((trioR A B C : ℚ) + 1) / ((B.card : ℚ) - 1)) * ((B.card : ℚ) - F.card) := by
   have hl := h.loss P F hF hne
-  have hr := h.one_le_trioR K
   obtain ⟨hA, hB, hC, hav, cA, cB, cC⟩ := h.bad.1
   have d0 := delta_nonneg (trioR A B C) B A C
   have hf1 : (1 : ℤ) ≤ F.card := by exact_mod_cast hne.card_pos
@@ -143,15 +142,15 @@ theorem Extremal.loss_slope {A B C : Finset (ZMod p)} (h : Extremal A B C) (P : 
 
 /-- The pair `(A, B)` of an extremal failure satisfies the hypotheses of the growth iteration. -/
 theorem Extremal.growthPair {A B C : Finset (ZMod p)} (h : Extremal A B C) (P : Prop211 p)
-    (K : KnownSmallExcess p) :
+    (hr : 0 ≤ trioR A B C) :
     Growth.Pair A B (1 + ((trioR A B C : ℚ) + 1) / ((B.card : ℚ) - 1))
       (1 + ((trioR A B C : ℚ) + 1) / ((A.card : ℚ) - 1)) := by
   have hsw : trioR B A C = trioR A B C := by unfold trioR; ring
   refine ⟨h.bad.1.1, h.bad.1.2.1, h.connected, h.swap.connected, ?_, ?_⟩
   · intro F hF hne
-    exact h.loss_slope P K F hF hne
+    exact h.loss_slope P hr F hF hne
   · intro F hF hne
-    have := h.swap.loss_slope P K F hF hne
+    have := h.swap.loss_slope P (by rw [hsw]; exact hr) F hF hne
     rw [hsw, add_comm B A, add_comm B F] at this
     exact this
 

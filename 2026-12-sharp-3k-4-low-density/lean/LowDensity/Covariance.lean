@@ -2,7 +2,7 @@
 The 17/16 spectral bound (milestone 2; the working note COVARIANCE, here directly in ZMod p).
 For an extremal failure with `|A| ≤ |B| ≤ |C|` and every nontrivial character `χ`:
   |∑_{z ∈ A+B} χ(z)| < s - (17/16) |A|.
-Inputs: `Extremal.no_arcs` (angular separation), `pollard_min`, `Extremal.one_le_trioR` (so |A| ≥ 4).
+Inputs: `Extremal.no_arcs` (angular separation), `pollard_min`, the excess bound `r ≥ 1` (so |A| ≥ 4).
 -/
 import LowDensity.Spectral
 import LowDensity.Pollard
@@ -841,9 +841,8 @@ theorem final_num (a b kk : ℕ) (ha : 4 ≤ a) (hab : a ≤ b) (hk : kk = a / 2
     linarith
 
 theorem Extremal.card_facts {A B C : Finset (ZMod p)} (h : Extremal A B C)
-    (K : KnownSmallExcess p) :
+    (hr : 1 ≤ trioR A B C) :
     4 ≤ A.card ∧ A.card + B.card + 1 ≤ p ∧ A.card + B.card + 1 ≤ (A + B).card := by
-  have hr := h.one_le_trioR K
   obtain ⟨hA, hB, hC, hav, cA, cB, cC⟩ := h.bad.1
   have d0 := delta_nonneg (trioR A B C) A B C
   have hcard := h.card_add
@@ -853,14 +852,14 @@ theorem Extremal.card_facts {A B C : Finset (ZMod p)} (h : Extremal A B C)
 
 /-- The bound for a character at which `|Ŝ|` does not increase on doubling the frequency. -/
 theorem Extremal.cov_max {A B C : Finset (ZMod p)} (h : Extremal A B C)
-    (P : Prop211 p) (K : KnownSmallExcess p) (hab : A.card ≤ B.card)
+    (P : Prop211 p) (hr : 1 ≤ trioR A B C) (hab : A.card ≤ B.card)
     (k : ZMod p) (hk : k ≠ 0)
     (hmax : ‖∑ z ∈ A + B, chi (2 * k) z‖ ≤ ‖∑ z ∈ A + B, chi k z‖) :
     ‖∑ z ∈ A + B, chi k z‖ < ((A + B).card : ℝ) - 17 / 16 * A.card := by
   classical
   by_contra hcon
   rw [not_lt] at hcon
-  obtain ⟨ha4, hp, hs⟩ := h.card_facts K
+  obtain ⟨ha4, hp, hs⟩ := h.card_facts hr
   have hAne : A.Nonempty := h.bad.1.1
   have hBne : B.Nonempty := h.bad.1.2.1
   have ha4' : (4 : ℝ) ≤ A.card := by exact_mod_cast ha4
@@ -950,7 +949,7 @@ theorem Extremal.cov_max {A B C : Finset (ZMod p)} (h : Extremal A B C)
   exact final_num A.card B.card kk ha4 hab hkk Δ Q N hΔA hQ0 hN hQ2 (by linarith)
 
 theorem Extremal.spectral_covariance {A B C : Finset (ZMod p)} (h : Extremal A B C)
-    (P : Prop211 p) (K : KnownSmallExcess p) (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card)
+    (P : Prop211 p) (hr : 1 ≤ trioR A B C) (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card)
     (k : ZMod p) (hk : k ≠ 0) :
     ‖∑ z ∈ A + B, chi k z‖ < ((A + B).card : ℝ) - 17 / 16 * A.card := by
   classical
@@ -958,7 +957,7 @@ theorem Extremal.spectral_covariance {A B C : Finset (ZMod p)} (h : Extremal A B
     ((Finset.univ : Finset (ZMod p)).filter (fun j => j ≠ 0))
     (fun j => ‖∑ z ∈ A + B, chi j z‖) ⟨k, by simp [hk]⟩
   have hk0' : k0 ≠ 0 := (Finset.mem_filter.mp hk0).2
-  obtain ⟨ha4, hp, _⟩ := h.card_facts K
+  obtain ⟨ha4, hp, _⟩ := h.card_facts hr
   have h2 : (2 : ZMod p) ≠ 0 := by
     intro h2
     have h3 : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h2
@@ -966,7 +965,7 @@ theorem Extremal.spectral_covariance {A B C : Finset (ZMod p)} (h : Extremal A B
     have := Nat.le_of_dvd (by norm_num) h3
     omega
   have h2k : 2 * k0 ≠ 0 := mul_ne_zero h2 hk0'
-  have := h.cov_max P K hab k0 hk0' (hmax (2 * k0) (by simp [h2k]))
+  have := h.cov_max P hr hab k0 hk0' (hmax (2 * k0) (by simp [h2k]))
   exact (hmax k (by simp [hk])).trans_lt this
 
 end LowDensity

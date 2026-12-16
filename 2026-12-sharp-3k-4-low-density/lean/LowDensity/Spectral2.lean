@@ -37,13 +37,13 @@ theorem spectral_t_real (a b Δ : ℝ) (ha : 0 < a) (hab : a ≤ b)
     linarith
 
 theorem Extremal.spectral_t {A B C : Finset (ZMod p)} (h : Extremal A B C)
-    (P : Prop211 p) (K : KnownSmallExcess p) (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card)
+    (P : Prop211 p) (hr : 1 ≤ trioR A B C) (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card)
     (k : ZMod p) (hk : k ≠ 0) :
     ‖∑ z ∈ A + B, chi k z‖ ≤ ((A + B).card : ℝ) -
       (A.card : ℝ) * (1 + ((B.card : ℝ) / A.card - 1) ^ 2 /
         (((B.card : ℝ) / A.card) ^ 2 + 2 * ((B.card : ℝ) / A.card - 1))) := by
   classical
-  obtain ⟨ha4, hp, hs⟩ := h.card_facts K
+  obtain ⟨ha4, hp, hs⟩ := h.card_facts hr
   have hAne : A.Nonempty := h.bad.1.1
   have hBne : B.Nonempty := h.bad.1.2.1
   have ha : (0 : ℝ) < A.card := by exact_mod_cast hAne.card_pos

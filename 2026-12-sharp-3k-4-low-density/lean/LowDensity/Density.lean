@@ -1,5 +1,5 @@
 /-
-First consequences of extremality (steps S0, S2, S3, S4 of PROOF-OUTLINE; source: working note note
+First consequences of extremality (steps S0, S2, S3, S4 of PROOF-OUTLINE; source: the working note
 DENSITY, "Extremality and overlaps").
 
 Outside inputs: `Prop211` (see Extremal.lean) and `KnownSmallExcess`:
@@ -22,7 +22,10 @@ r = -1 "holds without restriction" by Vosper's theorem; for r = 0, Hamidoune–R
 under 7 ≤ |A|+|B| = |A+B| ≤ p-4, and the paper states "Conjecture 1.2 is true without restriction
 for r = 0", deriving it there from Theorem 4.1 of its reference on |A+B| = |A|+|B| (Grynkiewicz)
 and Vosper duality.  The r = 0 case is thus a short derivation printed in the paper, not a
-numbered theorem. -/
+numbered theorem.
+
+The case r = -1 is proved in `Vosper.lean`; the final theorems assume only the case r = 0
+(`KnownExcessZero`). -/
 def KnownSmallExcess (p : ℕ) [Fact p.Prime] : Prop :=
   ∀ A B : Finset (ZMod p), Hyp A B → excess A B ≤ 0 → Concl A B
 
@@ -355,10 +358,9 @@ theorem addEnergy_le_of_overlap {A B : Finset (ZMod p)} (R : ℤ)
 
 /-- S4, DENSITY (2): with `a ≤ b ≤ c`,  `b² ≤ R (a + b + r) + 2 b`. -/
 theorem Extremal.sq_le {A B C : Finset (ZMod p)} (h : Extremal A B C) (P : Prop211 p)
-    (K : KnownSmallExcess p) (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card) :
+    (hr : 0 ≤ trioR A B C) (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card) :
     (B.card : ℤ) ^ 2 ≤
       (trioR A B C + 3) * (A.card + B.card + trioR A B C) + 2 * B.card := by
-  have hr := h.one_le_trioR K
   obtain ⟨hA, hB, hC, hav, cA, cB, cC⟩ := h.bad.1
   have hsw : trioR B A C = trioR A B C := by unfold trioR; ring
   have hov : ∀ t : ZMod p, t ≠ 0 →
@@ -377,7 +379,7 @@ theorem Extremal.sq_le {A B C : Finset (ZMod p)} (h : Extremal A B C) (P : Prop2
   generalize (B.card : ℤ) = b at *
   generalize trioR A B C = r at *
   generalize (Finset.addEnergy A B : ℤ) = E at *
-  have ha4 : 4 ≤ a := by linarith
+  have ha3 : 3 ≤ a := by linarith
   have s0 : 0 ≤ a + b + r := by linarith
   have k1 : a ^ 2 * b ^ 2 ≤ (a + b + r) * (a * b + a * (a - 1) * (r + 3)) :=
     hcs'.trans (mul_le_mul_of_nonneg_left hE s0)
@@ -390,12 +392,11 @@ theorem Extremal.sq_le {A B C : Finset (ZMod p)} (h : Extremal A B C) (P : Prop2
   linarith
 
 theorem Extremal.card_le_two_mul {A B C : Finset (ZMod p)} (h : Extremal A B C) (P : Prop211 p)
-    (K : KnownSmallExcess p) (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card) :
+    (hr : 0 ≤ trioR A B C) (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card) :
     B.card ≤ 2 * A.card := by
   by_contra hcon
   push Not at hcon
-  have hr := h.one_le_trioR K
-  have hsq := h.sq_le P K hab hbc
+  have hsq := h.sq_le P hr hab hbc
   obtain ⟨hA, hB, hC, hav, cA, cB, cC⟩ := h.bad.1
   have d0 := delta_nonneg (trioR A B C) A B C
   have hcon' : 2 * (A.card : ℤ) + 1 ≤ B.card := by exact_mod_cast hcon
@@ -413,12 +414,11 @@ theorem Extremal.card_le_two_mul {A B C : Finset (ZMod p)} (h : Extremal A B C) 
   nlinarith
 
 theorem Extremal.card_lt_three_mul {A B C : Finset (ZMod p)} (h : Extremal A B C) (P : Prop211 p)
-    (K : KnownSmallExcess p) (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card) :
+    (hr : 0 ≤ trioR A B C) (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card) :
     (B.card : ℤ) < 3 * (trioR A B C + 3) := by
   by_contra hcon
   push Not at hcon
-  have hr := h.one_le_trioR K
-  have hsq := h.sq_le P K hab hbc
+  have hsq := h.sq_le P hr hab hbc
   have hab' : (A.card : ℤ) ≤ B.card := by exact_mod_cast hab
   generalize (A.card : ℤ) = a at *
   generalize (B.card : ℤ) = b at *

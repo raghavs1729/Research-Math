@@ -1,6 +1,6 @@
 # Checks performed
 
-All checks below were done by AI systems on 15 December 2026. No human expert has refereed
+All checks below were done by AI systems on 15 and 16 December 2026. No human expert has refereed
 the work.
 
 ## 1. Statement against the paper
@@ -22,11 +22,11 @@ with Conjecture 1.2 of arXiv:2402.15028v1 (p. 3), line by line. Result: no misma
 
 p = 12007 (prime), A = {0, 1, 2, 3, 5, 6}, B = {0, 1, 2, 4}: \|A + B\| = 11, r = 1,
 δ_B = δ_C = 0, 11 ≤ 6 + 8 − 3 and 11 ≤ p − 4, and 3000 (r + 3) = 12000 ≤ p. The hypotheses
-hold with r = 1, a case not covered by the assumed inputs. The same sets at any prime
+hold with r = 1, a case not covered by the inputs that the first versions assumed. The same sets at any prime
 p ≥ 2281 (for example p = 2281) give an instance for the constant 570, and at any prime
 p ≥ 920 (for example p = 929) an instance for the constant 230.
 
-## 3. The two assumed inputs
+## 3. The two inputs assumed by earlier versions (both now proved in Lean, see 4d)
 
 - **Proposition 2.11.** The first Lean version assumed the implication (3) ⇒ (1) for every
   admissible trio, including excess r = −1. The paper's proposition uses its own δ (equal to 1
@@ -80,26 +80,55 @@ close to the limit of this certificate shape).
 nonzero difference. `KnownExcessZero p` is the statement of Conjecture 1.2 restricted to
 excess exactly 0 (`Hyp A B → excess A B = 0 → Concl A B`), and
 `knownSmallExcess_of_excessZero` derives the old hypothesis from it. These statements were
-read against `Statement.lean` by the checker that rebuilt the files; a separate hostile audit
-of this step had not been completed when this version was published.
+read against `Statement.lean` by the checker that rebuilt the files. The formalisation's fifth
+hostile audit (of `Vosper.lean` and `Final5.lean`), completed after that version was
+published, reports no defect.
+
+## 4d. The unconditional theorem (16 December 2026)
+
+- **What the final claim rests on.** `lowDensity_230_unconditional` has type
+  `LowDensityTarget 230` and no hypotheses. `Statement.lean` (and `Trio.lean`, the build
+  configuration, the mathlib pin and the toolchain) are byte-identical in the formalisation's
+  repository to the versions behind the previous public release, so the statement audit of
+  section 1 and the non-vacuity witnesses of section 2 apply to the unconditional theorem
+  unchanged. There is exactly one definition of each of `Hyp`, `Concl`, `LowDensityTarget`,
+  `SmallSetTarget` on ZMod p in the project.
+- **Integer 3k − 4 theorem.** The statement `IntThreeKFour` was read by the checker that
+  rebuilt the files: sets of integers, \|A\| ≥ \|B\|, excess r with
+  r ≤ \|B\| − 3 − δ, δ = 1 exactly when A is a translate of B; conclusion with one common
+  positive difference, at most \|A\| + r + 1 and \|B\| + r + 1 terms, and a progression of
+  at least \|A\| + \|B\| − 1 terms inside A + B. It is a theorem here, so a transcription
+  error could only make the Lean development fail to compile, not make the final claim wrong.
+  The formalisation reports a brute-force test of the statement (all pairs of subsets of
+  {0, …, 14} and 2·10⁷ random instances) with no counterexample.
+- **Third-party file.** `lean/LowDensity/Int/Kneser.lean` was compared by the checker with
+  the two upstream files at the commit named in `lean/THIRD-PARTY.md`, fetched from the
+  public repository: the only differences are the header comment and the import /
+  `module` / `public section` lines; no declaration differs. The licence text is identical
+  to the upstream `LICENSE`. The file is compiled and kernel-checked like every other file.
+- **Trust scan repeated on all 54 files:** no `sorry`, `admit`, `axiom` declaration,
+  `native_decide`, `Lean.ofReduceBool`, `implemented_by`, `extern`, `unsafe`, `opaque`.
+- **Not yet done when this version was published:** the formalisation's own hostile audit of
+  the new files (integer theorem, r = 0 route) was still running.
 
 ## 5. Independent rebuild
 
 The Lean sources were built from a clean export in a separate container (Lean v4.37.0-rc2,
 mathlib from the pinned manifest and its prebuilt cache, `lake build`, every project module
-compiled): build completed successfully (18,501 jobs, 31 minutes on 4 cores); `#print axioms`
-for all sixteen final theorems (`lowDensity_3000`, `smallSet_3000`, `lowDensity_3000_at`,
-`lowDensity_1040`, `smallSet_1040`, `lowDensity_1200`, `lowDensity_1040_at`,
-`lowDensity_570`, `smallSet_570`, `lowDensity_570_at`, `lowDensity_600`, `lowDensity_230`,
-`smallSet_230`, `lowDensity_230_at`, `lowDensity_230_vosper`, `smallSet_230_vosper`) and for
-`vosper` gave `propext`, `Classical.choice`, `Quot.sound`. Internal references were then
-removed from comments in 16 files (no certificate file other than `Certificate.lean` was
-edited), those files were recompiled, and the full build was run again on the published
-bytes. Earlier public versions (3000; 570; 230) were built the same way.
+compiled): build completed successfully (18,539 jobs, 35 minutes on 4 cores); the build
+prints `#print axioms` for 105 theorems, among them `lowDensity_230_unconditional`,
+`smallSet_230_unconditional`, `trio_lowDensity_unconditional`, `intThreeKFour`,
+`prop211Published`, `vosper`, the two certificates `certFor4_230` and `certZero_230`, and all
+earlier final theorems; every one of them gave only `propext`, `Classical.choice`,
+`Quot.sound`. Internal references were then removed from comments, as for earlier releases
+(a few comment lines in 22 files; no certificate file other than `Certificate.lean`, and not
+the third-party file), the affected modules and everything depending on them were
+recompiled, and the full build was run again on the published bytes. Earlier public versions (3000; 570; 230; Vosper) were built the same way.
 
 ## Not checked
 
-- The two published inputs themselves.
+- Whether the earlier, conditional theorems' hypotheses match the published statements word
+  for word matters no longer for the final claim; it was audited in section 3.
 - That the conjecture's correction terms δ, which the source paper calls tentative, are the
   final ones.
 - Exhaustive priority search.

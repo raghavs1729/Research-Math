@@ -209,7 +209,7 @@ theorem qFull_facts (a b r s : ℝ) (ha : 4 ≤ a) (hab : a ≤ b) (hr : 1 ≤ r
 
 /-- The seed-independent core: `(Y, V)` is `(B, A)` (`side = true`) or `(A, B)`. -/
 theorem Extremal.core2 (K₀ : ℝ) (hK₀ : 0 < K₀) {Y V C : Finset (ZMod p)} (h : Extremal Y V C) (P : Prop211 p)
-    (K : KnownSmallExcess p) (hC : Cert.CertFor K₀ Cert.qFull) (side : Bool) (a b : ℕ)
+    (hr1 : 1 ≤ trioR Y V C) (hC : Cert.CertFor K₀ Cert.qFull) (side : Bool) (a b : ℕ)
     (hcase : (side = true ∧ Y.card = b ∧ V.card = a) ∨ (side = false ∧ Y.card = a ∧ V.card = b))
     (hab : a ≤ b) (hb2 : b ≤ 2 * a) (hb3 : (b : ℤ) < 3 * (trioR Y V C + 3))
     (hYC : Y.card ≤ C.card) (hVC : V.card ≤ C.card)
@@ -221,7 +221,6 @@ theorem Extremal.core2 (K₀ : ℝ) (hK₀ : 0 < K₀) {Y V C : Finset (ZMod p)}
     (p : ℝ) < K₀ * ((trioR Y V C : ℝ) + 3) := by
   by_contra hcon
   rw [not_lt] at hcon
-  have hr1 := h.one_le_trioR K
   obtain ⟨hYne, hVne, hCne, hav, cY, cV, cC⟩ := h.bad.1
   have dY := delta_nonneg (trioR Y V C) Y V C
   have dV := delta_nonneg (trioR Y V C) V Y C
@@ -261,7 +260,7 @@ theorem Extremal.core2 (K₀ : ℝ) (hK₀ : 0 < K₀) {Y V C : Finset (ZMod p)}
   obtain ⟨α, hα⟩ : ∃ α : ℝ, α = 1 + ((trioR Y V C : ℝ) + 1) / ((V.card : ℝ) - 1) := ⟨_, rfl⟩
   obtain ⟨β, hβ⟩ : ∃ β : ℝ, β = 1 + ((trioR Y V C : ℝ) + 1) / ((Y.card : ℝ) - 1) := ⟨_, rfl⟩
   have hpair : Growth.Pair Y V α β := by
-    have := pair_cast (h.growthPair P K)
+    have := pair_cast (h.growthPair P (le_trans zero_le_one hr1))
     push_cast at this
     rw [hα, hβ]; exact this
   have hrR : (1 : ℝ) ≤ (trioR Y V C : ℝ) := by exact_mod_cast hr1
@@ -343,13 +342,12 @@ theorem Extremal.core2 (K₀ : ℝ) (hK₀ : 0 < K₀) {Y V C : Finset (ZMod p)}
 
 
 theorem Extremal.dense_lt2 {A B C : Finset (ZMod p)} (h : Extremal A B C) (K₀ : ℝ) (hK₀ : 0 < K₀)
-    (P : Prop211 p) (K : KnownSmallExcess p) (hC : Cert.CertFor K₀ Cert.qFull)
+    (P : Prop211 p) (hr1 : 1 ≤ trioR A B C) (hC : Cert.CertFor K₀ Cert.qFull)
     (hab : A.card ≤ B.card) (hbc : B.card ≤ C.card) :
     (p : ℝ) < K₀ * ((trioR A B C : ℝ) + 3) := by
-  have hb2 := h.card_le_two_mul P K hab hbc
-  have hb3 := h.card_lt_three_mul P K hab hbc
+  have hb2 := h.card_le_two_mul P (le_trans zero_le_one hr1) hab hbc
+  have hb3 := h.card_lt_three_mul P (le_trans zero_le_one hr1) hab hbc
   have hsw : trioR B A C = trioR A B C := by unfold trioR; ring
-  have hr1 := h.one_le_trioR K
   obtain ⟨hAne, hBne, hCne, hav, cA, cB, cC⟩ := h.bad.1
   have dA := delta_nonneg (trioR A B C) A B C
   have hs := h.card_add
@@ -363,18 +361,19 @@ theorem Extremal.dense_lt2 {A B C : Finset (ZMod p)} (h : Extremal A B C) (K₀ 
         (1 - ((trioR A B C : ℝ) + 3) / A.card) * ((A + B).card : ℝ) := by
     intro k hk
     rw [hqs]
-    have c1 := h.spectral_covariance P K hab hbc k hk
-    have c2 := h.spectral_t P K hab hbc k hk
+    have c1 := h.spectral_covariance P hr1 hab hbc k hk
+    have c2 := h.spectral_t P hr1 hab hbc k hk
     rcases max_choice (17 / 16 : ℝ) (1 + ((B.card : ℝ) / A.card - 1) ^ 2 /
         (((B.card : ℝ) / A.card) ^ 2 + 2 * ((B.card : ℝ) / A.card - 1))) with hm | hm <;> rw [hm]
     · linarith
     · exact c2
   by_cases hz : (B - B).card * A.card ≤ (A - A).card * B.card
-  · have := h.swap.core2 K₀ hK₀ P K hC true A.card B.card (Or.inl ⟨rfl, rfl, rfl⟩) hab hb2
+  · have := h.swap.core2 K₀ hK₀ P (by rw [hsw]; exact hr1) hC true A.card B.card
+      (Or.inl ⟨rfl, rfl, rfl⟩) hab hb2
       (by rw [hsw]; exact hb3) hbc (hab.trans hbc) hz (by rw [hsw]; exact hq0)
       (by rw [hsw]; exact hq1) (fun k hk => by rw [hsw, add_comm B A]; exact hspec k hk)
     rwa [hsw] at this
-  · exact h.core2 K₀ hK₀ P K hC false A.card B.card (Or.inr ⟨rfl, rfl, rfl⟩) hab hb2 hb3
+  · exact h.core2 K₀ hK₀ P hr1 hC false A.card B.card (Or.inr ⟨rfl, rfl, rfl⟩) hab hb2 hb3
       (hab.trans hbc) hbc (le_of_lt (not_le.1 hz)) hq0 hq1 hspec
 
 /-- Trio form of the low-density theorem for a general constant. -/
@@ -384,7 +383,7 @@ theorem trio_lowDensity_full (K₀ : ℕ) (hK₀ : 0 < K₀) (P : Prop211 p) (K 
   by_contra hns
   obtain ⟨A', B', C', hext, hle⟩ := exists_extremal (⟨hadm, hns⟩ : Bad A B C)
   obtain ⟨A'', B'', C'', hext', hr, h1, h2⟩ := hext.exists_sorted
-  have := hext'.dense_lt2 (K₀ : ℝ) (by exact_mod_cast hK₀) P K hC h1 h2
+  have := hext'.dense_lt2 (K₀ : ℝ) (by exact_mod_cast hK₀) P (hext'.one_le_trioR K) hC h1 h2
   rw [hr] at this
   have h3 : (p : ℤ) < (K₀ : ℤ) * (trioR A' B' C' + 3) := by exact_mod_cast this
   have h4 : (K₀ : ℤ) * (trioR A' B' C' + 3) ≤ (K₀ : ℤ) * (trioR A B C + 3) :=
