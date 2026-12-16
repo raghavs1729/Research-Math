@@ -118,13 +118,9 @@ constant 3000 (about two minutes), run `lake build LowDensity.Final`.
 
 ## How it was produced and checked
 
-- The underlying argument was found on paper by an AI system (an OpenAI model) working on the
-  conjecture, with constant 1200. A second AI system (Anthropic's Claude) simplified the
-  argument so that it runs entirely inside ℤ/pℤ, formalised it in Lean 4, found the
-  improvements from 1200 to 1040, 570 and 230 during the formalisation, formalised Vosper's
-  theorem and the integer 3k − 4 theorem, removed the need for the case r = 0 as an input,
-  and audited it.
-  Raghav Sharma directed the work and is the sole author.
+- This work was carried out with heavy use of AI systems: the mathematical arguments, the
+  formalisation in Lean 4, the audits and the text of this folder were produced by AI systems
+  under the direction of Raghav Sharma, who is the sole author.
 - Independent checks are listed in [`AUDIT.md`](AUDIT.md): a line-by-line comparison of the
   Lean statement with the paper, a check that the theorem is not vacuous, a scan for
   unproved steps, and a rebuild from a clean export in a separate container.
