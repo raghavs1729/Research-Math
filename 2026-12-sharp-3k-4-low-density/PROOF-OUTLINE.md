@@ -12,7 +12,7 @@ Notation: R = r + 3; a ≤ b ≤ c are the sizes of the three sets of a trio; S 
 
 | Step | Statement | File |
 |---|---|---|
-| S0 | The cases r ≤ 0 of the conjecture are known (published input `KnownSmallExcess`) | `Density.lean` |
+| S0 | The cases r ≤ 0 of the conjecture are known (hypothesis `KnownSmallExcess`). The case r = −1 is proved in Lean from Vosper's theorem, itself proved by induction with the Dyson transform; only r = 0 remains a published input (`KnownExcessZero`) | `Density.lean`, `Vosper.lean`, `Final5.lean` |
 | S1 | Trio form. The conjecture for pairs (A, B) follows from its symmetric form for triples (A, B, C) with 0 ∉ A + B + C, r = p − \|A\| − \|B\| − \|C\| and \|X\| ≥ r + 3 + δ_X (display (8) of the source paper) | `Trio.lean` |
 | S2 | Extremal failure. If the trio form fails at p, choose a failure with r minimal and then the sum of squared sizes maximal. Such a failure is saturated, and no two of its sets lie in progressions of a common difference with lengths summing to at most p + 1 (published input `Prop211Published`, Proposition 2.11 (3) ⇒ (1)) | `Extremal.lean`, `Inputs.lean` |
 | S3, S4 | In an extremal failure: r ≥ 1; every nonzero translate of a side overlaps it in at most R points; b ≤ 2a; b < 3R | `Density.lean` |

@@ -58,9 +58,17 @@ in mathlib and are not formalised here.
 | Lean name | Published statement | Where |
 |---|---|---|
 | `Prop211Published p` | Proposition 2.11, implication (3) ⇒ (1), of arXiv:2402.15028v1, for trios of excess r ≥ 0: if two of the three sets lie in progressions of a common difference with lengths summing to at most p + 1, the conclusion of the conjecture holds | `lean/LowDensity/Inputs.lean` |
-| `KnownSmallExcess p` | Conjecture 1.2 for r ≤ 0, as asserted on p. 6 of arXiv:2402.15028v1 ("Small r": r = −1 by Vosper's theorem; r = 0 "without restriction", by a short derivation there from Hamidoune–Rødseth and the characterisation of \|A + B\| = \|A\| + \|B\|) | `lean/LowDensity/Density.lean` |
+| `KnownExcessZero p` | Conjecture 1.2 for r = 0, as asserted on p. 6 of arXiv:2402.15028v1 ("true without restriction for r = 0", by a short derivation there from Hamidoune–Rødseth and the characterisation of \|A + B\| = \|A\| + \|B\|) | `lean/LowDensity/Vosper.lean` |
 
-Everything else is proved in Lean. `#print axioms` on all fourteen final theorems gives only
+The case r = −1 of the conjecture, which earlier versions of this folder also assumed, is now
+proved here: `lean/LowDensity/Vosper.lean` contains a Lean proof of Vosper's theorem in ℤ/pℤ
+(`LowDensity.vosper`) and the derivation `knownSmallExcess_of_excessZero`. The theorems with
+the reduced assumptions are `lowDensity_230_vosper` and `smallSet_230_vosper`
+(`lean/LowDensity/Final5.lean`). The theorems in `Final.lean` to `Final4.lean` are stated
+with the older, larger assumption `KnownSmallExcess p` (the conjecture for r ≤ 0), which
+follows from `KnownExcessZero p`.
+
+Everything else is proved in Lean. `#print axioms` on all sixteen final theorems gives only
 `propext`, `Classical.choice`, `Quot.sound`. There is no `sorry`, no `native_decide`, and no
 added axiom. The numeric certificates (exact rational interval arithmetic; box counts in the
 table above) are evaluated in the Lean kernel by a checker whose soundness is proved in Lean
@@ -85,7 +93,8 @@ The build ends with `Build completed successfully` and prints, among others,
     'LowDensity.smallSet_230' depends on axioms: [propext, Classical.choice, Quot.sound]
     'LowDensity.lowDensity_230_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-and the same line for the 3000, 1200, 1040, 600 and 570 theorems.
+and the same line for the 3000, 1200, 1040, 600 and 570 theorems and for
+`lowDensity_230_vosper`, `smallSet_230_vosper`.
 
 Toolchain: Lean v4.37.0-rc2, mathlib pinned in `lake-manifest.json`. The four certificate
 files take about 1.5, 5, 10 and 18 minutes and the largest needs about 7 GB of memory; the
@@ -116,13 +125,14 @@ in preparation.
   claimed.
 - **Excess r ≤ 3 at every prime.** A computer-assisted paper argument exists; it is not
   formalised and is not claimed here.
-- **The two published inputs** are not formalised (Vosper's theorem and the other results
-  they rest on are not in mathlib).
+- **The two remaining published inputs** (Proposition 2.11 (3) ⇒ (1) and the case r = 0) are
+  not formalised.
 
 ## Known limits
 
 - Conditional on the two published inputs above; we did not formalise them, and for r = 0 the
-  source paper gives a derivation sketch rather than a single cited theorem.
+  source paper gives a derivation sketch rather than a single cited theorem. This is the
+  weakest link of the chain.
 - The constant 230 is not optimal for the method (see "In progress"), and the method itself
   is far from the conjectured range.
 - The novelty claim rests on the survey in the source paper and our own search.
@@ -134,5 +144,6 @@ in preparation.
 | 2026-12-15 | First public version: constant 3000, 16 Lean files, about 3,800 lines |
 | 2026-12-15 | Constants 1200, 1040, 600 and 570 added (27 Lean files, about 9,000 lines); the constant-3000 proof is unchanged apart from comments |
 | 2026-12-15 | Constant 230 added (degree-3 filter; 32 Lean files, about 12,400 lines); earlier proofs unchanged apart from one doc-comment |
+| 2026-12-16 | Vosper's theorem proved in Lean (`Vosper.lean`); the case r = −1 is no longer assumed (`Final5.lean`); 34 Lean files, about 12,900 lines; fourth audit (230 chain) recorded |
 
 Corrections are welcome (address in the top-level README).

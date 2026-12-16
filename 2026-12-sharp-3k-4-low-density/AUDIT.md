@@ -64,24 +64,38 @@ numerically: the hardest point is t = 1, w = 0, u → 0, z = 7 with pointwise th
 
 ## 4b. The constant 230
 
-Checked so far: the statement of the degree-3 filter and its inner-mass bound were re-derived
-by hand by the checker that rebuilt the files (support, mass one, the Parseval bound with
-\|T₃\| ≤ 1 on [0, 1], and the three events with conditional independence given z₁′), and the
-files were rebuilt as described below. A separate hostile audit of this last chain, like the
-ones for 3000, 1040 and 570, had not been completed when this version was published.
+The statement of the degree-3 filter and its inner-mass bound were re-derived by hand by the
+checker that rebuilt the files (support, mass one, the Parseval bound with \|T₃\| ≤ 1 on
+[0, 1], and the three events with conditional independence given z₁′). The formalisation's
+fourth hostile audit (230 chain) reports no defect: from-scratch rebuild of all modules,
+`leanchecker` on the new modules including the certificate, exact rational tests of the
+degree-3 filter on 13,604 instances in ℤ/N, and an independent numerical re-implementation
+of the certificate claim (minimum margin 0.049 at 230; the claim fails at 210, so 230 is
+close to the limit of this certificate shape).
+
+## 4c. Vosper's theorem and the case r = −1
+
+`Vosper.lean` states Vosper's theorem as: if \|A\|, \|B\| ≥ 2 and
+\|A + B\| = \|A\| + \|B\| − 1 ≤ p − 2, then A and B are arithmetic progressions with a common
+nonzero difference. `KnownExcessZero p` is the statement of Conjecture 1.2 restricted to
+excess exactly 0 (`Hyp A B → excess A B = 0 → Concl A B`), and
+`knownSmallExcess_of_excessZero` derives the old hypothesis from it. These statements were
+read against `Statement.lean` by the checker that rebuilt the files; a separate hostile audit
+of this step had not been completed when this version was published.
 
 ## 5. Independent rebuild
 
-The Lean sources were built from nothing from a clean export in a separate container
-(Lean v4.37.0-rc2, mathlib from the pinned manifest and its prebuilt cache, `lake build`):
-build completed successfully (18,497 jobs, 39 minutes); `#print axioms` for all fourteen
-final theorems (`lowDensity_3000`, `smallSet_3000`, `lowDensity_3000_at`, `lowDensity_1040`,
-`smallSet_1040`, `lowDensity_1200`, `lowDensity_1040_at`, `lowDensity_570`, `smallSet_570`,
-`lowDensity_570_at`, `lowDensity_600`, `lowDensity_230`, `smallSet_230`,
-`lowDensity_230_at`) gave `propext`, `Classical.choice`, `Quot.sound`. Internal references
-were then removed from comments in 16 files (no certificate file other than
-`Certificate.lean` was edited), those files were recompiled, and the full build was run again
-on the published bytes. Earlier public versions (3000; then 570) were built the same way.
+The Lean sources were built from a clean export in a separate container (Lean v4.37.0-rc2,
+mathlib from the pinned manifest and its prebuilt cache, `lake build`, every project module
+compiled): build completed successfully (18,501 jobs, 31 minutes on 4 cores); `#print axioms`
+for all sixteen final theorems (`lowDensity_3000`, `smallSet_3000`, `lowDensity_3000_at`,
+`lowDensity_1040`, `smallSet_1040`, `lowDensity_1200`, `lowDensity_1040_at`,
+`lowDensity_570`, `smallSet_570`, `lowDensity_570_at`, `lowDensity_600`, `lowDensity_230`,
+`smallSet_230`, `lowDensity_230_at`, `lowDensity_230_vosper`, `smallSet_230_vosper`) and for
+`vosper` gave `propext`, `Classical.choice`, `Quot.sound`. Internal references were then
+removed from comments in 16 files (no certificate file other than `Certificate.lean` was
+edited), those files were recompiled, and the full build was run again on the published
+bytes. Earlier public versions (3000; 570; 230) were built the same way.
 
 ## Not checked
 
