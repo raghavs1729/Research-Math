@@ -166,7 +166,10 @@ has refereed this work.
 
 The paper is [`paper/main.pdf`](paper/main.pdf) (source [`paper/main.tex`](paper/main.tex)): the proof of the
 reduction, the computations and their validation, and a table relating each statement to its Lean
-declaration.
+declaration. It is deposited on Zenodo, [doi:10.5281/zenodo.25300490](https://doi.org/10.5281/zenodo.25300490)
+(16 December 2026), together with a copy of this folder; the deposit links commit
+`35448e68b45e72f0fdbc73de553d8bf74648d2c3`, which adds the compiled paper to commit
+`9a1b59167d3565aefd8084fd7f2c830f528b2a89` cited in the paper.
 
 This work was carried out with heavy use of AI systems; Raghav Sharma is the sole author.
 

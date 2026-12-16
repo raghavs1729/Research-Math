@@ -147,7 +147,8 @@ A shorter proof outline is in [`PROOF-OUTLINE.md`](PROOF-OUTLINE.md).
   claimed.
 - **Excess r ≤ 3 at every prime.** Now published separately (16 December 2026) as a
   computer-assisted result whose reduction is machine-checked:
-  [`../2026-12-sharp-3k-4-small-excess/`](../2026-12-sharp-3k-4-small-excess/).
+  [`../2026-12-sharp-3k-4-small-excess/`](../2026-12-sharp-3k-4-small-excess/), paper
+  [doi:10.5281/zenodo.25300490](https://doi.org/10.5281/zenodo.25300490).
 
 ## Known limits
 
