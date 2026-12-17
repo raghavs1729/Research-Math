@@ -1,0 +1,2036 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{alltt}
+\usepackage[hidelinks]{hyperref}
+
+\textwidth=15.5cm
+\oddsidemargin=0.3cm
+\evensidemargin=0.3cm
+\emergencystretch=2em
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% HEADLINE DATA.  Every count of the computations is defined here and nowhere
+% else, so that an update is mechanical.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\Klow}{230}             % constant of the companion paper [LD]
+\newcommand{\Rbig}{3000}            % Theorem E: R >= \Rbig
+\newcommand{\Rbigm}{2999}           % banded cells: 16 <= R <= \Rbigm
+\newcommand{\Pzero}{690000}         % = 230 * 3000, threshold of the Lean corollary
+\newcommand{\NcellsE}{43}           % cells of Theorem E
+\newcommand{\NbreakE}{11}           % breakpoints per coordinate in the Lean case split
+\newcommand{\NrectE}{100}           % elementary rectangles of that split
+\newcommand{\NrectLin}{41}          % of which disjoint from Omega
+\newcommand{\NrectCell}{59}         % of which sent to a cell
+\newcommand{\NboxesE}{2474}         % Bernstein boxes, Fourier checks of Theorem E (rational checker)
+\newcommand{\NpiecesLean}{1430}     % QP pieces in the Lean cell files
+\newcommand{\NboxesLean}{5100}      % approximate number of Bernstein boxes in the Lean cell files
+\newcommand{\Nbands}{185}           % certified (cell, R-band) records, 16 <= R <= 2999
+\newcommand{\Nintervals}{21}        % R-intervals with a constant active set
+\newcommand{\NfullBand}{15}         % cells certified with the whole band [16, 2999]
+\newcommand{\SoneCerts}{213}        % certificates, 3 <= R <= 15
+\newcommand{\SonePairs}{2280}       % size pairs, 3 <= R <= 15
+\newcommand{\PtwoSizes}{2280}       % (r,b)-grouped set: sizes covered (r <= 12)
+\newcommand{\PtwoGroups}{236}       % (r,b)-grouped set: certificates (r <= 12)
+\newcommand{\PtwoBoxes}{12{,}921}   % Bernstein boxes, Fourier checks of the grouped set
+\newcommand{\BruteTriples}{7{,}938{,}487}
+\newcommand{\ObjValues}{5{,}662{,}708}
+\newcommand{\BoxesSone}{68{,}971}
+\newcommand{\BoxesStwo}{105{,}831}
+\newcommand{\EndPairs}{10{,}134}
+\newcommand{\DeepTriples}{290{,}344{,}746}
+\newcommand{\DeepPairs}{11{,}289}
+\newcommand{\DeepPvalues}{59{,}927{,}505}
+\newcommand{\NRvalues}{2984}        % = number of integers in [16, 2999]
+% Public artifact.
+\newcommand{\artifactrepo}{\leantext{github.com/raghavs1729/Research-Math}}
+\newcommand{\artifactfolder}{\leantext{2026-12-sharp-3k-4-every-prime}}
+\newcommand{\artifactcommit}{\leantext{77dc907425d700381d9cda8608fb9bba9cbb598b}}
+\newcommand{\artifacturl}{repository \artifactrepo, folder \artifactfolder, commit \artifactcommit}
+% Lean names.
+\newcommand{\leanMain}{\lean{LowDensity.conjecture12_EP63}}
+\newcommand{\leanBands}{\lean{LowDensity.Extremal.bands_false}}
+\newcommand{\leanSmall}{\lean{LowDensity.Extremal.ep63_small_false}}
+% Status of the formal proof (paragraph).
+\newcommand{\leanstatus}[1]{\par\medskip\noindent\textbf{Status of the formal proof.} #1\par\medskip}
+% Acknowledgement.
+\newcommand{\acktext}{The author thanks V.~F.~Lev for asking for an account of this work that can be
+read without Lean.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% \lean{Name}: a Lean declaration or file name, in typewriter type, with line breaks allowed
+% after "." and "_".  \leantext{...}: other typewriter text.  \lt{Name}: a small bracketed tag.
+\makeatletter
+\newcommand{\leantext}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\lean}[1]{{\small\ttfamily\expandafter\lean@scan\detokenize{#1}\relax}}
+\def\lean@scan#1{\ifx#1\relax\else#1\if#1.\allowbreak\fi\if#1\string_\allowbreak\fi\expandafter\lean@scan\fi}
+\newcommand{\lt}[1]{{\footnotesize\textup{[}\ttfamily\expandafter\lean@scan\detokenize{#1}\relax\textup{]}}}
+\makeatother
+\newcommand{\ltx}[1]{{\textup{[}#1\textup{]}}}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Zp}{\ZZ/p\ZZ}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\und}{\quad\text{and}\quad}
+\newcommand{\rr}{\mathsf{r}}
+% names of certificate coefficients, as in the Lean structure AdaptiveCert
+\newcommand{\cf}[1]{\mathrm{#1}}
+\newcommand{\fourier}{\operatorname{fourier}}
+\newcommand{\phys}{\operatorname{phys}}
+\newcommand{\physBound}{\operatorname{physBound}}
+\newcommand{\objective}{\operatorname{objective}}
+\newcommand{\obj}{\operatorname{obj}}
+\newcommand{\Bd}{\operatorname{Bd}}
+\newcommand{\ind}[1]{[#1]}
+
+\begin{document}
+
+\title[The $3k-4$ conjecture modulo a prime at density $4/63$]{The $3k-4$ conjecture modulo a
+prime for sets of density at most $4/63$}
+
+\author{Raghav Sharma}
+\address{ORCID 0000-0002-1855-367X}
+
+\date{December 2026}
+
+\subjclass[2020]{11P70, 11B75, 11B25, 68V20, 68V15}
+\keywords{$3k-4$ theorem, sumset, arithmetic progression, Fourier analysis, certificate,
+computer-assisted proof, formal proof, Lean}
+
+\begin{abstract}
+Let $p$ be a prime and let $A,B\subseteq\Zp$ be nonempty with $|A|\ge|B|$ and $|A+B|=|A|+|B|+r$.
+A conjecture recorded by Grynkiewicz asserts that if
+$|A+B|\le\min\{|A|+2|B|-3-\delta_B,\ p-r-3-\delta_C\}$, where $C=-\bigl((\Zp)\setminus(A+B)\bigr)$
+and $\delta_B,\delta_C\in\{0,1\}$ are two correction terms, then $A$, $B$ and $C$ are contained in
+arithmetic progressions with a common difference and with at most $|A|+r+1$, $|B|+r+1$ and
+$|C|+r+1$ terms. We prove the conjecture for every prime $p$ with $4p\ge 63(r+3)$, and hence whenever
+$|B|\le 4p/63$. An earlier result of the author required $p\ge\Klow(r+3)$. There is no lower bound on
+$p$. For $A=B$ the theorem gives: if $|2A|\le 3|A|-4$ and $|A|\le 4p/63+1$, then $A$ lies in an
+arithmetic progression with at most $|2A|-|A|+1$ terms. The proof studies an extremal counterexample
+by a Fourier inequality whose coefficients form a certificate: every coefficient vector that satisfies
+two families of polynomial inequalities gives an explicit inequality between $|A|$, $|B|$, $r$ and
+$p$. Certificates are computed by linear programming and verified in exact rational arithmetic. There
+are three families: parametric certificates on $\NcellsE$ cells for $r+3\ge\Rbig$, the same cells cut
+into bands of $r$ for $16\le r+3\le\Rbigm$, and certificates for individual sizes for $r+3\le15$. The
+whole proof, including the checks of all certificates, is verified in Lean~4 with mathlib. This paper
+has not been peer reviewed.
+\end{abstract}
+
+\maketitle
+
+\noindent\emph{This work was carried out with heavy use of AI systems; Raghav Sharma is the sole author.}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The conjecture}
+Throughout, $p$ is a prime and $G=\Zp$. For $X,Y\subseteq G$ we write $X+Y=\{x+y:x\in X,\ y\in Y\}$,
+$X-Y=\{x-y:x\in X,\ y\in Y\}$, $-X=\{-x:x\in X\}$, $X+t=\{x+t:x\in X\}$ and $2X=X+X$.
+Grynkiewicz \cite[Conjecture 1.2]{Gry25} records the following conjecture as the best statement of
+$3k-4$ type that could hold in $\Zp$. He remarks that the definitions of the two corrections
+$\delta_B$ and $\delta_C$ ``are still tentative''. We state the conjecture exactly as in the first
+arXiv version of \cite{Gry25}, with both corrections, as in the companion papers \cite{LD,P2}.
+
+\begin{conjecture}[{\cite[Conjecture 1.2]{Gry25}}]\label{conj}
+Let $G=\Zp$ with $p\ge 2$ prime, let $A,B\subseteq G$ be nonempty subsets with $A+B\ne G$, and set
+$C=-\bigl(G\setminus(A+B)\bigr)$. Suppose $|A|\ge|B|$ and
+\begin{equation}\label{eq:hyp}
+|A+B|=|A|+|B|+r\le \min\{\,|A|+2|B|-3-\delta_B,\ \ p-r-3-\delta_C\,\},
+\end{equation}
+where, for $X\in\{A,B,C\}$ with $(X,Y,Z)$ a permutation of $(A,B,C)$,
+\[
+\delta_X=\begin{cases}
+1 & \text{if $r\ge 0$ and $X$ is a translate of either $Y$ or $Z$,}\\
+1 & \text{if $r\ge 2$, $Y$ and $Z$ are translates of each other, and $|Y|=|Z|=r+4$,}\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+Then there are arithmetic progressions $P_A,P_B,P_C\subseteq G$, all having a common difference, such that
+\[
+X\subseteq P_X\und |P_X|\le |X|+r+1\qquad\text{for all } X\in\{A,B,C\}.
+\]
+\end{conjecture}
+
+Here $r$ is an integer, the \emph{excess}, and $r\ge -1$ by the Cauchy--Davenport theorem
+\cite{Cau,Dav}. As explained in \cite{Gry25}, the conclusion about $P_C$ is equivalent to $A+B$
+containing a progression with the same difference and at least $|A|+|B|-1$ terms, and the examples
+given there show that neither inequality in~\eqref{eq:hyp} can be weakened by more than the
+corrections. The formal statement used in the Lean development is the one of \cite[Section~2]{LD}
+(Appendix~\ref{app:lean}).
+
+\subsection{Earlier results}\label{sec:earlier}
+We recall the ranges in which Conjecture~\ref{conj} was known, as they are surveyed in the
+introduction of \cite{Gry25} and in the companion papers \cite{LD,P2}; we quote the ranges from these
+sources and refer to them for precise statements. Write the small doubling hypothesis as
+$r\le \alpha|B|-3$, so that $\alpha=1$ is the full range of the conjecture.
+
+\emph{Small $r$.} For $r=-1$ the conjecture holds without restriction by Vosper's theorem \cite{Vos}.
+For $r=0$, Hamidoune and R{\o}dseth \cite{HamRod} proved it under the additional assumption
+$7\le|A|+|B|=|A+B|\le p-4$, and \cite{Gry25} states that it is true without restriction for $r=0$,
+deriving this from \cite[Theorem 4.1]{GryKST}. For $r=1$, Hamidoune, Serra and Z\'emor \cite{HSZ}
+proved it under the additional assumptions $p\ge53$, $|A+B|\le p-5$ (that is, $|C|\ge5$) and
+$\min\{|A|,|B|\}\ge4$, $\max\{|A|,|B|\}\ge5$. The companion paper \cite{P2} proves the conjecture for
+$r\le 3$ at every prime \cite[Theorem~1.2]{P2}. That proof is computer-assisted: a reduction to two
+finite propositions is machine-checked, and the finite propositions are verified by exhaustive
+computer searches. In Lean, \cite[Theorem~1.5]{P2} gives the conjecture if $r\le3$ and $p\ge622$, if
+$r\le4$ and $p\ge776$, and if $r\le5$ and $p\ge929$.
+
+\emph{Full range $\alpha=1$, very low density.} The rectification results of Bilu, Lev and Ruzsa
+\cite{BLR}, and later of Lev \cite{LevRect} (combined with \cite[Theorem 20.2]{GryBook}), give the
+conjecture when $|A\cup B|\le\log_4 p$ and when $|A\cup B|\le\lceil\log_2 p\rceil$, respectively.
+For $A=B$, rectification arguments of Green and Ruzsa \cite{GreRuz} give it when $|A|<cp$ with
+$c=(1/96)^{108}$. For general sumsets $A+B$, according to \cite{Gry25}, the assumption $r\le cp-1.2$
+suffices, where $c=1.4\cdot 10^{-63\,951}$ \cite[Theorem 21.8]{GryBook}; \cite{Gry25} adds that the
+constant is misprinted in the explicit statement in \cite{GryBook}.\footnote{We quote the value
+given in \cite{Gry25}, as \cite{LD} does. Candela and de Roton \cite{CdR} quote the same theorem of
+\cite{GryBook} with $c=3.1\cdot10^{-1549}$. Both values are smaller than $4/63$ by more than a
+thousand orders of magnitude.} Also according to \cite{Gry25}, the logarithmic bound
+$r+2\le\frac{5}{16}\lceil\log_2 p\rceil$ suffices \cite[Theorem 21.7]{GryBook}.
+
+\emph{Full range $\alpha=1$, explicit density.} The companion paper \cite{LD} proves the conjecture
+whenever $p\ge \Klow(r+3)$, and hence whenever $|B|\le p/\Klow$, by a machine-checked proof
+\cite[Theorem~1.3 and Corollary~1.4]{LD}.
+
+\emph{Partial range of $\alpha$, explicit density.} For $A=B$: Freiman's theorem \cite{Fre61,Nat}
+in the form $|2A|\le 2.4|A|-3$ and $|A|\le p/35$, improved by R{\o}dseth \cite{Rod} to $|A|\le p/10.7$;
+Candela, Serra and Spiegel \cite{CSS} with $|2A|\le 2.48|A|-7$ and $|A|<p/10^{10}$; Lev and Shkredov
+\cite{LevShk} with $|2A|<2.59|A|-3$ and $101\le|A|<0.0045p$; Lev and Serra \cite{LevSer} with
+$|2A|<2.7652|A|-3$ and $10\le |A|<1.25\times 10^{-6}p$; Candela, Gonz\'alez-S\'anchez and Grynkiewicz
+\cite{CGG} with $|2A|\le 2.136|A|-3$ and $|2A|\le\frac34 p$; and Serra and Z\'emor \cite{SerZem} with
+$|2A|\le 2.0001|A|$, $p>2^{94}$ and $|A|\ge4$. For general sumsets $A+B$, \cite{Gry25} proves the
+conclusion of the conjecture under
+\[
+|A+B|\le\min\{|A|+1.0527|B|-3,\ p-9(r+3)\}\qquad\text{\cite[Theorem 1.3]{Gry25}}
+\]
+and under
+\[
+|A+B|\le\min\{|A|+1.01|B|-3,\ p-r-3\}\qquad\text{\cite[Theorem 1.4]{Gry25}};
+\]
+earlier results for general $A+B$, under constraints on the relative sizes of $|A|$ and $|B|$, are
+given in \cite[Chapter 19]{GryBook} and by Huicochea \cite{Hui22}.
+
+\subsection{Results}
+\begin{theorem}[Main Theorem; \lt{conjecture12_EP63}]\label{thm:main}
+Let $p$ be a prime and let $A,B\subseteq\Zp$ satisfy the hypotheses of Conjecture~\ref{conj}, with
+both corrections $\delta_B$ and $\delta_C$ as defined there. If
+\[
+4p\ \ge\ 63\,(r+3),
+\]
+then the conclusion of Conjecture~\ref{conj} holds: there are a nonzero $d\in\Zp$ and arithmetic
+progressions $P_A,P_B,P_C$ with difference $d$ such that $X\subseteq P_X$ and $|P_X|\le|X|+r+1$ for
+$X\in\{A,B,C\}$, where $C=-\bigl((\Zp)\setminus(A+B)\bigr)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:density}
+Let $p$ be a prime and let $A,B\subseteq\Zp$ satisfy the hypotheses of Conjecture~\ref{conj}. If
+$63|B|\le 4p$, then the conclusion of Conjecture~\ref{conj} holds.
+\end{corollary}
+
+\begin{proof}
+The first inequality in~\eqref{eq:hyp} gives $r+3\le|B|-\delta_B\le|B|$, so $63(r+3)\le63|B|\le4p$,
+and Theorem~\ref{thm:main} applies.
+\end{proof}
+
+For $A=B$ the theorem reads as follows.
+
+\begin{corollary}\label{cor:AA}
+Let $p$ be a prime and let $A\subseteq\Zp$ satisfy
+\[
+|2A|\le 3|A|-4\und |A|\le \frac{4p}{63}+1 .
+\]
+Then there is a nonzero $d\in\Zp$ such that $A$ is contained in an arithmetic progression with
+difference $d$ and at most $|2A|-|A|+1$ terms, and $2A$ contains an arithmetic progression with
+difference $d$ and $2|A|-1$ terms.
+\end{corollary}
+
+\begin{proof}
+Put $k=|A|$, $B=A$ and $r=|2A|-2k$, so that $|A+B|=|A|+|B|+r$. We check the hypotheses of
+Conjecture~\ref{conj} and of Theorem~\ref{thm:main}, one at a time.
+
+\emph{$A$ and $B$ are nonempty.} If $A=\emptyset$ then $|2A|=0>3k-4=-4$, contrary to the
+hypothesis. So $k\ge1$.
+
+\emph{$A+B\ne G$.} We have $|2A|\le 3k-4\le 3\bigl(\frac{4p}{63}+1\bigr)-4=\frac{12p}{63}-1<p$.
+
+\emph{$|A|\ge|B|$.} The two sets are equal.
+
+\emph{The first inequality of~\eqref{eq:hyp}.} It reads $|2A|\le |A|+2|B|-3-\delta_B=3k-3-\delta_B$.
+If $r\ge0$, then $\delta_B=1$, because $B$ is a translate of $A$ (namely $B=A+0$), and the inequality
+is $|2A|\le3k-4$, which is the hypothesis. If $r=-1$, then $\delta_B=0$ by definition, and the
+inequality is $|2A|\le 3k-3$, which follows from the hypothesis. In both cases it holds, because
+$\delta_B\le1$ and $|2A|\le 3k-4\le 3k-3-\delta_B$.
+
+\emph{The second inequality of~\eqref{eq:hyp}.} It reads $|2A|\le p-r-3-\delta_C$, that is
+$2k+2r+3+\delta_C\le p$. The hypothesis $2k+r=|2A|\le3k-4$ gives $r\le k-4$. With $\delta_C\le1$,
+\[
+2k+2r+3+\delta_C\ \le\ 2k+2(k-4)+4\ =\ 4k-4\ =\ 4(k-1)\ \le\ \frac{16p}{63}\ <\ p,
+\]
+where we used $k-1\le 4p/63$.
+
+\emph{The condition of Theorem~\ref{thm:main}.} From $r\le k-4$ we get $r+3\le k-1\le 4p/63$, that is
+$63(r+3)\le 4p$.
+
+So Theorem~\ref{thm:main} applies. It gives $d\ne0$ and progressions $P_A\supseteq A$ and
+$P_C\supseteq C$ with difference $d$, where $C=-(G\setminus 2A)$, such that
+\[
+|P_A|\le k+r+1=|2A|-|A|+1\und |P_C|\le |C|+r+1 .
+\]
+This is the first assertion. For the second, $|C|=p-|2A|=p-2k-r$, so $|P_C|\le p-2k+1\le p-1$, using
+$k\ge1$; and $|P_C|\ge|C|\ge1$ because $2A\ne G$. The set $-P_C$ is again a progression with
+difference $d$ (read in the opposite order) and with $|P_C|$ terms. Since $G\setminus 2A=-C\subseteq
+-P_C$, we get $G\setminus(-P_C)\subseteq 2A$. The complement in $\Zp$ of a progression with difference
+$d$ and $n$ terms, $1\le n\le p-1$, is a progression with difference $d$ and $p-n$ terms. Hence $2A$
+contains a progression with difference $d$ and $p-|P_C|\ge 2k-1$ terms, and therefore one with exactly
+$2k-1$ terms.
+\end{proof}
+
+\subsection{What is new}
+The density condition improves from $p\ge\Klow(r+3)$ in \cite{LD} to $4p\ge63(r+3)$, that is from
+$1/\Klow$ to $4/63\approx1/15.75$. It holds at every prime; there is no lower bound on $p$. Relative to
+\cite{LD} and \cite{P2}, the theorem is new in the range $\frac{63}{4}(r+3)\le p<\Klow(r+3)$ for
+$r\ge4$, except for the primes $p\ge776$ when $r=4$ and $p\ge929$ when $r=5$, which are covered by
+\cite[Theorem~1.5]{P2}. For $r\le 3$ the conjecture holds at every prime by \cite{P2}.
+
+For $A=B$, Corollary~\ref{cor:AA} covers the whole range $|2A|\le3|A|-4$ when $|A|\le 4p/63+1$.
+Among the results recalled above for this range at an explicit density, the largest density was the
+one given by \cite{LD}, which yields $|A|\le p/\Klow+1$ by the same argument.
+
+The new ingredients are the following.
+\begin{itemize}
+\item A Fourier inequality in certificate form (Theorem~\ref{thm:adaptive}). For an extremal
+counterexample $(A,B,C)$ and \emph{any} vector of $17$ real coefficients that satisfies two families
+of polynomial inequalities, it gives an explicit polynomial inequality between $|A|$, $|B|$, $r$ and
+$p$. It holds at every prime and at every size, with no error terms.
+\item Three families of certificates, computed by linear programming and verified in exact rational
+arithmetic: parametric certificates on $\NcellsE$ cells for $r+3\ge\Rbig$ (Theorem~\ref{thm:E}),
+banded cells for $16\le r+3\le\Rbigm$ (Theorem~\ref{thm:bands}), and certificates for fixed sizes for
+$3\le r+3\le15$ (Theorem~\ref{thm:small}).
+\item A formal proof of the whole theorem in Lean~4, in which the kernel checks every certificate that
+the proof uses (Appendix~\ref{app:lean}).
+\end{itemize}
+
+\subsection{What is not claimed}
+\begin{itemize}
+\item Nothing is proved for $p<\frac{63}{4}(r+3)$. Conjecture~\ref{conj} remains open in that dense
+range, apart from the cases recalled in Section~\ref{sec:earlier}.
+\item The constant $63/4$ is not optimal for the method. With the same inputs and the same kind of
+certificate, numerical linear programming at leading order (that is, as $r\to\infty$ with $|A|/(r+3)$
+and $|B|/(r+3)$ fixed) gives the limit $\approx15.57$ at the corner $|A|=|B|=r+3$, which is where the
+condition is hardest (Remark~\ref{rem:constant}). These computations are not exactly verified, and we
+make no claim about constants below $63/4$.
+\item The proof is computer-assisted. All four of its cases are machine-checked: the theorem is proved
+in Lean, and the Lean kernel checks every certificate it uses (Section~\ref{sec:assembly} and
+Appendix~\ref{app:lean}). Outside Lean, the certificates were also verified in exact rational
+arithmetic by more than one program (Section~\ref{sec:verification}). For the fixed sizes the Lean
+proof uses a second certificate set (Section~\ref{sec:small}).
+\item No novelty is claimed for the results of \cite{LD} that we use: the trio form, extremal failures
+and their properties, and the case $p\ge\Klow(r+3)$.
+\item The comparison with earlier work rests on the surveys in \cite{Gry25}, \cite{LD} and \cite{P2}.
+This paper has not been peer reviewed.
+\end{itemize}
+
+\subsection{Outline}
+Section~\ref{sec:trio} recalls the trio form of the conjecture and the facts about extremal failures
+proved in \cite{LD}. Section~\ref{sec:adaptive} states and proves the Fourier inequality in certificate
+form. Section~\ref{sec:cert} explains how certificates are checked: scaling, the Fourier side, the
+physical side and the objective, and the three families. Section~\ref{sec:assembly} puts the cases
+together. Section~\ref{sec:verification} describes the exact verification and the independent checks.
+Appendix~\ref{app:lean} describes the Lean development.
+
+\subsection{Lean tags}
+The paper can be read without Lean. Statements that are proved in Lean carry a small bracketed tag
+with the name of the Lean declaration, relative to the namespace \lean{LowDensity} unless a full name
+is given, for example \lt{Extremal.adaptive_bound}. Tags of results of \cite{LD} are omitted; they are
+given there. All other Lean material is in Appendix~\ref{app:lean}.
+
+\section{Trios and extremal failures}\label{sec:trio}
+
+We recall the set-up of \cite[Sections~2 and~6--9]{LD}. Numbered statements of \cite{LD} refer to its
+version of December 2026. Nothing in this section is new.
+
+\begin{definition}[{\cite[Definition~2.1]{LD}}]\label{def:trio}
+Let $A,B,C\subseteq G$.
+\begin{itemize}
+\item $(A,B,C)$ is a \emph{trio} if $A,B,C$ are nonempty and $0\notin A+B+C$.
+\item Its \emph{excess} is $\rr(A,B,C)=p-|A|-|B|-|C|$. We always write $R=\rr(A,B,C)+3$.
+\item A trio is \emph{admissible} if $|X|\ge \rr(A,B,C)+3+\delta_X$ for each $X\in\{A,B,C\}$, where
+$\delta_X$ is computed from $r=\rr(A,B,C)$ and the other two sets as in Conjecture~\ref{conj}.
+\item A trio is \emph{solved} if there is $d\ne0$ such that each $X\in\{A,B,C\}$ is contained in an
+arithmetic progression with difference $d$ and at most $|X|+\rr(A,B,C)+1$ terms.
+\item A \emph{failure} is an admissible trio that is not solved.
+\end{itemize}
+\end{definition}
+
+The value of $\delta_X$ does not depend on the order of the other two sets, so admissibility, being
+solved, and the excess are invariant under permutations of $(A,B,C)$ \cite[Section~2.2]{LD}.
+
+\begin{lemma}[Transfer; {\cite[proof of Lemma~2.3]{LD}}; \lt{concl_of_trio_cond}]\label{lem:transfer}
+Let $A,B\subseteq G$ satisfy the hypotheses of Conjecture~\ref{conj} with excess $r$, and let
+$C=-\bigl(G\setminus(A+B)\bigr)$. Then $(A,B,C)$ is an admissible trio with $\rr(A,B,C)=r$, and if it is
+solved, then the conclusion of Conjecture~\ref{conj} holds for $(A,B)$.
+\end{lemma}
+
+\begin{proof}
+This is the proof of \cite[Lemma~2.3]{LD}. We have $|C|=p-|A+B|$, so $\rr(A,B,C)=r$; $C\ne\emptyset$
+because $A+B\ne G$; and $0\notin A+B+C$ by the definition of $C$. The first inequality
+of~\eqref{eq:hyp} is $|B|\ge r+3+\delta_B$ and the second is $|C|\ge r+3+\delta_C$. For $A$: if
+$\delta_A=0$ then $|A|\ge|B|\ge r+3$. If $\delta_A=1$ because $r\ge0$ and $A$ is a translate of $B$,
+then $\delta_B=1$ and $|A|\ge|B|\ge r+4$; if because $r\ge0$ and $A$ is a translate of $C$, then
+$\delta_C=1$ and $|A|=|C|\ge r+4$; if because of the second clause, then $|A|\ge|B|=r+4$. So the trio is
+admissible. If the trio is solved, the progressions given by ``solved'' are those required by the
+conjecture, with the common difference $d\ne0$. (The converse also holds, because each of the three sets has at least
+$r+3\ge2$ elements, so a progression with difference $0$ cannot contain it; only the stated direction
+is used.)
+\end{proof}
+
+\begin{definition}[{\cite[Definition~6.1]{LD}}]\label{def:extremal}
+A failure $(A,B,C)$ in $G$ is \emph{extremal} if $\rr(A,B,C)\le\rr(A',B',C')$ for every failure
+$(A',B',C')$ in $G$, and $|A'|^2+|B'|^2+|C'|^2\le|A|^2+|B|^2+|C|^2$ for every failure $(A',B',C')$ in
+$G$ with $\rr(A',B',C')=\rr(A,B,C)$.
+\end{definition}
+
+Extremality is invariant under permutations of the three sets. Since $G$ is finite:
+
+\begin{lemma}[{\cite[Lemma~6.2]{LD}}]\label{lem:exists}
+If there is a failure $(A,B,C)$ in $G$, then there is an extremal failure $(A',B',C')$ in $G$ with
+$\rr(A',B',C')\le\rr(A,B,C)$ and $|A'|\le|B'|\le|C'|$.
+\end{lemma}
+
+(Lemma~6.2 of \cite{LD} gives the extremal failure; a permutation of its three sets makes it sorted.)
+
+We call an extremal failure with $|A|\le|B|\le|C|$ \emph{sorted}. For a sorted extremal failure we
+write
+\[
+a=|A|,\quad b=|B|,\quad c=|C|,\quad r=\rr(A,B,C),\quad R=r+3,\quad S=A+B,\quad s=|S| .
+\]
+A \emph{signed sum} of $A$ and $B$ is a set obtained from $\{0\}$, $A$ and $B$ by repeatedly forming
+$X+Y$ and $-X$ \cite[Definition~8.3]{LD}.
+
+\begin{proposition}[{\cite{LD}}]\label{prop:facts}
+Let $(A,B,C)$ be a sorted extremal failure in $G$. Then:
+\begin{enumerate}
+\item[(E1)] $r\ge0$, so $R\ge3$ \textup{\cite[Lemma~7.2]{LD}}. \textup{(The case $r=-1$ is excluded by
+Vosper's theorem \cite[Lemma~3.2]{LD}.)}
+\item[(E2)] The trio is saturated: $C=-(G\setminus S)$ and $s=a+b+r$ \textup{\cite[Lemma~7.1]{LD}}.
+\item[(E3)] $R\le a\le b\le c$, and $p=a+b+c+r\ge a+2b+r$. \textup{(Admissibility and the definition of
+the excess.)}
+\item[(E4)] $b\le 2a$ and $b\le 3R-1$ \textup{\cite[Proposition~7.6]{LD}}.
+\item[(E5)] For every $t\ne0$: $|A\cap(A+t)|\le R$ and $|B\cap(B+t)|\le R$
+\textup{(\cite[Proposition~7.4]{LD}, applied to the extremal failures $(A,B,C)$ and $(B,A,C)$, which is
+possible because $|A|\le|C|$ and $|B|\le|C|$)}.
+\item[(E6)] For every nonempty $F\subseteq B$,
+\[
+s-|A+F|\le b-|F|+\max\{0,\ R-|F|-1\},
+\]
+and for every nonempty $F\subseteq A$, $s-|B+F|\le a-|F|+\max\{0,R-|F|-1\}$
+\textup{(\cite[Lemma~8.7]{LD}, applied to $(A,B,C)$ and to $(B,A,C)$)}.
+\item[(E7)] Put $\theta_B=1+\frac{r+1}{b-1}$ and $\theta_A=1+\frac{r+1}{a-1}$. For every signed sum $X$
+of $A$ and $B$ and every sign $\varepsilon\in\{+,-\}$, writing $\varepsilon Y$ for $Y$ or $-Y$,
+\[
+|X+\varepsilon S|\le\theta_A\,|X+\varepsilon A|+s-\theta_A a\und
+|X+\varepsilon S|\le\theta_B\,|X+\varepsilon B|+s-\theta_B b
+\]
+\textup{(\cite[Corollary~8.8]{LD}: $(A,B)$ is a growth pair with these slopes; and
+\cite[Proposition~8.5(1)]{LD})}.
+\item[(E8)] For every $k\ne0$ there are no closed arcs of the unit circle with half-angles
+$\theta_1,\theta_2\ge0$, $\theta_1+\theta_2<\pi$, containing $\{e^{2\pi i kx/p}:x\in A\}$ and
+$\{e^{2\pi i ky/p}:y\in B\}$ respectively \textup{\cite[Proposition~9.2(1)]{LD}}.
+\end{enumerate}
+\end{proposition}
+
+All of these are Lean theorems of \cite{LD}. The next theorem is the main result of \cite{LD} in trio
+form.
+
+\begin{theorem}[{\cite[Theorem~2.6]{LD}}]\label{thm:LD}
+Let $p$ be a prime. Every admissible trio $(A,B,C)$ in $\Zp$ with $\Klow\,(\rr(A,B,C)+3)\le p$ is
+solved. Consequently every failure has $p<\Klow R$.
+\end{theorem}
+
+\begin{proposition}[Reduction]\label{prop:reduction}
+Theorem~\ref{thm:main} follows from the following statement.
+\begin{itemize}
+\item[$(\star)$] For every prime $p$, there is no sorted extremal failure $(A,B,C)$ in $\Zp$ with
+$63R\le 4p$ and $p<\Klow R$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Suppose $(A,B)$ satisfies the hypotheses of Conjecture~\ref{conj} with $63(r+3)\le4p$, and the
+conclusion fails. By Lemma~\ref{lem:transfer}, $(A,B,C)$ with $C=-(G\setminus(A+B))$ is a failure with
+$\rr(A,B,C)=r$. By Lemma~\ref{lem:exists} there is a sorted extremal failure $(A',B',C')$ with
+$r'=\rr(A',B',C')\le r$. Then $63(r'+3)\le63(r+3)\le4p$, and $p<\Klow(r'+3)$ by
+Theorem~\ref{thm:LD}. This contradicts $(\star)$.
+\end{proof}
+
+The rest of the paper proves $(\star)$.
+
+\section{The Fourier inequality in certificate form}\label{sec:adaptive}
+
+\subsection{Notation}
+For $k\in G$ let $\chi_k(x)=e^{2\pi i kx/p}$, and for $X\subseteq G$ write
+$\widehat X(k)=\sum_{x\in X}\chi_k(x)$. For $X\subseteq G$ and $t\in G$ let
+\[
+\rho_X(t)=|X\cap(X+t)| .
+\]
+For a sorted extremal failure and $t\in G$ we write
+\[
+\sigma(t)=\rho_S(t),\qquad \alpha(t)=\rho_A(t),\qquad \beta(t)=\rho_B(t).
+\]
+For a statement $P$ we write $[P]=1$ if $P$ holds and $[P]=0$ otherwise. A \emph{probability weight}
+on a finite set $Y$ is a function $\nu:Y\to[0,\infty)$ with $\sum_{y\in Y}\nu(y)=1$.
+
+\subsection{Certificates and the four forms}
+A \emph{certificate} is a vector $\theta$ of $17$ real numbers, called
+\begin{gather*}
+\cf{ya},\ \cf{yb},\ \cf{yc},\ \cf{z0},\ \cf{zA},\ \cf{zB},\ \cf{zD},\ \cf{Ps},\ \cf{Px},\ \cf{Pz},\\
+\cf{s4},\ \cf{s2x2},\ \cf{s2z2},\ \cf{x4},\ \cf{z4},\ \cf{x2z2},\ \cf{w}
+\end{gather*}
+\ltx{\lean{AdaptiveCert}}. The following four functions of $\theta$ are those of the Lean development,
+where they are called \lean{AdaptiveCert.fourier}, \lean{AdaptiveCert.phys},
+\lean{AdaptiveCert.physBound} and \lean{AdaptiveCert.objective}. The only change is the name of the fourth argument of the first
+function, which we call $v$ to distinguish it from the coefficient $\cf{w}$ (in Lean both are called
+\leantext{w}).
+\begin{align*}
+\fourier_\theta(s,x,z,v)={}&\cf{Ps}\,s^2+\cf{Px}\,x^2+\cf{Pz}\,z^2+\cf{s4}\,s^4+\cf{s2x2}\,s^2x^2
++\cf{s2z2}\,s^2z^2\\
+&{}+\cf{x4}\,x^4+\cf{z4}\,z^4+\cf{x2z2}\,x^2z^2+\cf{w}\,v,\\[3pt]
+\phys_\theta(\sigma,\alpha,\beta)={}&\cf{s4}\,\sigma^2+\cf{s2x2}\,\sigma\alpha+\cf{s2z2}\,\sigma\beta
++\cf{x4}\,\alpha^2+\cf{z4}\,\beta^2+\cf{x2z2}\,\alpha\beta,\\[3pt]
+\physBound_\theta(\sigma,\alpha,\beta,i_S,i_A,i_B)={}&\cf{ya}\,\alpha+\cf{yb}\,\beta+\cf{yc}\,\sigma
++\cf{z0}+\cf{zA}\,(i_S-4i_A)+\cf{zB}\,(i_S-4i_B)\\
+&{}+\cf{zD}\,\bigl(i_S-4\max\{i_A,i_B\}\bigr),
+\end{align*}
+and, with $s=a+b+r$,
+\begin{align*}
+\objective_\theta(a,b,r,p)={}&\cf{Ps}\,(ps-s^2)+\cf{Px}\,(pa-a^2)+\cf{Pz}\,(pb-b^2)\\
+&{}+p\,\Bigl[\phys_\theta(s,a,b)+\cf{ya}\,(a^2-a)+\cf{yb}\,(b^2-b)+\cf{yc}\,(s^2-s)+\cf{z0}\,(p-1)\\
+&\qquad{}+(\cf{zA}+\cf{zB}+\cf{zD})\bigl(3(b-a+r)+3\bigr)\Bigr]\\
+&{}-\bigl(\cf{s4}\,s^4+\cf{s2x2}\,s^2a^2+\cf{s2z2}\,s^2b^2+\cf{x4}\,a^4+\cf{z4}\,b^4+\cf{x2z2}\,a^2b^2\bigr)\\
+&{}+\cf{w}\,(pab-abs).
+\end{align*}
+We also write $Q_\theta(s,x,z)=\cf{s4}\,s^4+\cf{s2x2}\,s^2x^2+\cf{s2z2}\,s^2z^2+\cf{x4}\,x^4+\cf{z4}\,z^4
++\cf{x2z2}\,x^2z^2$ for the quartic part, so that
+$\fourier_\theta(s,x,z,v)=\cf{Ps}\,s^2+\cf{Px}\,x^2+\cf{Pz}\,z^2+Q_\theta(s,x,z)+\cf{w}\,v$ and
+$\phys_\theta(\sigma,\alpha,\beta)$ is the quadratic form obtained from $Q_\theta$ by replacing
+$s^2,x^2,z^2$ by $\sigma,\alpha,\beta$.
+
+\begin{theorem}[The adaptive Fourier inequality; \lt{Extremal.adaptive_bound}]\label{thm:adaptive}
+Let $p$ be a prime and let $(A,B,C)$ be an extremal failure in $\Zp$ with $a=|A|\le b=|B|\le|C|$,
+$r=\rr(A,B,C)$ and $R=r+3$. Let $\theta$ be a certificate with
+\[
+\cf{z0}\ge0,\quad\cf{zA}\ge0,\quad\cf{zB}\ge0,\quad\cf{zD}\ge0,
+\]
+and suppose:
+\begin{enumerate}
+\item[\textup{(hF)}] $\fourier_\theta(s,x,z,v)\ge0$ for all real $s,x,z,v$ with $s,x,z\ge0$, $x\le a$,
+$z\le b$, $|v|\le sxz$, and
+\[
+s+x\le b+r\qquad\text{or}\qquad s+z\le a+r;
+\]
+\item[\textup{(hP)}] $\phys_\theta(\sigma,\alpha,\beta)\le
+\physBound_\theta\bigl(\sigma,\alpha,\beta,[\sigma>0],[\alpha>0],[\beta>0]\bigr)$ for all integers
+$\sigma,\alpha,\beta\ge0$ with
+\begin{itemize}
+\item $\alpha\le R$, $\beta\le R$ and $\sigma\le|A+B|$;
+\item $\alpha>0\ \Rightarrow\ \sigma\ge b-3+2\alpha$, and $\beta>0\ \Rightarrow\ \sigma\ge a-3+2\beta$;
+\item $\sigma=0\ \Rightarrow\ \alpha=\beta=0$.
+\end{itemize}
+\end{enumerate}
+Then
+\[
+\objective_\theta(a,b,r,p)\ \ge\ 0 .
+\]
+\end{theorem}
+
+By (E2), $|A+B|=a+b+r$. So a certificate that satisfies the hypotheses and has
+$\objective_\theta(a,b,r,p)<0$ shows that there is no sorted extremal failure with these values of
+$a,b,r,p$. The hypothesis $\cf{z0}\ge0$ is not used in the proof below; it is used for convexity in
+$p$ (Lemma~\ref{lem:O}). The rest of this section proves Theorem~\ref{thm:adaptive}. The only
+properties of extremal failures that are used are those of Proposition~\ref{prop:facts}.
+
+\subsection{Fourier identities}
+
+\begin{lemma}[\lt{sum_chi_eq}, \lt{normSq_fhat}, \lt{sum_fhat_sq_mul}, \lt{sum_fhat_sq}, \lt{sum_fhat_triple}]\label{lem:fourierid}
+Let $X,Y,A,B,S\subseteq G$.
+\begin{enumerate}
+\item $\sum_{k\in G}\chi_k(u)=p\,[u=0]$ for $u\in G$.
+\item $|\widehat X(k)|^2=\sum_{t\in G}\rho_X(t)\chi_k(t)$ for every $k$.
+\item $\sum_{k}|\widehat X(k)|^2|\widehat Y(k)|^2=p\sum_{t}\rho_X(t)\rho_Y(t)$.
+\item $\sum_k|\widehat X(k)|^2=p|X|$.
+\item If $A+B\subseteq S$, then $\sum_k\re\bigl(\widehat A(k)\widehat B(k)\conj{\widehat S(k)}\bigr)=p|A||B|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is orthogonality of characters. (2) $|\widehat X(k)|^2=\sum_{x,x'\in X}\chi_k(x-x')$, and the
+number of pairs $(x,x')\in X^2$ with $x-x'=t$ is $\rho_X(t)$, since $x\in X\cap(X+t)$ if and only if
+$x\in X$ and $x-t\in X$. (3) By (2), and because $|\widehat Y(k)|^2$ is real and therefore equal to
+the conjugate of $\sum_{t'}\rho_Y(t')\chi_k(t')$,
+\[
+\sum_k|\widehat X(k)|^2|\widehat Y(k)|^2=\sum_{t,t'}\rho_X(t)\rho_Y(t')\sum_k\chi_k(t-t')
+=p\sum_t\rho_X(t)\rho_Y(t)
+\]
+by (1). (4) By (2) and (1), $\sum_k|\widehat X(k)|^2=\sum_t\rho_X(t)\,p\,[t=0]=p\rho_X(0)=p|X|$.
+(5) $\sum_k\widehat A(k)\widehat B(k)\conj{\widehat S(k)}=\sum_{x\in A,\,y\in B,\,z\in S}\sum_k
+\chi_k(x+y-z)=p\,\#\{(x,y,z):x+y=z\}=p|A||B|$, because $x+y\in S$ for every $(x,y)\in A\times B$. Take
+real parts.
+\end{proof}
+
+\begin{corollary}[\lt{adaptive_fourier_sum}]\label{cor:fouriersum}
+Let $\theta$ be a certificate, $A,B\subseteq G$ and $S=A+B$. For $k\in G$ put
+\[
+s_k=|\widehat S(k)|,\quad x_k=|\widehat A(k)|,\quad z_k=|\widehat B(k)|,\quad
+v_k=\re\bigl(\widehat A(k)\widehat B(k)\conj{\widehat S(k)}\bigr).
+\]
+Then
+\begin{multline*}
+\sum_{k\in G}\fourier_\theta(s_k,x_k,z_k,v_k)\\
+=p\Bigl(\cf{Ps}\,|S|+\cf{Px}\,|A|+\cf{Pz}\,|B|+\sum_{t\in G}\phys_\theta\bigl(\rho_S(t),\rho_A(t),\rho_B(t)\bigr)
++\cf{w}\,|A||B|\Bigr).
+\end{multline*}
+\end{corollary}
+
+\begin{proof}
+Sum the definition of $\fourier_\theta$ over $k$ term by term. Lemma~\ref{lem:fourierid}(4) gives the
+three quadratic terms, Lemma~\ref{lem:fourierid}(3) gives the six quartic terms (for example
+$\sum_k s_k^2x_k^2=p\sum_t\rho_S(t)\rho_A(t)$ and $\sum_ks_k^4=p\sum_t\rho_S(t)^2$), and
+Lemma~\ref{lem:fourierid}(5) gives the last term. The six quartic terms add up to
+$p\sum_t\phys_\theta(\rho_S(t),\rho_A(t),\rho_B(t))$.
+\end{proof}
+
+\subsection{The domain at a nonzero frequency}
+
+\begin{lemma}[Two moments; \lt{two_moment}]\label{lem:twomoment}
+Let $w_1,\dots,w_m$ be complex numbers with $|w_j|=1$, and put $D=\sum_jw_j$ and $H=\sum_jw_j^2$. Then
+\[
+|mH-D^2|\le m^2-|D|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $m=0$ both sides are $0$. Let $m\ge1$. Expanding,
+\begin{gather*}
+\sum_j(mw_j-D)^2=m^2H-2mD^2+mD^2=m(mH-D^2),\\
+\sum_j|mw_j-D|^2=m^3-2m|D|^2+m|D|^2=m(m^2-|D|^2).
+\end{gather*}
+By the triangle inequality the modulus of the first sum is at most the second sum. Divide by $m$.
+\end{proof}
+
+\begin{lemma}[Omitted points; \lt{omitted_points}]\label{lem:omitted}
+Let $X,Y,S\subseteq G$ with $X+Y\subseteq S$, let $k\in G$, and let $\nu$ be a probability weight on
+$Y$ with $\sum_{y\in Y}\nu(y)\chi_k(y)=0$. Then
+\[
+|\widehat S(k)|+|\widehat X(k)|\le|S|-|X| .
+\]
+\end{lemma}
+
+\begin{proof}
+$Y$ is nonempty because $\sum_y\nu(y)=1$. Put $m=|S|-|X|$. For $y\in Y$ the map $x\mapsto x+y$ is
+injective and maps $X$ into $S$; so $m\ge0$, and the set $O_y=S\setminus(X+y)$ has exactly $m$
+elements. Choose $\omega\in\CC$ with $|\omega|=1$ and $\omega\widehat S(k)=|\widehat S(k)|=:s_k$. Put
+\[
+c=\omega\widehat X(k),\qquad s_2=\sum_{z\in S}(\omega\chi_k(z))^2,\qquad c_2=\sum_{x\in X}(\omega\chi_k(x))^2,
+\qquad \eta_y=\chi_k(y).
+\]
+The numbers $\omega\chi_k(z)$, $z\in O_y$, are $m$ unit vectors, and since
+$\sum_{x\in X}\omega\chi_k(x+y)=\eta_yc$ and $\sum_{x\in X}(\omega\chi_k(x+y))^2=\eta_y^2c_2$, their
+sum and the sum of their squares are
+\[
+D_y=s_k-\eta_yc\und H_y=s_2-\eta_y^2c_2 .
+\]
+By Lemma~\ref{lem:twomoment}, $|mH_y-D_y^2|\le m^2-|D_y|^2$. Multiply by $\nu(y)$, sum over $y$, and
+use $|\conj{\eta_y}|=1$:
+\[
+\Bigl|\sum_y\nu(y)\,\conj{\eta_y}\,(mH_y-D_y^2)\Bigr|\le m^2-\sum_y\nu(y)|D_y|^2 .
+\]
+Since $\conj{\eta_y}\eta_y=1$,
+\[
+\conj{\eta_y}(mH_y-D_y^2)=(ms_2-s_k^2)\,\conj{\eta_y}-(mc_2+c^2)\,\eta_y+2s_kc .
+\]
+By hypothesis $\sum_y\nu(y)\eta_y=0$, hence also $\sum_y\nu(y)\conj{\eta_y}=0$, and the left-hand side
+equals $|2s_kc|=2s_k|c|$. Similarly
+$\sum_y\nu(y)|s_k-\eta_yc|^2=s_k^2+|c|^2-2s_k\re\bigl(c\sum_y\nu(y)\eta_y\bigr)=s_k^2+|c|^2$.
+Therefore $2s_k|c|\le m^2-s_k^2-|c|^2$, that is $(s_k+|c|)^2\le m^2$. As $m\ge0$, this gives
+$s_k+|c|\le m$, and $|c|=|\widehat X(k)|$.
+\end{proof}
+
+\begin{lemma}[One hull contains the origin; \lt{Extremal.zero_mem_hull}]\label{lem:hull}
+Let $(A,B,C)$ be an extremal failure and $k\ne0$. Then there is a probability weight $\nu$ on $B$ with
+$\sum_{y\in B}\nu(y)\chi_k(y)=0$, or there is a probability weight $\nu$ on $A$ with
+$\sum_{x\in A}\nu(x)\chi_k(x)=0$.
+\end{lemma}
+
+\begin{proof}
+The points $\sum_{y}\nu(y)\chi_k(y)$, for probability weights $\nu$ on $B$, form the convex hull
+$H_k(B)$ of $\chi_k(B)$; likewise for $A$. Suppose that $0\notin H_k(A)$ and $0\notin H_k(B)$. The set
+$H_k(A)$ is compact and convex; let $w_0$ be its point nearest to $0$, so $w_0\ne0$, and put
+$u=w_0/|w_0|$. The nearest-point property gives $\re\bigl(\conj{w_0}(w-w_0)\bigr)\ge0$, hence
+$\re(\conj u w)\ge|w_0|>0$, for all $w\in H_k(A)$. Let
+$c_A=\min_{x\in A}\re(\conj u\chi_k(x))\in(0,1]$ and $\theta_1=\arccos c_A\in[0,\pi/2)$. Then
+$\chi_k(A)$ lies in the closed arc with centre $u$ and half-angle $\theta_1$. In the same way
+$\chi_k(B)$ lies in a closed arc with half-angle $\theta_2<\pi/2$. Since $\theta_1+\theta_2<\pi$, this
+contradicts (E8).
+\end{proof}
+
+The Lean proof takes a different route to the same statement: it uses the Lean form of
+\cite[Lemma~10.5]{LD}, the theorem \lean{Extremal.geom} of the Lean library of \cite{LD}, which
+gives $h\ge0$ such that every complex number of modulus $h$ lies in $H_k(B)$ or every such number lies
+in $H_k(A)$, and averages the weights for $h$ and $-h$ \ltx{\lean{inputs63_avg}}. In \cite{LD} the
+lemma is stated in a section that assumes $r\ge1$; the Lean theorem has no such hypothesis and holds
+for every extremal failure, which is the form used here.
+
+\begin{corollary}\label{cor:domain}
+Let $(A,B,C)$ be a sorted extremal failure and $k\ne0$. Then
+\[
+|\widehat S(k)|+|\widehat A(k)|\le b+r\qquad\text{or}\qquad|\widehat S(k)|+|\widehat B(k)|\le a+r .
+\]
+\end{corollary}
+
+\begin{proof}
+If Lemma~\ref{lem:hull} gives a weight on $B$, apply Lemma~\ref{lem:omitted} with $(X,Y)=(A,B)$; then
+$|S|-|X|=s-a=b+r$ by (E2). If it gives a weight on $A$, apply Lemma~\ref{lem:omitted} with
+$(X,Y)=(B,A)$, using $B+A=S$; then $|S|-|X|=a+r$.
+\end{proof}
+
+This is where the two alternatives in (hF) come from.
+
+\subsection{The physical side}
+
+\begin{lemma}[\lt{Extremal.ovl_add_ge_A}, \lt{Extremal.ovl_add_ge_B}]\label{lem:overlap}
+Let $(A,B,C)$ be a sorted extremal failure and $t\ne0$. Then:
+\begin{enumerate}
+\item $\alpha(t)\le R$ and $\beta(t)\le R$;
+\item if $\alpha(t)>0$, then $\sigma(t)\ge b-3+2\alpha(t)$;
+\item if $\beta(t)>0$, then $\sigma(t)\ge a-3+2\beta(t)$;
+\item if $\sigma(t)=0$, then $\alpha(t)=\beta(t)=0$;
+\item $\sigma(t)\le|A+B|=a+b+r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) is (E5), and (5) is clear.
+
+(3) Let $F=B\cap(B+t)$ and $f=|F|=\beta(t)\ge1$. Then $A+F\subseteq S\cap(S+t)$: if $x\in A$ and
+$y\in F$, then $x+y\in S$, and $y=y'+t$ with $y'\in B$, so $x+y=(x+y')+t\in S+t$. Hence
+$\sigma(t)\ge|A+F|$. By (E6),
+\[
+|A+F|\ge s-b+f-\max\{0,R-f-1\}=a+r+f-\max\{0,R-f-1\}.
+\]
+By (1), $f\le R$. If $f\le R-1$, the maximum is $R-f-1$ and $|A+F|\ge a+r+2f-R+1=a+2f-2$. If $f=R$,
+the maximum is $0$ and $|A+F|\ge a+r+R=a+2f-3$. In both cases $\sigma(t)\ge a-3+2f$.
+
+(2) is the same argument with $A$ and $B$ exchanged: $F=A\cap(A+t)$, $B+F\subseteq S\cap(S+t)$, and
+the second inequality of (E6) gives $|B+F|\ge b+r+f-\max\{0,R-f-1\}\ge b-3+2f$, using $f\le R$.
+
+(4) If $\alpha(t)>0$, then by (2) $\sigma(t)\ge b-1\ge R-1\ge2$, using (E3) and (E1). If
+$\beta(t)>0$, then by (3) $\sigma(t)\ge a-1\ge2$. So $\sigma(t)=0$ forces $\alpha(t)=\beta(t)=0$.
+\end{proof}
+
+\begin{lemma}[\lt{Extremal.card_SS_le}]\label{lem:SS}
+Let $(A,B,C)$ be a sorted extremal failure. Then
+\[
+|S-S|\le 4\min\{|A-A|,\ |B-B|\}+3(b-a+r).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\theta_A,\theta_B$ be as in (E7). Since $a,b\ge r+3$ by (E3), $(r+1)/(a-1)\le1$ and
+$(r+1)/(b-1)\le1$, so $\theta_A,\theta_B\le2$.
+
+\emph{The $A$ chain.} Apply the first inequality of (E7) to the signed sum $X=S$ with $\varepsilon=-$,
+and to the signed sum $X=-A$ with $\varepsilon=+$:
+\[
+|S-S|\le\theta_A\,|S-A|+s-\theta_A a,\qquad |S-A|=|-A+S|\le\theta_A\,|A-A|+s-\theta_A a .
+\]
+Since $|S-A|\ge|S|\ge a$ and $|A-A|\ge a$, and $\theta_A\le2$, these give
+$|S-S|\le 2(|S-A|-a)+s$ and $|S-A|\le 2(|A-A|-a)+s$. Hence
+\[
+|S-S|\le 2\bigl(2(|A-A|-a)+s-a\bigr)+s=4|A-A|+3s-6a=4|A-A|+3(b-a+r).
+\]
+\emph{The $B$ chain.} The same argument with the second inequality of (E7) gives
+$|S-S|\le4|B-B|+3s-6b=4|B-B|+3(a-b+r)\le 4|B-B|+3(b-a+r)$, because $a\le b$.
+\end{proof}
+
+\begin{lemma}[Counting; \lt{sum_ovl}, \lt{ovl_zero}, \lt{ovl_pos_iff}, \lt{adaptive_sum_ind}, \lt{adaptive_sum_max_ind}]\label{lem:counting}
+For $X,Y\subseteq G$:
+\begin{enumerate}
+\item $\sum_t\rho_X(t)=|X|^2$ and $\rho_X(0)=|X|$;
+\item $\rho_X(t)>0$ if and only if $t\in X-X$; hence $\sum_t[\rho_X(t)>0]=|X-X|$;
+\item $\sum_t\max\bigl\{[\rho_X(t)>0],[\rho_Y(t)>0]\bigr\}=|(X-X)\cup(Y-Y)|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$\rho_X(t)$ is the number of pairs $(x,x')\in X^2$ with $x-x'=t$ (proof of
+Lemma~\ref{lem:fourierid}(2)). All three statements follow.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:adaptive}}
+
+\emph{Step 1: the Fourier side.} Let $s_k,x_k,z_k,v_k$ be as in Corollary~\ref{cor:fouriersum}. Then
+$x_k\le a$ and $z_k\le b$ by the triangle inequality, and
+$|v_k|\le|\widehat A(k)||\widehat B(k)||\widehat S(k)|=s_kx_kz_k$. For $k\ne0$,
+Corollary~\ref{cor:domain} gives $s_k+x_k\le b+r$ or $s_k+z_k\le a+r$. So (hF) applies and
+$\fourier_\theta(s_k,x_k,z_k,v_k)\ge0$ for every $k\ne0$. For $k=0$ we have $s_0=s$, $x_0=a$, $z_0=b$
+and $v_0=abs$. Corollary~\ref{cor:fouriersum} therefore gives
+\begin{equation}\label{eq:step1}
+p\Bigl(\cf{Ps}\,s+\cf{Px}\,a+\cf{Pz}\,b+\sum_t\Phi(t)+\cf{w}\,ab\Bigr)\ \ge\ \fourier_\theta(s,a,b,abs),
+\end{equation}
+where $\Phi(t)=\phys_\theta(\sigma(t),\alpha(t),\beta(t))$.
+
+\emph{Step 2: the physical side, pointwise.} Put
+$\Bd(t)=\physBound_\theta\bigl(\sigma(t),\alpha(t),\beta(t),[\sigma(t)>0],[\alpha(t)>0],[\beta(t)>0]\bigr)$.
+For $t\ne0$, Lemma~\ref{lem:overlap} shows that $(\sigma(t),\alpha(t),\beta(t))$ satisfies the
+conditions of (hP). Hence $\Phi(t)\le\Bd(t)$ for every $t\ne0$.
+
+\emph{Step 3: summing the physical side.} By Lemma~\ref{lem:counting},
+\begin{align*}
+\sum_t\Bd(t)={}&\cf{ya}\,a^2+\cf{yb}\,b^2+\cf{yc}\,s^2+\cf{z0}\,p+\cf{zA}\bigl(|S-S|-4|A-A|\bigr)\\
+&{}+\cf{zB}\bigl(|S-S|-4|B-B|\bigr)+\cf{zD}\bigl(|S-S|-4|(A-A)\cup(B-B)|\bigr).
+\end{align*}
+By Lemma~\ref{lem:SS} and $|(A-A)\cup(B-B)|\ge|A-A|$, each of the three brackets is at most
+$3(b-a+r)$. As $\cf{zA},\cf{zB},\cf{zD}\ge0$,
+\[
+\sum_t\Bd(t)\le\cf{ya}\,a^2+\cf{yb}\,b^2+\cf{yc}\,s^2+\cf{z0}\,p+3(\cf{zA}+\cf{zB}+\cf{zD})(b-a+r).
+\]
+At $t=0$ we have $\sigma(0)=s$, $\alpha(0)=a$, $\beta(0)=b$, all positive, so
+\[
+\Phi(0)=\phys_\theta(s,a,b),\qquad \Bd(0)=\cf{ya}\,a+\cf{yb}\,b+\cf{yc}\,s+\cf{z0}-3(\cf{zA}+\cf{zB}+\cf{zD}).
+\]
+By Step 2, $\sum_t\Phi(t)\le\Phi(0)+\sum_{t\ne0}\Bd(t)=\Phi(0)+\sum_t\Bd(t)-\Bd(0)$, and so
+\begin{equation}\label{eq:step3}
+\begin{split}
+\sum_t\Phi(t)\le{}&\phys_\theta(s,a,b)+\cf{ya}(a^2-a)+\cf{yb}(b^2-b)+\cf{yc}(s^2-s)\\
+&{}+\cf{z0}(p-1)+(\cf{zA}+\cf{zB}+\cf{zD})\bigl(3(b-a+r)+3\bigr).
+\end{split}
+\end{equation}
+
+\emph{Step 4: combining.} Multiply~\eqref{eq:step3} by $p\ge0$ and insert it into~\eqref{eq:step1}.
+Since $\fourier_\theta(s,a,b,abs)=\cf{Ps}\,s^2+\cf{Px}\,a^2+\cf{Pz}\,b^2+Q_\theta(s,a,b)+\cf{w}\,abs$,
+the result is
+\[
+0\le \cf{Ps}(ps-s^2)+\cf{Px}(pa-a^2)+\cf{Pz}(pb-b^2)+p\,[\text{right-hand side of~\eqref{eq:step3}}]
+-Q_\theta(s,a,b)+\cf{w}(pab-abs),
+\]
+and the right-hand side is $\objective_\theta(a,b,r,p)$. \qed
+
+\begin{remark}
+The inequality is exact at every size: the terms $k=0$ and $t=0$ are kept exactly, and no
+asymptotic estimate is used. This is why the same theorem serves for $r+3\ge\Rbig$ and for
+$r+3=3$.
+\end{remark}
+
+\section{Certificates}\label{sec:cert}
+
+This section explains how certificates for Theorem~\ref{thm:adaptive} are produced and checked. For a
+sorted extremal failure we use the scaled variables
+\[
+\lambda=\frac aR,\qquad \mu=\frac bR,\qquad \delta=\frac1R,\qquad \rho=\frac rR=1-3\delta,\qquad
+N=\frac pR .
+\]
+By (E3) and (E4), $(\lambda,\mu)$ lies in
+\[
+\Omega=\{(\lambda,\mu)\in\RR^2:\ 1\le\lambda\le\mu\le\min\{2\lambda,3\}\},
+\]
+a convex quadrilateral with vertices $(1,1)$, $(1,2)$, $(3/2,3)$ and $(3,3)$. The condition $(\star)$ of
+Proposition~\ref{prop:reduction} concerns $\frac{63}{4}\le N<\Klow$.
+
+\subsection{Cell certificates and scaling}
+
+\begin{definition}[\lt{CellCert}]\label{def:cell}
+A \emph{cell} is a rectangle $K=[l_1,l_2]\times[m_1,m_2]$ with rational corners. A \emph{cell
+certificate} on $K$ consists of rational numbers that define:
+\begin{itemize}
+\item a constant quartic part: $\cf{s4}=-1$ and constants $\cf{s2x2},\cf{s2z2},\cf{x4},\cf{z4},\cf{x2z2}$;
+\item functions $\cf{Ps}(\mu),\cf{Px}(\mu),\cf{Pz}(\mu),\cf{w}(\mu)$, each affine in $\mu$;
+\item functions $\cf{ya},\cf{yb},\cf{yc},\cf{z0},\cf{zA},\cf{zB},\cf{zD}$, each affine in $(\lambda,\mu)$.
+\end{itemize}
+\end{definition}
+
+For a cell certificate put
+\begin{align*}
+Q_K(s,x,z)&=-s^4+\cf{s2x2}\,s^2x^2+\cf{s2z2}\,s^2z^2+\cf{x4}\,x^4+\cf{z4}\,z^4+\cf{x2z2}\,x^2z^2,\\
+\Phi_K(\sigma,\alpha,\beta)&=-\sigma^2+\cf{s2x2}\,\sigma\alpha+\cf{s2z2}\,\sigma\beta+\cf{x4}\,\alpha^2
++\cf{z4}\,\beta^2+\cf{x2z2}\,\alpha\beta,\\
+G_\mu(s,x,z)&=\cf{Ps}(\mu)\,s^2+\cf{Px}(\mu)\,x^2+\cf{Pz}(\mu)\,z^2+Q_K(s,x,z)+\cf{w}(\mu)\,sxz,
+\end{align*}
+and let $\Bd_K(\lambda,\mu;\sigma,\alpha,\beta,i_S,i_A,i_B)$ be $\physBound$ with the multipliers
+evaluated at $(\lambda,\mu)$:
+\[
+\Bd_K=\cf{ya}\,\alpha+\cf{yb}\,\beta+\cf{yc}\,\sigma+\cf{z0}+\cf{zA}(i_S-4i_A)+\cf{zB}(i_S-4i_B)
++\cf{zD}(i_S-4\max\{i_A,i_B\}).
+\]
+Finally, with $\rho=1-3\delta$ and $\tau=\lambda+\mu+\rho$, and all multipliers evaluated at
+$(\lambda,\mu)$ or at $\mu$,
+\begin{align*}
+\obj(\lambda,\mu,\delta,N)={}&N\Bigl[\cf{ya}(\lambda^2-\delta\lambda)+\cf{yb}(\mu^2-\delta\mu)
++\cf{yc}(\tau^2-\delta\tau)+\cf{z0}(N-\delta)\\
+&\qquad{}+(\cf{zA}+\cf{zB}+\cf{zD})\bigl(3(\mu-\lambda+\rho)+3\delta\bigr)\Bigr]\\
+&{}+\cf{Ps}(N\tau-\tau^2)+\cf{Px}(N\lambda-\lambda^2)+\cf{Pz}(N\mu-\mu^2)+\delta N\,\Phi_K(\tau,\lambda,\mu)\\
+&{}-Q_K(\tau,\lambda,\mu)+\cf{w}\,(N\lambda\mu-\lambda\mu\tau).
+\end{align*}
+For integers $a,b$ and $R>0$, the \emph{unscaled certificate} $\theta_L=\theta_L(a,b,R)$ is defined
+by evaluating at $(\lambda,\mu)=(a/R,b/R)$ and putting \ltx{\lean{CellCert.toAdaptive}}
+\begin{gather*}
+\cf{ya}_L=R\,\cf{ya}(\lambda,\mu),\ \ \cf{yb}_L=R\,\cf{yb}(\lambda,\mu),\ \ \cf{yc}_L=R\,\cf{yc}(\lambda,\mu),\\
+\cf{z0}_L=R^2\cf{z0}(\lambda,\mu),\ \ \cf{zA}_L=R^2\cf{zA}(\lambda,\mu),\ \ \cf{zB}_L=R^2\cf{zB}(\lambda,\mu),\ \
+\cf{zD}_L=R^2\cf{zD}(\lambda,\mu),\\
+\cf{Ps}_L=R^2\cf{Ps}(\mu),\ \ \cf{Px}_L=R^2\cf{Px}(\mu),\ \ \cf{Pz}_L=R^2\cf{Pz}(\mu),\ \ \cf{w}_L=R\,\cf{w}(\mu),
+\end{gather*}
+with $\cf{s4}_L=-1$ and the other quartic coefficients unchanged.
+
+\begin{lemma}[Lemma S, scaling; \lt{CellCert.toAdaptive_fourier}, \lt{CellCert.toAdaptive_phys}, \lt{CellCert.toAdaptive_physBound}, \lt{CellCert.toAdaptive_objective}]\label{lem:S}
+For $R>0$, $(\lambda,\mu)=(a/R,b/R)$ and all real arguments:
+\begin{enumerate}
+\item $\fourier_{\theta_L}(Rs,Rx,Rz,R^3v)=R^4\bigl[\cf{Ps}(\mu)s^2+\cf{Px}(\mu)x^2+\cf{Pz}(\mu)z^2+Q_K(s,x,z)+\cf{w}(\mu)\,v\bigr]$;
+\item $\phys_{\theta_L}(R\sigma,R\alpha,R\beta)=R^2\,\Phi_K(\sigma,\alpha,\beta)$ and
+$\physBound_{\theta_L}(R\sigma,R\alpha,R\beta,i_S,i_A,i_B)=R^2\Bd_K(\lambda,\mu;\sigma,\alpha,\beta,i_S,i_A,i_B)$;
+\item if $r=R-3$, then $\objective_{\theta_L}(a,b,r,p)=R^4\obj(\lambda,\mu,1/R,p/R)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each is a polynomial identity, checked by expanding. For (3) note that $s=a+b+r=R\tau$ with
+$\delta=1/R$; for example $p\,\cf{z0}_L(p-1)=RN\cdot R^2\cf{z0}\,(RN-1)=R^4N\cf{z0}(N-\delta)$ and
+$p\,\phys_{\theta_L}(s,a,b)=RN\cdot R^2\Phi_K(\tau,\lambda,\mu)=R^4\,\delta N\,\Phi_K(\tau,\lambda,\mu)$.
+\end{proof}
+
+\subsection{The conditions on a cell}
+
+\begin{definition}\label{def:conds}
+Let $K$ carry a cell certificate, and let $0\le\bar\rho\le1$ and $d_0>0$.
+\begin{enumerate}
+\item[(W)] $\cf{w}(\mu)\le0$ for $\mu\in[m_1,m_2]$ \ltx{\lean{CellCert.WNonpos}}.
+\item[(Z)] $\cf{z0},\cf{zA},\cf{zB},\cf{zD}\ge0$ on $K$ \ltx{\lean{CellCert.ZCond}}.
+\item[(F$_{\bar\rho}$)] For every $\mu\in[m_1,m_2]$ and all real $s,x,z\ge0$ with $x\le l_2$,
+$z\le\mu$, and $s+x\le\mu+\bar\rho$ or $s+z\le l_2+\bar\rho$: $G_\mu(s,x,z)\ge0$
+\ltx{\lean{CellCert.FourierCond} is (F$_1$)}.
+\item[(P$_{d_0}$)] For every $(\lambda,\mu)\in K$, every $\delta\in(0,d_0]$, and all real
+$\sigma,\alpha,\beta\ge0$ with $\alpha,\beta\le1$, $\sigma\le\lambda+\mu+1-3\delta$,
+$(\alpha>0\Rightarrow\sigma\ge\mu-3\delta+2\alpha)$, $(\beta>0\Rightarrow\sigma\ge\lambda-3\delta+2\beta)$ and
+$(\sigma=0\Rightarrow\alpha=\beta=0)$:
+\[
+\Phi_K(\sigma,\alpha,\beta)\le\Bd_K\bigl(\lambda,\mu;\sigma,\alpha,\beta,[\sigma>0],[\alpha>0],[\beta>0]\bigr)
+\]
+\ltx{\lean{CellCert.PhysCond}}.
+\item[(O$_{d_0}$)] $\obj(\lambda,\mu,\delta,N)<0$ for all $(\lambda,\mu)\in K\cap\Omega$,
+$\delta\in[0,d_0]$ and $N\in[\frac{63}4,\Klow]$ \ltx{\lean{CellCert.ObjCond}}.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Cell theorem; \lt{Extremal.cell_false}]\label{prop:cell}
+Let $K$ carry a cell certificate that satisfies \textup{(W)}, \textup{(Z)}, \textup{(F$_1$)},
+\textup{(P$_{d_0}$)} and \textup{(O$_{d_0}$)}. Then there is no sorted extremal failure with
+$(a/R,b/R)\in K$, $d_0R\ge1$, $63R\le4p$ and $p\le\Klow R$.
+\end{proposition}
+
+\begin{proof}
+Suppose there is one, and let $\theta_L=\theta_L(a,b,R)$. By (Z), $\cf{z0}_L,\cf{zA}_L,\cf{zB}_L,\cf{zD}_L\ge0$.
+
+\emph{(hF).} Let $s,x,z,v$ be as in (hF), and put $s'=s/R$, $x'=x/R$, $z'=z/R$, $v'=v/R^3$. Then
+$x'\le\lambda\le l_2$, $z'\le\mu$, $|v'|\le s'x'z'$, and $s'+x'\le\mu+\rho\le\mu+1$ or
+$s'+z'\le\lambda+\rho\le l_2+1$. Since $\cf{w}(\mu)\le0$ by (W) and $v'\le s'x'z'$, we have
+$\cf{w}(\mu)v'\ge\cf{w}(\mu)s'x'z'$. By Lemma~\ref{lem:S}(1),
+$\fourier_{\theta_L}(s,x,z,v)\ge R^4G_\mu(s',x',z')\ge0$ by (F$_1$).
+
+\emph{(hP).} Let $\sigma,\alpha,\beta$ be integers as in (hP) and put $\sigma'=\sigma/R$, $\alpha'=\alpha/R$,
+$\beta'=\beta/R$, $\delta=1/R\in(0,d_0]$. Then $\alpha',\beta'\le1$,
+$\sigma'\le(a+b+r)/R=\lambda+\mu+1-3\delta$; if $\alpha>0$ then $\sigma\ge b-3+2\alpha$, that is
+$\sigma'\ge\mu-3\delta+2\alpha'$; similarly for $\beta$; and $\sigma'=0$ forces $\alpha'=\beta'=0$. The
+indicators do not change under scaling by $R>0$. By (P$_{d_0}$) and Lemma~\ref{lem:S}(2), (hP) holds.
+
+\emph{Conclusion.} Theorem~\ref{thm:adaptive} gives $\objective_{\theta_L}(a,b,r,p)\ge0$, hence
+$\obj(\lambda,\mu,\delta,N)\ge0$ by Lemma~\ref{lem:S}(3), with $\delta=1/R\le d_0$ and
+$N=p/R\in[\frac{63}4,\Klow]$. By (E3) and (E4), $(\lambda,\mu)\in K\cap\Omega$. This contradicts
+(O$_{d_0}$).
+\end{proof}
+
+The conditions (W), (Z), (F$_{\bar\rho}$), (P$_{d_0}$) and (O$_{d_0}$) involve infinitely many
+points. The next four lemmas reduce them to finitely many exact computations, each in at most three
+variables.
+
+\begin{lemma}[\lt{CellCert.wNonpos_of_ends}, \lt{CellCert.zCond_of_corners}]\label{lem:WZ}
+\textup{(W)} holds if $\cf{w}(m_1)\le0$ and $\cf{w}(m_2)\le0$. \textup{(Z)} holds if
+$\cf{z0},\cf{zA},\cf{zB},\cf{zD}\ge0$ at the four corners of $K$.
+\end{lemma}
+
+\begin{proof}
+Affine functions on a segment or a rectangle attain their minimum at a vertex.
+\end{proof}
+
+\subsubsection*{The Fourier side}
+Let $\widehat B(x,z)=\max\{\cf{Ps}(m_1),\cf{Ps}(m_2)\}+\cf{s2x2}\,x^2+\cf{s2z2}\,z^2$ and fix a real
+number $\sigma_0$ (the computations use $\sigma_0=1/20$).
+
+\begin{lemma}[Lemma F; \lt{CellCert.fourierCond_of_checks} for $\bar\rho=1$, \lt{CellCert.fourierCondB_of_checks} for every $\bar\rho$, \lt{CellCert.G_interp}]\label{lem:F}
+Let $K$ carry a cell certificate with $m_1>0$ and $l_2\ge0$, and let $0\le\bar\rho\le1$. Suppose:
+\begin{enumerate}
+\item[(F-in)] for $\mu'\in\{m_1,m_2\}$ and all $s,x,z\ge0$ with $x\le l_2$ and $z\le\mu'$: if
+$s^2\le\widehat B(x,z)/6+\sigma_0^2$ then $G_{\mu'}(s,x,z)\ge0$; and if
+$\widehat B(x,z)/6+\sigma_0^2<0$ then $G_{\mu'}(0,x,z)\ge0$;
+\item[(F-diag)] there is $s_1\ge0$ with $s_1^2\ge\widehat B(x,z)/6+\sigma_0^2$ for all $x\in[0,l_2]$,
+$z\in[m_1,m_2]$, and $G_z(s,x,z)\ge0$ for all $(s,x,z)\in[0,s_1]\times[0,l_2]\times[m_1,m_2]$;
+\item[(F-B)] $G_\mu(\mu+\bar\rho-x,\,x,\,\mu\hat z)\ge0$ for all $x\in[0,l_2]$, $\hat z\in[0,1]$ and
+$\mu\in[m_1,m_2]$;
+\item[(F-A)] $G_{\mu'}(l_2+\bar\rho-z,\,x,\,z)\ge0$ for all $x\in[0,l_2]$ in each of three cases:
+$\mu'=m_1$ and $z\in[0,m_1]$; $\mu'=m_2$ and $z\in[0,m_2]$; $\mu'=z\in[m_1,m_2]$.
+\end{enumerate}
+Then \textup{(F$_{\bar\rho}$)} holds.
+\end{lemma}
+
+\begin{proof}
+Fix $\mu\in[m_1,m_2]$ and $s,x,z\ge0$ with $x\le l_2$, $z\le\mu$, and $s+x\le\mu+\bar\rho$ or
+$s+z\le l_2+\bar\rho$.
+
+\emph{(a) Affinity in $\mu$.} For fixed $(s,x,z)$, $\mu'\mapsto G_{\mu'}(s,x,z)$ is affine. The
+$\mu'\in[m_1,m_2]$ with $z\le\mu'$ form the interval $[\mu_1,m_2]$ with $\mu_1=\max\{m_1,z\}$, which
+contains $\mu$. Hence $G_\mu(s,x,z)\ge\min\{G_{\mu_1}(s,x,z),G_{m_2}(s,x,z)\}$.
+
+\emph{(b) Inner points.} Call $t\ge0$ \emph{inner} if $t=0$ or $t^2\le\widehat B(x,z)/6+\sigma_0^2$. We
+show $G_\mu(t,x,z)\ge0$ for inner $t$. By (a) it suffices to show $G_{\mu'}(t,x,z)\ge0$ for
+$\mu'\in\{\mu_1,m_2\}$. If $\mu'\in\{m_1,m_2\}$, then $z\le\mu'$ and (F-in) applies: its first part if
+$t^2\le\widehat B/6+\sigma_0^2$, and otherwise $t=0$ and $\widehat B/6+\sigma_0^2<0$, and its second part
+applies. If $\mu'=\mu_1=z>m_1$, then $z\in[m_1,m_2]$ and $t\le s_1$ (because $t=0$ or
+$t^2\le\widehat B/6+\sigma_0^2\le s_1^2$), and (F-diag) applies.
+
+\emph{(c) Outer points.} Suppose $s$ is not inner. Put $s_i=\sqrt{\max\{\widehat B(x,z)/6+\sigma_0^2,0\}}$;
+then $s_i$ is inner and $0\le s_i<s$. Let $e=\mu+\bar\rho-x$ if $s+x\le\mu+\bar\rho$, and
+$e=l_2+\bar\rho-z$ otherwise; in both cases $s\le e$. Let $f(t)=G_\mu(t,x,z)$. Then
+$f(t)=-t^4+B_\mu t^2+Ct+D$ with $B_\mu=\cf{Ps}(\mu)+\cf{s2x2}\,x^2+\cf{s2z2}\,z^2$, and the following
+identity holds for all $s_i,s,e$:
+\begin{gather*}
+(e-s_i)f(s)=(e-s)f(s_i)+(s-s_i)f(e)+(s-s_i)(e-s)(e-s_i)\bigl(h-B_\mu\bigr),\\
+h=s_i^2+s^2+e^2+s_is+s_ie+se.
+\end{gather*}
+(It is linear interpolation with the second divided difference of $f$ as the error term.) Since
+$0\le s_i\le s\le e$, we have $h\ge6s_i^2$. Also $B_\mu\le\widehat B(x,z)$, because $\cf{Ps}$ is affine and
+so $\cf{Ps}(\mu)\le\max\{\cf{Ps}(m_1),\cf{Ps}(m_2)\}$. If $\widehat B/6+\sigma_0^2\ge0$, then
+$6s_i^2=\widehat B+6\sigma_0^2\ge\widehat B\ge B_\mu$; otherwise $B_\mu\le\widehat B<-6\sigma_0^2\le0\le h$.
+So the last term of the identity is $\ge0$. Next, $f(s_i)\ge0$ by (b). Finally $f(e)\ge0$: in the
+first case $f(e)=G_\mu(\mu+\bar\rho-x,x,\mu\hat z)$ with $\hat z=z/\mu\in[0,1]$, and (F-B) applies; in
+the second case $f(e)=G_\mu(l_2+\bar\rho-z,x,z)$ is affine in $\mu$, so by (a) it is at least its value
+at $\mu_1$ or at $m_2$, and these are $\ge0$ by (F-A). Since $e-s_i>0$, we get $f(s)\ge0$.
+\end{proof}
+
+The condition (F-in) is checked through a minorant that is a quadratic polynomial in $(s^2,x^2,z^2)$.
+
+\begin{lemma}[AM--GM minorant; \lt{CellCert.H_le_G}]\label{lem:H}
+Let $\cf{Ps}(\mu)>0$ and $\kappa>0$, and put
+\begin{align*}
+H_{\mu,\kappa}(S,X,Z)={}&(1-\kappa)\cf{Ps}\,S+\cf{Px}\,X+\cf{Pz}\,Z-S^2+\cf{s2x2}\,SX+\cf{s2z2}\,SZ\\
+&{}+\cf{x4}\,X^2+\cf{z4}\,Z^2+\Bigl(\cf{x2z2}-\frac{\cf{w}^2}{4\kappa\,\cf{Ps}}\Bigr)XZ,
+\end{align*}
+with all coefficients evaluated at $\mu$. Then $G_\mu(s,x,z)\ge H_{\mu,\kappa}(s^2,x^2,z^2)$ for all real
+$s,x,z$.
+\end{lemma}
+
+\begin{proof}
+$G_\mu(s,x,z)-H_{\mu,\kappa}(s^2,x^2,z^2)=\bigl(\kappa\,\cf{Ps}\,s+\cf{w}\,xz/2\bigr)^2/(\kappa\,\cf{Ps})\ge0$.
+\end{proof}
+
+In the variables $(S,X,Z)=(s^2,x^2,z^2)$, the region of the first part of (F-in) is the polytope
+\[
+\mathcal P_{\mu'}=\{S\ge0,\ 0\le X\le l_2^2,\ 0\le Z\le\mu'^2,\ 6S\le\widehat B+6\sigma_0^2\},
+\]
+since $\widehat B$ is affine in $(X,Z)$. The checks are:
+\begin{itemize}
+\item[(F1)] $\mathcal P_{\mu'}$ is covered by finitely many pieces, each the intersection of
+$\mathcal P_{\mu'}$ with a box; on each piece some $\kappa\in(0,1)$ satisfies $H_{\mu',\kappa}\ge0$. By
+Lemma~\ref{lem:H} this gives the first part of (F-in). The value of $\kappa$ may differ between pieces,
+because Lemma~\ref{lem:H} holds for every $\kappa$ at every point. Each piece is one quadratic
+inequality on a polytope. The check also verifies $\cf{Ps}(\mu')>0$, which Lemma~\ref{lem:H} requires;
+a certificate with $\cf{Ps}(\mu')\le0$ fails it.
+\item[(F1$'$)] If $\widehat B+6\sigma_0^2<0$ at some corner of $[0,l_2]\times[0,\mu']$, then
+$\cf{Px}X+\cf{Pz}Z+\cf{x4}X^2+\cf{z4}Z^2+\cf{x2z2}XZ\ge0$ on $[0,l_2^2]\times[0,\mu'^2]$. (This is
+$G_{\mu'}(0,x,z)$.) If $\widehat B/6+\sigma_0^2\ge0$ at all four corners, then it is $\ge0$ on the whole
+box, since it is affine in $(X,Z)$, and the second part of (F-in) is vacuous
+\ltx{\lean{CellCert.Bhat_nonneg_of_corners}}.
+\item[(F2)] $s_1$ is chosen with $s_1^2\ge\widehat B(x,z)/6+\sigma_0^2$ at the four corners
+$x\in\{0,l_2\}$, $z\in\{m_1,m_2\}$, which suffices by affinity in $(x^2,z^2)$
+\ltx{\lean{CellCert.hs1z_of_corners}}; then $G_z(s,x,z)\ge0$ is checked on the box.
+\item[(F3), (F4)] (F-B) and (F-A) are polynomial inequalities on boxes in at most three variables.
+They are required for every $x\in[0,l_2]$ and $z$ in the stated ranges, including points where the
+first argument of $G$ is negative. This is more than the proof needs, and it is harmless.
+\end{itemize}
+The inequalities on boxes are checked by Bernstein subdivision; the quadratic inequalities on
+polytopes are checked as exact quadratic programs (see below). All of this is done in exact rational
+arithmetic.
+
+\subsubsection*{The physical side}
+
+\begin{lemma}[Lemma P; \lt{CellCert.physCond_of_checks}]\label{lem:P}
+Let $K$ carry a cell certificate, $d_0>0$, $e=3d_0$ and $S_{\max}=l_2+m_2+1$. Suppose:
+\begin{enumerate}
+\item[(P0)] $\cf{z0}\ge0$ at the four corners of $K$;
+\item[(PS)] $\sigma^2+\cf{yc}\,\sigma+(\cf{z0}+\cf{zA}+\cf{zB}+\cf{zD})\ge0$ for $\sigma\in[0,S_{\max}]$, at the four
+corners of $K$;
+\item[(PA)] $\Phi_K(\sigma,\alpha,0)\le\Bd_K(\lambda',\mu';\sigma,\alpha,0,1,1,0)$ whenever $0<\sigma\le S_{\max}$,
+$0<\alpha\le1$, $\lambda'\in\{l_1,l_2\}$, $\mu'\in\{m_1,m_2\}$ or $\mu'=\sigma+e-2\alpha\in[m_1,m_2]$, and
+$\mu'-e+2\alpha\le\sigma$;
+\item[(PB)] $\Phi_K(\sigma,0,\beta)\le\Bd_K(\lambda',\mu';\sigma,0,\beta,1,0,1)$ whenever $0<\sigma\le S_{\max}$,
+$0<\beta\le1$, $\lambda'\in\{l_1,l_2\}$ or $\lambda'=\sigma+e-2\beta\in[l_1,l_2]$, $\mu'\in\{m_1,m_2\}$, and
+$\lambda'-e+2\beta\le\sigma$;
+\item[(PAB)] $\Phi_K(\sigma,\alpha,\beta)\le\Bd_K(\lambda',\mu';\sigma,\alpha,\beta,1,1,1)$ whenever
+$0<\sigma\le S_{\max}$, $0<\alpha,\beta\le1$, $\lambda'$ and $\mu'$ are as in \textup{(PB)} and \textup{(PA)},
+$\mu'-e+2\alpha\le\sigma$ and $\lambda'-e+2\beta\le\sigma$.
+\end{enumerate}
+Then \textup{(P$_{d_0}$)} holds.
+\end{lemma}
+
+\begin{proof}
+Fix $(\lambda,\mu)\in K$, $\delta\in(0,d_0]$ and an admissible $(\sigma,\alpha,\beta)$. Then
+$\sigma\le\lambda+\mu+1\le S_{\max}$. For fixed $(\sigma,\alpha,\beta)$ and indicators, the difference
+$D(\lambda,\mu)=\Bd_K-\Phi_K$ is affine in $(\lambda,\mu)$, because the multipliers are affine and
+$\Phi_K$ does not depend on $(\lambda,\mu)$.
+
+If $\sigma=0$, then $\alpha=\beta=0$, $\Phi_K=0$ and $\Bd_K=\cf{z0}(\lambda,\mu)\ge0$ by (P0) and
+affinity.
+
+If $\sigma>0$ and $\alpha=\beta=0$, then $D=\sigma^2+\cf{yc}\,\sigma+\cf{z0}+\cf{zA}+\cf{zB}+\cf{zD}$, which is
+affine in $(\lambda,\mu)$ and $\ge0$ at the corners by (PS).
+
+If $\alpha>0$ (the case $\beta>0$ is symmetric, and both may hold), put
+$\mu^+=\min\{m_2,\sigma+e-2\alpha\}$. From $\sigma\ge\mu-3\delta+2\alpha\ge\mu-e+2\alpha$ we get
+$\mu\le\mu^+$. Define $\lambda^+$ in the same way if $\beta>0$, and $\lambda^+=l_2$ if $\beta=0$; put
+$\mu^+=m_2$ if $\alpha=0$. The rectangle $[l_1,\lambda^+]\times[m_1,\mu^+]$ contains $(\lambda,\mu)$, and
+every point $(\lambda',\mu')$ of it satisfies $\mu'-e+2\alpha\le\sigma$ (if $\alpha>0$) and
+$\lambda'-e+2\beta\le\sigma$ (if $\beta>0$). Its corners are of the form allowed in (PA), (PB) or
+(PAB). Since $D$ is affine, $D(\lambda,\mu)$ is at least the minimum of its values at the four corners,
+which are $\ge0$ by the checks.
+\end{proof}
+
+Each of (PA), (PB) and (PAB), for a fixed choice of the type of $\lambda'$ and $\mu'$ (a corner value, or
+the variable value $\sigma+e-2\beta$ or $\sigma+e-2\alpha$), is one quadratic inequality on a polytope
+in $(\sigma,\alpha,\beta)$; the strict inequalities may be replaced by non-strict ones, since both sides
+are continuous. That gives at most nine such problems for (PAB). They are solved exactly: a quadratic
+function on a polytope attains its minimum at a critical point of its restriction to some face, so it
+suffices to enumerate the faces and solve the resulting linear systems over $\mathbb Q$. A face whose
+linear system (the stationarity equations together with the equations of the active constraints) is
+singular is skipped. This loses nothing. The polytopes are bounded, so a minimiser exists; take one on
+a face $F$ of smallest dimension, in its relative interior. The restriction of $q$ to the affine hull of
+$F$ has a local minimum there, so its Hessian is positive semidefinite. If it were singular, $q$
+would be constant along a line in $F$ through the minimiser, and that line leaves $F$ through a face of
+smaller dimension, which then contains a minimiser. So the Hessian on $F$ is positive definite, and the
+system for a linearly independent set of constraints defining $F$ is nonsingular. Every candidate
+that is kept is checked to be feasible, so the computed value is exactly the minimum.
+
+\subsubsection*{The objective}
+
+\begin{lemma}[Lemma O; \lt{CellCert.obj_interp}, \lt{CellCert.objCond_of_ends}, \lt{CellCert.objCondB_of_ends}]\label{lem:O}
+$\obj(\lambda,\mu,\delta,N)$ is a polynomial of degree at most $2$ in $N$ with coefficient of $N^2$
+equal to $\cf{z0}(\lambda,\mu)$, and for all $N_1,N_2$
+\[
+(N_2-N_1)\obj(N)=(N_2-N)\obj(N_1)+(N-N_1)\obj(N_2)-\cf{z0}\,(N-N_1)(N_2-N)(N_2-N_1).
+\]
+Hence, let $\Delta\subseteq\RR$. If $\cf{z0}\ge0$ on $K$ and $\obj<0$ at $N=\frac{63}4$ and at
+$N=\Klow$ for all $(\lambda,\mu)\in K\cap\Omega$ and $\delta\in\Delta$, then $\obj<0$ for all
+$(\lambda,\mu)\in K\cap\Omega$, $\delta\in\Delta$ and $N\in[\frac{63}4,\Klow]$. With $\Delta=[0,d_0]$
+this is \textup{(O$_{d_0}$)}.
+\end{lemma}
+
+\begin{proof}
+The only term of degree $2$ in $N$ is $N\cdot\cf{z0}(N-\delta)$; the other terms have degree at most $1$. The identity is the interpolation
+formula for a quadratic polynomial. For $N\in[N_1,N_2]$ the last term is $\le0$ when $\cf{z0}\ge0$, and
+the first two terms are $\le0$ and not both $0$ when $N_1<N_2$. Divide by $N_2-N_1>0$.
+\end{proof}
+
+The two end conditions are polynomial inequalities in $(\lambda,\mu,\delta)$, checked by Bernstein
+subdivision on the box $K\times[0,d_0]$; boxes disjoint from $\Omega$ are discarded.
+
+\subsection{Theorem E: \texorpdfstring{$r+3\ge\Rbig$}{r+3 >= 3000}}\label{sec:E}
+
+\begin{theorem}[Theorem E; \lt{Extremal.theoremE}]\label{thm:E}
+Let $(A,B,C)$ be a sorted extremal failure in $\Zp$ with $R\ge\Rbig$. Then $4p<63R$ or $p>\Klow R$.
+\end{theorem}
+
+\begin{proof}
+Suppose $63R\le4p$ and $p\le\Klow R$. Take the breakpoints
+\[
+1,\ 1.01,\ 1.02,\ 1.05,\ 1.1,\ 1.2,\ 1.4,\ 1.6,\ 2,\ 2.5,\ 3
+\]
+in both coordinates. They cut $[1,3]^2$ into $\NrectE$ elementary rectangles, and
+$(\lambda,\mu)=(a/R,b/R)$ lies in one of them. Of these rectangles, $\NrectLin$ are disjoint from
+$\Omega$; for them the inequalities $R\le a\le b\le2a$ and $b\le3R$ give a contradiction directly. Each
+of the other $\NrectCell$ rectangles $E$ is assigned one of the $\NcellsE$ cells of
+Table~\ref{tab:cells}, whose certificate box $K$ (see below) contains $E\cap\Omega$. The certificate on $K$ satisfies
+(W), (Z), (F$_1$), (P$_{1/\Rbig}$) and (O$_{1/\Rbig}$): this is verified through
+Lemmas~\ref{lem:WZ}--\ref{lem:O} by the exact computations described below and in
+Section~\ref{sec:verification}. Since $R\ge\Rbig$, we have $d_0R\ge1$ with $d_0=1/\Rbig$.
+Proposition~\ref{prop:cell} gives a contradiction.
+\end{proof}
+
+The $\NcellsE$ cells are the cells of the coarse grid with breakpoints
+$1$, $1.02$, $1.05$, $1.1$, $1.2$, $1.4$, $1.6$, $2$, $2.5$, $3$ that meet $\Omega$ in positive area, with the corner cell
+$[1,1.02]^2$ split once. They are listed in Table~\ref{tab:cells}. Each cell carries a cell
+certificate (Definition~\ref{def:cell}) on a rectangle $K$, its \emph{certificate box}, which contains
+the intersection of the cell with $\Omega$. For $38$ cells, $K$ is the cell itself. For the other five
+it is smaller: the cells $[1,1.02]\times[2,2.5]$, $[1.02,1.05]\times[2,2.5]$, $[1.05,1.1]\times[2,2.5]$,
+$[1.1,1.2]\times[2,2.5]$ and $[1.2,1.4]\times[2.5,3]$ have the certificate boxes
+$[1,1.02]\times[2,2.04]$, $[1.02,1.05]\times[2,2.1]$, $[1.05,1.1]\times[2,2.2]$, $[1.1,1.2]\times[2,2.4]$
+and $[1.25,1.4]\times[2.5,2.8]$, which still contain the intersections with $\Omega$ because
+$\mu\le2\lambda$ on $\Omega$.
+
+\begin{corollary}[\lt{trio_T63_eff}, \lt{conjecture12_T63_eff}]\label{cor:T63eff}
+Conjecture~\ref{conj} holds for every prime $p\ge\Pzero$ with $4p\ge63(r+3)$.
+\end{corollary}
+
+\begin{proof}
+Let $p\ge\Pzero$. By Lemma~\ref{lem:transfer}, Lemma~\ref{lem:exists} and Theorem~\ref{thm:LD}, as in
+Proposition~\ref{prop:reduction}, a counterexample gives a sorted extremal failure with $63R\le4p$ and
+$p<\Klow R$. Then $R>p/\Klow\ge\Pzero/\Klow=\Rbig$, and Theorem~\ref{thm:E} gives a contradiction.
+\end{proof}
+
+Corollary~\ref{cor:T63eff} is machine-checked in full (Appendix~\ref{app:lean}).
+
+\begin{longtable}{ccc@{\qquad\qquad}ccc}
+\caption{The $\NcellsE$ cells of Theorem~\ref{thm:E}, with the margin $t$ of the linear program that
+produced each certificate (a larger $t$ means more slack; $t$ is a floating-point quantity and plays no
+role in the proof).}\label{tab:cells}\\
+$\lambda$-range & $\mu$-range & $t$ & $\lambda$-range & $\mu$-range & $t$\\ \hline
+\endfirsthead
+$\lambda$-range & $\mu$-range & $t$ & $\lambda$-range & $\mu$-range & $t$\\ \hline
+\endhead
+$[1,1.01]$ & $[1,1.01]$ & $0.000293$ & $[1.05,1.1]$ & $[1.6,2]$ & $0.1668$\\
+$[1,1.01]$ & $[1.01,1.02]$ & $0.00182$ & $[1.05,1.1]$ & $[2,2.5]$ & $0.2829$\\
+$[1,1.02]$ & $[1.02,1.05]$ & $0.002792$ & $[1.1,1.2]$ & $[1.1,1.2]$ & $0.08836$\\
+$[1,1.02]$ & $[1.05,1.1]$ & $0.01596$ & $[1.1,1.2]$ & $[1.2,1.4]$ & $0.1957$\\
+$[1,1.02]$ & $[1.1,1.2]$ & $0.03365$ & $[1.1,1.2]$ & $[1.4,1.6]$ & $0.2451$\\
+$[1,1.02]$ & $[1.2,1.4]$ & $0.0485$ & $[1.1,1.2]$ & $[1.6,2]$ & $0.235$\\
+$[1,1.02]$ & $[1.4,1.6]$ & $0.0819$ & $[1.1,1.2]$ & $[2,2.5]$ & $0.3118$\\
+$[1,1.02]$ & $[1.6,2]$ & $0.1038$ & $[1.2,1.4]$ & $[1.2,1.4]$ & $0.1656$\\
+$[1,1.02]$ & $[2,2.5]$ & $0.246$ & $[1.2,1.4]$ & $[1.4,1.6]$ & $0.3932$\\
+$[1.01,1.02]$ & $[1.01,1.02]$ & $0.005909$ & $[1.2,1.4]$ & $[1.6,2]$ & $0.4211$\\
+$[1.02,1.05]$ & $[1.02,1.05]$ & $0.007818$ & $[1.2,1.4]$ & $[2,2.5]$ & $0.4799$\\
+$[1.02,1.05]$ & $[1.05,1.1]$ & $0.03482$ & $[1.2,1.4]$ & $[2.5,3]$ & $0.5$\\
+$[1.02,1.05]$ & $[1.1,1.2]$ & $0.06402$ & $[1.4,1.6]$ & $[1.4,1.6]$ & $0.5$\\
+$[1.02,1.05]$ & $[1.2,1.4]$ & $0.07582$ & $[1.4,1.6]$ & $[1.6,2]$ & $0.5$\\
+$[1.02,1.05]$ & $[1.4,1.6]$ & $0.1107$ & $[1.4,1.6]$ & $[2,2.5]$ & $0.5$\\
+$[1.02,1.05]$ & $[1.6,2]$ & $0.1229$ & $[1.4,1.6]$ & $[2.5,3]$ & $0.5$\\
+$[1.02,1.05]$ & $[2,2.5]$ & $0.2594$ & $[1.6,2]$ & $[1.6,2]$ & $0.5$\\
+$[1.05,1.1]$ & $[1.05,1.1]$ & $0.04308$ & $[1.6,2]$ & $[2,2.5]$ & $0.5$\\
+$[1.05,1.1]$ & $[1.1,1.2]$ & $0.09722$ & $[1.6,2]$ & $[2.5,3]$ & $0.5$\\
+$[1.05,1.1]$ & $[1.2,1.4]$ & $0.1252$ & $[2,2.5]$ & $[2,2.5]$ & $0.5$\\
+$[1.05,1.1]$ & $[1.4,1.6]$ & $0.1556$ & $[2,2.5]$ & $[2.5,3]$ & $0.5$\\
+ & & & $[2.5,3]$ & $[2.5,3]$ & $0.5$\\ \hline
+\end{longtable}
+
+\emph{The computation.} The certificates were found by a floating-point linear program (an exchange
+method that adds violated sample points of the exact domains). All coefficients were then rounded to
+multiples of $2^{-30}$; in $5$ cells the constant terms of $\cf{zA},\cf{zB},\cf{zD}$ were afterwards shifted so
+that their corner values are exactly $\ge0$. From that point on every check is exact. The checks of
+Lemmas~\ref{lem:WZ}--\ref{lem:O} run in rational arithmetic: the quadratic programs by face
+enumeration, and the box inequalities by Bernstein subdivision in two and three variables. The same
+program checks that the cells cover $\Omega$: every elementary rectangle of the breakpoint grid whose
+intersection with $\Omega$ has positive area lies in a certified cell, computed by exact polygon
+clipping; since $\Omega$ is convex with nonempty interior, this covers every point of $\Omega$. All
+$\NcellsE$ certificates pass every check, with $\NboxesE$ Bernstein boxes in total for the Fourier
+checks, in about $290$ seconds on one core.
+
+\emph{The corner.} The tightest cell is the corner $[1,1.01]^2$, which contains the point
+$\lambda=\mu=1$. There the certificate's own threshold at $(1,1)$ and $\delta=0$ is $N\approx15.7494$,
+so it clears $63/4=15.75$ by about $0.0006$; the maximum of $\obj$ over the certificate box is
+$-2.6\cdot10^{-5}$; the Fourier margin is about $1.8\cdot10^{-4}$ and the physical margin
+$2.9\cdot10^{-4}$. These margins are small but the checks are exact.
+
+\subsection{Banded cells: \texorpdfstring{$16\le r+3\le\Rbigm$}{16 <= r+3 <= 2999}}\label{sec:bands}
+
+For $R<\Rbig$ the value $d_0=1/\Rbig$ is too small, and $\delta=1/R$ is no longer close to $0$. We use
+the same $\NcellsE$ cells, each cut into bands of $R$, and in each band we use what is known about
+$\delta$ and about integrality.
+
+A \emph{banded cell} is a cell $K$ with a cell certificate and an \emph{$R$-band} $[R_1,R_2]$, where
+$16\le R_1\le R_2\le\Rbigm$ are integers. Put
+\[
+\delta_a=1/R_2,\qquad\delta_b=1/R_1,\qquad\rho_a=1-3\delta_a ,
+\]
+so that $\delta=1/R\in[\delta_a,\delta_b]$ for $R$ in the band.
+
+\begin{proposition}[Banded cell; \lt{Extremal.cellband_false}]\label{prop:band}
+Let $K$ with the band $[R_1,R_2]$ be a banded cell whose certificate satisfies:
+\begin{enumerate}
+\item[(W), (Z)] as in Definition~\ref{def:conds};
+\item[(F)] \textup{(F$_{\rho_a}$)};
+\item[(P)] for every $(\lambda,\mu)\in K$ and all real $\tilde\sigma,\tilde\alpha,\tilde\beta\ge0$ with
+$\tilde\alpha,\tilde\beta\le1$, $\tilde\sigma\le l_2+m_2+1-3\delta_a$, $(\tilde\sigma=0\Rightarrow\tilde\alpha=\tilde\beta=0)$,
+\begin{itemize}
+\item if $\tilde\alpha>0$: $\tilde\alpha\ge\delta_a$, $\tilde\sigma\ge\mu-3\delta_b+2\tilde\alpha$ and
+$\tilde\sigma\ge\mu-\tilde\alpha$;
+\item if $\tilde\beta>0$: $\tilde\beta\ge\delta_a$, $\tilde\sigma\ge\lambda-3\delta_b+2\tilde\beta$ and
+$\tilde\sigma\ge\lambda-\tilde\beta$,
+\end{itemize}
+we have $\Phi_K(\tilde\sigma,\tilde\alpha,\tilde\beta)\le
+\Bd_K(\lambda,\mu;\tilde\sigma,\tilde\alpha,\tilde\beta,[\tilde\sigma>0],[\tilde\alpha>0],[\tilde\beta>0])$;
+\item[(O)] $\obj(\lambda,\mu,\delta,N)<0$ for $(\lambda,\mu)\in K\cap\Omega$, $\delta\in[\delta_a,\delta_b]$
+and $N\in\{\frac{63}4,\Klow\}$.
+\end{enumerate}
+Then there is no sorted extremal failure with $R\in[R_1,R_2]$, $(a/R,b/R)\in K$, $63R\le4p$ and
+$p\le\Klow R$.
+\end{proposition}
+
+\begin{proof}
+This is the proof of Proposition~\ref{prop:cell}, with three changes.
+
+\emph{(hF).} With $\rho=1-3/R\le1-3/R_2=\rho_a$, the scaled domain of (hF) at $(a,b,r)$ is contained in
+that of (F$_{\rho_a}$): $x'\le\lambda\le l_2$, $z'\le\mu$, and $s'+x'\le\mu+\rho\le\mu+\rho_a$ or
+$s'+z'\le\lambda+\rho\le l_2+\rho_a$.
+
+\emph{(hP).} Let $\sigma,\alpha,\beta$ be integers as in (hP), and $\tilde\sigma=\sigma/R$ and so on. If
+$\alpha>0$, then $\alpha\ge1$, so $\tilde\alpha\ge1/R\ge\delta_a$; $\sigma\ge b-3+2\alpha$ gives
+$\tilde\sigma\ge\mu-3\delta+2\tilde\alpha\ge\mu-3\delta_b+2\tilde\alpha$; and
+$\sigma\ge b-3+2\alpha\ge b-3\alpha+2\alpha=b-\alpha$ gives $\tilde\sigma\ge\mu-\tilde\alpha$ (the
+\emph{$\alpha$-cut}). The same holds for $\beta$ with $a$ and $\lambda$. Also
+$\tilde\sigma\le\lambda+\mu+1-3\delta\le l_2+m_2+1-3\delta_a$, and $\tilde\alpha,\tilde\beta\le1$ by
+Lemma~\ref{lem:overlap}(1). So (P) and Lemma~\ref{lem:S}(2) give (hP).
+
+\emph{Conclusion.} Theorem~\ref{thm:adaptive} and Lemma~\ref{lem:S}(3) give
+$\obj(\lambda,\mu,1/R,p/R)\ge0$ with $1/R\in[\delta_a,\delta_b]$ and $p/R\in[\frac{63}4,\Klow]$. By (O),
+(Z) and Lemma~\ref{lem:O}, $\obj<0$ there, a contradiction.
+\end{proof}
+
+The conditions are checked as before. (F$_{\rho_a}$) is checked by Lemma~\ref{lem:F} with
+$\bar\rho=\rho_a$, and (O) by Lemma~\ref{lem:O} with $\Delta=[\delta_a,\delta_b]$. For (P) we use the
+following variant of Lemma~\ref{lem:P}.
+
+\begin{lemma}[Lemma P for bands; \lt{CellCert.physCondB_of_checks}]\label{lem:Pband}
+Let $K$ carry a cell certificate, let $0<\delta_a\le\delta_b$, and put $e_b=3\delta_b$ and
+$S'_{\max}=l_2+m_2+1-3\delta_a$. Suppose that \textup{(P0)} holds, that \textup{(PS)} holds for
+$\sigma\in[0,S'_{\max}]$, and that \textup{(PA)}, \textup{(PB)} and \textup{(PAB)} of
+Lemma~\ref{lem:P} hold with these changes: $e$ is replaced by $e_b$ and $S_{\max}$ by $S'_{\max}$;
+$\alpha\ge\delta_a$ (in \textup{(PA)}, \textup{(PAB)}) and $\beta\ge\delta_a$ (in \textup{(PB)},
+\textup{(PAB)}); $\mu'$ may also be $\sigma+\alpha$ if it lies in $[m_1,m_2]$, and $\lambda'$ may also be
+$\sigma+\beta$ if it lies in $[l_1,l_2]$; and the constraints $\mu'-\alpha\le\sigma$ (when $\alpha>0$) and
+$\lambda'-\beta\le\sigma$ (when $\beta>0$) are added. Then condition \textup{(P)} of
+Proposition~\ref{prop:band} holds.
+\end{lemma}
+
+\begin{proof}
+This is the proof of Lemma~\ref{lem:P}. Fix $(\lambda,\mu)\in K$ and $(\tilde\sigma,\tilde\alpha,\tilde\beta)$
+as in (P). Then $\tilde\sigma\le S'_{\max}$, and the cases $\tilde\sigma=0$ and
+$\tilde\alpha=\tilde\beta=0$ are as before. If $\tilde\alpha>0$, put
+$\mu^+=\min\{m_2,\ \tilde\sigma+e_b-2\tilde\alpha,\ \tilde\sigma+\tilde\alpha\}$. The constraints
+$\tilde\sigma\ge\mu-3\delta_b+2\tilde\alpha$ and $\tilde\sigma\ge\mu-\tilde\alpha$ give $\mu\le\mu^+$,
+so $\mu^+\in[m_1,m_2]$ is one of the allowed corner values. Every $\mu'\le\mu^+$ satisfies
+$\mu'-e_b+2\tilde\alpha\le\tilde\sigma$ and $\mu'-\tilde\alpha\le\tilde\sigma$. Define $\lambda^+$ in the
+same way if $\tilde\beta>0$, and put $\lambda^+=l_2$ if $\tilde\beta=0$ and $\mu^+=m_2$ if
+$\tilde\alpha=0$. The rectangle $[l_1,\lambda^+]\times[m_1,\mu^+]$ contains $(\lambda,\mu)$, its corners
+are allowed in the checks, and $\Bd_K-\Phi_K$ is affine in $(\lambda,\mu)$.
+\end{proof}
+
+The hypotheses of Lemma~\ref{lem:Pband} are checked by quadratic programs as in Lemma~\ref{lem:P}. In
+Lean, condition (P) is stated with $\delta\in[\delta_a,\delta_b]$ as a variable and with $\tilde\alpha\ge\delta$
+when $\tilde\alpha>0$ (and likewise for $\tilde\beta$); this follows from (P) as stated here, by the
+argument in the proof of Proposition~\ref{prop:band}. In the inner region of
+(F1), the parameter $\kappa$ of each piece is chosen in floating point, and the piece is then certified
+by one exact quadratic program at that $\kappa$; the certified statement is the same as in
+Lemma~\ref{lem:F}.
+
+\begin{theorem}[\lt{Extremal.bands_false}]\label{thm:bands}
+There is no sorted extremal failure with $16\le R\le\Rbigm$, $63R\le4p$ and $p\le\Klow R$.
+\end{theorem}
+
+\begin{proof}
+There is a list of $\Nbands$ banded cells, each satisfying the conditions of
+Proposition~\ref{prop:band}, such that for every integer $R\in[16,\Rbigm]$ the cells whose band
+contains $R$ cover $\Omega$. Given a failure, choose a banded cell whose band contains $R$ and whose
+cell contains $(a/R,b/R)\in\Omega$. The intersection of the cell with $\Omega$ lies in its certificate
+box (Section~\ref{sec:E}), so $(a/R,b/R)$ lies in the certificate box, and Proposition~\ref{prop:band}
+applies.
+\end{proof}
+
+\emph{How the list was found.} The search started from the $\NcellsE$ cells of Theorem~\ref{thm:E},
+each with the band $[16,\Rbigm]$. When a banded cell failed to certify, its band was split
+geometrically while $R_2/R_1\ge1.3$; below $R=64$ the band was halved, down to a single value of $R$;
+otherwise the cell would have been halved. In the event no cell was ever halved. So the cover consists
+exactly of the $\NcellsE$ cells of Theorem~\ref{thm:E}, each cut into $R$-bands.
+
+\emph{Coverage.} The interval $[16,\Rbigm]$ splits into $\Nintervals$ subintervals on which the set of
+banded cells whose band contains $R$ (the active set) is constant. On each subinterval, every
+elementary rectangle of the breakpoint grid of the active cells, with $1$ and $3$ included as
+breakpoints in both coordinates, is tested exactly. All $\Nintervals$ subintervals are covered.
+
+\emph{Facts about the list.} $\NfullBand$ cells pass with the whole band $[16,\Rbigm]$ at once. The
+corner cells need the narrowest bands, down to $[20,22]$ (three values of $R$) and $[16,19]$. Bands
+widen with $R$, for example $[1562,\Rbigm]$ for the corner $[1,1.01]^2$. The smallest linear-program
+margin is $t=4.0\cdot10^{-4}$, at the corner $[1,1.01]^2$ for $R\in[1562,\Rbigm]$. The margins are lost
+because one certificate serves several values of $R$; at a single value of $R$ they are large: the
+corner cell has margin $0.068$ at $R=16$.
+
+\subsection{Fixed sizes: \texorpdfstring{$3\le r+3\le15$}{3 <= r+3 <= 15}}\label{sec:small}
+
+For $R\le15$ there are few pairs $(a,b)$, and we treat them one by one, or in small groups. Fix $R$.
+By (E3) and (E4) the pair $(a,b)$ lies in
+\[
+\mathcal S_R=\{(a,b)\in\ZZ^2:\ R\le a\le b\le\min\{2a,\,3R-1\}\}.
+\]
+A \emph{group} is a set $\mathcal G\subseteq\mathcal S_R$, with $a_{\min},a_{\max},b_{\min},b_{\max}$ the
+extreme values of $a$ and $b$ on it. A group carries a \emph{scaled certificate}: $17$ rational numbers
+with $\cf{s4}=-1$, all constant. Its unscaled form $\theta$ at size $R$ is obtained as in
+Lemma~\ref{lem:S}: $\cf{Ps},\cf{Px},\cf{Pz}$ and $\cf{z0},\cf{zA},\cf{zB},\cf{zD}$ are multiplied by $R^2$,
+$\cf{ya},\cf{yb},\cf{yc}$ and $\cf{w}$ by $R$, and the quartic coefficients are unchanged. For
+$\lambda,\mu>0$ and $\rho\ge0$ let
+\[
+\mathcal D(\lambda,\mu,\rho)=\{(s,x,z):\ s,x,z\ge0,\ x\le\lambda,\ z\le\mu,\ s+x\le\mu+\rho\text{ or }s+z\le\lambda+\rho\};
+\]
+it grows with each of $\lambda$, $\mu$ and $\rho$.
+
+\begin{proposition}[Group certificate]\label{prop:group}
+Let $3\le R\le15$, $r=R-3$, and let $\mathcal G\subseteq\mathcal S_R$ carry a scaled certificate whose
+unscaled form $\theta$ satisfies:
+\begin{enumerate}
+\item[(Z)] $\cf{z0},\cf{zA},\cf{zB},\cf{zD}\ge0$ and $\cf{w}\le0$;
+\item[(F)] $G(s,x,z)\ge0$ on $\mathcal D(a_{\max}/R,\ b_{\max}/R,\ 1-3/R)$, where $G$ is the form $G_\mu$ of the
+scaled certificate (it does not depend on $\mu$);
+\item[(P)] $\phys_\theta(\sigma,\alpha,\beta)\le\physBound_\theta(\sigma,\alpha,\beta,[\sigma>0],[\alpha>0],[\beta>0])$
+for every triple of integers in the set $U$ consisting of $(0,0,0)$ and of the $(\sigma,\alpha,\beta)$
+with $0\le\alpha,\beta\le R$, $1\le\sigma\le a_{\max}+b_{\max}+r$, $(\alpha>0\Rightarrow\sigma\ge b_{\min}-3+2\alpha)$
+and $(\beta>0\Rightarrow\sigma\ge a_{\min}-3+2\beta)$;
+\item[(O)] for every $(a,b)\in\mathcal G$, $\objective_\theta(a,b,r,p)<0$ at $p=p_{\mathrm{lo}}(a,b)$ and at
+$p=\Klow R-1$, where $p_{\mathrm{lo}}(a,b)=\max\{\lceil63R/4\rceil,\ a+2b+r\}$.
+\end{enumerate}
+Then there is no sorted extremal failure with this $R$, $(a,b)\in\mathcal G$, $63R\le4p$ and $p<\Klow R$.
+\end{proposition}
+
+\begin{proof}
+Let $(a,b)\in\mathcal G$. (hF): by Lemma~\ref{lem:S}(1) and $\cf{w}\le0$, as in the proof of
+Proposition~\ref{prop:cell}, (hF) for $(a,b,r)$ follows from $G\ge0$ on $\mathcal D(a/R,b/R,1-3/R)$, which is
+contained in $\mathcal D(a_{\max}/R,b_{\max}/R,1-3/R)$. (hP): every triple allowed in (hP) for $(a,b)$ lies in
+$U$, because $b\ge b_{\min}$, $a\ge a_{\min}$, $|A+B|=a+b+r\le a_{\max}+b_{\max}+r$, and $\sigma=0$ forces
+$\alpha=\beta=0$. (O): the coefficient of $p^2$ in $\objective_\theta(a,b,r,p)$ is $\cf{z0}\ge0$, so it is a
+convex function of $p$, and it is negative on the interval $p_{\mathrm{lo}}(a,b)\le p\le\Klow R-1$. A failure
+has $p\ge\lceil 63R/4\rceil$, $p\ge a+2b+r$ by (E3), and $p\le\Klow R-1$. Theorem~\ref{thm:adaptive} gives
+$\objective_\theta(a,b,r,p)\ge0$, a contradiction.
+\end{proof}
+
+\emph{How the conditions are checked.} (Z) and (O) are finitely many exact evaluations. (F) is
+Lemma~\ref{lem:F} applied to the degenerate cell $l_1=l_2=a_{\max}/R$, $m_1=m_2=b_{\max}/R$, with
+$\bar\rho=1-3/R$, with $\kappa$ chosen as in Section~\ref{sec:bands}. For (P), fix $(\alpha,\beta)$. For
+$\sigma\ge1$ the indicators are fixed, and $\phys_\theta-\physBound_\theta$ is a quadratic polynomial in
+$\sigma$ with leading coefficient $\cf{s4}=-1$, hence concave. Its maximum over the integers of an
+interval is attained at one of the two ends or at the floor or the ceiling of the vertex. So each
+$(\alpha,\beta)\in\{0,\dots,R\}^2$ is checked exactly at four values of $\sigma$. At $(0,0,0)$ the
+inequality reads $0\le\cf{z0}$.
+
+\begin{theorem}[\lt{Extremal.ep63_small_false}]\label{thm:small}
+There is no sorted extremal failure with $3\le R\le15$, $63R\le4p$ and $p<\Klow R$.
+\end{theorem}
+
+\begin{proof}
+For each $R\in\{3,\dots,15\}$ the set $\mathcal S_R$ is partitioned into groups, each with a scaled
+certificate satisfying the conditions of Proposition~\ref{prop:group}. Each group is contained in a
+rectangle of the search, and the groups partition $\mathcal S_R$. Table~\ref{tab:small} gives the
+numbers. A failure has
+$(a,b)\in\mathcal S_R$ by (E3) and (E4), so Proposition~\ref{prop:group} applies to the group that
+contains $(a,b)$.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Fixed sizes: the number of pairs in $\mathcal S_R$ and the number of group certificates.}\label{tab:small}
+\begin{tabular}{c|ccccccccccccc|c}
+$R$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & total\\ \hline
+pairs & 19 & 32 & 49 & 69 & 93 & 120 & 151 & 185 & 223 & 264 & 309 & 357 & 409 & \SonePairs\\
+certificates & 6 & 10 & 14 & 12 & 16 & 15 & 20 & 18 & 22 & 18 & 22 & 18 & 22 & \SoneCerts
+\end{tabular}
+\end{table}
+
+Every one of the $\SonePairs$ pairs is covered by exactly one of the $\SoneCerts$ certificates, and
+every certificate has $\cf{w}\le0$. All checks are exact.
+
+\emph{A second certificate set, grouped by $(r,b)$.} For the formal proof we use a second set of
+fixed-size certificates, with fewer Fourier checks. One certificate serves all sizes with the same
+$(r,b)$ (for two values of $(r,b)$, namely $(5,23)$ and $(7,28)$, the range of $a$ is split once).
+Since $\mathcal D$ grows with $a$, the Fourier condition needs to be checked only once per group, on the domain
+of its largest member; (hP) and the objective are checked for each size. Here the objective is
+evaluated at $p=63R/4$ and $p=\Klow R$ and its $p^2$ coefficient is checked to be $\ge0$, which by
+convexity covers all real $p$ in between. This set covers all $\PtwoSizes$ sizes with $r\le12$ (that
+is $3\le R\le15$), the same sizes as the first set, with $\PtwoGroups$ certificates (per
+$r=0,\dots,12$: $6$, $8$, $10$, $12$, $14$, $17$, $18$, $21$, $22$, $24$, $26$, $28$, $30$ groups).
+The coefficients are rounded to multiples of $2^{-24}$. The Fourier conditions of the $\PtwoGroups$
+group certificates were checked exactly with $\PtwoBoxes$ Bernstein boxes in total, and all
+$\PtwoSizes$ sizes pass both the exact checker of the generator and checker (IV) of
+Section~\ref{sec:verification}, an independent program written separately from the certificate
+generator. The proof in this paper for $R\le15$ rests on the first set; the Lean proof uses the
+second set (Appendix~\ref{app:lean}).
+
+\subsection{Margins and the constant}
+
+\begin{remark}[The constant]\label{rem:constant}
+The certificates of this section are found by linear programming, and the threshold that a family of
+certificates can reach can be computed numerically. At leading order ($\delta=0$) and at the corner
+$(\lambda,\mu)=(1,1)$, the smallest $N$ for which a certificate of the form of
+Theorem~\ref{thm:adaptive} exists lies in $[15.5701251,\,15.5701268]$ according to a numerical
+computation, and it is smaller away from the corner. Linear programs also indicate that $78/5=15.6$
+could be reached at the corner with cells of width at most $0.001$ and $R\ge10^4$; an exact check of
+one such corner cell passed the physical and objective conditions but not the Fourier condition, and
+was not pursued. None of these numbers is verified exactly, and nothing in this paper depends on them.
+They indicate that $63/4$ is not the limit of the method, and that with the present inputs the method
+is not expected to go below about $15.57$.
+
+For fixed small sizes the finite-size terms help. For example, for $(r,a,b)=(4,7,7)$ the
+linear-programming threshold is about $10.9R$, and at sample sizes with $a\approx b\approx R$ for
+$4\le r\le8$ it is about $9$--$11$ (floating point).
+\end{remark}
+
+\section{Assembly}\label{sec:assembly}
+
+\begin{theorem}\label{thm:star}
+Statement $(\star)$ of Proposition~\ref{prop:reduction} holds: for every prime $p$ there is no sorted
+extremal failure $(A,B,C)$ in $\Zp$ with $63R\le4p$ and $p<\Klow R$.
+\end{theorem}
+
+\begin{proof}
+Let $(A,B,C)$ be such a failure. By (E1), $R$ is an integer with $R\ge3$, so exactly one of the
+following holds.
+\begin{itemize}
+\item $R\ge\Rbig$. Since $p<\Klow R$, also $p\le\Klow R$, and Theorem~\ref{thm:E} gives $4p<63R$ or
+$p>\Klow R$, a contradiction.
+\item $16\le R\le\Rbigm$. Theorem~\ref{thm:bands} gives a contradiction.
+\item $3\le R\le15$. Theorem~\ref{thm:small} gives a contradiction.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:reduction} and Theorem~\ref{thm:star}.
+\end{proof}
+
+Written out, the proof of Theorem~\ref{thm:main} has four cases. Let $(A,B)$ be a counterexample with
+$63(r+3)\le4p$, and let $(A,B,C)$ be a sorted extremal failure with excess $r'\le r$, so that $63R\le4p$
+with $R=r'+3$ (Proposition~\ref{prop:reduction}). Then:
+\begin{center}
+\begin{tabular}{lll}
+case & argument & nature of the proof\\ \hline
+$p\ge\Klow R$ & Theorem~\ref{thm:LD} \cite{LD} & machine-checked\\
+$p<\Klow R$, $R\ge\Rbig$ & Theorem~\ref{thm:E} & machine-checked\\
+$p<\Klow R$, $16\le R\le\Rbigm$ & Theorem~\ref{thm:bands} & machine-checked\\
+$p<\Klow R$, $3\le R\le15$ & Theorem~\ref{thm:small} & machine-checked
+\end{tabular}
+\end{center}
+The cases cover everything: either $p\ge\Klow R$ or $p<\Klow R$, and $R\ge3$ by (E1). In the last three
+cases the contradiction comes from Theorem~\ref{thm:adaptive}, which holds at every prime and is
+machine-checked. Theorem~\ref{thm:main} itself is proved in Lean as \leanMain\ (Appendix~\ref{app:lean});
+the certificates of the last three cases were in addition verified in exact rational arithmetic outside
+Lean (Section~\ref{sec:verification}).
+
+\section{Verification}\label{sec:verification}
+
+\subsection{Exact arithmetic}
+The certificates are found by linear programs in floating point. The linear programs only propose
+certificates. Before any check, the coefficients are rounded to rationals (for the cells of Theorem~\ref{thm:E},
+to multiples of $2^{-30}$, followed in $5$ cells by the shift of constant terms described in
+Section~\ref{sec:E}), and every check is then carried out in exact rational arithmetic:
+\begin{itemize}
+\item the quadratic programs of Lemmas~\ref{lem:F} and~\ref{lem:P} by enumeration of faces and exact
+solution of linear systems over $\mathbb Q$;
+\item the polynomial inequalities on boxes by Bernstein subdivision with rational coefficients: a
+polynomial is positive on a box if all its Bernstein coefficients on that box are positive;
+\item the coverage statements by exact polygon clipping or by exact tests on breakpoint grids;
+\item for fixed sizes, the physical condition and the objective by exact evaluation at finitely many
+integer points.
+\end{itemize}
+An error in a linear program can therefore cause a certificate to fail a check, but it cannot cause a
+wrong certificate to pass. Floating point is used in one other place: in the inner region of (F1) for
+the banded cells and the fixed sizes, the parameter $\kappa$ of a piece is chosen in floating point;
+the piece is then certified by one exact quadratic program at that rational $\kappa$.
+
+\subsection{Re-runs of the checks}
+The exact checks of the certificate generator were re-run on the final data. For the fixed sizes, all
+$13$ values of $R$ pass ($\SonePairs$ pairs, $\SoneCerts$ certificates, about $2.5$ minutes). For the
+banded cells, all $\Nbands$ records pass, the $\Nintervals$ $R$-intervals are all covered, and no
+uncovered interval remains (about $15$ minutes). For Theorem~\ref{thm:E}, the exact check of all
+$\NcellsE$ cells and of the coverage of $\Omega$ is described in Section~\ref{sec:E}. The Lean proof
+checks every condition of the cells and of the banded records again, and, for the fixed sizes, every
+condition of the second certificate set.
+
+\subsection{Independent checks}
+Each of the following is an independent checking program written separately from the certificate
+generator. None of them imports code of the generator.
+
+\emph{(I) For Theorem~\ref{thm:E}.} An exact checker in rational arithmetic that does not use
+Lemmas~\ref{lem:F}, \ref{lem:P} or~\ref{lem:O}, but checks the underlying requirements directly:
+\begin{itemize}
+\item $G_\mu\ge0$ on the true domain for all $\mu\in[m_1,m_2]$, by a four-dimensional Bernstein
+branch-and-bound over charts that map the domain to boxes, with projective charts at the origin, and
+with no AM--GM step and no concavity argument;
+\item the scaled physical condition, by a global quadratic program over $(\lambda,\mu,\sigma,\alpha,\beta)$
+with $\lambda$ and $\mu$ free;
+\item $\obj<0$ with $N\in[\frac{63}4,\Klow]$ as a variable, so that no convexity is used;
+\item the coverage of $\Omega$.
+\end{itemize}
+All $\NcellsE$ cells pass every check. Planted defects (for example $\cf{Ps}$ decreased by $10^{-4}$,
+$|\cf{w}|$ multiplied by $1.5$, or $\cf{s4}$ decreased by $0.05$) all produced exact counterexamples.
+Randomised end-to-end tests with the definitions of Theorem~\ref{thm:adaptive} at integer
+configurations, with $R$ from $\Rbig$ to $10^7$, found no violation. Lemma~\ref{lem:S} was also verified
+symbolically, including every indicator pattern of $\physBound$.
+
+\emph{(II) For the fixed sizes and the banded cells.} An exact checker in rational arithmetic that does
+not use Lemmas~\ref{lem:F} or~\ref{lem:P}, the set $U$, or the concavity in $\sigma$.
+\begin{itemize}
+\item Fixed sizes, all $\SoneCerts$ certificates: (hP) by brute force over the triples of each pair
+($\BruteTriples$ triples; the most unfavourable scaled value of the difference of the two sides is
+$-1.1\cdot10^{-3}$, so the inequality holds at every triple); the objective at every integer $p$ in $[p_{\mathrm{lo}},\Klow R-1]$
+($\ObjValues$ values, all negative); the Fourier condition on the true domain by Bernstein subdivision
+with projective charts at the origin ($\BoxesSone$ boxes); and the check that each pair is covered
+exactly once. All pass.
+\item Banded cells, all $\Nbands$ records: an exact global quadratic program over the physical
+relaxation (the smallest margin is $3.9\cdot10^{-4}$, at the corner); the objective by Bernstein
+subdivision of the literal formula; a four-dimensional Bernstein check of the Fourier condition
+($\BoxesStwo$ boxes); and end-to-end tests at integer points ($\EndPairs$ pairs). All pass.
+\item A deep test for $R\le32$: every triple $(\sigma,\alpha,\beta)$ allowed by (hP), for $\DeepPairs$ pairs,
+$\DeepTriples$ triples and $\DeepPvalues$ values of $p$ in total. There are $0$ violations.
+\item Coverage for every $R\in[16,\Rbigm]$, by a polygon argument and by an exhaustive integer test
+over all $\NRvalues$ values of $R$. It passes.
+\end{itemize}
+The banded records occur in several data files, with the same certificate for the same (cell, band); the
+re-run of this checker on all files checked $278$ records, all correct.
+
+\emph{(III) At integer points, from the statement of Theorem~\ref{thm:adaptive} only.} A third checker
+evaluates the unscaled certificate at integer points $(R,a,b)$ and checks:
+\begin{itemize}
+\item (Z) exactly;
+\item (hP) exactly for every $(\alpha,\beta)\in\{0,\dots,R\}^2$ (with the maximum over integer $\sigma$
+taken at the ends and at the floor and the ceiling of the vertex) and at $(0,0,0)$; for $R>120$ this is
+a floating-point screen of all $(\alpha,\beta)$ with exact re-checks of the $400$ worst;
+\item the objective exactly at every prime $p$ with $63R\le4p$, $a+2b+r\le p$ and $p<\Klow R$, and also the
+sign of the $p^2$ coefficient and negativity at both ends;
+\item (hF) by a floating-point screen only (random and boundary points followed by local minimisation).
+This part is not a proof; the exact Fourier checks are those of Lemma~\ref{lem:F} and of checker (II).
+\end{itemize}
+Results: for the fixed sizes, all $\SonePairs$ pairs pass. For the banded cells, $133$ values of $R$
+were tested (all of $16,\dots,40$, every band endpoint, and $80$ random values), with $1601$
+(pair, record) checks; all pass. The largest value of the objective at the ends of the $p$-range,
+divided by $R^4$, was $-2.08$ for the fixed sizes and $-0.00398$ for the banded cells. A separate
+coverage check for the banded cells, written in the same independent way, checks the exact grid for
+every $R\in[16,\Rbigm]$ and tests integer pairs at $298$ values of $R$; it passes.
+
+\emph{(IV) For the grouped fixed-size certificates.} A checker written only from the Lean file and the
+certificate format, in a different programming language and with a different method for the Fourier
+condition, passes all $\PtwoSizes$ sizes with $r\le12$; so does the exact checker of the generator.
+
+\subsection{A defect found by the independent checks}
+Checker (II) found one bug, in the coverage test of the generator for the banded cells: it did not use
+$\lambda=3$ as a breakpoint, so the part of $\Omega$ beyond the largest active $\lambda$-breakpoint was
+never examined. The bug did not affect the data: the cell $[2.5,3]^2$ is certified for the whole band.
+The test was fixed (the breakpoints now include $1$ and $3$ in both coordinates); the fixed test rejects
+the counterexamples constructed by checker (II) and passes on the final data.
+
+\subsection{What the checks do not cover}
+Lemmas~\ref{lem:F}, \ref{lem:P}, \ref{lem:Pband} and~\ref{lem:O} and Propositions~\ref{prop:cell},
+\ref{prop:band} and~\ref{prop:group} are proved in this paper. All of them except
+Proposition~\ref{prop:group} are also proved in Lean, including the variants for $\bar\rho<1$, the
+$\alpha$-cut and the $\delta$-bands (file \lean{CellBand.lean}). The Lean proof of the fixed sizes
+takes another route (Appendix~\ref{app:lean}). Checkers (I) and (II) do not use
+these lemmas, so they also test the reductions, but only on the data. The text of this paper, including
+the claim that it describes the formal proof correctly, is not machine-checked.
+
+
+\appendix
+
+\section{The Lean development}\label{app:lean}
+
+\subsection{Versions and access}
+The formal proof extends the Lean library \lean{LowDensity} of \cite{LD}. It is written in Lean~4
+\cite{Lean4}, version \leantext{v4.37.0-rc2}, with mathlib \cite{mathlib} at commit
+\begin{center}
+\leantext{efb448445f31fa215b43ce9f0d58418a72679e45},
+\end{center}
+which is pinned in the file \leantext{lake-manifest.json}. The Lean files, the certificate data, the
+programs that generate the certificates and the Lean files, and the checking programs of
+Section~\ref{sec:verification} are part of the accompanying code, available in the \artifacturl.
+\leanstatus{Theorem~\ref{thm:main} is proved in Lean as \leanMain, with no \leantext{sorry} and with
+no axioms other than \leantext{propext}, \leantext{Classical.choice} and \leantext{Quot.sound}. The
+proof assembles Theorem~\ref{thm:LD} (from \cite{LD}), Theorem~\ref{thm:E} (\lean{Extremal.theoremE}), the
+banded cells (\leanBands, Theorem~\ref{thm:bands}) and the fixed sizes (\leanSmall,
+Theorem~\ref{thm:small}). All the results of Sections~\ref{sec:adaptive} and~\ref{sec:cert} that these
+use are proved in Lean, with one exception: for the fixed sizes, Lean does not use
+Proposition~\ref{prop:group} and the first certificate set, but the second certificate set of
+Section~\ref{sec:small} and a direct check of the hypotheses of Theorem~\ref{thm:adaptive} for each size
+(\lean{Extremal.false_of_icert}). There is no \leantext{native_decide}: all finite computations are
+evaluated by the kernel with \leantext{decide +kernel}.}
+
+\subsection{Files}
+The files are in the directories \leantext{LowDensity/LargePrime/} and \leantext{LowDensity/EP63/}
+of the library, except \leantext{LowDensity/Statement.lean}, which is part of \cite{LD}.
+\begin{itemize}
+\item \lean{Statement.lean} \cite{LD}: the definitions \lean{excess}, \lean{negCompl}, \lean{delta},
+\lean{Hyp}, \lean{Concl} and \lean{Conjecture12}, which formalise Conjecture~\ref{conj} with both
+corrections.
+\item \lean{Defs.lean}: among other definitions, the overlap counts and their basic properties
+(\lean{ovl_zero}, \lean{sum_ovl}, \lean{ovl_pos_iff}).
+\item \lean{Fourier.lean}: the Fourier identities of Lemma~\ref{lem:fourierid}, the two-moment lemma
+(\lean{two_moment}) and the lemma on omitted points (\lean{omitted_points}).
+\item \lean{Inputs63.lean}: the overlap lemma (\lean{Extremal.ovl_add_ge_B},
+\lean{Extremal.ovl_add_ge_A}), the bound for $|S-S|$ (\lean{Extremal.card_SS_le}) and the hull
+lemma (\lean{Extremal.zero_mem_hull}).
+\item \lean{Adaptive.lean} ($345$ lines): the structure \lean{AdaptiveCert}, the functions
+\lean{AdaptiveCert.fourier}, \lean{AdaptiveCert.phys}, \lean{AdaptiveCert.physBound} and
+\lean{AdaptiveCert.objective}, and Theorem~\ref{thm:adaptive} (\lean{Extremal.adaptive_bound}).
+\item \lean{Cell.lean} ($917$ lines): the structure \lean{CellCert}, the scaling map
+\lean{CellCert.toAdaptive}, the conditions \lean{CellCert.WNonpos}, \lean{CellCert.ZCond},
+\lean{CellCert.FourierCond}, \lean{CellCert.PhysCond} and \lean{CellCert.ObjCond}, Lemmas S, F, P and O,
+and Proposition~\ref{prop:cell} (\lean{Extremal.cell_false}).
+\item \lean{BernZ.lean} ($1015$ lines): a checker for positivity of polynomials with integer
+coefficients on boxes by Bernstein subdivision, written as a Lean function, with its proof of
+soundness (\lean{cover}, \lean{cover_sound}), and a way to split one subdivision into several
+declarations (\lean{coverSlice}, \lean{SliceOK.trans}, \lean{SliceOK.posOn}); all in the namespace
+\lean{LowDensity.BernZ}.
+\item \lean{Cells/C0.lean}, \dots, \lean{Cells/C42.lean}: one file per cell of Table~\ref{tab:cells}.
+File \lean{Cells/C}$i$\lean{.lean} defines the certificate \lean{cell}$i$ (a \lean{CellCert} with exact
+rational coefficients) and proves \lean{cell}$i$\lean{_false}: no sorted extremal failure has its
+scaled sizes in the certificate box of the cell, with $1\le R/\Rbig$, $63R\le4p$ and $p\le\Klow R$.
+\item \lean{T63Eff.lean}: \lean{Extremal.region_facts} (the facts $R\le a\le b\le\min\{2a,3R\}$),
+\lean{Extremal.theoremE} (Theorem~\ref{thm:E}), \lean{trio_T63_eff} and \lean{conjecture12_T63_eff}
+(Corollary~\ref{cor:T63eff}).
+\item \lean{T63.lean}: imported by \lean{T63Eff.lean} for the transfer lemma
+\lean{concl_of_trio_cond} (Lemma~\ref{lem:transfer}). The file also contains an earlier result,
+\lean{trio_T63} and \lean{conjecture12_T63}, with the threshold \lean{p0T63}, which is defined through
+the triangle removal lemma of mathlib and is of tower type. That result, and the files that only it
+needs, are not used by the statements of this appendix.
+\item \lean{CellBand.lean} ($552$ lines): the conditions for bands \lean{CellCert.FourierCondB},
+\lean{CellCert.PhysCondB} and \lean{CellCert.ObjCondB}, the band forms of Lemmas F, P and O
+(\lean{CellCert.fourierCondB_of_checks}, \lean{CellCert.physCondB_of_checks},
+\lean{CellCert.objCondB_of_ends}), the scaling lemmas \lean{CellCert.toAdaptive_fourier_nonnegB},
+\lean{CellCert.toAdaptive_phys_leB}, \lean{CellCert.toAdaptive_objective_negB}, and
+Proposition~\ref{prop:band} (\lean{Extremal.cellband_false}).
+\item \lean{Bands/B0.lean}, \dots, \lean{Bands/B184.lean}: one file per banded record of
+Theorem~\ref{thm:bands}. File \lean{Bands/B}$i$\lean{.lean} defines the certificate \lean{band}$i$ (a
+\lean{CellCert}) and proves \lean{band}$i$\lean{_false}.
+\item \lean{EveryPrime.lean} ($4982$ lines): \lean{Extremal.bands_false} (Theorem~\ref{thm:bands}), and
+\lean{trio_EP63_of_small} and \lean{conjecture12_EP63_of_small}, which give Theorem~\ref{thm:main}
+from the case $R\le15$.
+\item \lean{EP63/Fixed.lean} ($621$ lines): the structure \lean{ICert} of fixed-size certificates with
+integer coefficients and a common denominator, the exact checks \lean{ICert.physOK}, \lean{ICert.objOK},
+\lean{ICert.zOK}, the Bernstein charts of the Fourier condition, and \lean{Extremal.false_of_icert}.
+\item \lean{EP63/Data/G}$\ast$\lean{.lean}: $\PtwoGroups$ files, one per group certificate of the second
+set.
+\item \lean{EP63/Small.lean} ($664$ lines): \lean{Extremal.ep63_small_false} (Theorem~\ref{thm:small}),
+\lean{trio_ep63_small} and \lean{conjecture12_ep63_small} (Theorem~\ref{thm:main} for $r\le12$).
+\item \lean{EP63/Final.lean}: \leanMain\ (Theorem~\ref{thm:main}).
+\end{itemize}
+
+\subsection{The main statements}\label{app:statements}
+We reproduce the main Lean statements; only the line breaks differ from the source files. In all of
+them, \leantext{p} is a natural number with \leantext{[Fact p.Prime]}, and \leantext{A}, \leantext{B},
+\leantext{C} are finite subsets of \leantext{ZMod p}. \lean{Hyp}, \lean{Concl} and \lean{excess} are as
+in \lean{Statement.lean}; \lean{Admissible}, \lean{Solved}, \lean{trioR} and \lean{Extremal} are the
+notions of Section~\ref{sec:trio}, defined in \cite{LD}.
+
+\newcommand{\Lnat}{\(\mathbb{N}\)}
+\newcommand{\Lint}{\(\mathbb{Z}\)}
+\newcommand{\Lreal}{\(\mathbb{R}\)}
+\newcommand{\Lle}{\(\le\)}
+\newcommand{\Lto}{\(\to\)}
+\newcommand{\Lall}{\(\forall\)}
+\newcommand{\Lvee}{\(\vee\)}
+\newcommand{\Lwedge}{\(\wedge\)}
+\newcommand{\Lth}{\(\theta\)}
+\newcommand{\Lsg}{\(\sigma\)}
+\newcommand{\Lal}{\(\alpha\)}
+\newcommand{\Lbe}{\(\beta\)}
+
+\emph{Theorem~\ref{thm:main}} (file \lean{EP63/Final.lean}):
+{\footnotesize
+\begin{alltt}
+theorem conjecture12\_EP63 :
+    \Lall (p : \Lnat) [Fact p.Prime] (A B : Finset (ZMod p)), Hyp A B \Lto
+      63 * (excess A B + 3) \Lle 4 * (p : \Lint) \Lto Concl A B
+\end{alltt}
+}
+
+\emph{Theorem~\ref{thm:main} from the case $R\le15$} (file \lean{EveryPrime.lean}):
+{\footnotesize
+\begin{alltt}
+theorem conjecture12\_EP63\_of\_small
+    (hsmall : \Lall (p : \Lnat) [Fact p.Prime] (A B C : Finset (ZMod p)), Extremal A B C \Lto
+      A.card \Lle B.card \Lto B.card \Lle C.card \Lto trioR A B C \Lle 12 \Lto
+      63 * (trioR A B C + 3) \Lle 4 * (p : \Lint) \Lto False) :
+    \Lall (p : \Lnat) [Fact p.Prime] (A B : Finset (ZMod p)), Hyp A B \Lto
+      63 * (excess A B + 3) \Lle 4 * (p : \Lint) \Lto Concl A B
+\end{alltt}
+}
+
+\emph{Theorems~\ref{thm:bands} and~\ref{thm:small}} (files \lean{EveryPrime.lean} and \lean{EP63/Small.lean}):
+{\footnotesize
+\begin{alltt}
+theorem Extremal.bands\_false \{p : \Lnat\} [Fact p.Prime] \{A B C : Finset (ZMod p)\}
+    (h : Extremal A B C) (hab : A.card \Lle B.card) (hbc : B.card \Lle C.card)
+    (h13 : 13 \Lle trioR A B C) (h2996 : trioR A B C \Lle 2996)
+    (h63 : 63 * (trioR A B C + 3) \Lle 4 * (p : \Lint)) : False
+
+theorem Extremal.ep63\_small\_false \{A B C : Finset (ZMod p)\} (h : Extremal A B C)
+    (hab : A.card \Lle B.card) (hbc : B.card \Lle C.card) (hr12 : trioR A B C \Lle 12)
+    (h63 : 63 * (trioR A B C + 3) \Lle 4 * (p : \Lint)) : False
+\end{alltt}
+}
+
+\emph{Corollary~\ref{cor:T63eff}} (file \lean{T63Eff.lean}):
+{\footnotesize
+\begin{alltt}
+theorem conjecture12\_T63\_eff (p : \Lnat) [Fact p.Prime] (A B : Finset (ZMod p)) (hyp : Hyp A B)
+    (hp : 690000 \Lle p) (h63 : 63 * (excess A B + 3) \Lle 4 * (p : \Lint)) : Concl A B
+
+theorem trio\_T63\_eff \{p : \Lnat\} [Fact p.Prime] (hp : 690000 \Lle p) (A B C : Finset (ZMod p))
+    (hadm : Admissible A B C) (h63 : 63 * (trioR A B C + 3) \Lle 4 * (p : \Lint)) :
+    Solved (trioR A B C) A B C
+\end{alltt}
+}
+
+\emph{Theorem~\ref{thm:E}} (file \lean{T63Eff.lean}):
+{\footnotesize
+\begin{alltt}
+theorem Extremal.theoremE \{p : \Lnat\} [Fact p.Prime] \{A B C : Finset (ZMod p)\}
+    (h : Extremal A B C) (hab : A.card \Lle B.card) (hbc : B.card \Lle C.card)
+    (hR3000 : 3000 \Lle trioR A B C + 3)
+    (h63 : 63 * (trioR A B C + 3) \Lle 4 * (p : \Lint))
+    (h230 : (p : \Lint) \Lle 230 * (trioR A B C + 3)) : False
+\end{alltt}
+}
+
+\emph{Proposition~\ref{prop:cell}} (file \lean{Cell.lean}):
+{\footnotesize
+\begin{alltt}
+theorem Extremal.cell\_false \{A B C : Finset (ZMod p)\} (h : Extremal A B C)
+    (hab : A.card \Lle B.card) (hbc : B.card \Lle C.card) (K : CellCert) (d0 R : \Lreal)
+    (hRdef : R = (trioR A B C : \Lreal) + 3)
+    (hcell : K.l1 * R \Lle A.card \Lwedge (A.card : \Lreal) \Lle K.l2 * R \Lwedge K.m1 * R \Lle B.card \Lwedge
+      (B.card : \Lreal) \Lle K.m2 * R)
+    (hR : 1 \Lle d0 * R) (hp1 : 63 * R \Lle 4 * p) (hp2 : (p : \Lreal) \Lle 230 * R)
+    (hw : K.WNonpos) (hF : K.FourierCond) (hP : K.PhysCond d0) (hz : K.ZCond)
+    (hO : K.ObjCond d0) : False
+\end{alltt}
+}
+
+\emph{Theorem~\ref{thm:adaptive}} (file \lean{Adaptive.lean}):
+{\footnotesize
+\begin{alltt}
+theorem Extremal.adaptive\_bound \{A B C : Finset (ZMod p)\} (h : Extremal A B C)
+    (hab : A.card \Lle B.card) (hbc : B.card \Lle C.card) (\Lth : AdaptiveCert)
+    (hz0 : 0 \Lle \Lth.z0) (hzA : 0 \Lle \Lth.zA) (hzB : 0 \Lle \Lth.zB) (hzD : 0 \Lle \Lth.zD)
+    (hF : \Lall s x z w : \Lreal, 0 \Lle s \Lto 0 \Lle x \Lto 0 \Lle z \Lto x \Lle A.card \Lto z \Lle B.card \Lto
+      |w| \Lle s * x * z \Lto
+      (s + x \Lle (B.card : \Lreal) + trioR A B C \Lvee s + z \Lle (A.card : \Lreal) + trioR A B C) \Lto
+      0 \Lle \Lth.fourier s x z w)
+    (hP : \Lall \Lsg \Lal \Lbe : \Lnat, (\Lal : \Lint) \Lle trioR A B C + 3 \Lto (\Lbe : \Lint) \Lle trioR A B C + 3 \Lto
+      \Lsg \Lle (A + B).card \Lto (0 < \Lal \Lto (B.card : \Lint) - 3 + 2 * \Lal \Lle \Lsg) \Lto
+      (0 < \Lbe \Lto (A.card : \Lint) - 3 + 2 * \Lbe \Lle \Lsg) \Lto (\Lsg = 0 \Lto \Lal = 0 \Lwedge \Lbe = 0) \Lto
+      \Lth.phys \Lsg \Lal \Lbe \Lle \Lth.physBound \Lsg \Lal \Lbe (if 0 < \Lsg then 1 else 0)
+        (if 0 < \Lal then 1 else 0) (if 0 < \Lbe then 1 else 0)) :
+    0 \Lle \Lth.objective A.card B.card (trioR A B C) p
+\end{alltt}
+}
+Here the hypothesis \leantext{hz0} is part of the interface but is not used in the proof.
+
+The command {\small\ttfamily\#print axioms} reports \leantext{propext}, \leantext{Classical.choice} and
+\leantext{Quot.sound} for \leanMain, \lean{LowDensity.conjecture12_EP63_of_small},
+\leanBands, \leanSmall, \lean{LowDensity.Extremal.theoremE}, \lean{LowDensity.trio_T63_eff} and
+\lean{LowDensity.conjecture12_T63_eff}. There is no \leantext{sorry} and no \leantext{native_decide};
+finite computations are evaluated by the kernel with \leantext{decide +kernel}.
+
+\subsection{Correspondence between the paper and the Lean files}
+Names are relative to the namespace \lean{LowDensity}.
+
+\begin{longtable}{>{\raggedright}p{4.1cm}>{\raggedright}p{2.4cm}>{\raggedright\arraybackslash}p{7.6cm}}
+paper & file & Lean declarations\\ \hline
+\endfirsthead
+paper & file & Lean declarations\\ \hline
+\endhead
+Conjecture~\ref{conj} & \lean{Statement.lean} & \lean{Hyp}, \lean{Concl}, \lean{excess}, \lean{Conjecture12}\\
+Lemma~\ref{lem:transfer} & \lean{T63.lean} & \lean{concl_of_trio_cond}\\
+Lemma~\ref{lem:fourierid} & \lean{Fourier.lean} & \lean{sum_chi_eq}, \lean{normSq_fhat}, \lean{sum_fhat_sq_mul}, \lean{sum_fhat_sq}, \lean{sum_fhat_triple}\\
+Corollary~\ref{cor:fouriersum} & \lean{Adaptive.lean} & \lean{adaptive_fourier_sum}\\
+Lemma~\ref{lem:twomoment} & \lean{Fourier.lean} & \lean{two_moment}\\
+Lemma~\ref{lem:omitted} & \lean{Fourier.lean} & \lean{omitted_points}\\
+Lemma~\ref{lem:hull} & \lean{Inputs63.lean} & \lean{Extremal.zero_mem_hull}, \lean{inputs63_avg}\\
+Lemma~\ref{lem:overlap} & \lean{Inputs63.lean} & \lean{Extremal.ovl_add_ge_A}, \lean{Extremal.ovl_add_ge_B}\\
+Lemma~\ref{lem:SS} & \lean{Inputs63.lean} & \lean{Extremal.card_SS_le}\\
+Lemma~\ref{lem:counting} & \lean{Defs.lean}, \lean{Adaptive.lean} & \lean{sum_ovl}, \lean{ovl_zero}, \lean{ovl_pos_iff}, \lean{adaptive_sum_ind}, \lean{adaptive_sum_max_ind}\\
+Theorem~\ref{thm:adaptive} & \lean{Adaptive.lean} & \lean{AdaptiveCert}, \lean{Extremal.adaptive_bound}\\
+Definition~\ref{def:cell} & \lean{Cell.lean} & \lean{CellCert}, \lean{CellCert.toAdaptive}\\
+Lemma~\ref{lem:S} & \lean{Cell.lean} & \lean{CellCert.toAdaptive_fourier}, \lean{CellCert.toAdaptive_phys}, \lean{CellCert.toAdaptive_physBound}, \lean{CellCert.toAdaptive_objective}\\
+Definition~\ref{def:conds} & \lean{Cell.lean} & \lean{CellCert.WNonpos}, \lean{CellCert.ZCond}, \lean{CellCert.FourierCond} (only $\bar\rho=1$), \lean{CellCert.PhysCond}, \lean{CellCert.ObjCond}\\
+Proposition~\ref{prop:cell} & \lean{Cell.lean} & \lean{Extremal.cell_false}\\
+Lemma~\ref{lem:WZ} & \lean{Cell.lean} & \lean{CellCert.wNonpos_of_ends}, \lean{CellCert.zCond_of_corners}\\
+Lemma~\ref{lem:F} & \lean{Cell.lean}, \lean{CellBand.lean} & \lean{CellCert.fourierCond_of_checks} ($\bar\rho=1$), \lean{CellCert.fourierCondB_of_checks}, \lean{CellCert.G_interp}, \lean{CellCert.Bhat_nonneg_of_corners}, \lean{CellCert.hs1z_of_corners}\\
+Lemma~\ref{lem:H} & \lean{Cell.lean} & \lean{CellCert.H_le_G}\\
+Lemma~\ref{lem:P} & \lean{Cell.lean} & \lean{CellCert.physCond_of_checks}\\
+Lemma~\ref{lem:O} & \lean{Cell.lean} & \lean{CellCert.obj_interp}, \lean{CellCert.objCond_of_ends}\\
+Table~\ref{tab:cells} & \lean{Cells/C0.lean}--\lean{Cells/C42.lean} & \lean{cell0}, \dots, \lean{cell42}; \lean{cell0_false}, \dots, \lean{cell42_false}\\
+Theorem~\ref{thm:E} & \lean{T63Eff.lean} & \lean{Extremal.region_facts}, \lean{Extremal.theoremE}\\
+Corollary~\ref{cor:T63eff} & \lean{T63Eff.lean} & \lean{trio_T63_eff}, \lean{conjecture12_T63_eff}\\
+Lemma~\ref{lem:Pband} & \lean{CellBand.lean} & \lean{CellCert.physCondB_of_checks}\\
+Proposition~\ref{prop:band} & \lean{CellBand.lean} & \lean{Extremal.cellband_false}\\
+Theorem~\ref{thm:bands} & \lean{Bands/B0.lean}--\lean{Bands/B184.lean}, \lean{EveryPrime.lean} & \lean{band0_false}, \dots, \lean{band184_false}; \lean{Extremal.bands_false}\\
+Theorem~\ref{thm:small} & \lean{EP63/Fixed.lean}, \lean{EP63/Data/}, \lean{EP63/Small.lean} & \lean{Extremal.false_of_icert}, \lean{Extremal.ep63_small_false} (second certificate set; Proposition~\ref{prop:group} is not used)\\
+Theorem~\ref{thm:main} & \lean{EveryPrime.lean}, \lean{EP63/Final.lean} & \lean{conjecture12_EP63_of_small}, \lean{conjecture12_EP63}\\ \hline
+\end{longtable}
+
+\subsection{How the certificates of Theorem~\ref{thm:E} are checked in Lean}
+The cell files are generated from the certificate data by a program of the accompanying code. The
+finitely many conditions of Lemmas~\ref{lem:WZ}--\ref{lem:O} for one cell are of two kinds.
+\begin{itemize}
+\item \emph{Quadratic programs} (the physical checks of Lemma~\ref{lem:P} and the inner Fourier
+region (F1) of Lemma~\ref{lem:F}). The
+domain is cut into pieces. On each piece, with linear constraints $g_i\ge0$, the inequality $q\ge0$ is
+proved from an exact identity
+\[
+q=\sum_{i\le j}\lambda_{ij}\,g_ig_j+\sum_i\lambda_i\,g_i+\lambda_0+\sum_k\mu_k\,\ell_k^2
+\]
+with rational coefficients $\lambda_{ij},\lambda_i,\lambda_0,\mu_k\ge0$ and linear forms $\ell_k$. The
+identity is checked by the tactic \leantext{ring} and the sign by \leantext{positivity}; the pieces are
+joined by case splits. There are $\NpiecesLean$ pieces over the $\NcellsE$ cells.
+\item \emph{Box inequalities} (the Fourier checks (F-diag), (F-B) and the three cases of (F-A), and the
+two end conditions of Lemma~\ref{lem:O}). One \leantext{ring} identity links the real polynomial to an
+array of integer Bernstein coefficients, and positivity on the box is proved by the checker of
+\lean{BernZ.lean}, evaluated by the kernel. There are about $\NboxesLean$ boxes in all. A subdivision is
+split into declarations of at most $48$ boxes each; the kernel needs about $0.2$ seconds and
+$25$--$30$\,MB of memory per box.
+\end{itemize}
+The conditions (W) and (Z), the sign test of (F1$'$) and the bound on $s_1$ in (F2) are evaluations at
+corners (\lean{CellCert.wNonpos_of_ends}, \lean{CellCert.zCond_of_corners},
+\lean{CellCert.Bhat_nonneg_of_corners}, \lean{CellCert.hs1z_of_corners}).
+In two cells one end condition of Lemma~\ref{lem:O} fails on the full certificate box, at points
+outside $\Omega$: the end $N=\Klow$ for the certificate box $[1,1.02]\times[2,2.04]$ (file
+\lean{Cells/C6.lean}) and the end $N=\frac{63}4$ for the certificate box $[1.25,1.4]\times[2.5,2.8]$
+(file \lean{Cells/C29.lean}). There the condition is proved on the intersection of the box with
+$\Omega$, by a quadtree in $(\lambda,\mu)$: each leaf is either positive by the Bernstein checker or
+disjoint from $\Omega$, which \leantext{linarith} shows from $\mu\le2\lambda$, $\lambda\le\mu$ and
+$\mu\le3$.
+
+The proof of \lean{Extremal.theoremE} is a case split on the $\NbreakE$ breakpoints of each coordinate
+(proof of Theorem~\ref{thm:E}). Of the $\NrectE$ elementary rectangles, $\NrectLin$ are disjoint from
+$\Omega$ and are closed by \leantext{linarith} from $R\le a$, $a\le b$, $b\le2a$ and $b\le3R$; each of
+the other $\NrectCell$ is sent to a cell file whose certificate box contains its intersection with
+$\Omega$.
+
+\emph{Building.} In the root directory of the library, run, in this order,
+\begin{center}
+\leantext{lake build LowDensity.LargePrime.Cells.C}$i$\quad for $i=0,\dots,42$,\\
+\leantext{lake build LowDensity.LargePrime.T63Eff},\\
+\leantext{lake build LowDensity.EP63.Small},\\
+\leantext{lake build LowDensity.LargePrime.Bands.B}$i$\quad for $i=0,\dots,184$,\\
+\leantext{lake build LowDensity.LargePrime.EveryPrime},\\
+\leantext{lake env lean LowDensity/EP63/Final.lean}.
+\end{center}
+The last command checks \lean{EP63/Final.lean} in the kernel against the compiled modules; on our
+machine \leantext{lake build LowDensity.EP63.Final} ran out of memory, because \leantext{lake}
+replays the stored messages of every imported module. Each cell file takes $2$--$6$ minutes and up
+to about $6$\,GB of memory, each band file $3$--$7$ minutes and up to about $7$\,GB, and
+\lean{EveryPrime.lean} about $11$ minutes and $10$\,GB; we built at most three files at a time on a
+machine with $4$ cores and $15$\,GB of memory, in about $7$ hours (about $18$ CPU hours). All files
+compile with no errors, and the axioms are the three listed above.
+
+\subsection{The fixed-size certificates in Lean}
+For the fixed sizes, the accompanying code contains a generator of Lean files for the certificates
+grouped by $(r,b)$ (Section~\ref{sec:small}), with one file \leantext{LowDensity/EP63/Data/G}$\ast$\leantext{.lean}
+per group, in the namespace \lean{LowDensity.EP63.Data}. Each file contains:
+\begin{itemize}
+\item the integer certificate \leantext{c} of the group (a structure \lean{ICert});
+\item the Fourier condition on the domain of the largest member, written as two charts
+$s=u(b+r-x)$ and $s=u(a_{\max}+r-z)$ with $(u,x,z)\in[0,1]\times[0,a_{\max}]\times[0,b]$, each covered
+by Bernstein subdivision (\lean{coverC}, \lean{coverC_sound}, \lean{NonnegOn.split}) together with a
+test at the origin (\lean{ICert.originB}, \lean{ICert.originA});
+\item for each size $a$ of the group, the checks \lean{physOK} and \lean{objOK}, and once per group
+\lean{zOK}, all evaluated by \leantext{decide +kernel};
+\item a theorem \lean{no_failure}: there is no extremal failure with the given $r$, $|B|=b$ and $a$ in the
+range of the group, with $63(r+3)\le4p$ and $p\le230(r+3)$. It is proved from
+\lean{Extremal.false_of_icert} of the file \leantext{LowDensity/EP63/Fixed.lean}.
+\end{itemize}
+The theorem \leanSmall\ dispatches each size with $r\le12$ to the file of its group.
+
+\section*{Acknowledgement}
+\acktext
+
+\begin{thebibliography}{99}
+
+\bibitem{BLR} Y. F. Bilu, V. F. Lev and I. Z. Ruzsa, Rectification principles in additive number
+theory, \emph{Discrete Comput. Geom.} 19 (1998), no.~3, 343--353.
+
+\bibitem{CdR} P. Candela and A. de Roton, On sets with small sumset in the circle, \emph{Q. J. Math.}
+70 (2019), no.~1, 49--69.
+
+\bibitem{CGG} P. Candela, D. Gonz\'alez-S\'anchez and D. J. Grynkiewicz, On sets with small sumset and
+$m$-sum-free sets in $\ZZ/p\ZZ$, \emph{Bull. Soc. Math. France} 149 (2021), no.~1, 155--177.
+
+\bibitem{CSS} P. Candela, O. Serra and C. Spiegel, A step beyond Freiman's theorem for set addition
+modulo a prime, \emph{J. Th\'eor. Nombres Bordeaux} 32 (2020), no.~1, 275--289.
+
+\bibitem{Cau} A. L. Cauchy, Recherches sur les nombres, \emph{J. \'Ecole Polytech.} 9 (1813), 99--116.
+
+\bibitem{Dav} H. Davenport, On the addition of residue classes, \emph{J. London Math. Soc.} 10
+(1935), 30--32.
+
+\bibitem{Fre61} G. A. Freiman, Inverse problems in additive number theory. Addition of sets of
+residues modulo a prime (Russian), \emph{Dokl. Akad. Nauk SSSR} 141 (1961), 571--573.
+
+\bibitem{GreRuz} B. Green and I. Z. Ruzsa, Sets with small sumset and rectification, \emph{Bull.
+London Math. Soc.} 38 (2006), no.~1, 43--52.
+
+\bibitem{GryKST} D. J. Grynkiewicz, A step beyond Kemperman's structure theorem, \emph{Mathematika}
+55 (2009), no.~1--2, 67--114.
+
+\bibitem{GryBook} D. J. Grynkiewicz, \emph{Structural Additive Theory}, Developments in Mathematics
+30, Springer, Cham, 2013.
+
+\bibitem{Gry25} D. J. Grynkiewicz, The $3k-4$ theorem modulo a prime: high density for $A+B$,
+\emph{Mathematika} 71 (2025), no.~3, Paper No.~e70030, doi:10.1112/mtk.70030. Preprint:
+arXiv:2402.15028v1 (2024). References to numbered statements and pages are to the arXiv version.
+
+\bibitem{HamRod} Y. O. Hamidoune and {\O}. J. R{\o}dseth, An inverse theorem mod $p$, \emph{Acta
+Arith.} 92 (2000), no.~3, 251--262.
+
+\bibitem{HSZ} Y. O. Hamidoune, O. Serra and G. Z\'emor, On the critical pair theory in $\ZZ/p\ZZ$,
+\emph{Acta Arith.} 121 (2006), no.~2, 99--115.
+
+\bibitem{Hui22} M. Huicochea, A Freiman's $2.4$ theorem-type result for different subsets, \emph{Acta
+Math. Hungar.} 166 (2022), no.~2, 393--406.
+
+\bibitem{LevRect} V. F. Lev, The rectifiability threshold in abelian groups, \emph{Combinatorica} 28
+(2008), no.~4, 491--497.
+
+\bibitem{LevSer} V. F. Lev and O. Serra, Towards $3n-4$ in groups of prime order, \emph{Electron. J.
+Combin.} 30 (2023), no.~2, Paper No.~2.48.
+
+\bibitem{LevShk} V. F. Lev and I. D. Shkredov, Small doubling in prime-order groups: from $2.4$ to
+$2.6$, \emph{J. Number Theory} 217 (2020), 278--291.
+
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the
+9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, New York,
+2020, 367--381.
+
+\bibitem{Lean4} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, Cham, 2021,
+625--635.
+
+\bibitem{Nat} M. B. Nathanson, \emph{Additive Number Theory: Inverse Problems and the Geometry of
+Sumsets}, Graduate Texts in Mathematics 165, Springer, New York, 1996.
+
+\bibitem{Rod} {\O}. J. R{\o}dseth, On Freiman's 2.4-Theorem, \emph{Skr. K. Nor. Vidensk. Selsk.}
+2006, no.~4, 11--18.
+
+\bibitem{SerZem} O. Serra and G. Z\'emor, Large sets with small doubling modulo $p$ are well covered
+by an arithmetic progression, \emph{Ann. Inst. Fourier (Grenoble)} 59 (2009), no.~5, 2043--2060.
+
+\bibitem{LD} R. Sharma, The $3k-4$ conjecture modulo a prime for sets of density at most $1/230$: a
+machine-checked proof, preprint, Zenodo (2026), doi:10.5281/zenodo.25270429.
+
+\bibitem{P2} R. Sharma, The $3k-4$ conjecture modulo a prime for excess at most three, preprint,
+Zenodo (2026), doi:10.5281/zenodo.25300490.
+
+\bibitem{Vos} A. G. Vosper, The critical pairs of subsets of a group of prime order, \emph{J. London
+Math. Soc.} 31 (1956), 200--205; Addendum, ibid., 280--282.
+
+\end{thebibliography}
+
+\end{document}
