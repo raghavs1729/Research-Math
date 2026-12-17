@@ -10,7 +10,7 @@ p ≥ 622, r ≤ 4 for p ≥ 776, r ≤ 5 for p ≥ 929.
 
 Later work: [`../2026-12-sharp-3k-4-every-prime/`](../2026-12-sharp-3k-4-every-prime/) proves the
 conjecture whenever 4p ≥ 63(r + 3), at every prime, with the whole proof in Lean; for r ≤ 12 it uses
-per-size certificates built on this folder's Lean files.
+per-size certificates built on this folder's Lean files. Paper: [doi:10.5281/zenodo.25316633](https://doi.org/10.5281/zenodo.25316633).
 
 ## What is claimed
 

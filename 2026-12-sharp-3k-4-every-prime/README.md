@@ -6,7 +6,7 @@ Mathematika 71 (2025)), with both corrections, holds for every prime p whenever 
 whole proof is in Lean 4 with mathlib: the kernel checks every certificate the proof uses. There is
 no `sorry` and no `native_decide`, and `#print axioms` gives only `propext`, `Classical.choice`,
 `Quot.sound`. The certificates were also checked in exact rational arithmetic outside Lean, by
-several programs written independently of the certificate generator.
+several programs written independently of the certificate generator. Paper: [doi:10.5281/zenodo.25316633](https://doi.org/10.5281/zenodo.25316633).
 
 ## What is claimed
 
@@ -185,7 +185,10 @@ expert has refereed this work.
 
 The paper is [`paper/main.pdf`](paper/main.pdf) (source [`paper/main.tex`](paper/main.tex)). It
 can be read without Lean: it gives the mathematical proof, the certificates and their exact
-verification, and a table relating each statement to its Lean declaration.
+verification, and a table relating each statement to its Lean declaration. It is deposited on
+Zenodo, [doi:10.5281/zenodo.25316633](https://doi.org/10.5281/zenodo.25316633) (17 December 2026), together with a copy of
+this folder; the deposit links commit `a9a560fe3b671a32d707b4d6d65f4ba7a13b1999`, which adds the
+compiled paper to commit `77dc907425d700381d9cda8608fb9bba9cbb598b` cited in the paper.
 
 This work was carried out with heavy use of AI systems; Raghav Sharma is the sole author.
 
