@@ -1,0 +1,8 @@
+R=12 cert #1 box a[12,13] b[12,13] npts=3 t=0.00174 [115s]
+R=12 cert #2 box a[12,13] b[14,14] npts=2 t=0.00579 [128s]
+R=12 cert #3 box a[14,14] b[12,14] npts=1 t=0.00965 [149s]
+R=12 cert #4 box a[12,14] b[15,17] npts=9 t=0.00149 [226s]
+R=12 cert #5 box a[15,17] b[12,17] npts=6 t=0.011 [239s]
+R=12 cert #6 box a[12,14] b[18,20] npts=9 t=0.00341 [262s]
+R=12 cert #7 box a[12,14] b[21,23] npts=9 t=0.00669 [281s]
+R=12 cert #8 box a[15,17] b[18,23] npts=18 t=0.0104 [301s]

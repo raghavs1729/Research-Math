@@ -8,6 +8,10 @@ checked by two independent programs in different languages, and the two programs
 The programs are not verified inside Lean. A separate Lean result needs no computation: r ≤ 3 for
 p ≥ 622, r ≤ 4 for p ≥ 776, r ≤ 5 for p ≥ 929.
 
+Later work: [`../2026-12-sharp-3k-4-every-prime/`](../2026-12-sharp-3k-4-every-prime/) proves the
+conjecture whenever 4p ≥ 63(r + 3), at every prime, with the whole proof in Lean; for r ≤ 12 it uses
+per-size certificates built on this folder's Lean files.
+
 ## What is claimed
 
 Let p be prime, A, B ⊆ ℤ/pℤ nonempty with A + B ≠ ℤ/pℤ, |A| ≥ |B|, C = −((ℤ/pℤ) ∖ (A + B)) and

@@ -1,0 +1,69 @@
+[0s] start cell (1.02, 1.05, 1.6, 2.0) band [16,2999]
+[6s] cell (1.02, 1.05, 1.6, 2.0) band [16,2999] ok=False t=-0.026928204669931764 stage=lp (6s)
+[6s] start cell (1.02, 1.05, 1.6, 2.0) band [16,219]
+[10s] cell (1.02, 1.05, 1.6, 2.0) band [16,219] ok=False t=-0.012879758551422392 stage=lp (5s)
+[10s] start cell (1.02, 1.05, 1.6, 2.0) band [16,59]
+[24s] cell (1.02, 1.05, 1.6, 2.0) band [16,59] ok=False t=-0.013313073146700783 stage=lp (14s)
+[24s] start cell (1.02, 1.05, 1.6, 2.0) band [16,31]
+[61s] cell (1.02, 1.05, 1.6, 2.0) band [16,31] ok=True t=0.03454434162812356 stage=None (37s)
+[61s] start cell (1.02, 1.05, 1.6, 2.0) band [32,59]
+[108s] cell (1.02, 1.05, 1.6, 2.0) band [32,59] ok=True t=0.08848664908229883 stage=None (47s)
+[108s] start cell (1.02, 1.05, 1.6, 2.0) band [60,219]
+[166s] cell (1.02, 1.05, 1.6, 2.0) band [60,219] ok=True t=0.07873649521746538 stage=None (58s)
+[166s] start cell (1.02, 1.05, 1.6, 2.0) band [220,2999]
+[217s] cell (1.02, 1.05, 1.6, 2.0) band [220,2999] ok=True t=0.10692154149514188 stage=None (52s)
+[217s] start cell (1.02, 1.05, 1.4, 1.6) band [16,2999]
+[222s] cell (1.02, 1.05, 1.4, 1.6) band [16,2999] ok=False t=-0.05578733620180798 stage=lp (5s)
+[222s] start cell (1.02, 1.05, 1.4, 1.6) band [16,219]
+[226s] cell (1.02, 1.05, 1.4, 1.6) band [16,219] ok=False t=-0.04392218545897981 stage=lp (4s)
+[226s] start cell (1.02, 1.05, 1.4, 1.6) band [16,59]
+[230s] cell (1.02, 1.05, 1.4, 1.6) band [16,59] ok=False t=-0.0015638016955657485 stage=lp (4s)
+[230s] start cell (1.02, 1.05, 1.4, 1.6) band [16,31]
+[299s] cell (1.02, 1.05, 1.4, 1.6) band [16,31] ok=True t=0.015493461356506172 stage=None (69s)
+[299s] start cell (1.02, 1.05, 1.4, 1.6) band [32,59]
+[368s] cell (1.02, 1.05, 1.4, 1.6) band [32,59] ok=True t=0.05900607387450665 stage=None (69s)
+[368s] start cell (1.02, 1.05, 1.4, 1.6) band [60,219]
+[493s] cell (1.02, 1.05, 1.4, 1.6) band [60,219] ok=True t=0.05928729785761127 stage=None (125s)
+[493s] start cell (1.02, 1.05, 1.4, 1.6) band [220,2999]
+[616s] cell (1.02, 1.05, 1.4, 1.6) band [220,2999] ok=True t=0.08792946787205567 stage=None (123s)
+[616s] start cell (1.02, 1.05, 2.0, 2.1) band [16,2999]
+skip (already certified) cell (1.02, 1.05, 1.6, 2.0) band [16,31]
+skip (already certified) cell (1.02, 1.05, 1.6, 2.0) band [32,59]
+skip (already certified) cell (1.02, 1.05, 1.6, 2.0) band [60,219]
+skip (already certified) cell (1.02, 1.05, 1.6, 2.0) band [220,2999]
+skip (already certified) cell (1.02, 1.05, 1.4, 1.6) band [16,31]
+skip (already certified) cell (1.02, 1.05, 1.4, 1.6) band [32,59]
+skip (already certified) cell (1.02, 1.05, 1.4, 1.6) band [60,219]
+skip (already certified) cell (1.02, 1.05, 1.4, 1.6) band [220,2999]
+[0s] start cell (1.02, 1.05, 2.0, 2.1) band [16,2999]
+[262s] cell (1.02, 1.05, 2.0, 2.1) band [16,2999] ok=False t=None stage=verify (262s)
+[262s] start cell (1.02, 1.05, 2.0, 2.1) band [16,219]
+[535s] cell (1.02, 1.05, 2.0, 2.1) band [16,219] ok=False t=None stage=verify (274s)
+[535s] start cell (1.02, 1.05, 2.0, 2.1) band [16,59]
+[766s] cell (1.02, 1.05, 2.0, 2.1) band [16,59] ok=False t=None stage=verify (231s)
+[766s] start cell (1.02, 1.05, 2.0, 2.1) band [16,31]
+[779s] cell (1.02, 1.05, 2.0, 2.1) band [16,31] ok=True t=0.11289065097556339 stage=None (12s)
+[779s] start cell (1.02, 1.05, 2.0, 2.1) band [32,59]
+[792s] cell (1.02, 1.05, 2.0, 2.1) band [32,59] ok=True t=0.19364129706197894 stage=None (13s)
+[792s] start cell (1.02, 1.05, 2.0, 2.1) band [60,219]
+[805s] cell (1.02, 1.05, 2.0, 2.1) band [60,219] ok=True t=0.2029580445636612 stage=None (13s)
+[805s] start cell (1.02, 1.05, 2.0, 2.1) band [220,2999]
+[818s] cell (1.02, 1.05, 2.0, 2.1) band [220,2999] ok=True t=0.23830883360371655 stage=None (13s)
+[818s] start cell (1.02, 1.05, 1.2, 1.4) band [16,2999]
+[820s] cell (1.02, 1.05, 1.2, 1.4) band [16,2999] ok=False t=-0.04523485551228991 stage=lp (2s)
+[820s] start cell (1.02, 1.05, 1.2, 1.4) band [16,219]
+[823s] cell (1.02, 1.05, 1.2, 1.4) band [16,219] ok=False t=-0.03301762626478264 stage=lp (3s)
+[823s] start cell (1.02, 1.05, 1.2, 1.4) band [16,59]
+[825s] cell (1.02, 1.05, 1.2, 1.4) band [16,59] ok=False t=-0.0002768077282244754 stage=lp (3s)
+[825s] start cell (1.02, 1.05, 1.2, 1.4) band [16,31]
+[837s] cell (1.02, 1.05, 1.2, 1.4) band [16,31] ok=False t=-0.009793842584911732 stage=lp (12s)
+[837s] start cell (1.02, 1.05, 1.2, 1.4) band [16,22]
+[863s] cell (1.02, 1.05, 1.2, 1.4) band [16,22] ok=True t=0.046065972816380085 stage=None (26s)
+[863s] start cell (1.02, 1.05, 1.2, 1.4) band [23,31]
+[888s] cell (1.02, 1.05, 1.2, 1.4) band [23,31] ok=True t=0.05672342840048801 stage=None (25s)
+[888s] start cell (1.02, 1.05, 1.2, 1.4) band [32,59]
+[922s] cell (1.02, 1.05, 1.2, 1.4) band [32,59] ok=True t=0.030092730565373333 stage=None (34s)
+[922s] start cell (1.02, 1.05, 1.2, 1.4) band [60,219]
+[951s] cell (1.02, 1.05, 1.2, 1.4) band [60,219] ok=True t=0.02698189787829159 stage=None (28s)
+[951s] start cell (1.02, 1.05, 1.2, 1.4) band [220,2999]
+[980s] cell (1.02, 1.05, 1.2, 1.4) band [220,2999] ok=True t=0.05609766194451838 stage=None (30s)

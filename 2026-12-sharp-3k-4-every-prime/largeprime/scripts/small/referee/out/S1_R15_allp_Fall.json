@@ -1,0 +1,1638 @@
+{
+ "R": 15,
+ "ncerts": 22,
+ "npairs": 409,
+ "certs": [
+  {
+   "i": 0,
+   "box": [
+    15,
+    16,
+    15,
+    16
+   ],
+   "npts": 3,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -7.874939977191389,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.001584660154249933,
+   "P_arg": [
+    [
+     15,
+     15
+    ],
+    [
+     4,
+     0,
+     0
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -3.9559450951958697,
+   "O_arg": [
+    [
+     15,
+     15
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 8622,
+   "F_ok": true,
+   "F_boxes": 288,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 85,
+     "depth": 26
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 70,
+     "depth": 22
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 73,
+     "depth": 15
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 59,
+     "depth": 14
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 1,
+   "box": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "npts": 4,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -14.48317838832736,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.004125594057970577,
+   "P_arg": [
+    [
+     15,
+     17
+    ],
+    [
+     20,
+     1,
+     4
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -14.419634913803215,
+   "O_arg": [
+    [
+     16,
+     17
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 12460,
+   "F_ok": true,
+   "F_boxes": 331,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 101,
+     "depth": 17
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 81,
+     "depth": 17
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 93,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 55,
+     "depth": 15
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 2,
+   "box": [
+    17,
+    18,
+    15,
+    18
+   ],
+   "npts": 3,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -11.428334349766374,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.007903213368521796,
+   "P_arg": [
+    [
+     17,
+     17
+    ],
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -67.15056062837469,
+   "O_arg": [
+    [
+     17,
+     17
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 10164,
+   "F_ok": true,
+   "F_boxes": 273,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 72,
+     "depth": 18
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 72,
+     "depth": 19
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 57,
+     "depth": 14
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 71,
+     "depth": 15
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 3,
+   "box": [
+    15,
+    18,
+    19,
+    21
+   ],
+   "npts": 12,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -15.895647420547903,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.0014948521678646404,
+   "P_arg": [
+    [
+     15,
+     19
+    ],
+    [
+     16,
+     0,
+     2
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -3.7317515647894437,
+   "O_arg": [
+    [
+     18,
+     19
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 42366,
+   "F_ok": true,
+   "F_boxes": 355,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 144,
+     "depth": 21
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 30,
+     "depth": 8
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 109,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 71,
+     "depth": 16
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 4,
+   "box": [
+    19,
+    21,
+    15,
+    21
+   ],
+   "npts": 6,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -11.928294327110052,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.01268963118808137,
+   "P_arg": [
+    [
+     19,
+     19
+    ],
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -138.28573595463905,
+   "O_arg": [
+    [
+     19,
+     19
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 24168,
+   "F_ok": true,
+   "F_boxes": 301,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 78,
+     "depth": 17
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 94,
+     "depth": 22
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 57,
+     "depth": 14
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 71,
+     "depth": 15
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 5,
+   "box": [
+    15,
+    18,
+    22,
+    25
+   ],
+   "npts": 16,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -15.610211353749037,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.001095534140865008,
+   "P_arg": [
+    [
+     15,
+     22
+    ],
+    [
+     42,
+     11,
+     15
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -2.7348953006486836,
+   "O_arg": [
+    [
+     15,
+     22
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 61660,
+   "F_ok": true,
+   "F_boxes": 330,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 132,
+     "depth": 21
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 27,
+     "depth": 9
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 99,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 71,
+     "depth": 16
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 6,
+   "box": [
+    15,
+    18,
+    26,
+    28
+   ],
+   "npts": 12,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -19.587981798686087,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.007400229329036342,
+   "P_arg": [
+    [
+     15,
+     26
+    ],
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -46.85444618074318,
+   "O_arg": [
+    [
+     18,
+     26
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 49319,
+   "F_ok": true,
+   "F_boxes": 322,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 118,
+     "depth": 21
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 23,
+     "depth": 9
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 105,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 75,
+     "depth": 16
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 7,
+   "box": [
+    19,
+    21,
+    22,
+    28
+   ],
+   "npts": 21,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -14.064674931578338,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.011338406089279386,
+   "P_arg": [
+    [
+     19,
+     22
+    ],
+    [
+     30,
+     5,
+     7
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -62.92000494611995,
+   "O_arg": [
+    [
+     19,
+     22
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 95968,
+   "F_ok": true,
+   "F_boxes": 269,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 96,
+     "depth": 19
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 20,
+     "depth": 7
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 85,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 67,
+     "depth": 16
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 8,
+   "box": [
+    15,
+    18,
+    29,
+    32
+   ],
+   "npts": 14,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -14.201290972530842,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.005391993559896946,
+   "P_arg": [
+    [
+     15,
+     29
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -20.825622713914697,
+   "O_arg": [
+    [
+     18,
+     29
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 60795,
+   "F_ok": true,
+   "F_boxes": 366,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 137,
+     "depth": 21
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 28,
+     "depth": 10
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 131,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 69,
+     "depth": 15
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 9,
+   "box": [
+    15,
+    18,
+    33,
+    35
+   ],
+   "npts": 5,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -25.30336303077638,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.018737966422405508,
+   "P_arg": [
+    [
+     17,
+     33
+    ],
+    [
+     44,
+     7,
+     15
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -228.8042020328919,
+   "O_arg": [
+    [
+     18,
+     33
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 23431,
+   "F_ok": true,
+   "F_boxes": 356,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 127,
+     "depth": 17
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 30,
+     "depth": 10
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 133,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 65,
+     "depth": 15
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 10,
+   "box": [
+    19,
+    21,
+    29,
+    35
+   ],
+   "npts": 21,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -24.746670172549784,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.0159460512879822,
+   "P_arg": [
+    [
+     19,
+     29
+    ],
+    [
+     46,
+     10,
+     15
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -121.68062757932208,
+   "O_arg": [
+    [
+     21,
+     29
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 106962,
+   "F_ok": true,
+   "F_boxes": 307,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 118,
+     "depth": 23
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 32,
+     "depth": 10
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 97,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 59,
+     "depth": 15
+    }
+   },
+   "F_secs": 0.1,
+   "ok": true
+  },
+  {
+   "i": 11,
+   "box": [
+    15,
+    21,
+    36,
+    42
+   ],
+   "npts": 16,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -26.19539735186845,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.018224037252366543,
+   "P_arg": [
+    [
+     18,
+     36
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -150.6698370785455,
+   "O_arg": [
+    [
+     21,
+     36
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 86378,
+   "F_ok": true,
+   "F_boxes": 313,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 96,
+     "depth": 16
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 28,
+     "depth": 9
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 125,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 63,
+     "depth": 15
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 12,
+   "box": [
+    22,
+    28,
+    22,
+    28
+   ],
+   "npts": 28,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -15.155199617147446,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.01935064581947194,
+   "P_arg": [
+    [
+     22,
+     22
+    ],
+    [
+     2,
+     0,
+     0
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -195.7520342050702,
+   "O_arg": [
+    [
+     22,
+     22
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 148152,
+   "F_ok": true,
+   "F_boxes": 335,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 70,
+     "depth": 15
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 114,
+     "depth": 26
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 83,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 67,
+     "depth": 16
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 13,
+   "box": [
+    22,
+    28,
+    29,
+    35
+   ],
+   "npts": 49,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -32.188554322347045,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.02901931224597825,
+   "P_arg": [
+    [
+     22,
+     29
+    ],
+    [
+     39,
+     6,
+     10
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -231.92775095520366,
+   "O_arg": [
+    [
+     28,
+     29
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 295098,
+   "F_ok": true,
+   "F_boxes": 371,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 128,
+     "depth": 20
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 38,
+     "depth": 10
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 141,
+     "depth": 17
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 63,
+     "depth": 16
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 14,
+   "box": [
+    22,
+    28,
+    36,
+    42
+   ],
+   "npts": 49,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -30.095599737018347,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.0378356562472052,
+   "P_arg": [
+    [
+     22,
+     36
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -309.8903322466327,
+   "O_arg": [
+    [
+     28,
+     36
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 317374,
+   "F_ok": true,
+   "F_boxes": 317,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 110,
+     "depth": 17
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 28,
+     "depth": 8
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 109,
+     "depth": 17
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 69,
+     "depth": 17
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 15,
+   "box": [
+    22,
+    28,
+    43,
+    44
+   ],
+   "npts": 14,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -38.1547195604071,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.07266624586035808,
+   "P_arg": [
+    [
+     22,
+     43
+    ],
+    [
+     49,
+     4,
+     15
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -913.2269712853669,
+   "O_arg": [
+    [
+     28,
+     43
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 93320,
+   "F_ok": true,
+   "F_boxes": 413,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 132,
+     "depth": 14
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 36,
+     "depth": 11
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 163,
+     "depth": 17
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 81,
+     "depth": 17
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 16,
+   "box": [
+    29,
+    35,
+    29,
+    35
+   ],
+   "npts": 28,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -13.775709294714034,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.06598579823142953,
+   "P_arg": [
+    [
+     29,
+     29
+    ],
+    [
+     38,
+     6,
+     6
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -794.6041765686615,
+   "O_arg": [
+    [
+     35,
+     35
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 198524,
+   "F_ok": true,
+   "F_boxes": 271,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 58,
+     "depth": 15
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 80,
+     "depth": 19
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 69,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 63,
+     "depth": 16
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 17,
+   "box": [
+    29,
+    35,
+    36,
+    42
+   ],
+   "npts": 49,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -37.56663469783962,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.08785246379259559,
+   "P_arg": [
+    [
+     29,
+     36
+    ],
+    [
+     48,
+     7,
+     11
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -952.3469001190264,
+   "O_arg": [
+    [
+     35,
+     36
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 383249,
+   "F_ok": true,
+   "F_boxes": 366,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 120,
+     "depth": 17
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 49,
+     "depth": 12
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 131,
+     "depth": 17
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 65,
+     "depth": 16
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 18,
+   "box": [
+    29,
+    35,
+    43,
+    44
+   ],
+   "npts": 14,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -37.86397985741496,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.15369936054365502,
+   "P_arg": [
+    [
+     29,
+     43
+    ],
+    [
+     48,
+     4,
+     11
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -1719.8292836416908,
+   "O_arg": [
+    [
+     35,
+     43
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 114090,
+   "F_ok": true,
+   "F_boxes": 287,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 87,
+     "depth": 12
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 41,
+     "depth": 11
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 97,
+     "depth": 16
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 61,
+     "depth": 15
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 19,
+   "box": [
+    36,
+    42,
+    36,
+    42
+   ],
+   "npts": 28,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -16.649577721953392,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.16284319199621677,
+   "P_arg": [
+    [
+     36,
+     36
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -1682.84240498961,
+   "O_arg": [
+    [
+     42,
+     42
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 248896,
+   "F_ok": true,
+   "F_boxes": 277,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 80,
+     "depth": 17
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 74,
+     "depth": 15
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 59,
+     "depth": 15
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 63,
+     "depth": 15
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 20,
+   "box": [
+    36,
+    42,
+    43,
+    44
+   ],
+   "npts": 14,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -24.314933356828988,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.3308813087642193,
+   "P_arg": [
+    [
+     36,
+     43
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -4179.809679223921,
+   "O_arg": [
+    [
+     42,
+     44
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 131687,
+   "F_ok": true,
+   "F_boxes": 243,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 72,
+     "depth": 12
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 64,
+     "depth": 15
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 59,
+     "depth": 15
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 47,
+     "depth": 14
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  },
+  {
+   "i": 21,
+   "box": [
+    43,
+    44,
+    43,
+    44
+   ],
+   "npts": 3,
+   "keys_ok": true,
+   "s4": "-1",
+   "w": -19.858847711235285,
+   "pts_in_region": true,
+   "dup_pts": false,
+   "sign_ok": true,
+   "P_worst": -0.49999999959435726,
+   "P_arg": [
+    [
+     43,
+     43
+    ],
+    [
+     58,
+     9,
+     9
+    ]
+   ],
+   "P_ok": true,
+   "O_worst": -6219.970803070835,
+   "O_arg": [
+    [
+     44,
+     44
+    ],
+    237,
+    [
+     237,
+     3449
+    ]
+   ],
+   "O_ok": true,
+   "ntriples": 30210,
+   "F_ok": true,
+   "F_boxes": 213,
+   "F_parts": {
+    "chartB": {
+     "ok": true,
+     "boxes": 54,
+     "depth": 10
+    },
+    "chartA": {
+     "ok": true,
+     "boxes": 64,
+     "depth": 12
+    },
+    "nearS": {
+     "ok": true,
+     "boxes": 1,
+     "depth": 0
+    },
+    "nearX": {
+     "ok": true,
+     "boxes": 49,
+     "depth": 13
+    },
+    "nearZ": {
+     "ok": true,
+     "boxes": 45,
+     "depth": 13
+    }
+   },
+   "F_secs": 0.0,
+   "ok": true
+  }
+ ],
+ "uncovered": [],
+ "ok": true,
+ "secs": 5.6
+}

@@ -1,0 +1,4 @@
+278 ok records used (only referee-verified certificates; 0 ok records not verified -> not used)
+R-intervals: 21; intervals with uncovered parts of Omega: 0; R values affected: 0
+integer-pair test R in [16, 64]: R with uncovered pairs: 0
+COVERAGE PASS

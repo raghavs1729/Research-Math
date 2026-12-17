@@ -1,0 +1,14 @@
+  rechecked 1/185 [4s]
+  rechecked 26/185 [150s]
+  rechecked 51/185 [290s]
+  rechecked 76/185 [431s]
+  rechecked 101/185 [556s]
+  rechecked 126/185 [656s]
+  rechecked 151/185 [762s]
+  rechecked 176/185 [865s]
+185 records, 185 rechecked ok; R-intervals 21; uncovered intervals: 0 (905s)
+PASS
+
+real	15m5.977s
+user	15m1.013s
+sys	0m0.204s

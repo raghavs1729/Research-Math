@@ -1,0 +1,13 @@
+S1 R=3: 19 pairs, bad 0; worst hP -0.00537, worst O(end)/R^4 -58.8, min F screen 0
+S1 R=4: 32 pairs, bad 0; worst hP -0.00246, worst O(end)/R^4 -11.1, min F screen 0
+S1 R=5: 49 pairs, bad 0; worst hP -0.00189, worst O(end)/R^4 -4.48, min F screen 0
+S1 R=6: 69 pairs, bad 0; worst hP -0.00166, worst O(end)/R^4 -3.24, min F screen 0
+S1 R=7: 93 pairs, bad 0; worst hP -0.0023, worst O(end)/R^4 -5.13, min F screen 0
+S1 R=8: 120 pairs, bad 0; worst hP -0.0024, worst O(end)/R^4 -5.96, min F screen 0
+S1 R=9: 151 pairs, bad 0; worst hP -0.00236, worst O(end)/R^4 -5.7, min F screen 0
+S1 R=10: 185 pairs, bad 0; worst hP -0.00228, worst O(end)/R^4 -5.39, min F screen 0
+S1 R=11: 223 pairs, bad 0; worst hP -0.0021, worst O(end)/R^4 -4.86, min F screen 0
+S1 R=12: 264 pairs, bad 0; worst hP -0.00149, worst O(end)/R^4 -3.71, min F screen 0
+S1 R=13: 309 pairs, bad 0; worst hP -0.00152, worst O(end)/R^4 -3.64, min F screen 0
+S1 R=14: 357 pairs, bad 0; worst hP -0.00125, worst O(end)/R^4 -2.65, min F screen 0
+S1 R=15: 409 pairs, bad 0; worst hP -0.0011, worst O(end)/R^4 -2.08, min F screen 0

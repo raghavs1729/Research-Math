@@ -149,6 +149,9 @@ A shorter proof outline is in [`PROOF-OUTLINE.md`](PROOF-OUTLINE.md).
   computer-assisted result whose reduction is machine-checked:
   [`../2026-12-sharp-3k-4-small-excess/`](../2026-12-sharp-3k-4-small-excess/), paper
   [doi:10.5281/zenodo.25300490](https://doi.org/10.5281/zenodo.25300490).
+- **Density 4/63 at every prime.** Published separately (17 December 2026), with the whole
+  proof in Lean: the conjecture whenever 4p ≥ 63(r + 3), with no lower bound on p:
+  [`../2026-12-sharp-3k-4-every-prime/`](../2026-12-sharp-3k-4-every-prime/).
 
 ## Known limits
 

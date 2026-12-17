@@ -1,0 +1,10 @@
+name = "lowdensity"
+defaultTargets = ["LowDensity"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "efb448445f31fa215b43ce9f0d58418a72679e45"
+
+[[lean_lib]]
+name = "LowDensity"

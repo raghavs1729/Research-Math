@@ -1,0 +1,18 @@
+R=3: 6 certificates, 19 pairs, uncovered 0, bad 0 -> PASS (3s)
+R=4: 10 certificates, 32 pairs, uncovered 0, bad 0 -> PASS (6s)
+R=5: 14 certificates, 49 pairs, uncovered 0, bad 0 -> PASS (7s)
+R=6: 12 certificates, 69 pairs, uncovered 0, bad 0 -> PASS (7s)
+R=7: 16 certificates, 93 pairs, uncovered 0, bad 0 -> PASS (12s)
+R=8: 15 certificates, 120 pairs, uncovered 0, bad 0 -> PASS (13s)
+R=9: 20 certificates, 151 pairs, uncovered 0, bad 0 -> PASS (13s)
+R=10: 18 certificates, 185 pairs, uncovered 0, bad 0 -> PASS (11s)
+R=11: 22 certificates, 223 pairs, uncovered 0, bad 0 -> PASS (14s)
+R=12: 18 certificates, 264 pairs, uncovered 0, bad 0 -> PASS (13s)
+R=13: 22 certificates, 309 pairs, uncovered 0, bad 0 -> PASS (17s)
+R=14: 18 certificates, 357 pairs, uncovered 0, bad 0 -> PASS (15s)
+R=15: 22 certificates, 409 pairs, uncovered 0, bad 0 -> PASS (18s)
+ALL PASS
+
+real	2m30.694s
+user	2m29.506s
+sys	0m0.152s

@@ -1,0 +1,4 @@
+185 unique (cell, band) records
+distinct active sets: 1  R values failing: 0
+integer test R values: 298 uncovered pairs: 0
+COVERAGE PASS

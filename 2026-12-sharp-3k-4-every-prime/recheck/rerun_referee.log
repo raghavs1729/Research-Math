@@ -1,0 +1,30 @@
+== Lemma S (symbolic)
+LEMMA S PASS
+== S1: R = 3..15 (all pairs, brute-force hP, every p, Fourier on every certificate)
+R=3: 6 certificates, 19 pairs, uncovered 0, all certificates ok: True -> PASS (0.2s)
+R=4: 10 certificates, 32 pairs, uncovered 0, all certificates ok: True -> PASS (0.7s)
+R=5: 14 certificates, 49 pairs, uncovered 0, all certificates ok: True -> PASS (0.8s)
+R=6: 12 certificates, 69 pairs, uncovered 0, all certificates ok: True -> PASS (1.2s)
+R=7: 16 certificates, 93 pairs, uncovered 0, all certificates ok: True -> PASS (1.5s)
+R=8: 15 certificates, 120 pairs, uncovered 0, all certificates ok: True -> PASS (1.9s)
+R=9: 20 certificates, 151 pairs, uncovered 0, all certificates ok: True -> PASS (2.6s)
+R=10: 18 certificates, 185 pairs, uncovered 0, all certificates ok: True -> PASS (3.1s)
+R=11: 22 certificates, 223 pairs, uncovered 0, all certificates ok: True -> PASS (4.0s)
+R=12: 18 certificates, 264 pairs, uncovered 0, all certificates ok: True -> PASS (5.1s)
+R=13: 22 certificates, 309 pairs, uncovered 0, all certificates ok: True -> PASS (4.9s)
+R=14: 18 certificates, 357 pairs, uncovered 0, all certificates ok: True -> PASS (6.9s)
+R=15: 22 certificates, 409 pairs, uncovered 0, all certificates ok: True -> PASS (11.7s)
+S1 SUMMARY: {3: 'PASS', 4: 'PASS', 5: 'PASS', 6: 'PASS', 7: 'PASS', 8: 'PASS', 9: 'PASS', 10: 'PASS', 11: 'PASS', 12: 'PASS', 13: 'PASS', 14: 'PASS', 15: 'PASS'}
+== S2: every ok record (relaxation QP, objective Bernstein, 4-D Fourier, integer points); cached by certificate hash
+S2 four_obj_phys_pts_all records 278 -> ALL OK failed: []
+== S2: deep integer test for R <= 32
+DEEP: pairs 11289, triples 290344746, p-values 59927505, violations 0
+DEEP PASS
+== S2: coverage (ONLY certificates verified OK by s2_check, via the cache; ok records added later are ignored)
+278 ok records used (only referee-verified certificates; 0 ok records not verified -> not used)
+R-intervals: 21; intervals with uncovered parts of Omega: 0; R values affected: 0
+integer-pair test R in [16, 64]: R with uncovered pairs: 0
+COVERAGE PASS
+== S2: exhaustive integer-pair coverage, every R in [16, 2999] (verified certificates only)
+278 verified records; tested 2984 values of R (all of [16,2999], band endpoints +-1, 0 random); R with uncovered integer pairs: 0
+INT-COVER PASS
