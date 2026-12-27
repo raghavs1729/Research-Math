@@ -1,0 +1,260 @@
+% Step C6: contact weights and the case above four.
+\subsection{Contact weights}\label{sec:C6}
+
+Scale the circle to $\TT_L=\RR/L\ZZ$, so that $X_1,X_2,X_3$ have lengths $1,1,L-3$; Proposition~\ref{prop:localopt} holds with all
+measures multiplied by $L$ (its inequalities are homogeneous). Write $A,B,C$ for the three cores. If $L>4$, $C=X_3$ and $A,B$ are
+$X_1,X_2$ ordered so that their component counts satisfy $m\le n$; if $L=4$, order all three by counts, $m\le n\le l$. In both cases
+$l$ is the count of $C$. By Proposition~\ref{prop:finitearcs} the cores are finite unions of pairwise disjoint nondegenerate closed
+arcs, and by Corollary~\ref{cor:closedsums}, $A+B=\TT_L\setminus(-\inter C)$; as the $l$ open runs of $C$ have pairwise disjoint
+closures, $A+B$ has measure $L-(L-3)=3$ and exactly $l$ components. The same holds for every pair.
+
+A \emph{right contact} is a triple $(e_1,e_2,e_3)$ of right endpoints of components of $A,B,C$ (one on each) with $e_1+e_2+e_3=0$ in
+$\TT_L$. Let $\mathcal E$ be the set of all right endpoints (each component of each core contributes one), and for a contact $\kappa$ let
+$\chi_\kappa\in\RR^{\mathcal E}$ be the indicator of its three endpoints.
+
+\begin{lemma}[motion]\label{lem:motion}
+Let $v\in\RR^{\mathcal E}$ satisfy $\langle\chi_\kappa,v\rangle\le0$ for every right contact $\kappa$. For small $\tau>0$ move every right
+endpoint $e$ to $e+\tau v_e$ and keep the left endpoints. The resulting open sets $O_i(\tau)$ (unions of the moved open runs) satisfy
+$0\notin O_1(\tau)+O_2(\tau)+O_3(\tau)$.
+\end{lemma}
+
+\begin{proof}
+For small $\tau$ all runs keep positive length and remain pairwise disjoint with disjoint closures. Take one run on each side and lift
+them to intervals $(a_i,e_i)\subseteq\RR$. Since $0\notin O_1+O_2+O_3$, the interval $(a_1+a_2+a_3,e_1+e_2+e_3)$ contains no multiple of
+$L$; its length is at most $1+1+(L-3)<L$. Let $M$ be the least multiple of $L$ with $M\ge e_1+e_2+e_3$; then $M-L\le a_1+a_2+a_3$. If
+$M>e_1+e_2+e_3$, the upper end stays below $M$ for small $\tau$. If $M=e_1+e_2+e_3$, the three right endpoints form a contact and the
+upper end moves at speed $v_{e_1}+v_{e_2}+v_{e_3}\le0$. The lower end is fixed. There are finitely many triples of runs.
+\end{proof}
+
+\begin{proposition}[weights]\label{prop:weights}
+There are $\theta_1,\theta_2,\theta_3\ge0$ with $\theta_1+\theta_2+\theta_3\le1$, $\theta_3=0$ if $L>4$, and nonnegative numbers
+$\lambda_\kappa$ on the right contacts, such that with $w_i=1+\theta_i$
+\[
+\sum_\kappa\lambda_\kappa\chi_\kappa=\omega,\qquad\omega_e=w_i\text{ for every right endpoint }e\text{ of side }i .
+\]
+Consequently $mw_1=nw_2=lw_3$, $m\le l$, $n\le l$, and
+\[
+\frac lm+\frac ln=\frac{w_1+w_2}{w_3}\le3 .
+\]
+Dividing $\lambda$ by its total gives a probability on the right contacts whose marginal on the right endpoints of each core is
+uniform.
+\end{proposition}
+
+\begin{proof}
+For $v$ as in Lemma~\ref{lem:motion} let $b_i(v)$ be the sum of $v_e$ over the right endpoints of side $i$; the edit of
+Lemma~\ref{lem:motion} changes the length of side $i$ by $\tau b_i(v)$, and for small $\tau$ it is within the radius of
+Proposition~\ref{prop:localopt}. Let $c$ be the number of constrained sides ($2$ if $L>4$, $3$ if $L=4$) and
+$T(v)=(s,(s+b_i)_{i\text{ constrained}})\in\RR^{1+c}$ with $s=b_1+b_2+b_3$. The set $\mathcal C=\{T(v)\}$ is a convex cone, and by
+Proposition~\ref{prop:localopt} it is disjoint from the open orthant $\Omega=(0,\infty)^{1+c}$. By the Hahn--Banach separation
+theorem \cite[Theorem~4.35, p.~151]{vNe}, applied to the open convex set $\Omega$ and the convex set $\mathcal C$, there are $x^*\ne0$
+and $c_0$ with $\langle z,x^*\rangle<c_0\le\langle z',x^*\rangle$ for $z\in\Omega$, $z'\in\mathcal C$. Put $y=-x^*$. As $0\in\mathcal C$,
+$c_0\le0$; as $\mathcal C$ is a cone, $\langle z',y\rangle\le0$ on $\mathcal C$; as $\Omega$ is a cone, $\langle z,y\rangle\ge0$ on
+$\Omega$, so $y\ge0$ coordinatewise. Normalize $\sum y=1$ and write $y=(y_0,(y_i))$. Then $\langle T(v),y\rangle=s+\sum_{i\text{ constr.}}y_ib_i
+=\sum_i(1+\theta_i)b_i$, with $\theta_i=y_i$ on constrained sides and $\theta_3=0$ if $L>4$. Thus
+\begin{equation}\label{eq:wb}
+\langle\omega,v\rangle=\sum_iw_ib_i(v)\le0\quad\text{whenever }\langle\chi_\kappa,v\rangle\le0\text{ for all contacts }\kappa .
+\end{equation}
+\emph{Duality.} Let $Q=\{\sum_\kappa\lambda_\kappa\chi_\kappa:\lambda\ge0\}$. It is closed: by Carath\'eodory's argument every point of $Q$
+is a nonnegative combination of a linearly independent subfamily of the $\chi_\kappa$, and the cone spanned by independent vectors is
+closed, so $Q$ is a finite union of closed sets. If $\omega\notin Q$, apply the separation theorem to an open ball about $\omega$
+disjoint from $Q$ and to $Q$: there is $x^*$ with $\langle\omega,x^*\rangle<c_1\le\langle q,x^*\rangle$ for $q\in Q$; as $Q$ is a cone
+containing $0$, $c_1\le0$ and $\langle q,x^*\rangle\ge0$ on $Q$. Then $v=-x^*$ satisfies $\langle\chi_\kappa,v\rangle\le0$ for all
+$\kappa$ and $\langle\omega,v\rangle>0$, contrary to~\eqref{eq:wb}. So $\omega\in Q$.
+
+Each contact has exactly one endpoint on each side, so summing the identity $\sum\lambda_\kappa\chi_\kappa=\omega$ over the right
+endpoints of side $i$ gives $\sum_\kappa\lambda_\kappa=mw_1=nw_2=lw_3$. As $w_i\ge1$ and (if $L>4$) $w_3=1$, or (if $L=4$) $m\le n\le l$
+by the ordering, $m,n\le l$. If $L>4$, $l/m+l/n=w_1+w_2=2+\theta_1+\theta_2\le3$. If $L=4$,
+$(w_1+w_2)/w_3\le(3-\theta_3)/(1+\theta_3)\le3$.
+\end{proof}
+
+\begin{remark}
+Each right endpoint of $C$ corresponds to the left endpoint of a component of $-C$, hence to the right end of the component of $A+B$
+preceding it; so the third marginal can be read on the components of $A+B$. Reflecting $x\mapsto-x$ gives the same conclusions for left
+endpoints. Neither remark is used above four.
+\end{remark}
+
+\subsection{The case above four}\label{sec:C6above}
+
+Let $L>4$. By~\ref{W} no nonzero integer $h$ puts $A$ and $B$ (cores of length $1$ on $\TT_L$) in arcs of length $2$ (the characters
+of $\TT_L$ are $x\mapsto hx/L$, $h\in\ZZ$).
+
+\emph{Inputs from the traces.} Let $K_A,K_B$ be the traces of $A,B$ (in the coordinate of $\TT_L$). By Propositions~\ref{prop:traces}
+and Corollary~\ref{cor:closedsums}, $K_A+B=A+B$ and $A+K_B=A+B$. For every integer $h\ne0$, the sets $hK_A,hK_B$ cannot lie in closed
+arcs of total length less than $L$: otherwise Lemma~\ref{lem:transfer}(a) would give, in one step, progressions containing $X_{1,p}$
+and $X_{2,p}$ with diameters totaling at most $(1-\epsilon)p$ for some $\epsilon>0$, contrary to~\ref{E:diam}.
+
+\begin{proposition}[strictness]\label{prop:strict}
+$l/m+l/n<3$.
+\end{proposition}
+
+The proof occupies the rest of this subsection. Throughout, $N=L>4$, and $A,B\subseteq\TT_N$ are the cores: finite unions of $m\le n$
+pairwise disjoint nondegenerate closed arcs, each of measure one; the \emph{colors} are the $l$ components of $A+B$, of total length
+three. A \emph{row} is a component of $A$, a \emph{column} a component of $B$, a \emph{cell} a pair (row, column); for a cell $(I,J)$ the
+arc $I+J$ (of length $|I|+|J|\le2<N$) is connected and lies in $A+B$, hence in exactly one color, \emph{the color of the cell}.
+
+\emph{The cell weighting.} By Proposition~\ref{prop:weights} (with $w_3=1$ above four, so $\sum_\kappa\lambda_\kappa=l$), each right
+contact $(e_1,e_2,e_3)$ consists of the right endpoints of a row $I$, a column $J$ and a component $C'$ of $C$. Then $-e_3$ is the left
+endpoint of the component $-C'$ of $-C$; as $A+B=\TT_N\setminus(-\inter C)$, it is the right endpoint of a color $\kappa$, and
+$e_1+e_2=-e_3$ is the right endpoint of $I+J$. As $I+J$ lies in one color and contains the right endpoint of $\kappa$, its color is
+$\kappa$. The contact is determined by $(I,J)$ (the component $C'$ is determined by the color of the cell). Give the cell $(I,J)$ the
+weight $\lambda_\kappa$ of its contact if it comes from a contact, and $0$ otherwise. Then every row has total weight $w_1=l/m=:P$,
+every column $w_2=l/n=:Q$, and every color total weight $w_3=1$ (right endpoints of $C$ correspond bijectively to colors). Moreover
+$Q\ge1$, $P\ge Q$ (as $m\le n$), and in the case to be excluded $P+Q=3$; hence $P\le2$.
+
+\begin{lemma}[classification at equality]\label{lem:classify}
+In this situation, with $P+Q=3$, one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is an integer $h'\ge1$ such that $h'A$ and $h'B$ lie in closed arcs of length at most two.
+\item There is an integer $h\ge1$ such that $A=h^{-1}(A')$, $B=h^{-1}(B')$ and $A+B=h^{-1}(A'+B')$ for sets $A',B'$ of one of the
+following forms (up to independent translations of $A'$ and $B'$): $A'$ one arc of length one and $B'$ two disjoint arcs of total length one,
+$A'+B'$ having two components; or $A'=B'$, two disjoint arcs of total length one, $A'+B'$ having three components.
+\end{enumerate}
+\end{lemma}
+
+Here $h^{-1}(Y)=\{x:hx\in Y\}$ for the endomorphism $x\mapsto hx$ of $\TT_N$, whose kernel $H_h$ has order $h$.
+
+\begin{proof}
+\emph{Step 1: positive cells fill their colors.} For a cell $(I,J)$ in a color $\kappa$ the \emph{slack} $|\kappa|-|I|-|J|$ is
+nonnegative. Summing the slacks with the weights gives $\sum_\kappa|\kappa|-P\sum_I|I|-Q\sum_J|J|=3-P-Q=0$. So every cell of positive
+weight has $I+J=\kappa$. Every color has weight one, so it is $I+J$ for some positive cell; in particular every color has length at most
+$a+b=:T$, where $a$ and $b$ are the largest lengths of a row and of a column.
+
+\emph{Step 2: the largest colors.} Let $X$ and $Y$ be the sets of left endpoints of the rows of length $a$ and of the columns of length
+$b$, of sizes $u$ and $v$. For $x\in X$, $y\in Y$ the cell has length $T$, so its color is $x+y+[0,T]$; conversely a color of length $T$ is
+filled by a positive cell, which must consist of a row of length $a$ and a column of length $b$. So the colors of length $T$ are the arcs
+$s+[0,T]$, $s\in X+Y$, they are $|X+Y|$ in number, and their weight comes only from rows of length $a$ and columns of length $b$. Hence
+\begin{equation}\label{eq:XY}
+|X+Y|\le\min\{Pu,Qv\}\le\tfrac{v}{u+v}Pu+\tfrac{u}{u+v}Qv=\frac{3uv}{u+v}.
+\end{equation}
+
+\emph{Step 3: Kneser.} Let $H$ be the stabilizer of the finite set $X+Y$, a finite subgroup of $\TT_N$ of order $h$, and let $i,j$ be the
+numbers of $H$-cosets met by $X$ and $Y$. By Kneser's theorem in the form quoted in Section~\ref{sec:consequences},
+$|X+Y|\ge|X+H|+|Y+H|-|H|=(i+j-1)h$. As $3uv/(u+v)$ increases in $u$ and $v$ and $u\le ih$, $v\le jh$, \eqref{eq:XY} gives
+$(i+j-1)h\le3ijh/(i+j)$, i.e.\ $(i-j)^2+(i-1)(j-1)\le1$. So $(i,j)\in\{(1,1),(1,2),(2,1),(2,2)\}$, and except for $(1,1)$ equality holds
+throughout: $u=ih$, $v=jh$ (so $X=X+H$, $Y=Y+H$) and $|X+Y|=Pu=Qv$. The case $(2,1)$ would give $2P=Q$, contrary to $P\ge Q$. We write
+$[s;c]=H+s+[0,c]$, a union of $h$ arcs (empty if $c<0$). Multiplication by $h$ maps $H$ to $0$ and maps an arc $s+[0,c]$ with $c<N/h$
+onto $hs+[0,hc]$; so $[s;c]=h^{-1}(hs+[0,hc])$.
+
+\emph{Step 4: a containment principle.} Suppose given a set of \emph{base rows}, a set of \emph{base columns} and a set $\mathcal Z$ of colors
+with union $Z$, such that: (a) every positive cell containing a base row or a base column has its color in $\mathcal Z$; (b) every
+row that is not a base row is strictly shorter than every base row, and likewise for columns; (c) with
+$D_A=\{x:x+J\subseteq Z\text{ for every base column }J\}$ and $D_B=\{y:I+y\subseteq Z\text{ for every base row }I\}$, every base row lies in
+$D_A$, every base column in $D_B$, and $D_A+D_B\subseteq Z$. \emph{Then every row lies in $D_A$, every column lies in $D_B$, and every
+color is in $\mathcal Z$.} Indeed, suppose some row or column is not in its domain; let $x$ be the largest length of a row not in $D_A$ and
+$y$ the largest length of a column not in $D_B$ (when they exist), $a_*,b_*$ the least lengths of base rows and base columns, and
+$M=\max\{x+b_*,a_*+y\}$ over the existing terms. If $M=x+b_*$, take a row $I\not\subseteq D_A$ of length $x$ and a base column $J$ with
+$I+J\not\subseteq Z$; the color $\kappa$ of $(I,J)$ is not in $\mathcal Z$ and $|\kappa|\ge M$; similarly if $M=a_*+y$. A positive cell
+$(I',J')$ filling $\kappa$ contains no base row or column, by (a); and $I'\not\subseteq D_A$ or $J'\not\subseteq D_B$, since otherwise
+$\kappa=I'+J'\subseteq D_A+D_B\subseteq Z$. In the first case $|I'|\le x$ and $|J'|<b_*$ by (b), so $|\kappa|<x+b_*\le M$; in the second
+$|\kappa|<a_*+y\le M$. This contradiction shows that all rows and columns lie in their domains; then a color outside $\mathcal Z$ would be
+filled by a positive cell of non-base intervals lying in their domains, hence contained in $Z$, which is impossible.
+
+\emph{Step 5: two families against two.} Suppose $0\le d<\min\{a,b\}$, the base rows are the $2h$ arcs of $[0;a]\cup[t;a-d]$ and the
+base columns those of $[0;b]\cup[t;b-d]$, $\mathcal Z$ consists of the colors $[0;T]$, $[t;T-d]$, $[2t;T-2d]$, and (a), (b) hold. A
+translate of an arc lies in $Z$ iff it lies in one color, and $Z$ is $H$-invariant; computing,
+\[
+D_A=[0;a]\cup[t;a-d]\cup\bigl([2t;a-2d]\cap[-t;a+d]\bigr),
+\]
+and likewise $D_B$ with $b$ in place of $a$. All pairwise sums of the pieces of $D_A$ and $D_B$ lie in $Z$:
+$[0;a]+[0;b]=[0;T]$, $[0;a]+[t;b-d]=[t;T-d]$, $[t;a-d]+[t;b-d]=[2t;T-2d]$, the third piece of one with $[0;\cdot]$ of the other lies in
+$[2t;T-2d]$, with $[t;\cdot]$ of the other in $[0;T]$, and the two third pieces add into $[2t;a-2d]+[-t;b+d]=[t;T-d]$. So (c) holds, and by
+Step~4 all colors are in $\mathcal Z$, so $l=3h$. If moreover $P=Q=3/2$, then $m=n=2h$, so the base rows and columns are all of them:
+$A=[0;a]\cup[t;a-d]$, $B=[0;b]\cup[t;b-d]$, of measures $h(2a-d)=h(2b-d)=1$, so $a=b$ and $A=B$ (after the translations made). With
+$A'=hA=[0,ha]\cup(ht+[0,h(a-d)])$ and $B'=A'$ this is alternative (ii), second form; $A+B=[0;T]\cup[t;T-d]\cup[2t;T-2d]$ has $3h$
+components, so $A'+B'$ has three.
+
+\emph{Step 6: one family against two.} Suppose $0\le d<b$, the base rows are the $h$ arcs of $[0;a]$, the base columns those of
+$[0;b]\cup[t;b-d]$, $\mathcal Z$ consists of $[0;T]$ and $[t;T-d]$, $P=2$, $Q=1$, and (a), (b) hold. Then $D_B=[0;b]\cup[t;b-d]$, which is
+the set of base columns, and $D_A+D_B\subseteq Z$ holds by the definition of $D_A$; so (c) holds. By Step~4, $l=2h$, hence $m=h$, $n=2h$,
+$A=[0;a]$ and $B=[0;b]\cup[t;b-d]$: alternative (ii), first form, with $A'=[0,ha]$, $B'=[0,hb]\cup(ht+[0,h(b-d)])$.
+
+\emph{Step 7: the cases $(2,2)$ and $(1,2)$.} If $(i,j)=(2,2)$, then $P=Q=3/2$ and $|X+Y|=3h$; in the circle $\TT_N/H$ the two-point images
+of $X$ and $Y$ have exactly three sums, so after translating $X$ and $Y$ independently they have the same points $0,t$ (a coincidence
+$t_1=t_2$ or $t_1=-t_2$ among $\{0,t_1\}+\{0,t_2\}$; in the second case translate $Y$ by $t_1$). Take the largest rows and columns as
+base, $d=0$, and $\mathcal Z$ the $3h$ colors of length $T$. Condition (a) holds because the largest rows have total weight $Pu=3h$, which
+is the total weight of the colors of length $T$, all of which comes from largest rows; likewise for columns. Condition (b) holds by
+definition. Step~5 gives alternative (ii). If $(i,j)=(1,2)$, then $u=h$, $v=2h$, $P=2$, $Q=1$, and after translations $X=H$,
+$Y=H\cup(t+H)$; with $d=0$ the same reasoning and Step~6 give alternative (ii).
+
+\emph{Step 8: the case $(1,1)$.} Translate so that $X,Y\subseteq H$; then $X+Y=H$ (it is $H$-invariant and inside one coset), the colors of
+length $T$ are the $h$ arcs of $[0;T]$, and by~\eqref{eq:XY} $h\le Pu$, $h\le Qv$, with $u,v\le h$. Call a row \emph{offending} if it is not
+contained in $[0;a]$, and a column if it is not contained in $[0;b]$. If there is no offending interval, then $hA\subseteq[0,ha]$ and
+$hB\subseteq[0,hb]$ (a row inside $[0;a]$ lies in one of its arcs), and $ha\le Pua\le P\le2$, $hb\le Qvb\le Q\le2$, since $ua,vb\le1$:
+alternative (i). Otherwise let $d>0$ be the least \emph{drop} ($a-|I|$ for an offending row $I$, $b-|J|$ for an offending column $J$); rows of
+length $a$ start in $X\subseteq H$ and are not offending, so $d>0$.
+
+A color not in $[0;T]$ is filled by a positive cell with at least one offending interval (two non-offending intervals add into $[0;T]$), so
+it has length at most $T-d$. If $I$ is an offending row of drop $d$ and $J$ a largest column, $I+J$ is not contained in $[0;T]$ (otherwise
+$I\subseteq[0;a]$, as $J$ starts in $H$), so its color has length $\ge T-d$, hence is $I+J$. A positive cell filling a color of length $T-d$
+outside $[0;T]$ consists of an offending interval of drop $d$ and a largest interval of the other side. The largest rows have already
+given weight $h$ to $[0;T]$, as have the largest columns. If only rows attain the drop $d$, one such row produces $v$ distinct colors of
+length $T-d$, which need weight $v$ from the largest columns; but they have $Qv-h\le\frac32v-h<v$ left. If only columns attain it,
+$u\le Pu-h$, so $h\le(P-1)u\le(P-1)h$, forcing $P=2$, $u=h$, $Q=1$, and then $v=h$ by $h\le Qv$. If both attain it, the colors of length
+$T-d$ are at least $\max\{u,v\}$ in number and need weight at most $(Pu-h)+(Qv-h)$, so
+$\max\{u,v\}\le Pu+Qv-2h\le3\max\{u,v\}-2h$; hence $u=v=h$ and equality holds. In each case there are exactly $h$ colors of length $T-d$,
+$u=v=h$, and these colors exhaust the remaining weight of the largest rows and columns. As $u=v=h$, the largest rows are the $h$ arcs of
+$[0;a]$ and every other row is offending; likewise for columns. One offending interval of drop $d$ together with the opposite largest
+family produces $h$ colors of length $T-d$, i.e.\ all of them; so they are the arcs of $[t;T-d]$ for one $t$, and every interval of drop
+$d$ starts in $t+H$.
+
+\emph{Only columns attain the drop.} Each color of $[t;T-d]$ has weight one from cells (largest row, column of drop $d$), and each column has
+weight $Q=1$; as the columns of drop $d$ start in $t+H$ and are disjoint, there are at most $h$ of them, so exactly $h$, forming $[t;b-d]$ and
+spending all their weight there. Step~6 applies with base rows $[0;a]$, base columns $[0;b]\cup[t;b-d]$ and $\mathcal Z=\{[0;T],[t;T-d]\}$:
+(a) holds by the weight count just made, (b) because every other column has drop $>d$. Alternative (ii) follows.
+
+\emph{Both attain the drop.} Let $X'$, $Y'\subseteq t+H$ be the left endpoints of the rows and columns of drop $d$, of sizes $u',v'$. A cell
+of two such intervals has length $T-2d$ and starts in $2t+H$. It is not inside $[t;T-d]$: that would give $t\in H+[0,d]$, so $[t;T-d]$
+would meet $[0;T]$. If $2t\in H+[0,2d]$, take the largest rows and columns as base and $\mathcal Z=\{[0;T],[t;T-d]\}$. Then
+$D_A=[0;a]\cup[t;a-d]$, $D_B=[0;b]\cup[t;b-d]$, and $[t;a-d]+[t;b-d]=[2t;T-2d]\subseteq[0;T]$, so (c) holds; (a) holds as the largest
+weights are exhausted on $\mathcal Z$; (b) holds. By Step~4 all rows lie in $[0;a]\cup[t;a-d]$ and all columns in $[0;b]\cup[t;b-d]$.
+Multiplication by $2h$ sends these into $[0,2ha]\cup(2ht+[0,2h(a-d)])\subseteq[0,2ha]$, because $2ht\in[0,2hd]$; similarly for $B$; and
+$ha,hb\le1$. This is alternative (i) with $h'=2h$.
+
+Otherwise the cells of two drop-$d$ intervals lie in colors outside $[0;T]\cup[t;T-d]$. Since the largest weights are exhausted, every further
+color is filled by a cell of two intervals of drop $\ge d$, hence has length at most $T-2d$, and each cell of two drop-$d$ intervals is its
+own color; there are $r=|X'+Y'|\ge\max\{u',v'\}$ of them, and $r\le h$ as $X'+Y'\subseteq2t+H$. The drop-$d$ rows have spent weight $(Q-1)h$
+on $[t;T-d]$ (the remaining weight of the largest columns), and the drop-$d$ columns $(P-1)h$. Each of the $r$ new colors has weight one,
+counted once in the row sums and once in the column sums, so
+\[
+2r\le\bigl(Pu'-(Q-1)h\bigr)+\bigl(Qv'-(P-1)h\bigr)=Pu'+Qv'-h\le3\max\{u',v'\}-h\le3r-h .
+\]
+Hence $r=h$, equality throughout, $u'=v'=h$, and $Pu'-(Q-1)h=Qv'-(P-1)h=h$, i.e.\ $P=Q=3/2$. Now Step~5 applies with base rows
+$[0;a]\cup[t;a-d]$, base columns $[0;b]\cup[t;b-d]$ and $\mathcal Z=\{[0;T],[t;T-d],[2t;T-2d]\}$: (a) holds since all weights of the base
+intervals are spent on $\mathcal Z$, (b) since every other interval has drop $>d$, and $d<\min\{a,b\}$ since the drop-$d$ intervals have
+positive length. Alternative (ii) follows.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:strict}]
+Suppose $l/m+l/n=3$. Alternative (i) of Lemma~\ref{lem:classify} is excluded by~\ref{W}. In alternative (ii) let $X=hA=A'$, $Y=hB=B'$,
+$Z=h(A+B)=X+Y$; these have measures $1,1,3$ (multiplication by $h$ preserves Lebesgue measure and $A=h^{-1}(A')$). Let
+$A^+=\{x:x+B\subseteq A+B\}$ and $B^+=\{y:A+y\subseteq A+B\}$. By the inputs from the traces, $K_A\subseteq A^+$ and $K_B\subseteq B^+$,
+and $X^*=hA^+$, $Y^*=hB^+$ satisfy $X^*+Y\subseteq Z$, $X+Y^*\subseteq Z$; and $X^*,Y^*$ do not lie in closed arcs of total length less
+than $L$ (as $hK_A\subseteq X^*$, $hK_B\subseteq Y^*$). Also, by~\ref{W}, no positive integer $q$ puts $qX,qY$ in arcs of length at most two
+(that would put $qhA,qhB$ there). In both forms a translate of an arc lies in $Z$ iff it lies in one component of $Z$.
+
+\emph{First form.} After translations $X=[0,1]$, $Y=[0,b]\cup(u+[0,c])$, $b+c=1$, and $Z=[0,1+b]\cup(u+[0,1+c])$ with these two arcs
+disjoint. If $y\in Y^*$, then $y+[0,1]$ lies in one of them, so $y\in[0,b]$ or $y\in u+[0,c]$: $Y^*\subseteq Y$. If $x\in X^*$, then
+$x+[0,b]$ and $x+u+[0,c]$ each lie in one component of $Z$; if either lies in ``its own'' component ($[0,1+b]$, resp.\ $u+[0,1+c]$), then
+$x\in[0,1]$. Otherwise $x-u\in[0,2c]$ and $x+u\in[0,2b]$, so $2u$ has a representative in $[-2c,2b]$; then $2Y=[0,2b]\cup(2u+[0,2c])$ lies in
+an arc of length at most $2b+2c=2$, and $2X=[0,2]$: excluded. So $X^*\subseteq[0,1]$. The two gaps of $Y$ have total length $L-1$, so $Y$ lies
+in an arc of length at most $L-(L-1)/2=(L+1)/2$, and $1+(L+1)/2<L$ as $L>3$: a contradiction.
+
+\emph{Second form.} After translations $X=Y=[0,a]\cup(u+[0,b])$ with $a+b=1$, $a\ge b$, $a<u<L-b$, and the three components of $Z$ are
+$[0,2a]$, $u+[0,1]$, $2u+[0,2b]$. Let $x\in X^*\cup Y^*$ (the two conditions coincide as $X=Y$). If $x+[0,a]$ lies in $[0,2a]$ or in $u+[0,1]$,
+then $x\in[0,a]$ or $x\in u+[0,b]$; if $x+u+[0,b]$ lies in $u+[0,1]$ or in $2u+[0,2b]$, then $x\in[0,a]$ or $x\in u+[0,b]$. Otherwise
+$x-2u\in[0,2b-a]$ and $x+u\in[0,2a-b]$, which forces $a\le2b$ and gives a representative of $3u$ in $[a-2b,2a-b]=[3a-2,2-3b]$; as $3a\le2$
+and $3b\le2$, the arcs $[0,3a]$ and $3u+[0,3b]$ then lie in one arc of length at most two, so $3X=3Y$ does: excluded. Hence
+$X^*,Y^*\subseteq X$, and $X$ cannot lie in an arc of length less than $L/2$. The arcs $[0,u+b]$ and $[u,L+a]$ contain $X$, so
+$u+b\ge L/2$ and $L-u+a\ge L/2$, i.e.\ $2u\in[L-2b,L+2a]$, and $2u$ has a representative in $[-2b,2a]$. Then $2X=[0,2a]\cup(2u+[0,2b])$
+lies in an arc of length at most $2$: excluded. This proves Proposition~\ref{prop:strict}.
+\end{proof}
+
+\begin{proposition}[Step~\ref{C:above}]\label{prop:above}
+There is no extremal sequence with $L>4$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:finitearcs}, $A,B\subseteq\TT_L$ are unions of $m$ and $n$ pairwise disjoint nondegenerate closed arcs, each of
+measure one; $A+B$ has measure three and $l$ components; and $l/m+l/n<3$ by Proposition~\ref{prop:strict}. Theorem~A with $N=L>4$ gives a
+positive integer $h$ with $hA,hB$ in closed arcs of length at most two, which~\ref{W} excludes.
+\end{proof}

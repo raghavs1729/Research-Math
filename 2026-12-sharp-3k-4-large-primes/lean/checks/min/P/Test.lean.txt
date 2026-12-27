@@ -1,0 +1,4 @@
+variable {p : Nat}
+abbrev stmt : Prop := ∀ {p : Nat} (h : p = p), p = p
+theorem test (b : Nat) : stmt := fun h => h
+example (n : Nat) : n = n := test 1 (rfl : n = n)

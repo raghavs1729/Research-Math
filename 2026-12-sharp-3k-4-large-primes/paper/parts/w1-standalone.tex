@@ -1,0 +1,25 @@
+% Standalone wrapper for the first part. Reads the preamble of main.tex (everything before
+% \begin{document}) and then the part. Compile from this directory with pdflatex.
+\makeatletter
+\let\wone@document\document
+\def\document{\endinput}
+\makeatother
+\input{../main.tex}
+\makeatletter
+\let\document\wone@document
+\makeatother
+\usepackage{xr}\externaldocument{../main}
+\providecommand{\todo}[1]{\textbf{[TODO: #1]}}
+\setcounter{section}{4}
+\begin{document}
+\section{Proof of Theorem A (Steps A1--A5)}
+% Labels of main.tex used here are not available in the standalone build; references to them print
+% as ??. Steps are numbered as in main.tex only in the full build.
+\input{w1-prelim.tex}
+\IfFileExists{w1-trios.tex}{\input{w1-trios.tex}}{}
+\IfFileExists{w1-rank.tex}{\input{w1-rank.tex}}{}
+\IfFileExists{w1-second.tex}{\input{w1-second.tex}}{}
+\IfFileExists{w1-prime.tex}{\input{w1-prime.tex}}{}
+\bibliographystyle{amsplain}
+\bibliography{../refs,w1-refs}
+\end{document}

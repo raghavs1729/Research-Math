@@ -1,0 +1,179 @@
+% Part II, file 1: setting, Step B1, and the use of Part I at a=1/4.
+%
+% New notation of Part II (beyond Sections 2--3 and Part I):
+%   (c), (n)           the hypotheses of Theorem B' (no translation period; the count condition)
+%   q_0                a common denominator of the lifted endpoints (after Step B1)
+%   G^{(i)}, G         the closures of the one-list and of the joint monodromy groups
+%   W_i, w_i, \ell_i   the complementary line at z=1 in the unitary frame, a unit vector on it,
+%                      and the covector \langle\cdot,w_i\rangle
+%   R^{(i)}, R         the monodromy about z=1 (one list, joint)
+%   s=(z-1)^{1/4}      the local parameter at the quarter (Sections 6.3, 6.4 only)
+%   \mathcal U         the subspace of H cut out by the inactive eigenforms (Section 6.5)
+%   (C_B,C_E)          the companion pair of the start and end polynomials of a list
+%
+
+\subsection{The setting at one quarter}\label{sec:w3-setting}
+
+Throughout this section $A,B,C\subseteq\TT_4$ are as in Theorem~B$'$: finite unions of nondegenerate closed
+arcs, each of total length one, with $0\notin\inter A+\inter B+\inter C$, and with the two hypotheses
+\begin{itemize}[leftmargin=3em]
+\item[(c)] none of $A,B,C$ has a translation period;
+\item[(n)] each of $A,B,C$ has at least three components, and it is not the case that all three have
+exactly three components and are translates of one another.
+\end{itemize}
+We suppose that no positive integer $d$ puts $dA$, $dB$, $dC$ into closed arcs of length at most two,
+and derive a contradiction. As announced in Section~\ref{sec:archB}, no minimality and no badness in the
+sense of Step~\ref{A:min} is used; the proof is that of Steps~\ref{A:rank}--\ref{A:upper} with the
+changes stated below, and every statement of Section~\ref{sec:proofA} that we use is either quoted together with a check
+that its proof uses none of the hypotheses $1/4<a$, minimality, badness, or it is restated in a changed
+form and the change is proved here.
+
+\subsubsection{Step~\ref{B:approx}: rational approximation}
+
+Divide all lengths by four. We obtain three lists $X_1,X_2,X_3\subseteq\TT$ of pairwise disjoint
+nondegenerate closed arcs, of masses $a=1/4$, with $0\notin\inter X_1+\inter X_2+\inter X_3$, satisfying
+(c) and (n). Let $I_i$ index the components of $X_i$, $m_i=|I_i|\ge3$, $I=I_1\sqcup I_2\sqcup I_3$,
+$s_0=|I|$. List the components of $X_i$ in cyclic order as $v_1,\dots,v_{m_i}$ and choose real lifts
+$[b_v,e_v]$ satisfying~\eqref{eq:order} with strict inequalities and $0\le b_{v_1}<1$. For a triple
+$T=(\alpha,\beta,\gamma)\in I_1\times I_2\times I_3$ put $K_T=\lfloor b_\alpha+b_\beta+b_\gamma\rfloor$; then
+\eqref{eq:triple} holds, by the argument given there (it uses only the avoidance of zero by the sum of the
+interiors).
+
+\begin{proposition}[Step~\ref{B:approx}]\label{prop:w3-approx}
+If Theorem~B$'$ fails for some trio, it fails for a trio with rational endpoints, with the same counts and
+cyclic orders, satisfying \textup{(c)} and \textup{(n)}.
+\end{proposition}
+
+\begin{proof}
+Keep the counts, the cyclic orders and the integers $K_T$ of the given failing trio, and consider the set
+$\mathcal P\subseteq\RR^I\times\RR^I$ of points $(b,e)=((b_v)_v,(e_v)_v)$ satisfying
+\begin{enumerate}[label=(P\arabic*)]
+\item $b_{v_1}<e_{v_1}<b_{v_2}<\dots<b_{v_{m_i}}<e_{v_{m_i}}<b_{v_1}+1$ for each list $i$;
+\item $\sum_{v\in I_i}(e_v-b_v)=1/4$ for each $i$;
+\item $K_T\le b_\alpha+b_\beta+b_\gamma$ and $e_\alpha+e_\beta+e_\gamma\le K_T+1$ for each triple $T$.
+\end{enumerate}
+Every point of $\mathcal P$ defines three lists of pairwise disjoint nondegenerate closed arcs (the images of the
+$[b_v,e_v]$), with the given counts and cyclic orders, masses $1/4$, and $0\notin\inter X_1+\inter X_2+\inter X_3$:
+a point of the latter set is the image of a point of some open interval $(b_\alpha+b_\beta+b_\gamma,
+e_\alpha+e_\beta+e_\gamma)\subseteq(K_T,K_T+1)$, which contains no integer. The given trio is a point
+$p_0\in\mathcal P$.
+
+\emph{Rational points.} Let $\mathcal A$ be the affine subspace defined by the equations (P2) and the equations
+obtained by replacing by equalities those inequalities of (P3) that are equalities at $p_0$. These are linear
+equations with rational coefficients and constants, and they have the solution $p_0$; by Gaussian elimination
+over $\mathbb Q$ the solution set $\mathcal A$ is $p_1+\operatorname{span}_\RR(d_1,\dots,d_n)$ with $p_1$ and
+the $d_l$ rational. Hence the rational points of $\mathcal A$ (rational combinations of the $d_l$ added to $p_1$)
+are dense in $\mathcal A$. The remaining conditions of (P1)--(P3) are strict at $p_0$, hence hold on a
+neighbourhood of $p_0$. So every neighbourhood of $p_0$ contains rational points of $\mathcal P$.
+
+\emph{The hypotheses are open.} We show that each of the following subsets of $\mathcal P$ is relatively
+closed, and that only finitely many of them are relevant near $p_0$; since $p_0$ lies in none of them, a
+neighbourhood of $p_0$ avoids all.
+
+(i) \emph{List $i$ has a translation period.} Extend the lifts by $b_{v_{l+m}}=b_{v_l}+1$,
+$e_{v_{l+m}}=e_{v_l}+1$. Suppose $X_i+t=X_i$ with $t\notin\ZZ$. Translation by $t$ permutes the components
+and preserves their cyclic order, so it maps $v_l$ to $v_{l+j}$ for a fixed $j$ modulo $m=m_i$; $j\not\equiv0$,
+because a translation mapping an arc of length less than one onto itself maps its starting point to itself,
+so $t\in\ZZ$. Take $1\le j\le m-1$ and the lift $\tilde t=b_{v_{1+j}}-b_{v_1}$ of $t$. The numbers
+$b_{v_1}+\tilde t<e_{v_1}+\tilde t<\dots<e_{v_m}+\tilde t<b_{v_1}+1+\tilde t$ and
+$b_{v_{1+j}}<e_{v_{1+j}}<\dots<e_{v_{m+j}}<b_{v_{1+j}}+1$ are two increasing sequences of lifts of the same
+sequence of points of $\TT$ (the endpoints of $v_{1+j},\dots,v_{m+j}$ in cyclic order), with the same first
+term and all terms in an interval of length less than one; so they coincide. Hence
+\[
+b_{v_{l+j}}-b_{v_l}=e_{v_{l+j}}-e_{v_l}=b_{v_{1+j}}-b_{v_1}\qquad(1\le l\le m),
+\]
+and conversely these equations give the period $b_{v_{1+j}}-b_{v_1}\notin\ZZ$. So the set in question is
+the union over $j=1,\dots,m_i-1$ of the sets cut out by these linear equations, which is closed.
+
+(ii) \emph{All counts are three and the three lists are translates of one another.} By the same argument,
+$X_{i'}=X_i+t$ holds for some $t$ if and only if for some $j\in\{0,1,2\}$ the differences
+$b^{(i')}_{v_{l+j}}-b^{(i)}_{v_l}$ and $e^{(i')}_{v_{l+j}}-e^{(i)}_{v_l}$ ($l=1,2,3$, extended lifts) all equal
+one number (a lift of $t$); this is again a finite union of closed sets. (This case is relevant only if all counts are three.)
+
+(iii) \emph{A positive integer $d$ puts $X_1,X_2,X_3$ into closed arcs of length at most $1/2$.} For fixed $d$
+this set is closed: if $p_n\to p$ in $\mathcal P$ and $dX_i(p_n)\subseteq[c_n,c_n+\tfrac12]$, pass to a
+subsequence with $c_n\to c$ in $\TT$; every point of $X_i(p)$ is a limit of points of $X_i(p_n)$, so
+$dX_i(p)\subseteq[c,c+\tfrac12]$. If $d$ works at a point where some component has length $\lambda$, then
+$d\lambda\le1/2$ (the image under multiplication by $d$ of an arc of length $\lambda$ is an arc of length
+$d\lambda$ if $d\lambda<1$ and is $\TT$ otherwise). Near $p_0$ a fixed component of $X_1$ has length at least half
+its length $\lambda_0$ at $p_0$, so only $d\le1/\lambda_0$ are relevant.
+
+Hence there is a rational point of $\mathcal P$ whose trio satisfies (c) and (n) and admits no positive integer
+$d$. Multiplying lengths by four gives the required failing trio on $\TT_4$.
+\end{proof}
+
+\emph{Uses:} only the definitions; (c) and (n) are carried along as open conditions. This is where the rationality hypothesis of
+Theorem~B is removed: Theorem~B$'$ is stated, and proved, for arbitrary real endpoints.
+
+\subsubsection{Normalization}\label{sec:w3-normal}
+From now on $X_1,X_2,X_3\subseteq\TT$ is a trio as above with rational lifts $b_v,e_v$, satisfying (c), (n),
+\eqref{eq:order} strictly and \eqref{eq:triple}, with masses $a=1/4$, and such that no positive integer $d$ puts
+the three lists into closed arcs of length at most $1/2$. Let $q_0$ be a common denominator of all $b_v,e_v$.
+We use the notation of Section~\ref{sec:notation} and of Section~\ref{sec:proofA} for this trio: $D=D_1\oplus D_2\oplus D_3$,
+$u_i$, $E$, $J$, $\tau_z$, $\omega(z,x)=\iota_x\tau_z$, $\tau(t)$, $S=\tau'(0)$, the ranks $2r$, $2k$, the kernels
+$H$, $H_v$, and the number $j$, all defined as in Section~\ref{sec:rank} (the definitions there use only
+\eqref{eq:order} and \eqref{eq:triple}). We write $m_i=\dim D_i$ and $M=m_1+m_2+m_3=s_0=\dim D$.
+
+The following inequality, the only geometric input of the whole proof (Section~\ref{sec:archB}), is
+\eqref{eq:triple} together with the strictness of~\eqref{eq:order}:
+\begin{equation}\label{eq:w3-triple}
+K_T\le b_\alpha+b_\beta+b_\gamma<e_\alpha+e_\beta+e_\gamma\le K_T+1\qquad(T=(\alpha,\beta,\gamma)).
+\end{equation}
+
+\subsubsection{What is used from the proof of Theorem~A, and in what form}\label{sec:w3-inventory}
+Section~\ref{sec:proofA} is written for the trio of Proposition~\ref{prop:matched}, with $1/4<a\le1/3$. We use the following
+statements of Section~\ref{sec:proofA} for the present trio. For each we record whether its proof uses anything beyond
+\eqref{eq:order}, \eqref{eq:triple}, $0<a<1$ and generic rank statements; ``verbatim'' means that we checked
+the proof in Section~\ref{sec:proofA} and found that it does not.
+
+\begin{enumerate}[label=(I\arabic*),leftmargin=3em]
+\item Section~\ref{sec:alg} (alternating forms, generic kernels, the commuting operators $A_h$, joint
+eigenforms, the Pfaffian identity, three lists, Laurent polynomials and widths): pure algebra, verbatim.
+\item The tensors of Section~\ref{sec:rank}, \eqref{eq:expsub}, \eqref{eq:SE}, and the local test
+(Proposition~\ref{prop:localtest}): verbatim. The proof of Proposition~\ref{prop:localtest} uses only the
+definitions and the fact that a limit of forms of rank at most $2r$ has rank at most $2r$.
+\item The unitary test, Lemmas~\ref{lem:frob}, \ref{lem:continuation}, \ref{lem:unitarymono} and
+\ref{lem:Fbounds}: verbatim for any trio satisfying \eqref{eq:order} strictly, \eqref{eq:triple}, and $0<a<1$.
+(Lemma~\ref{lem:frob} at $z=1$ needs that the eigenvalues $0,a$ of $B_X$ do not differ by a nonzero integer;
+Lemma~\ref{lem:unitarymono} uses the interlacing~\eqref{eq:interlace} and $\sin\pi a>0$; Lemma~\ref{lem:Fbounds}
+uses $a\le1$ in its last line.) At $a=1/4$ we have $\epsilon=1-3a=a=1/4$, and we need a sharper form of
+Lemma~\ref{lem:Fbounds}(b); it is Lemma~\ref{lem:w3-expansion} below.
+\item Proposition~\ref{prop:covariant} and Proposition~\ref{prop:unitary}: \emph{changed}. Step~1 of the proof
+of Proposition~\ref{prop:covariant} uses $4a-1>0$. The changed statements are Proposition~\ref{prop:w3-covariant}
+and Theorem~\ref{thm:w3-rank} (Step~\ref{B:rank}).
+\item Theorem~\ref{thm:rk} (Step~\ref{A:rank}) follows from Propositions~\ref{prop:localtest} and \ref{prop:unitary}
+by the argument after its statement; we use that argument verbatim with Theorem~\ref{thm:w3-rank} in place of
+Proposition~\ref{prop:unitary}.
+\item Section~\ref{sec:second} up to and including Lemma~\ref{lem:plucker}: Lemma~\ref{lem:schur2}, the two
+instances after it, Lemma~\ref{lem:simrestrict} (given Theorem~\ref{thm:rk}), the pairs of directions and
+\eqref{eq:Gammasigns}, Lemmas~\ref{lem:leadminor} and~\ref{lem:plucker}, and the paragraph ``the rank on a pure
+tensor'': verbatim (linear algebra and generic ranks). The rest of Section~\ref{sec:second} (the grid matrix,
+Propositions~\ref{prop:bg}, \ref{prop:gbE}) uses $4a-1>0$ and is \emph{replaced} by Theorem~\ref{thm:w3-second}
+(Step~\ref{B:second}).
+\item The grid of Section~\ref{sec:grid} and Propositions~\ref{prop:dimlower}--\ref{prop:dimupper}: \emph{not
+used}. The positivity of $\dim P$ fails at $a=1/4$; its two uses (positive fields in Step~\ref{A:orbit}, and
+Step~\ref{A:dim}) are replaced.
+\item Section~\ref{sec:w2-A6} up to and including Lemma~\ref{lem:w2-focaleq}: verbatim, given
+Theorem~\ref{thm:rk} and $b_D\le b_E$. These proofs use exactly~\eqref{eq:w2-mixed}, the generic rank $2r=2k+2$,
+and $b_D\le b_E$; we checked that they use neither $a>1/4$ nor the grid. Lemma~\ref{lem:w2-inputs} (the input
+family): verbatim, with the closed digits on all three lists, so that $L_1=L_2=L_3=aQ$ (its proof uses only that
+the digits of a list are distinct modulo $Q$ and form runs). Proposition~\ref{lem:w2-posfields},
+Lemmas~\ref{lem:w2-inker}, \ref{lem:w2-polar} and Proposition~\ref{prop:w2-orbit}: \emph{replaced} by
+Section~\ref{sec:w3-orbit} (Step~\ref{B:orbit}). Lemma~\ref{lem:w2-mstar} and Proposition~\ref{prop:w2-planes}:
+used with the space $\mathcal U$ of Section~\ref{sec:w3-orbit} in place of the span of the positive fields; the
+change is proved there.
+\item Section~\ref{sec:w2-A7}: Lemmas~\ref{lem:w2-tri1}, \ref{lem:w2-cycles}, \ref{lem:w2-inv} (verbatim: they use only
+Lemma~\ref{lem:w2-central}, available by (I8), and linear algebra), Proposition~\ref{prop:w2-tri},
+Lemma~\ref{lem:w2-leaves}, Lemma~\ref{lem:w2-log}, Lemma~\ref{lem:w2-ram}, Lemma~\ref{lem:w2-tangdiv} and
+Lemma~\ref{lem:w2-dual}: used with ``positive field'' replaced by ``polynomial field in $\mathcal U$''; the
+properties of positive fields used in these proofs are listed and checked in Section~\ref{sec:w3-norm}. In particular, part (iii) of
+Proposition~\ref{prop:w2-tri} needs that $\mathcal U$ is spanned by polynomial fields, that the joint eigenforms outside $\Delta$ vanish on it and
+no member of $\Delta$ does, that the distinguished eigenform of the chart lies in $\Delta$, and that the joint spaces of $\Delta$ are planes to
+which the lists project along three distinct lines; see Lemma~\ref{lem:w3-Zprops}.
+Lemma~\ref{lem:w2-norm}, Propositions~\ref{prop:w2-mixed}, \ref{prop:w2-cover}, \ref{prop:w2-sep}:
+\emph{changed}, Section~\ref{sec:w3-norm} (Step~\ref{B:cover}). Parts (ii)--(iv) of Proposition~\ref{prop:w2-tri}, used in the proof of Lemma~\ref{lem:w2-leaves}, use the three algebraic inputs
+proved in Appendix~\ref{sec:alg-inputs}.
+\item Section~\ref{sec:w2-A89}: Lemma~\ref{lem:w2-window} verbatim (with $\varkappa=1-3a=1/4$); the other
+statements are replaced by Sections~\ref{sec:w3-roots} and~\ref{sec:w3-reduced} (Steps~\ref{B:roots},
+\ref{B:reduced}).
+\end{enumerate}

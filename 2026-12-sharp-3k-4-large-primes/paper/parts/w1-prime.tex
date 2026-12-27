@@ -1,0 +1,83 @@
+% Part I: Fourier matrices of prime order (used in Step A9 and in the prime grids of Part I).
+%
+\subsection{Fourier matrices of prime order}\label{sec:prime}
+
+Steps~\ref{A:lower}--\ref{A:upper} use grids of prime order $Q$, with no relation to the endpoint denominators.
+The only input from arithmetic is the following theorem (Chebotarev's theorem on the minors of the Fourier
+matrix of prime order). We prove it, following the determinant argument indicated in the sources.
+
+\begin{lemma}\label{lem:cyclo}
+Let $Q$ be prime and $\Phi_Q(X)=1+X+\dots+X^{Q-1}$. Then $\Phi_Q$ is irreducible in $\mathbb Q[X]$; consequently,
+for $\xi=e^{2\pi i/Q}$, every $g\in\ZZ[X]$ with $g(\xi)=0$ is $\Phi_Q h$ with $h\in\ZZ[X]$, and there is a ring
+homomorphism $\phi:\ZZ[\xi]\to\mathbb F_Q$ with $\phi(\xi)=1$ and $\phi(n)=n\bmod Q$ for $n\in\ZZ$.
+\end{lemma}
+
+\begin{proof}
+\emph{Gauss's lemma over $\ZZ$.} If $A,B\in\ZZ[X]$ have coefficients with no common prime factor
+(\emph{primitive}), so has $AB$: for a prime $\ell$, $A$ and $B$ are nonzero modulo $\ell$, and $\mathbb F_\ell[X]$
+is a domain. Hence if a monic $F\in\ZZ[X]$ factors as $F=A'B'$ in $\mathbb Q[X]$, writing $A'=\alpha A$,
+$B'=\beta B$ with $A,B$ primitive in $\ZZ[X]$ and $\alpha,\beta\in\mathbb Q$, $\alpha\beta$ is $\pm1$ (compare
+contents), so $F=\pm AB$ with $A,B\in\ZZ[X]$ of the same degrees as $A',B'$.
+\emph{Eisenstein.} $F(X)=\Phi_Q(X+1)=((X+1)^Q-1)/X=\sum_{k=1}^Q\binom Qk X^{k-1}$ is monic, its other
+coefficients are divisible by $Q$ (as $Q$ is prime and $1\le k\le Q-1$), and its constant term is $Q$. Suppose
+$F=AB$ in $\ZZ[X]$ with $\deg A=i\ge1$, $\deg B=j\ge1$, leading coefficients $\pm1$. Modulo $Q$,
+$AB\equiv X^{Q-1}$; as $\mathbb F_Q[X]$ is a unique factorization domain and the degrees are kept, $A\equiv\pm X^i$
+and $B\equiv\pm X^j$; so $Q$ divides the constant terms of $A$ and $B$, and $Q^2$ divides the constant term $Q$ of
+$F$, which is false. So $F$, hence $\Phi_Q$, is irreducible over $\mathbb Q$.
+\emph{Consequences.} $\Phi_Q(\xi)=(\xi^Q-1)/(\xi-1)=0$, so $\Phi_Q$ is the minimal polynomial of $\xi$; if
+$g(\xi)=0$, then $\Phi_Q$ divides $g$ in $\mathbb Q[X]$, and since $\Phi_Q$ is monic, division with remainder in
+$\ZZ[X]$ gives $g=\Phi_Qh$ with $h\in\ZZ[X]$. The homomorphism $\ZZ[X]\to\mathbb F_Q$, $X\mapsto1$, kills
+$\Phi_Q$ (as $\Phi_Q(1)=Q$), hence the kernel of $\ZZ[X]\to\ZZ[\xi]$, $X\mapsto\xi$, and so factors through
+$\ZZ[\xi]$.
+\end{proof}
+
+\begin{lemma}[Chebotarev]\label{lem:cheb}
+Let $Q$ be prime, $\xi=e^{2\pi i/Q}$, and $\mathcal A,\mathcal B\subseteq\ZZ/Q$ with $|\mathcal A|=|\mathcal B|$.
+Then the matrix $(\xi^{\alpha\beta})_{\alpha\in\mathcal A,\beta\in\mathcal B}$ is nonsingular.
+\end{lemma}
+
+\begin{proof}
+Let $b=|\mathcal A|$, write $\mathcal B=\{n_1<\dots<n_b\}$ with representatives $0\le n_i<Q$, and let
+$\mathcal A=\{\alpha_1,\dots,\alpha_b\}$. In $\ZZ[Z_1,\dots,Z_b]$ let $\mathrm D(Z)=\det(Z_j^{n_i})_{i,j}$ and
+$\mathrm V(Z)=\prod_{i<j}(Z_j-Z_i)$. For $i<j$, $\mathrm D$ vanishes on $Z_i=Z_j$, so division by the monic (in
+$Z_j$) polynomial $Z_j-Z_i$ over $\ZZ[Z_l:l\ne j]$ leaves remainder zero; the factors $Z_j-Z_i$ are pairwise
+non-associate primes of the unique factorization domain $\ZZ[Z]$; so $\mathrm D=\mathrm V\,\mathrm S$ with
+$\mathrm S\in\ZZ[Z]$. \emph{Value at $(1,\dots,1)$.} For real $q>1$ put $Z_j=q^{j-1}$. Then
+$\mathrm D=\det((q^{n_i})^{j-1})=\prod_{i<j}(q^{n_j}-q^{n_i})$ (a Vandermonde determinant in the $q^{n_i}$) and
+$\mathrm V=\prod_{i<j}(q^{j-1}-q^{i-1})$. Letting $q\to1$ and using $(q^n-q^{n'})/(q-1)\to n-n'$,
+\[
+\mathrm S(1,\dots,1)=\prod_{i<j}\frac{n_j-n_i}{j-i}=\frac{\prod_{i<j}(n_j-n_i)}{\prod_{j=1}^b(j-1)!}
+\]
+by continuity of the polynomial $\mathrm S$. The numerator is a product of integers in $(0,Q)$ and the
+denominator a product of integers in $[1,b-1]\subseteq[1,Q-1]$; neither is divisible by the prime $Q$. As
+$\mathrm S(1,\dots,1)$ is an integer, $Q\nmid\mathrm S(1,\dots,1)$. \emph{Specialization.} With $\phi$ of
+Lemma~\ref{lem:cyclo}, $\phi(\mathrm S(\xi^{\alpha_1},\dots,\xi^{\alpha_b}))=\mathrm S(1,\dots,1)\bmod Q\ne0$, so
+$\mathrm S(\xi^{\alpha_1},\dots,\xi^{\alpha_b})\ne0$; and $\mathrm V(\xi^{\alpha_1},\dots)\ne0$ since the
+$\xi^{\alpha_j}$ are distinct. Hence $\det(\xi^{\alpha_jn_i})=\mathrm D(\xi^{\alpha_1},\dots)\ne0$.
+\end{proof}
+
+\begin{corollary}[interpolation on a prime grid]\label{cor:primeinterp}
+Let $Q$ be prime and let $\mathcal U$ be a set of $M\le Q$ integers pairwise distinct modulo $Q$, and
+$t_1,\dots,t_{M'}$ distinct $Q$-th roots of unity, $M'\le M$. Then the linear map
+$(c_u)_{u\in\mathcal U}\mapsto(\sum_uc_ut_l^u)_{l\le M'}$ is onto $\CC^{M'}$, and bijective if $M'=M$. In particular,
+for disjoint arcs of the circle with integer digit intervals $[L_v,U_v]$ inside $[Qb_v,Qe_v]$ ($Q$ large), Laurent
+polynomials supported on the digit intervals can be given arbitrary values at any $\sum_v(U_v-L_v+1)$ distinct
+$Q$-th roots of unity; and if the polynomials of one list are required to have list sums vanishing at a set of
+$m'$ roots of unity, with $m'$ at most the number of digits of that list minus $\kappa$, these conditions are
+independent, and remain so after removing $\kappa$ digits.
+\end{corollary}
+
+\begin{proof}
+The matrix $(t_l^u)$ is, after choosing $\mathcal A=\{\alpha_l\}$ with $t_l=\xi^{\alpha_l}$ and replacing each $u$ by
+its residue, a submatrix with $M'$ rows of the matrix of Lemma~\ref{lem:cheb} (the residues of $\mathcal U$ are
+distinct); any $M'$ of its columns form a nonsingular square matrix. For the arcs: digits of distinct arcs are
+distinct modulo $Q$ for large $Q$, as the arcs are disjoint closed subsets of the circle; a list sum at $t$ is the
+evaluation $\sum_uc_ut^u$ over the digits of the list.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:cheb} is the theorem cited as ``the prime Fourier minors'' in the sources of
+Steps~\ref{A:lower}--\ref{A:upper}; it is the only arithmetic property of prime grids used in Section~\ref{sec:proofA}. The grids of
+Steps~\ref{A:dim}--\ref{A:cover} are not prime (their order is a multiple of the endpoint denominators); there the
+consecutive-frequency Vandermonde arguments of Lemma~\ref{lem:gridfacts} replace it.
+\end{remark}

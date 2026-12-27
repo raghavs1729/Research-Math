@@ -1,0 +1,13 @@
+(1) distances to translates D+t (exact, t in units of 1/(2p)):
+   X1: t=0: 7/1019 = 0.00687;  best t=-7/2038: 7/2038 = 0.00343
+   X2: t=0: 3/1019 = 0.00294;  best t=-1/2038: 5/2038 = 0.00245
+   X3: t=0: 6/1019 = 0.00589;  best t=7/2038: 5/2038 = 0.00245
+(2) U+U, C as stated, mu(U)=1, mu(U+U)=3, no period; shortest arcs containing hU and hC, h=1..6:
+    [(1, '13/7', '18/7'), (2, '16/7', '20/7'), (3, '15/7', '16/7'), (4, '24/7', '20/7'), (5, '26/7', '22/7'), (6, '4', '4')]
+    h with both in arcs of length at most two: [] ; with U alone: [1]
+(3) sets U (cell 0 occupied) of measure one with mu(U+U)=3 and no h for U alone:
+    g=3: 12 sets; failures by (components of U, of U+U, relation): {}
+    g=4: 80 sets; failures by (components of U, of U+U, relation): {}
+    g=5: 260 sets; failures by (components of U, of U+U, relation): {(3, 3, 'C a translate of U'): 30}
+    g=6: 916 sets; failures by (components of U, of U+U, relation): {(3, 3, 'C a translate of U'): 36}
+    g=7: 1806 sets; failures by (components of U, of U+U, relation): {(3, 3, 'C a translate of U'): 84}

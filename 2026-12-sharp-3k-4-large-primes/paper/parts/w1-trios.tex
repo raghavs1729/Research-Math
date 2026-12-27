@@ -1,0 +1,363 @@
+% Part I: Steps A1--A3 (strict model, rectification, matched minimum).
+%
+% New notation (beyond Sections 2--3 and Section 5.1):
+%   lists X_1,X_2,X_3 of a trio, index sets I_1,I_2,I_3 of their components, s=m_1+m_2+m_3
+%   lifts [b_v,e_v] of the components; K_T for a triple T=(i,j,k) in I_1 x I_2 x I_3
+%   left/right contact triples; the polytope \mathcal P and its ungauged version \widetilde{\mathcal P}
+%   F = x_1+x_2+x_3+\min_i x_i ;  W = \sum_i x_i/m_i ;  T = \sum_i 1/m_i
+%
+\subsection{Strict trios and the matched minimum}\label{sec:trios}
+
+In this subsection we prove Steps~\ref{A:model}--\ref{A:min}. Throughout, for a closed arc $I$ of $\TT$
+and $h\in\ZZ_{\ge1}$ we use that $hI$ is a closed arc of length $\min\{h|I|,1\}$ (the whole circle if
+$h|I|\ge1$); in particular, if $hX$ lies in a closed arc of length less than one, then $h|I|<1$ for every
+component $I$ of $X$. A translation of the three sets of a trio by $t_1,t_2,t_3$ with $t_1+t_2+t_3=0$
+preserves avoidance, the masses, the counts and goodness (it translates $hX_i$ by $ht_i$); we call it a
+\emph{gauge translation}. The trio conditions and goodness are symmetric in the three sets.
+
+\subsubsection{Step~\ref{A:model}: the strict model}
+
+\begin{proposition}\label{prop:model}
+Suppose Theorem~A fails for some $N>4$ and sets $A,B$ as there (degenerate arcs allowed). Then there is a
+bad strict trio.
+\end{proposition}
+
+\begin{proof}
+Write $A=\bigcup_{i=1}^m[\alpha_i,\alpha_i+p_i]$ and $B=\bigcup_{j=1}^n[\beta_j,\beta_j+q_j]$ with lifts
+$\alpha_i,\beta_j\in\RR$ and $p_i,q_j\ge0$, $\sum p_i=\sum q_j=1$; arcs are images in $\TT_N$, and
+$p_i,q_j\le1<N$. Some $p_{i_0}>0$ and some $q_{j_0}>0$. The arcs of $A$ are pairwise disjoint and closed, so
+the gaps between cyclically consecutive arcs of $A$ are positive; the same for $B$. Let $\gamma>0$ be less
+than all these gaps and than all gaps between consecutive components of $A+B$ (there are $\ell$
+components, closed and pairwise disjoint; $A+B\ne\TT_N$ since $\mu(A+B)=3<N$).
+
+For $0<\varepsilon$ put $A_\varepsilon=\bigcup_i[\alpha_i,\alpha_i+p_i+\varepsilon/m]$,
+$B_\varepsilon=\bigcup_j[\beta_j,\beta_j+q_j+\varepsilon/n]$ and $\delta=\varepsilon/m+\varepsilon/n$.
+If $\varepsilon/m,\varepsilon/n<\gamma$, the enlarged arcs are still pairwise disjoint, all nondegenerate,
+and $\mu(A_\varepsilon)=\mu(B_\varepsilon)=1+\varepsilon$.
+
+\emph{The sum.} $A+B$ is the union of the $mn$ cells $c_{ij}=[\alpha_i+\beta_j,\alpha_i+\beta_j+p_i+q_j]$
+(possibly single points), and $A_\varepsilon+B_\varepsilon$ is the union of the enlarged cells
+$c_{ij}^\varepsilon=[\alpha_i+\beta_j,\alpha_i+\beta_j+p_i+q_j+\delta]$. Let $K$ be a component of $A+B$;
+lift it to $[\kappa,\kappa']\subseteq\RR$ ($\kappa\le\kappa'$, $\kappa'-\kappa\le3<N$) and lift each cell
+contained in $K$ to an interval $[s_c,t_c]\subseteq[\kappa,\kappa']$; the union of these intervals is
+$[\kappa,\kappa']$. Then the union of the intervals $[s_c,t_c+\delta]$ contains $[\kappa,\kappa']$, contains
+$[\kappa',\kappa'+\delta]$ (take a cell with $t_c=\kappa'$), and lies in $[\kappa,\kappa'+\delta]$; so it is
+$[\kappa,\kappa'+\delta]$. Every cell lies in exactly one component. Hence $A_\varepsilon+B_\varepsilon$ is
+the union over the components $K$ of the arcs $K^\delta$ obtained by extending $K$ at its right end by
+$\delta$. If $\delta<\gamma$ these $\ell$ arcs are pairwise disjoint, so they are the components of
+$A_\varepsilon+B_\varepsilon$, and
+\[
+\mu(A_\varepsilon+B_\varepsilon)=\mu(A+B)+\ell\delta=3+\varepsilon\lambda,\qquad\lambda=\ell/m+\ell/n .
+\]
+This holds also when some arcs of $A$ or $B$ are single points, and when some component of $A+B$ is a
+single point.
+
+\emph{The trio.} Let $\varepsilon_0>0$ be such that $\varepsilon/m,\varepsilon/n,\delta<\gamma$ and
+$3+\varepsilon\lambda<N$ for $\varepsilon<\varepsilon_0$, and also $N>4+\varepsilon(2\lambda-2)$ (possible
+since $N>4$). For $0<\varepsilon<\varepsilon_0$ put $C_\varepsilon=-\cl(\TT_N\setminus(A_\varepsilon+
+B_\varepsilon))$ and let $X,Y,Z\subseteq\TT$ be the images of $A_\varepsilon,B_\varepsilon,C_\varepsilon$
+under $\TT_N\to\TT$, $t\mapsto t/N$. The sets $X,Y$ are bodies. The set $S=X+Y$ is a finite union of
+nondegenerate closed arcs and is not $\TT$, so $\TT\setminus S$ is a nonempty finite union of open arcs with
+pairwise disjoint closures (Lemma~\ref{lem:interiors}(a)) and $Z$ is a body. The masses are
+\[
+x=y=\frac{1+\varepsilon}N,\qquad z=1-\frac{3+\varepsilon\lambda}N,\qquad
+\rho=1-x-y-z=\frac{1+\varepsilon(\lambda-2)}N .
+\]
+Then $\rho<x=y$ is equivalent to $\lambda<3$, and $\rho<z$ to $N>4+\varepsilon(2\lambda-2)$. Avoidance: by
+Lemma~\ref{lem:interiors}(a), $\inter Z=-(\TT\setminus S)$, so if $x'+y'+z'=0$ with $x'\in X$, $y'\in Y$
+and $z'\in\inter Z$, then $-z'=x'+y'\in S$ and $-z'\notin S$, which is absurd; a fortiori
+$0\notin\inter X+\inter Y+\inter Z$. So $(X,Y,Z)$ is a strict trio.
+
+\emph{Goodness would give the conclusion.} Suppose that for a sequence $\varepsilon_k\to0$ the trio
+$(X_k,Y_k,Z_k)$ is good with multiplier $h_k$. Then $h_kX_k$ lies in a closed arc of length
+$x+\rho=(2+\varepsilon_k(\lambda-1))/N<1$, and $X_k$ contains the arc of length $p_{i_0}/N$ obtained from
+$[\alpha_{i_0},\alpha_{i_0}+p_{i_0}]$; hence $h_k<N/p_{i_0}$. Pass to a subsequence with $h_k=h$ constant and
+with closed arcs $[c_k,c_k+L_k]\supseteq hX_k$, $[c'_k,c'_k+L'_k]\supseteq hY_k$, $L_k,L'_k\to2/N$,
+$c_k\to c$, $c'_k\to c'$ in $\TT$. Since $A\subseteq A_{\varepsilon_k}$, every point $y$ of $h(A/N)$ satisfies
+$y-c_k\in[0,L_k]$ modulo one for all $k$, hence $y-c\in[0,2/N]$. So $h(A/N)\subseteq[c,c+2/N]$, and likewise
+$h(B/N)\subseteq[c',c'+2/N]$. Multiplication by $N$ commutes with multiplication by $h$, so $hA$ and $hB$
+lie in closed arcs of length $2$ of $\TT_N$, contrary to the assumption that Theorem~A fails for $A,B$.
+Hence for some $\varepsilon\in(0,\varepsilon_0)$ the strict trio $(X,Y,Z)$ is bad.
+\end{proof}
+
+\emph{Use of the hypotheses.} $\lambda<3$ and $N>4$ enter only through $\rho<x$, $\rho<y$ and $\rho<z$.
+
+\subsubsection{Step~\ref{A:rect}: rectification}
+Step~\ref{A:rect} is Lemma~\ref{lem:rect}, proved in Section~\ref{sec:consequences} for every strict trio.
+We also use Lemma~\ref{lem:points}, and the fact (stated after Lemma~\ref{lem:CD}) that the deficit of a
+strict trio is nonnegative.
+
+\subsubsection{Step~\ref{A:min}: the matched minimum}
+By Proposition~\ref{prop:model} bad strict trios exist. Fix one, $(X_1,X_2,X_3)$, whose total count
+$s=m_1+m_2+m_3$ is least among all bad strict trios; after renumbering, $m_1\le m_2\le m_3$. (A body has
+nondegenerate components by definition.) Thus:
+\begin{equation}\label{eq:minimality}
+\text{every strict trio with total count less than $s$ is good.}
+\end{equation}
+
+\paragraph{Lifts and contact integers.} Let $I_i$ index the components of $X_i$, the three index sets
+disjoint, $I=I_1\sqcup I_2\sqcup I_3$. List the components of $X_i$ in cyclic order as $v_1,\dots,v_{m_i}$ and
+choose real lifts $[b_v,e_v]$ with
+\begin{equation}\label{eq:order}
+b_{v_1}\le e_{v_1}\le b_{v_2}\le\cdots\le b_{v_{m_i}}\le e_{v_{m_i}}\le b_{v_1}+1,
+\end{equation}
+all inequalities strict for the trio itself. After a gauge translation, $b_{v_1}=0$ for the first component
+$v_1$ of $X_1$ and of $X_2$. For a triple $T=(i,j,k)\in I_1\times I_2\times I_3$ the open interval
+$(b_i+b_j+b_k,e_i+e_j+e_k)$ is the sum of the interiors of the three lifted arcs; its image in $\TT$ lies in
+$\inter X_1+\inter X_2+\inter X_3$, so it contains no integer. Hence $K_T=\lfloor b_i+b_j+b_k\rfloor$ satisfies
+\begin{equation}\label{eq:triple}
+K_T\le b_i+b_j+b_k,\qquad e_i+e_j+e_k\le K_T+1 .
+\end{equation}
+(If $b_i+b_j+b_k\notin\ZZ$, an integer in $(K_T,e_i+e_j+e_k)$ would lie in the open interval.)
+
+\paragraph{The polytope.} Let $\widetilde{\mathcal P}\subseteq\RR^{I}\times\RR^I$ be the set of points
+$p=(b'_v,e'_v)_{v\in I}$ satisfying \eqref{eq:order} for each list and \eqref{eq:triple} for every triple,
+with the integers $K_T$ fixed above; and $\mathcal P$ the subset with $b'_{v_1}=0$ for the first components of
+$X_1$ and $X_2$. Gauge translations (adding $t_i$ to all $b'_v,e'_v$ with $v\in I_i$, $\sum t_i=0$) preserve
+$\widetilde{\mathcal P}$, and every point of $\widetilde{\mathcal P}$ is gauge equivalent to exactly one point
+of $\mathcal P$. The set $\mathcal P$ is a compact polyhedron: it is closed; the coordinates of lists $1,2$ lie in
+$[0,1]$ by \eqref{eq:order}; and for $k\in I_3$, \eqref{eq:triple} with any $i,j$ gives $b'_k\ge K_T-2$ and
+$e'_k\le K_T+1$. For $p\in\widetilde{\mathcal P}$ let $x_i(p)=\sum_{v\in I_i}(e'_v-b'_v)\ge0$ and
+\[
+F(p)=x_1+x_2+x_3+\min\{x_1,x_2,x_3\},\qquad W(p)=\sum_i\frac{x_i}{m_i},\qquad T=\sum_i\frac1{m_i}.
+\]
+$F$ is concave and $W$ is linear. Say that $p$ is \emph{nondegenerate} if all inequalities
+\eqref{eq:order} are strict. A nondegenerate $p$ defines three bodies $X_i(p)$, the images of the
+$[b'_v,e'_v]$, with the counts $m_i$ and masses $x_i(p)$ (no list is all of $\TT$, since some gap is positive).
+As above, \eqref{eq:triple} gives $0\notin\inter X_1(p)+\inter X_2(p)+\inter X_3(p)$. Hence a
+nondegenerate $p$ gives a strict trio if and only if $F(p)>1$ (strictness is $\rho<\min x_i$ with
+$\rho=1-\sum x_i$). The chosen trio is a nondegenerate point $p_0\in\mathcal P$ with $F(p_0)>1$.
+
+\begin{lemma}\label{lem:poly}
+Every $p\in\widetilde{\mathcal P}$ with $F(p)>1$ is nondegenerate, and the trio $(X_i(p))$ is a bad strict trio
+with counts $m_1,m_2,m_3$.
+\end{lemma}
+
+\begin{proof}
+By gauge invariance we may assume $p\in\mathcal P$. Put $p_t=(1-t)p_0+tp\in\mathcal P$ ($0\le t\le1$); by
+concavity $F(p_t)\ge(1-t)F(p_0)+tF(p)>1$. The set of $t$ at which $p_t$ is nondegenerate is relatively open
+in $[0,1]$ and contains $0$; let $\mathcal T$ be its connected component containing $0$, an interval
+$[0,t^*)$ with $t^*\le1$, or $[0,1]$. For $t\in\mathcal T$ the trio $\mathcal X(t)=(X_i(p_t))$ is strict.
+
+\emph{Goodness is closed in $\mathcal T$.} Let $t_k\to t$ in $\mathcal T$ with $\mathcal X(t_k)$ good with
+multipliers $h_k$. The components of $X_1(p_{t'})$ have lengths depending continuously on $t'$ and positive
+at $t$, so they are at least some $c>0$ for $t'$ near $t$; since $h_kX_1(p_{t_k})$ lies in an arc of length
+$<1$, $h_k<1/c$. On a subsequence $h_k=h$ and the three windows $[c_{ik},c_{ik}+L_{ik}]$ of lengths
+$L_{ik}=x_i(p_{t_k})+\rho(p_{t_k})$ converge to $[c_i,c_i+x_i(p_t)+\rho(p_t)]$. A point $y=b'_v+\theta(e'_v
+-b'_v)$ ($\theta\in[0,1]$) of $X_i(p_t)$ is the limit of the points $y_k$ with the same $v,\theta$ at $p_{t_k}$,
+and $hy_k$ lies in the $k$-th window; so $hy$ lies in the limit window. Thus $\mathcal X(t)$ is good.
+
+\emph{Goodness is open in $\mathcal T$.} Let $\mathcal X(t)$ be good with $h$. The windows of $hX_1(p_t)$ and
+$hX_2(p_t)$ have total length $x_1+x_2+2\rho=1-x_3+\rho<1$. If every coordinate of $p_{t'}$ differs from
+that of $p_t$ by at most $\eta$, every point of $X_i(p_{t'})$ is within $\eta$ of a point of $X_i(p_t)$ (same
+$v,\theta$), so $hX_1(p_{t'})$, $hX_2(p_{t'})$ lie in arcs of total length at most $1-x_3+\rho+4h\eta<1$ for
+$t'$ near $t$. Lemma~\ref{lem:rect} makes $\mathcal X(t')$ good.
+
+Since $\mathcal X(0)$ is bad and $\mathcal T$ is connected, every $\mathcal X(t)$, $t\in\mathcal T$, is bad. If
+$\mathcal T=[0,1]$ we are done. Suppose $\mathcal T=[0,t^*)$ and let $q=p_{t^*}$: some inequality in
+\eqref{eq:order} is an equality at $q$, and $F(q)>1$. We derive a contradiction.
+
+\emph{The masses at $q$.} For $t<t^*$ the trio $\mathcal X(t)$ is strict, so its deficit is nonnegative and
+$\sum_ix_i(p_t)\le1$; by continuity $\sum_ix_i(q)\le1$, and $F(q)>1$ gives $\min_ix_i(q)>1-\sum_ix_i(q)\ge0$.
+
+\emph{The reduced trio.} Let $X_i^0\subseteq\TT$ be the union of the images of the intervals $[b'_v,e'_v]$
+of $q$ with $b'_v<e'_v$, and $P_i$ the finite set of images of the $b'_v$ with $b'_v=e'_v$. As sets,
+$X_i(q):=X_i^0\cup P_i$ is the image of all the intervals of $q$. Each $X_i^0$ is a finite union of nondegenerate
+closed arcs (touching arcs merge), nonempty and of measure $x_i(q)\in(0,1)$, hence a body; and its number of
+components is at most $m_i$, with strict inequality for at least one $i$ (a zero width deletes a component,
+a zero gap merges two). For each $i$ let $E_i$ be the finite set of images of all the $b'_v,e'_v$ ($v\in I_i$)
+at $q$. A point of $X_i^0\setminus E_i$ lies in the image of an open interval $(b'_v,e'_v)$ of $q$.
+
+\emph{Claim.} (\(\alpha\)) $0\notin\inter X^0_1+\inter X^0_2+\inter X^0_3$; (\(\beta\)) for each $i$ and
+$\{j,k\}=\{1,2,3\}\setminus\{i\}$, $(-P_i)\cap(\inter X^0_j+\inter X^0_k)=\emptyset$. Suppose
+$y_1+y_2+y_3=0$ in $\TT$ with $y_j\in\inter X^0_j$ for $j$ in a set $\Sigma$ of at least two indices and, if
+$\Sigma\ne\{1,2,3\}$, $y_i\in P_i$ for the remaining index $i$. In case (\(\alpha\)) choose $y'_1\in\inter X^0_1\setminus E_1$
+near $y_1$, then $y'_2\in\inter X^0_2\setminus(E_2\cup(-y'_1-E_3))$ near $y_2$, and put $y'_3=-y'_1-y'_2$, which is
+near $y_3$, hence in $\inter X^0_3\setminus E_3$. In case (\(\beta\)) keep $y'_i=y_i\in P_i$, choose
+$y'_j\in\inter X^0_j\setminus(E_j\cup(-y_i-E_k))$ near $y_j$ and put $y'_k=-y_i-y'_j\in\inter X^0_k\setminus E_k$.
+(These choices are possible because the sets removed are finite and the interiors are open.) In both cases
+$y'_1+y'_2+y'_3=0$, each $y'_l$ is the image of a point $\tilde y_l\in[b'_{v_l},e'_{v_l}]$ for some $v_l\in I_l$,
+and $\tilde y_l$ lies in the open interval $(b'_{v_l},e'_{v_l})$ for at least two indices $l$ (those not kept in
+$P_i$). Hence $\tilde y_1+\tilde y_2+\tilde y_3$ lies in the open interval $(b'_{v_1}+b'_{v_2}+b'_{v_3},\
+e'_{v_1}+e'_{v_2}+e'_{v_3})\subseteq(K_T,K_T+1)$, $T=(v_1,v_2,v_3)$, by \eqref{eq:triple} at $q$; but it is an
+integer. This proves the claim.
+
+By (\(\alpha\)), $0\notin\inter X^0_1+\inter X^0_2+\inter X^0_3$. With $\rho(q)=1-\sum x_i(q)$ and
+$F(q)>1$, $(X_1^0,X^0_2,X_3^0)$ is a strict trio with total count less than $s$; by \eqref{eq:minimality}
+it is good, with some multiplier $h$. By (\(\beta\)), $(-P_1)\cap(\inter X^0_2+\inter X^0_3)=
+\emptyset$, so Lemma~\ref{lem:points} gives that $h(X^0_1\cup P_1)=hX_1(q)$ lies in a closed arc of length
+$x_1(q)+\rho(q)$; by symmetry (Lemma~\ref{lem:points} applied with the roles of the lists permuted) $hX_2(q)$
+lies in a closed arc of length $x_2(q)+\rho(q)$. The total $1-x_3(q)+\rho(q)$ is less than one. For $t<t^*$
+close to $t^*$ every point of $X_i(p_t)$ is within $\eta$ of a point of $X_i(q)$ (same $v,\theta$), with
+$\eta\to0$ as $t\to t^*$, so $hX_1(p_t)$, $hX_2(p_t)$ lie in closed arcs of total length less than one, and
+Lemma~\ref{lem:rect} makes $\mathcal X(t)$ good. This contradicts the badness on $\mathcal T$.
+\end{proof}
+
+\begin{lemma}[balancing]\label{lem:balance}
+\textup{(a)} $m_3T<4$, equivalently $m_3/m_1+m_3/m_2<3$.
+\textup{(b)} Let $p\in\widetilde{\mathcal P}$ with $F(p)>1$. Then $F(p)\le4W(p)/T$, and the point $\beta(p)$
+obtained from $p$ by adding $c_i=(W(p)/T-x_i(p))/m_i$ to every $e'_v$, $v\in I_i$, lies in
+$\widetilde{\mathcal P}$, is nondegenerate, and has $x_i(\beta(p))=W(p)/T$ for all $i$, $W(\beta(p))=W(p)$ and
+the same left coordinates and the same right triple sums $e'_i+e'_j+e'_k$ as $p$.
+\end{lemma}
+
+\begin{proof}
+\emph{Right shifts.} Adding $c_i$ to every $e'_v$ with $v\in I_i$ changes $x_i$ by $m_ic_i$, every width of
+list $i$ by $c_i$, every gap of list $i$ by $-c_i$, every right triple sum by $c_1+c_2+c_3$ and $W$ by
+$\sum_ic_i$; the left coordinates and the inequalities $K_T\le b'_i+b'_j+b'_k$ are untouched. So if
+$\sum c_i=0$ the triple inequalities stay valid and $W$ is unchanged, and the shifted point lies in
+$\widetilde{\mathcal P}$ as long as all widths and gaps stay nonnegative.
+
+(a) Suppose $m_3T\ge4$ and take the nondegenerate point $p_0$. Shift by $s(c_1,c_2,c_3)$, $s\ge0$, with
+$c_1=-1/m_1$, $c_2=-1/m_2$, $c_3=1/m_1+1/m_2$ ($\sum c_i=0$). The masses change by $s(-1,-1,m_3/m_1+m_3/m_2)$:
+the total mass increases by $s(m_3T-3)\ge s$ and the minimum decreases by at most $s$, so $F\ge F(p_0)>1$
+along the motion. The widths of list $1$ decrease at rate $1/m_1$, so some width or gap reaches zero at a
+first time $s_0<\infty$; the point at $s_0$ lies in $\widetilde{\mathcal P}$, has $F>1$ and is degenerate,
+contrary to Lemma~\ref{lem:poly}. So $m_3T<4$, i.e.\ $1+m_3/m_1+m_3/m_2<4$.
+
+(b) Put $\lambda_i=4/(m_iT)$. By (a), $m_iT\le m_3T<4$, so $\lambda_i>1$, and $\sum_i\lambda_i=4$. Then
+$4W/T=\sum_i\lambda_ix_i=\sum_ix_i+\sum_i(\lambda_i-1)x_i$ with positive weights $\lambda_i-1$ of sum one, so
+$\sum_i(\lambda_i-1)x_i\ge\min_ix_i$, with equality iff the $x_i$ are equal (all $x_i\ge0$). Hence
+$F\le4W/T$. Now move from $p$ by the shifts $sc_i$, $0\le s\le1$, with $c_i$ as in the statement;
+$\sum_ic_i=W(p)/T\cdot T-W(p)=0$. The masses move linearly from $x_i(p)$ to $W(p)/T$, so by concavity
+$F\ge\min\{F(p),4W(p)/T\}=F(p)>1$ along the motion. If a width or gap reached zero at a first time
+$s_0\le1$, the point there would contradict Lemma~\ref{lem:poly}. So the motion stays nondegenerate and ends at
+$\beta(p)$.
+\end{proof}
+
+\begin{lemma}[a balanced maximizer]\label{lem:max}
+There is a nondegenerate $p^\sharp\in\mathcal P$ at which $W$ attains its maximum over $\mathcal P$ and with
+$x_1=x_2=x_3$.
+\end{lemma}
+
+\begin{proof}
+Let $p'=\beta(p_0)$ (Lemma~\ref{lem:balance}(b), followed by the gauge translation into $\mathcal P$, which
+changes nothing else) and let $p^*\in\mathcal P$ maximize the linear function $W$ on the compact set
+$\mathcal P$. For $0\le t\le1$ let $p_t=(1-t)p'+tp^*\in\mathcal P$; $W(p_t)\ge W(p')$. Let $\tilde p_t$ be
+$p_t$ with $c_i(t)=(W(p_t)/T-x_i(p_t))/m_i$ added to the right endpoints of list $i$; $c_i(t)$ is affine in
+$t$, $\sum_ic_i(t)=0$, $\tilde p_0=p'$. The triple inequalities hold at $\tilde p_t$ (the left coordinates
+and the right triple sums are those of $p_t$), the masses are $W(p_t)/T$, and
+$F(\tilde p_t)=4W(p_t)/T\ge4W(p')/T=F(p')>1$. Let $t_0$ be the supremum of the $t\in[0,1]$ such that
+$\tilde p_{t'}$ is nondegenerate for all $t'\le t$. By continuity all widths and gaps are nonnegative at
+$\tilde p_{t_0}$, so $\tilde p_{t_0}\in\mathcal P$ and, as $F>1$ there, it is nondegenerate by
+Lemma~\ref{lem:poly}; hence $t_0=1$ (otherwise nondegeneracy would persist beyond $t_0$). Put
+$p^\sharp=\tilde p_1$; $W(p^\sharp)=W(p^*)$.
+\end{proof}
+
+\paragraph{Contacts.} At a point $p\in\widetilde{\mathcal P}$ a triple $T=(i,j,k)$ is a \emph{left contact}
+if $b'_i+b'_j+b'_k=K_T$ and a \emph{right contact} if $e'_i+e'_j+e'_k=K_T+1$. Its \emph{incidence vector} is
+$\mathbf 1_T=e_i^*+e_j^*+e_k^*\in(\RR^I)^*$. The \emph{left (right) incidence rank} is the rank of the incidence
+vectors of the left (right) contacts. The vectors $\delta\in\RR^I$ that are constant on each $I_i$ with
+values $t_i$, $\sum t_i=0$, are killed by every $\mathbf1_T$; they form a space $\mathcal G$ of dimension $2$.
+So every incidence rank is at most $s-2$, and it equals $s-2$ iff the common kernel of the incidence vectors
+is exactly $\mathcal G$.
+
+\begin{lemma}[first-order conditions]\label{lem:kkt}
+Let $p\in\widetilde{\mathcal P}$ be nondegenerate and maximize $W$ on $\widetilde{\mathcal P}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\delta\in\RR^I$ satisfies $\mathbf 1_T(\delta)=0$ for all left contacts $T$ of $p$, then
+$\sum_i\frac1{m_i}\sum_{v\in I_i}\delta_v=0$. The same holds for right contacts.
+\item Every component $v\in I$ belongs to at least one left contact and at least one right contact.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$W$ is invariant under gauge translations, so $p$ also maximizes $W$ on $\widetilde{\mathcal P}$ (if
+$p\in\mathcal P$ maximizes on $\mathcal P$). (a) Moving the left coordinates to $b'+\sigma\delta$ keeps the
+left contacts, and for $|\sigma|$ small keeps the strict inequalities in \eqref{eq:order} and in the
+non-contact left inequalities; the right inequalities are untouched. So both signs of $\sigma$ are feasible,
+and $W$ changes by $-\sigma\sum_i\frac1{m_i}\sum_{v\in I_i}\delta_v$, which must therefore vanish. For the
+right side, move $e'+\sigma\delta$; $W$ changes by $+\sigma\sum_i\frac1{m_i}\sum_{v\in I_i}\delta_v$.
+(b) If $v\in I_i$ lies in no left contact, decrease $b'_v$ slightly: all left inequalities through $v$ are
+strict at $p$ and stay valid, the others are unchanged, the order inequalities stay strict, and $W$ increases
+by $\sigma/m_i>0$, contradicting maximality. If $v$ lies in no right contact, increase $e'_v$ slightly.
+\end{proof}
+
+\begin{proposition}[the matched minimum]\label{prop:matched}
+There is a bad strict trio $(X_1,X_2,X_3)$ with counts $m_1\le m_2\le m_3$ of least total count $s$ among bad
+strict trios, with real lifts $[b_v,e_v]$ satisfying \eqref{eq:order} strictly and \eqref{eq:triple} for
+integers $K_T$, such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $x_1=x_2=x_3=:a$;
+\item $m_3/m_1+m_3/m_2<3$;
+\item the left contacts and the right contacts each have incidence rank $s-2$, and every component lies in a
+left contact and in a right contact;
+\item all $b_v,e_v$ are rational;
+\item $1/4<a\le1/3$ and $m_1\ge2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Start from $p^\sharp$ of Lemma~\ref{lem:max}; it maximizes $W$ on $\widetilde{\mathcal P}$, is nondegenerate,
+balanced with common mass $a=W(p^\sharp)/T$, and gives a bad strict trio with counts $m_i$ (Lemma~\ref{lem:poly}),
+of least total count. We raise the incidence ranks keeping these properties.
+
+\emph{Left side.} Suppose the left incidence rank at $p$ (a nondegenerate maximizer with masses $a$) is less
+than $s-2$, and choose $\delta$ in the common kernel of the left contact vectors with $\delta\notin\mathcal G$.
+For $\sigma\ge0$ let $p(\sigma)$ have left coordinates $b'+\sigma\delta$ and right coordinates $e'$ plus
+$c_i(\sigma)=\sigma\frac1{m_i}\sum_{v\in I_i}\delta_v$ on list $i$. By Lemma~\ref{lem:kkt}(a),
+$\sum_ic_i(\sigma)=0$, so the right triple sums are unchanged; the masses are $x_i-\sigma\sum_{v\in I_i}
+\delta_v+m_ic_i(\sigma)=a$; and $W=aT$ is constant, so $p(\sigma)$ maximizes $W$ whenever it lies in
+$\widetilde{\mathcal P}$. Left contacts of $p$ stay left contacts. The motion is affine in $\sigma$ and its
+direction is not in $\mathcal G\times\mathcal G$ (its left part $\delta\notin\mathcal G$), so after the gauge
+translation into the compact set $\mathcal P$ it is a nonconstant affine motion, which leaves $\mathcal P$:
+let $\sigma_1<\infty$ be the supremum of the $\sigma$ with $p(\sigma')\in\widetilde{\mathcal P}$ for all
+$\sigma'\le\sigma$. Then $p(\sigma_1)\in\widetilde{\mathcal P}$ and $F(p(\sigma_1))=4a>1$, so it is
+nondegenerate by Lemma~\ref{lem:poly}. The only inequalities that can be violated just after $\sigma_1$ are then
+left triple inequalities, so some $T'$ that is not a left contact at $p$ is one at $p(\sigma_1)$ (an inequality
+that is strict at $\sigma_1$ stays valid nearby, and the right inequalities and the left contacts of $p$ do not
+move). Its vector $\mathbf1_{T'}$ is not in the span of the old contact vectors: every $\xi$ in that span has
+$\xi(b'+\sigma\delta)$ constant in $\sigma$, while $\mathbf 1_{T'}(b'+\sigma\delta)$ changes from
+$>K_{T'}$ to $K_{T'}$. So the left rank increases. Repeat, at most $s-2$ times.
+
+\emph{Right side.} Now the left rank is $s-2$. If the right rank is less than $s-2$, choose $\delta$ in the
+kernel of the right contact vectors, $\delta\notin\mathcal G$, and move the right coordinates by
+$e'+\sigma\delta$ followed by the shifts $c_i(\sigma)=-\sigma\frac1{m_i}\sum_{v\in I_i}\delta_v$ on list $i$
+($\sum_ic_i=0$ by Lemma~\ref{lem:kkt}(a)); the left coordinates do not move, so the left contacts and rank are
+kept, right contacts are kept (the shifts do not change right triple sums), masses stay $a$, and the argument
+above gives a new independent right contact. Repeat.
+
+The final point $p$ is a nondegenerate maximizer of $W$ with masses $a$ and both ranks $s-2$; by
+Lemma~\ref{lem:poly} its trio is bad and strict, with total count $s$; and Lemma~\ref{lem:kkt}(b) applies to it.
+This gives (i)--(iii); (ii) is Lemma~\ref{lem:balance}(a).
+
+(iv) The left contacts give a linear system $b'_i+b'_j+b'_k=K_T$ with integer coefficients, solved by the real
+vector $b'$, hence also by some rational vector $b^0$ (Gaussian elimination over $\mathbb Q$ decides
+solvability and produces a solution). By rank $s-2$, $b'-b^0\in\mathcal G$: $b'_v=b^0_v+t_i$ for $v\in I_i$,
+$\sum t_i=0$. Likewise $e'_v=e^0_v+t'_i$ with $e^0$ rational and $\sum t'_i=0$. Writing $\bar b_i,\bar e_i$ for
+the means over $I_i$, $a=m_i(\bar e_i-\bar b_i)$, so $aT=\sum_i(\bar e_i-\bar b_i)=\sum_i(\bar e^0_i-
+\bar b^0_i)\in\mathbb Q$, and $a\in\mathbb Q$. Apply the gauge translation by $(-t_1,-t_2,-t_3)$: the left
+coordinates become $b^0$, rational; on list $i$ the right coordinates become $e^0_v+(t'_i-t_i)$ with mean
+$\bar b^0_i+a/m_i\in\mathbb Q$, so $t'_i-t_i\in\mathbb Q$ and all right coordinates are rational. The
+integers $K_T$ are unchanged since $\sum t_i=0$. (The gauge normalization $b'_{v_1}=0$ is dropped from here on.)
+
+(v) Strictness gives $1-3a=\rho<a$, so $a>1/4$; nonnegativity of the deficit gives $a\le1/3$. If $m_1=1$,
+then (ii) gives $m_3+m_3/m_2<3$ with $m_3/m_2\ge1$, so $m_3=1$ and every list is a single arc of length $a$;
+then $h=1$ puts $X_1,X_2$ in arcs of total length $2a\le2/3<1$, and Lemma~\ref{lem:rect} makes the trio good,
+a contradiction. So $m_1\ge2$.
+\end{proof}
+
+The integers $K_T$ were fixed at the original trio and carried unchanged through all the motions. At the matched trio they
+are again the integer parts of the left triple sums:
+
+\begin{lemma}[the contact integers at the matched trio]\label{lem:floor}
+For the trio of Proposition~\ref{prop:matched}, with the rational lifts of part \textup{(iv)} and the integers $K_T$ of
+\eqref{eq:triple}, $K_T=\lfloor b_i+b_j+b_k\rfloor$ for every triple $T=(i,j,k)\in I_1\times I_2\times I_3$. More precisely,
+\[
+K_T\le b_i+b_j+b_k<e_i+e_j+e_k\le K_T+1 .
+\]
+\end{lemma}
+
+\begin{proof}
+The outer inequalities are \eqref{eq:triple}, which holds at every point of $\widetilde{\mathcal P}$, in particular at the final
+point of the proof of Proposition~\ref{prop:matched}. That point is nondegenerate, so $b_v<e_v$ for every $v\in I$, and the
+middle inequality is strict. Hence $K_T\le b_i+b_j+b_k<K_T+1$. The gauge translation in part (iv) has shifts of sum zero, so it
+changes neither the triple sums nor the $K_T$.
+\end{proof}
+
+\begin{remark}
+Minimality \eqref{eq:minimality} is used only in Lemma~\ref{lem:poly}, to keep badness along the motions.
+Linear programming duality would show in addition that the left (and the right) contacts carry a probability
+distribution with uniform marginals on each list; this is not used in Section~\ref{sec:proofA}. From now on the trio of
+Proposition~\ref{prop:matched} is fixed, its lifts are written $[b_v,e_v]$, and $m_1\ge2$, $1/4<a\le1/3$.
+\end{remark}

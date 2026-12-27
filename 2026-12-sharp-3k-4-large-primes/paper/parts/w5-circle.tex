@@ -1,0 +1,390 @@
+% Step C5: local optimality and reduction to one circle with finitely many arcs.
+\subsection{Local optimality}\label{sec:C5}
+
+Call sides $1,2$ \emph{constrained} if $L>4$, and all three sides constrained if $L=4$. Write
+$\rho_i=\mu(X_i)$; so $\rho_i=\alpha$ on constrained sides and $\rho_3=1-3\alpha>\alpha$ if $L>4$. In this section we use
+Step~\ref{C:windows} through its statement (Sections~\ref{sec:C4above} and~\ref{sec:C4four}):
+\begin{enumerate}[label=\textup{(W)}]
+\item\label{W} no nontrivial character of $G$ puts all constrained cores in windows of length $2\alpha$.
+\end{enumerate}
+(At $L=4$, $2\alpha=1/2$ and the windows are closed semicircles.)
+
+\begin{lemma}[no near windows on the grids]\label{lem:nearwindows}
+There are no subsequence and $d_p\ne0$ such that, for every constrained $i$, all but $o(p)$ points of $X_{i,p}$ lie in
+a progression of difference $d_p$ with at most $(2\alpha+o(1))p$ terms.
+\end{lemma}
+
+\begin{proof}
+Suppose there are. Let $m_p=d_p^{-1}\bmod p$, so these points of $X_{i,p}$ are mapped by $a\mapsto am_p/p$ into arcs
+$J_{i,p}\subseteq\TT$ of length at most $2\alpha+o(1)$. Let $\psi_p(a)=(\phi_p(a),am_p/p)\in\T'=\T\times\TT$. Apply the
+construction of Section~\ref{sec:C3group} to $\psi_p$: pass to a subsequence along which every integer relation among
+$\xi_{p,k}$ ($k\in\mathcal K$) and $m_p$ eventually holds or eventually fails, the arcs $J_{i,p}$ converge to closed arcs
+$J_i$ of length at most $2\alpha$, and $\sigma'_{i,p}=\frac1p\sum_{a\in X_{i,p}}\delta_{\psi_p(a)}\Rightarrow\sigma'_i$.
+Lemma~\ref{lem:group} applies verbatim and gives a closed subgroup $G'\subseteq\T'$ with invariant probability $\mu'$,
+$\operatorname{supp}\mu'=G'$, $\lambda_p\circ\psi_p^{-1}\Rightarrow\mu'$. Let $\pi:\T'\to\T$ be the projection. Then
+$\pi_*\mu'=\mu$ and $\pi_*\sigma'_i=\sigma_i=1_{D_i}\mu$ (weak limits commute with the continuous map $\pi$); also
+$\pi(G')\subseteq G$ (relations without the last coordinate are relations of $\Lambda$) and $\pi(G')\supseteq\operatorname{supp}
+\mu=G$. The last coordinate of $\mu'$ is Lebesgue measure on $\TT$: for $c_0\ne0$, $\EE_a\e(-c_0am_p/p)=0$ once $p\nmid c_0$.
+
+As $\sigma'_{i,p}\le\lambda_p\circ\psi_p^{-1}$, $\sigma'_i\le\mu'$; and $\sigma'_i(\T'\setminus\pi^{-1}(D_i))=\sigma_i(\T\setminus D_i)=0$,
+$\sigma'_i(\T')=\mu(D_i)=\mu'(\pi^{-1}(D_i))$. Hence $\sigma'_i=1_{\pi^{-1}(D_i)}\mu'$. For constrained $i$ the portmanteau theorem
+gives $\sigma'_i(\T\times(\TT\setminus J_i^\epsilon))=0$ for the open $\epsilon$-neighborhood $J_i^\epsilon$, hence
+$\mu'(\pi^{-1}(D_i)\setminus(\T\times J_i))=0$. Every point $(x,s)\in G'$ with $x\in O_i$ lies in $\T\times J_i$: otherwise a
+small open neighborhood of it in $G'$, disjoint from $\T\times J_i$ and inside $\pi^{-1}(O_i)$, has positive $\mu'$-measure and lies
+in $\pi^{-1}(D_i)$ up to a $\mu'$-null set ($\pi^{-1}(O_i\setminus D_i)$ is null).
+
+Let $H=\{s\in\TT:(0,s)\in G'\}$, a closed subgroup of $\TT$. Take $(x,s)\in G'$ with $x\in O_1$. Then $s+H\subseteq J_1$,
+an arc of length at most $2\alpha\le1/2$. A closed subgroup of $\TT$ is $\TT$ or cyclic of some order $n$; a coset of a cyclic
+subgroup of order $n\ge3$ is not contained in an arc of length $<2/3$; so $H=\{0\}$, or $H=\{0,1/2\}$ and then $2\alpha=1/2$ and
+$s$ is an endpoint of $J_1$. In the second case $\pi^{-1}(O_1)\cap G'\subseteq\T\times\partial J_1$, which has $\mu'$-measure zero as
+the last coordinate is nonatomic, while $\mu'(\pi^{-1}(O_1))=\mu(O_1)=\alpha>0$. So $H=\{0\}$: $\pi$ is injective on $G'$, $G'$ is
+the graph of a map $\theta:G\to\TT$, which is a homomorphism with closed graph, hence continuous, i.e.\ a character of $G$;
+it is nontrivial since $\theta_*\mu$ is Lebesgue measure. Every $x\in O_i$ ($i$ constrained) has $\theta(x)\in J_i$, so
+$\theta(X_i)=\theta(\cl O_i)\subseteq J_i$. This contradicts~\ref{W}.
+\end{proof}
+
+\begin{lemma}[grid radius]\label{lem:gridradius}
+There is $\eta>0$ such that, eventually, no trio $(Y_1,Y_2,Y_3)$ of subsets of $\Zp$ with $0\notin Y_1+Y_2+Y_3$,
+$|Y_i\triangle X_{i,p}|\le\eta p$ for all $i$, and excess $p-\sum|Y_i|<r_p$ is admissible.
+\end{lemma}
+
+\begin{proof}
+Otherwise there are a subsequence and such admissible trios with $|Y_{i,p}\triangle X_{i,p}|=o(p)$. By~\ref{E:min} each is
+solved: in some step $d_p\ne0$, $\operatorname{diam}_{d_p}Y_{i,p}\le|Y_{i,p}|+r'_p$ with $r'_p=p-\sum|Y_{i,p}|=r_p+o(p)$. For a
+constrained $i$, $|Y_{i,p}|+r'_p=x_i+r+o(p)=(2\alpha+o(1))p$ (Lemma~\ref{lem:sizes}, \ref{E:range}), and $X_{i,p}\setminus
+Y_{i,p}$ has $o(p)$ points. This contradicts Lemma~\ref{lem:nearwindows}.
+\end{proof}
+
+\begin{proposition}[local optimality in the limit]\label{prop:localopt}
+There is $\eta'>0$ with the following property. Let $E_1,E_2,E_3\subseteq G$ be Borel with $0\notin E_1+E_2+E_3$ and
+$\mu(E_i\triangle X_i)<\eta'$, and put $g_i=\mu(E_i)-\rho_i$, $S=g_1+g_2+g_3$. Then it is not the case that $S>0$ and
+$S+g_i>0$ for every constrained $i$. In particular it is not the case that $S>0$ and $S+g_i>0$ for $i=1,2,3$.
+\end{proposition}
+
+\begin{proof}
+Let $\eta$ be as in Lemma~\ref{lem:gridradius} and choose $\eta'<\eta/2$ with $4\eta'<1-4\alpha$ if $L>4$. Suppose such $E_i$
+exist. By regularity choose compact $C_i\subseteq E_i$ so close in measure that the strict inequalities persist and
+$\mu(C_i\triangle X_i)<\eta'$. The compact set $C_1+C_2+C_3\subseteq\T$ misses $0$, so for some $\rho_0>0$ the open neighborhoods
+$N_i=N_\rho(C_i)\subseteq\T$ satisfy $0\notin N_1+N_2+N_3$ for $\rho<\rho_0$ (the metric $\rho$ is translation invariant). Choose
+such $\rho$ with $\mu(\partial N_i)=0$ and $\mu(N_i\setminus C_i)$ so small that the strict inequalities and $\mu(N_i\triangle
+X_i)<\eta'$ still hold, for the gains $g_i'=\mu(N_i)-\rho_i$. Put $Y_{i,p}=\phi_p^{-1}(N_i)$. Since $\phi_p$ is a homomorphism,
+$0\notin Y_{1,p}+Y_{2,p}+Y_{3,p}$. As $\partial N_i$ is $\mu$-null, $1_{N_i}$ can be squeezed between continuous functions with
+$\mu$-integrals arbitrarily close, so $|Y_{i,p}|/p\to\mu(N_i)$ and, with Lemma~\ref{lem:strong},
+$|Y_{i,p}\triangle X_{i,p}|/p\to\mu(N_i\triangle D_i)<\eta'$. The excess satisfies
+$r'_p/p\to1-\sum_i\mu(N_i)=\alpha-S'$, where $S'=\sum g'_i>0$ and $\sum\rho_i=1-\alpha$; so $r'_p<r_p$ eventually (as
+$r_p/p\to\alpha$). For constrained $i$, $|Y_{i,p}|/p\to\alpha+g'_i>\alpha-S'$; if $L>4$, $|Y_{3,p}|/p\to1-3\alpha+g'_3>\alpha-S'$
+because $|g_3'|+|S'|<4\eta'<1-4\alpha$. So eventually $|Y_{i,p}|\ge r'_p+4$ for all $i$, the trio is admissible, and it lies
+within $\eta p$ of the old one with smaller excess, contradicting Lemma~\ref{lem:gridradius}. The last sentence is weaker.
+\end{proof}
+
+\begin{corollary}[closed sums]\label{cor:closedsums}
+For every permutation $(i,j,k)$, $X_i+X_j=G\setminus(-O_k)$.
+\end{corollary}
+
+\begin{proof}
+If $x+y=-z$ with $x\in X_i$, $y\in X_j$, $z\in O_k$, move $x,y$ slightly into $O_i,O_j$ ($X=\cl O$) keeping $-x-y\in O_k$;
+this contradicts $0\notin O_1+O_2+O_3$ (Proposition~\ref{prop:cores}). So $X_i+X_j\subseteq G\setminus(-O_k)$. Let
+$W=G\setminus(X_k\cup-(X_i+X_j))$, an open set. If $W\ne\emptyset$ it contains an open ball $B$ with $0<\mu(B)<\eta'$
+(Lemma~\ref{lem:group}(b),(e)). Then $(O_i,O_j,O_k\cup B)$ avoids zero and has gains $(0,0,\mu(B))$, which satisfy all the
+strict inequalities, contrary to Proposition~\ref{prop:localopt}. So $G\setminus X_k\subseteq-(X_i+X_j)$, a closed set; taking
+closures and using that $X_k$ is regular closed, $G\setminus O_k\subseteq-(X_i+X_j)$.
+\end{proof}
+
+\subsection{Small subgroups and finite dimension}\label{sec:C5torus}
+
+For a closed subgroup $H\le G$ let $m_H$ be its normalized Haar measure (it exists and is unique by the facts quoted in
+Section~\ref{sec:C3background}; it is invariant under translations by $H$ and under $h\mapsto-h$, and every nonempty relatively
+open subset of $H$ has positive measure, since finitely many translates of it cover $H$). By invariance of $\mu$ and Fubini, for
+every bounded Borel $f$ on $G$,
+\begin{equation}\label{eq:disint}
+\int_Gf\,d\mu=\int_G\int_Hf(x+h)\,dm_H(h)\,d\mu(x).
+\end{equation}
+Define $\theta_i(x)=\int_H1_{O_i}(x+h)\,dm_H(h)$, the \emph{height} of the coset $x+H$. It is constant on cosets, lower
+semicontinuous (Fatou's lemma, as $O_i$ is open), and $\theta_i(x)>0$ iff $(x+H)\cap O_i\ne\emptyset$. Put
+$P_i=P_i(H)=\{x:0<\theta_i(x)<1\}$, the union of the \emph{partial} cosets.
+
+\begin{lemma}[pair bound]\label{lem:pairbound}
+If $x_1+x_2+x_3=0$ in $G$ and $\theta_i(x_i)>0$ for $i=1,2,3$, then $\theta_a(x_a)+\theta_b(x_b)\le1$ for $a\ne b$.
+\end{lemma}
+
+\begin{proof}
+Let $c$ be the third index and $h_c\in H$ with $x_c+h_c\in O_c$. The sets $\{h:x_a+h\in O_a\}$ and
+$-h_c-\{h:x_b+h\in O_b\}$ are disjoint by $0\notin O_1+O_2+O_3$; their $m_H$-measures are $\theta_a(x_a)$ and
+$\theta_b(x_b)$.
+\end{proof}
+
+\begin{proposition}\label{prop:2H}
+Let $H_n=\{x\in G:x_k=0\text{ for }k\le n,\ k\in\mathcal K\}$. For all large $n$, $2H_n=\{0\}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Small partial sets.} If $x\in O_i$, then $x+H_n\subseteq O_i$ for large $n$ (the $H_n$ decrease to $\{0\}$ in diameter);
+if $x\notin X_i$, then $(x+H_n)\cap X_i=\emptyset$ for large $n$. As $\mu(\partial X_i)=0$, dominated convergence gives
+$\mu(P_i(H_n))\to0$. Fix $n$ with $\mu(P_i(H_n))<\eta'/2$ for all $i$, write $H=H_n$, and suppose $H\ne\{0\}$. Every edit below
+replaces $O_i$ by an $H$-invariant set that agrees with $O_i+H$ or with $O_i$ off $P_i$ up to null sets, so it stays within
+$\eta'$ of $X_i$ in measure, and Proposition~\ref{prop:localopt} (last sentence) applies to it.
+
+\emph{Partial sets are not null.} If $\mu(P_i)=0$ then by~\eqref{eq:disint}, for $h\in H$,
+$\int|1_{O_i}(x+h)-1_{O_i}(x)|\,d\mu=\int_G\int_H|1_{O_i}(x+h'+h)-1_{O_i}(x+h')|\,dm_H(h')\,d\mu(x)=0$, because for almost every $x$
+the coset is full or empty up to $m_H$-null sets. Then $h$ is a period of $D_i$ in measure and $h=0$ by
+Lemma~\ref{lem:periods}; so $H=\{0\}$. Hence $\mu(P_i)>0$ for all $i$.
+
+\emph{Complementary cuts.} Let $a_i=\int_{P_i}(1-\theta_i)\,d\mu>0$, $A=\max_ia_i=a_k$, and let $i,j$ be the other two indices.
+For $0<t<1$ let $E_k=\{\theta_k>0\}$, $E_i=\{\theta_i>t\}$, $E_j=\{\theta_j>1-t\}$. These avoid zero by
+Lemma~\ref{lem:pairbound}: a zero sum would have $\theta_i+\theta_j>1$ on three cosets meeting the $O$'s. By~\eqref{eq:disint} the
+gains are $g_k=A$,
+\[
+u(t)=\int_{P_i}\bigl(1_{\{\theta_i>t\}}-\theta_i\bigr)d\mu=a_i-\mu(P_i\cap\{\theta_i\le t\}),\qquad
+v(t)=\int_{P_j}\bigl(1_{\{\theta_j>1-t\}}-\theta_j\bigr)d\mu .
+\]
+So $u$ is nonincreasing, $v$ nondecreasing, $u,v\le A$, and $\int_0^1u\,dt=\int_0^1v\,dt=0$ (Fubini:
+$\int_0^11_{\{\theta>t\}}dt=\theta$). If $u(t),v(t)\ge0$ then $S=A+u+v>0$ and all $S+g>0$, which is excluded; so
+$\min\{u,v\}<0$, and the exclusion says $S+\min\{u,v\}\le0$, i.e.\ $A+2(u+v)-\max\{u,v\}\le0$, for every $t$. Integrating,
+$A\le\int_0^1\max\{u,v\}\,dt\le A$; hence $\max\{u,v\}=A$ and then $u+v\le0$ almost everywhere, and with zero means $u+v=0$
+almost everywhere. So $\{u,v\}=\{A,-A\}$ a.e.; since $u$ is monotone with mean zero, $u=A$ on $(0,1/2)$ and $u=-A$ on $(1/2,1)$
+almost everywhere. From the formula for $u$: $a_i=A$, $\mu(P_i\cap\{\theta_i\le t\})=0$ for $t<1/2$ and $=2A=\mu(P_i)$ for
+$t>1/2$; so $\theta_i=1/2$ almost everywhere on $P_i$, and likewise $\theta_j=1/2$ on $P_j$ and $a_j=A$. Repeating with $i$ in the
+role of $k$ gives $\theta_k=1/2$ almost everywhere on $P_k$.
+
+\emph{Contacts.} By regularity choose $H$-invariant $\sigma$-compact sets $B_i\subseteq\{\theta_i\in\{1/2,1\}\}$ with
+$\mu(\{\theta_i>0\}\setminus B_i)=0$ (replace a compact $C$ by $C+H$). Suppose $E=(P_i\cap B_i)\setminus-(B_j+B_k)$ has positive
+measure; it is Borel and $H$-invariant. Replace $O_i$ by $(O_i\cap B_i)\cup E$, $O_j$ by $O_j\cap B_j$, $O_k$ by $O_k\cap B_k$.
+This avoids zero (a triple through $E$ would put a point of $E$ in $-(B_j+B_k)$), the gains are $(\mu(E)/2,0,0)$, and all strict
+inequalities hold, which is excluded. Hence almost every $x\in P_i$ has $y\in B_j$, $z\in B_k$ with $x+y+z=0$; by
+Lemma~\ref{lem:pairbound} $\theta_j(y)=\theta_k(z)=1/2$. Let $U=\{h:x+h\in O_i\}$, $V=\{h:y+h\in O_j\}$, $W=\{h:z+h\in O_k\}$, each of
+$m_H$-measure $1/2$, with $0\notin U+V+W$. For $w\in W$, $-w-V$ is disjoint from $U$ and has measure $1/2$, so $-w-V=H\setminus U$
+up to a null set. Hence every element of $W-W$ is a period in measure of $V$, and symmetrically every element of $V-V$ is one of
+$W$ and of $U$. The group $\Pi_U$ of periods in measure of $U$ is closed (translation continuity in $L^1(m_H)$), contains a
+translate of $V$ so has measure $\ge1/2$, and is proper (if all of $H$ were periods, $1_U$ would be constant almost everywhere,
+contradicting $m_H(U)=1/2$). Its cosets have equal measure, so it has index two and contains $2H$. Thus for almost every $x\in P_i$
+the section $U$ is invariant in measure under $2H$; full and empty cosets trivially are. By~\eqref{eq:disint} as above, every
+$h\in2H$ is a period in measure of $D_i$, so $h=0$ by Lemma~\ref{lem:periods}.
+\end{proof}
+
+\begin{proposition}[a torus]\label{prop:torus}
+There are $d\ge1$ and characters $\chi_1,\dots,\chi_d$ of $G$ such that $\Phi=(\chi_1,\dots,\chi_d):G\to\TT^d$ is an
+isomorphism of topological groups. It carries $\mu$ to Lebesgue measure, and every character of $G$ is an integer combination of
+$\chi_1,\dots,\chi_d$.
+\end{proposition}
+
+\begin{proof}
+Let $\Gamma=\ZZ^{(\mathcal K)}/\Lambda$, the group of characters of $G$ (Lemma~\ref{lem:group}(c)); it is torsion free by
+saturation. Let $\Gamma_n$ be the image of the vectors supported on the first $n$ coordinates. Fix $n$ with $2H_n=\{0\}$
+(Proposition~\ref{prop:2H}). For $c\in\ZZ^{(\mathcal K)}$ the character $x\mapsto2c\cdot x$ vanishes on $H_n$, hence factors through
+the projection $\pi_n(G)$ of $G$ to the first $n$ coordinates, a closed subgroup $Y$ of $\TT^n$; the induced map is a character of
+$Y$ (the quotient map of compact spaces is closed). By the argument of Lemma~\ref{lem:group}(c) with the Haar measure of $Y$, it is
+$y\mapsto c'\cdot y$ for some $c'\in\ZZ^n$. So $2\Gamma\subseteq\Gamma_n$. As $\Gamma$ is torsion free, $\Gamma\cong2\Gamma$ is
+isomorphic to a subgroup of the finitely generated abelian group $\Gamma_n$, hence finitely generated and torsion free, hence free of
+some rank $d$ (elementary algebra). Let $\chi_1,\dots,\chi_d$ be a basis. $\Phi$ is injective: if all $\chi_l(x)=0$ then all
+characters vanish at $x$, in particular all coordinates $x_k$. Its image $Y'$ is a closed subgroup of $\TT^d$; if $Y'\ne\TT^d$, the
+Haar measure of $Y'$ differs from Lebesgue measure, so by Stone--Weierstrass it has a nonzero coefficient at some $k\ne0$, and by
+invariance the character $k$ is trivial on $Y'$; then $\sum k_l\chi_l=0$, contradicting independence. So $\Phi$ is a continuous
+bijective homomorphism of compact groups, hence an isomorphism, and it carries $\mu$ to the invariant probability of $\TT^d$. As $G$
+is infinite, $d\ge1$.
+\end{proof}
+
+From now on identify $G=\TT^d$ through $\Phi$, with $\mu$ the Lebesgue probability; characters are $x\mapsto v\cdot x$,
+$v\in\ZZ^d$.
+
+\subsection{One circle}\label{sec:C5circle}
+
+\begin{lemma}[three functions on a circle]\label{lem:threefunctions}
+Let $f_1,f_2,f_3$ be bounded measurable real functions of mean zero on $\TT$, not all zero in measure. Then the set of
+$(t_1,t_2)\in\TT^2$ such that, with $t_3=-t_1-t_2$ and $S=\sum_if_i(t_i)$, we have $S>0$ and $S+f_i(t_i)>0$ for $i=1,2,3$,
+has positive measure.
+\end{lemma}
+
+\begin{proof}
+Call a triple of reals $(y_1,y_2,y_3)$ \emph{good} if $S=\sum y_i>0$ and $S+y_i>0$ for all $i$; the set of good triples is open.
+Suppose the set in question is null. Let $A=\max_i\operatorname{ess\,sup}f_i$; since the $f_i$ have mean zero and are not all zero,
+$A>0$. Let $k$ attain it and $i,j$ be the other indices. By Fubini, for almost every $s$ the triple
+$(f_k(s),f_i(t),f_j(-s-t))$ is not good for almost every $t$. Choose such $s_n\to z$ with $f_k(s_n)\to A$. By translation
+continuity in $L^1$, $f_j(-s_n-\cdot)\to f_j(-z-\cdot)$ in $L^1$, hence almost everywhere along a subsequence; the set of triples
+that are not good is closed, so for $u=f_i(t)$, $w=f_j(-z-t)$ the triple $(A,u,w)$ is not good for almost every $t$. As in the proof of
+Proposition~\ref{prop:2H}: if $u,w\ge0$ the triple is good, so $\min\{u,w\}<0$ and $A+2(u+w)-\max\{u,w\}\le0$; integrating in $t$
+(both $u$ and $w$ have mean zero and are at most $A$) gives $\max\{u,w\}=A$ and $u+w=0$ almost everywhere. So $f_i$ and $f_j$ take
+only the values $\pm A$, each on a set of measure $1/2$, and $\operatorname{ess\,sup}f_i=A$. Repeating with $i$ in the role of $k$
+shows the same for $f_k$. Let $P_l=\{f_l=A\}$, of measure $1/2$. For two of them, the convolution $1_{P_a}*1_{P_b}$ is continuous; if
+it vanishes at $x$ then $x-P_b$ is disjoint from $P_a$ and so equals $\TT\setminus P_a$ up to a null set; if it vanishes at $x$ and
+$x'$, then $x-x'$ is a period in measure of $1_{P_b}$. The period group of $1_{P_b}$ is closed and proper (as $|P_b|=1/2$), hence
+finite. So $1_{P_a}*1_{P_b}$ has finitely many zeros, and $\int1_{P_c}(-x)(1_{P_a}*1_{P_b})(x)\,dx>0$: a positive measure of
+$(t_a,t_b)$ has $t_a\in P_a$, $t_b\in P_b$, $-t_a-t_b\in P_c$, where the values are $(A,A,A)$, which is good. Contradiction.
+\end{proof}
+
+\begin{lemma}[spectral lines]\label{lem:lines}
+Let $F=1_E$ on $\TT^d$ with $0<\mu(E)=\beta<1$, $\beta\ne1/2$, and suppose the Fourier coefficients of $F$ vanish outside the union of
+finitely many lines $\ZZ v_1,\dots,\ZZ v_m$ ($v_l$ primitive, pairwise independent). Then $F=g\circ(v\cdot)$ almost everywhere for a
+single primitive $v$ and a measurable $g:\TT\to\{0,1\}$; in particular every $h$ with $v\cdot h=0$ is a period of $E$ in measure.
+\end{lemma}
+
+\begin{proof}
+Discard lines carrying no nonzero coefficient; if none is left, $F$ is constant, impossible. Let $g_l(t)$ be the conditional
+expectation of $F$ given $v_l\cdot x=t$, a function on $\TT$ with values in $[0,1]$ whose nonzero Fourier coefficients are those of $F$ on
+$\ZZ v_l$. By orthogonality,
+\begin{equation}\label{eq:lines}
+F(x)=\beta+\sum_{l=1}^m\bigl(g_l(v_l\cdot x)-\beta\bigr)\qquad\text{a.e.}
+\end{equation}
+If $m=1$ we are done. Let $m\ge2$ and fix $l$. For $j\ne l$ and $s\in\TT$ there is $h\in\TT^d$ with $v_j\cdot h=0$ and $v_l\cdot h=s$
+($v_j,v_l$ independent, so $x\mapsto(v_j\cdot x,v_l\cdot x)$ maps $\TT^d$ onto $\TT^2$). Apply the $m-1$ difference operators
+$\Delta_hF(x)=F(x+h)-F(x)$ for such $h$, one for each $j\ne l$, with arbitrary prescribed values $s_j$, to~\eqref{eq:lines} reduced
+modulo one: the left side is an integer, and only the $l$-th term survives on the right. So all $(m-1)$-th differences of
+$g_l\bmod1$ vanish almost everywhere, for every choice of increments. \emph{Claim:} a measurable $g:\TT\to\TT$ with this property
+for some order $q\ge1$ equals $nt+c$ almost everywhere, $n\in\ZZ$. For $q=1$, $\e(g)$ is invariant in $L^2$ under all translations, so
+constant. For $q>1$, each first difference $\Delta_sg$ equals $n(s)t+c(s)$ by induction; $s\mapsto\e(\Delta_sg)$ is continuous into
+$L^2$, and functions $\omega\e(nt)$, $|\omega|=1$, with distinct $n$ are at $L^2$-distance $\sqrt2$, so $n(s)$ is constant, equal to
+$n(0)=0$. Then $\e(g(t+s))=\e(c(s))\e(g(t))$, so $\e(g)$ is an eigenfunction of all translations; a nonzero Fourier coefficient at
+some $n$ forces $\e(c(s))=\e(ns)$ and orthogonality kills the other coefficients; so $\e(g)=\omega\e(nt)$. If $g_l$ has $n\ne0$, it is
+equidistributed modulo one, so its mean is $1/2$ (as $0\le g_l\le1$), but the mean of $g_l$ is $\beta\ne1/2$; so $g_l$ is constant
+modulo one, and since it is nonconstant with values in $[0,1]$, it takes only the values $0$ and $1$. Then $F$ and $g_l(v_l\cdot x)$
+agree: the conditional variance of $F$ given $v_l\cdot x$ is $g_l(1-g_l)=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:circle}
+$d=1$.
+\end{proposition}
+
+\begin{proof}
+Let $d\ge2$. \emph{Step 1: only finitely many lines.} Suppose infinitely many primitive $v$ (up to sign) have $\widehat{1_{O_1}}(nv)\ne0$
+for some $n\ne0$; take such $v=v^{(j)}$ with $|v^{(j)}|\to\infty$. For a primitive $v$ let $H_v=\{x:v\cdot x=0\}$, a $(d-1)$-torus, and
+let $\mu_{v,t}$ be the invariant probability on the coset $\{v\cdot x=t\}$. Put $f_{i,v}(t)=\mu_{v,t}(O_i)-\rho_i$, of mean zero; its
+coefficient at $n\ne0$ is $\widehat{1_{O_i}}(nv)$, so $f_{1,v}\ne0$. As $|v|\to\infty$, $\sup_t|f_{i,v}(t)|\to0$: a fixed nonzero
+frequency $k$ lies outside $\ZZ v$ once $|v|>|k|$, so $\int\e(k\cdot x)\,d\mu_{v,t}=0$; approximating $1_{O_i}$ from above and below by
+trigonometric polynomials with integrals within $\epsilon$ of $\rho_i$ (possible since $\mu(\partial X_i)=0$) gives the uniform bound.
+By Lemma~\ref{lem:threefunctions} and Fubini choose $t_1,t_2$, $t_3=-t_1-t_2$, with $g_i=f_{i,v}(t_i)$ satisfying the strict
+inequalities and with $\mu_{v,t_i}(\partial X_i)=0$; choose $z_i$ with $v\cdot z_i=t_i$ and $z_1+z_2+z_3=0$.
+
+\emph{Step 2: grids on a subtorus.} Fix $v=v^{(j)}$ and identify $H_v=\TT^{d-1}$ by a unimodular change of coordinates. For each of the
+original primes $p$ let $\psi_p:\Zp\to H_v$, $\psi_p(a)=a(1,Q,\dots,Q^{d-2})/p$ with $Q=\lfloor p^{1/(2d)}\rfloor$. For fixed
+$k\in\ZZ^{d-1}\setminus\{0\}$, $\sum_lk_lQ^{l-1}$ is eventually nonzero and smaller than $p$ in absolute value, so
+$\EE_a\e(k\cdot\psi_p(a))=0$ eventually: the image measures converge to the invariant probability of $H_v$. Let
+$E_{i,p}=\{a:z_i+\psi_p(a)\in O_i\}$. Then $0\notin E_{1,p}+E_{2,p}+E_{3,p}$ and $|E_{i,p}|/p\to\rho_i+g_i$ (the boundary is null on
+the coset). The excess fraction tends to $\alpha-S$ with $S=\sum g_i$, which lies in $(0,\alpha)$ once $|v|$ is large, and
+$\rho_i+g_i>\alpha-S$ by the strict inequalities (for every $i$). Hence for large $p$ the trio $(E_{i,p})$ is admissible with excess
+smaller than $r_p$, and by~\ref{E:min} it is solved: there is $m_p\ne0$ with $m_pE_{i,p}/p$ contained in arcs of length at most
+$|E_{i,p}|/p+(\alpha-S)+o(1)$.
+
+\emph{Step 3: diagonal.} Choose for each $j$ a prime $p=p_j$ (increasing) so large that the conclusions of Step~2 hold with $o(1)\le1/j$
+and that the first $j$ characters of $\TT^d$ in a fixed enumeration have averages under $\psi_{p_j}$ within $1/j$ of their integrals over
+$H_{v^{(j)}}$. Since the invariant probabilities of $H_{v^{(j)}}$ converge weakly to $\mu$ (each fixed nonzero $k$ is eventually not a
+multiple of $v^{(j)}$), the image measures of $\psi_{p_j}$ converge weakly to $\mu$. Pass to a subsequence with $z_{i}^{(j)}\to z_i^*$.
+Then the measures $\frac1{p_j}\sum_{a\in E_{i,p_j}}\delta_{\psi_{p_j}(a)}$ converge to $1_{X_i-z_i^*}\mu$ (the boundaries are null). On
+constrained sides the arcs have length at most $\rho_i+g_i+\alpha-S+1/j\to2\alpha\le1/2$.
+
+\emph{Step 4: the multiplier is a character.} Centre the arc of $E_{1,p_j}$ at $0$. Then $\cos(2\pi m_{p_j}a/p_j)\ge-o(1)$ on $E_{1,p_j}$,
+and it is at least a fixed $c(\alpha)>0$ outside two strips of total length $\alpha/2$ at the ends of an arc of length $1/2+o(1)$;
+by injectivity of $a\mapsto m_pa$ at most $(\alpha/2+o(1))p$ points lie in the strips, so
+$|\widehat{1_{E_{1,p_j}}}(-m_{p_j})|\ge\gamma>0$ for a fixed $\gamma$. Choose a trigonometric polynomial $\Pi$ on $\TT^d$ with
+$\|1_{X_1-z_1^*}-\Pi\|_{L^1(\mu)}<\gamma/4$; by the convergence above, $\EE_a|1_{E_{1,p_j}}(a)-\Pi(\psi_{p_j}(a))|<\gamma/2$ for large
+$j$. Expanding $\Pi$ and using orthogonality on $\ZZ/p_j\ZZ$, some frequency of $\Pi$, call it $\pm w$ with the sign chosen accordingly, has $w\cdot\psi_{p_j}(a)=m_{p_j}a/p_j$
+for all $a$ (a character of $\ZZ/p_j\ZZ$ has average $1$ if it is trivial and $0$ otherwise). There are finitely many frequencies, so along a subsequence $w$ is fixed; $w\ne0$ as $m_p\ne0$. Passing to limits of the
+arcs, $w\cdot(X_i-z_i^*)$ lies in a closed arc of length at most $2\alpha$ for every constrained $i$, i.e.\ the nontrivial character
+$x\mapsto w\cdot x$ puts the constrained cores in windows of length $2\alpha$. This contradicts~\ref{W}.
+
+\emph{Step 5.} So the Fourier support of $1_{O_1}$ lies on finitely many lines. By Lemma~\ref{lem:lines} with $\beta=\alpha\le1/4$, $O_1$
+(hence $D_1$) has every element of a subtorus $H_v$ of dimension $d-1\ge1$ as a period in measure, contradicting
+Lemma~\ref{lem:periods}. Hence $d=1$.
+\end{proof}
+
+So $G=\TT$, $\mu$ is Lebesgue measure, and by Lemma~\ref{lem:group}(c) the identification $G\to\TT$ is a character
+$x\mapsto c\cdot x$; on the grids it is $a\mapsto an_p/p$ with $n_p=\sum c_k\xi_{p,k}\ne0$ eventually. Thus, after multiplying the
+grids by the common unit $n_p$, the sides converge in measure to the cores $X_i\subseteq\TT$, which are regular closed with null
+boundary, and their Hausdorff limits to the traces $K_i$.
+
+\subsection{Finitely many arcs}\label{sec:C5arcs}
+
+Work on $\TT=\RR/\ZZ$ with Lebesgue measure $|\cdot|$. The open sets $O_i$ are regular open with null boundary, $0\notin O_1+O_2+O_3$,
+and by Proposition~\ref{prop:localopt} (last sentence) there is $\eta'>0$ such that for Borel $E_i$ with $0\notin E_1+E_2+E_3$ and
+$|E_i\triangle O_i|<\eta'$, with $g_i=|E_i|-|O_i|$ and $S=\sum g_i$, it is not the case that $S>0$ and $S+g_i>0$ for all $i$. In
+particular \emph{a gain on one side that is more than twice a loss on another, with the third side not losing, is excluded}
+($S>0$, and $S+g>0$ for each side).
+
+\emph{Runs and gaps.} The components of $O_i$ are open arcs, the \emph{runs} of side $i$; the components of $\TT\setminus X_i$ are the
+\emph{gaps}. Both have positive lengths. As $O_i$ is regular open, the closures of two distinct runs are disjoint (a common endpoint
+would have a neighborhood inside $X_i$, hence inside $O_i$), and every interval $[a-\delta,a]$ ending at the left endpoint $a$ of a run
+meets $\TT\setminus X_i$ in a set of positive measure, for every $\delta>0$ (otherwise $[a-\delta,a]\subseteq X_i$ up to a null set, hence
+$\subseteq X_i$ as $X_i$ is closed and $X_i=\cl O_i$, and $a$ would be interior). Let $n_i(h)$ and $m_i(h)$ be the numbers of runs and of
+gaps of side $i$ of length at least $h$.
+
+\begin{lemma}\label{lem:rungap}
+If $n_i(h)>0$ then $m_j(h)>0$ for $j\ne i$.
+\end{lemma}
+
+\begin{proof}
+Let $I$ be a run of side $i$ of length $\ge h$, $k$ the third side and $z\in O_k$. Then $-z-I$ is an open arc of length $\ge h$ disjoint
+from $O_j$, hence from $X_j=\cl O_j$ (it is open), so it lies in a gap of side $j$.
+\end{proof}
+
+\begin{lemma}[transfer across thresholds]\label{lem:transferthr}
+Let $i$ be a side, $j,k$ the others, $h_j,h_k>0$ with $n_i(h_j),n_i(h_k)>0$, and $0<\delta<\min\{h_j,h_k\}/4$. For all sufficiently
+small $s_j,s_k\ge0$ the following edit avoids zero. On side $i$, extend each run $(a,a+\ell)$ with $\ell\ge\min\{h_j,h_k\}$ to the left
+by an interval $[a-u_a,a]$, $0\le u_a\le\delta$, chosen so that $|[a-u_a,a]\setminus X_i|=b(\ell):=\sum_{q\in\{j,k\}:h_q\le\ell}s_q$. On
+each side $q\in\{j,k\}$ with $s_q>0$, for every gap of side $q$ of length at least $h_q$ with right endpoint $c$, delete the points $y\in
+O_q\cap[c,c+\delta]$ with $|O_q\cap[c,y]|\le s_q$.
+\end{lemma}
+
+\begin{proof}
+There are finitely many runs of length $\ge\min_qh_q$ and finitely many gaps of length $\ge h_q$. Each interval $[a-\delta,a]$ has
+positive missing measure $|[a-\delta,a]\setminus X_i|$, and $u\mapsto|[a-u,a]\setminus X_i|$ is continuous and nondecreasing, so the
+extensions exist once $s_j+s_k$ is below the least of these finitely many positive numbers. Runs with $b(\ell)=0$ are not extended. The
+new side $i$ is $O_i\cup\bigcup_a[a-u_a,a]$; the payers lose at most $s_q$ per paying gap.
+
+Suppose a zero sum $x+y+z=0$ arises. The old trio avoids zero and sides $j,k$ only lost points, so $x=a-u$ with $0<u\le u_a\le\delta$ for
+an extended run $(a,a+\ell)$, while $y\in O_j$ and $z\in O_k$ survive. For $w\in(0,\ell)$ we have $a+w\in O_i$, so no $y'\in O_j$ equals
+$-z-a-w=y-u-w$: the open arc $(y-u-\ell,y-u)$ misses $O_j$, hence misses $X_j=\cl O_j$, and lies in a gap $\Gamma$ of side $j$ of length at
+least $\ell$. The right endpoint $c_j$ of $\Gamma$ satisfies $y-u\le c_j\le y$, because $\Gamma$ is an arc containing $(y-u-\ell,y-u)$
+and $y\in X_j$ is not in $\Gamma$. If $h_j\le\ell$ and $s_j>0$, then $\Gamma$ is a paying gap and $y\in O_j\cap[c_j,c_j+\delta]$
+survived, so $|O_j\cap[c_j,y]|>s_j$, and therefore $|O_j\cap[y-u,y]|>s_j$. The same holds for side $k$.
+
+Let $V=\{v\in[0,u]:y-v\in O_j\}$ and $W=\{w\in[0,u]:z-w\in O_k\}$; both contain $0$. For $v\in V$, $w\in W$ we have
+$(x+v+w)+(y-v)+(z-w)=0$ with $y-v\in O_j$, $z-w\in O_k$, so $x+v+w\notin O_i$. If $u<v+w\le2u$ then $x+v+w\in(a,a+u]$, which lies in
+the run as $u\le\delta<\ell$; so $V+W\subseteq[0,u]$ and $x+V+W\subseteq[a-u,a]\setminus O_i$. By the Brunn--Minkowski inequality on the
+line, $|V+W|\ge|V|+|W|$ (for compact $V'\subseteq V$, $W'\subseteq W$, the sets $\min V'+W'$ and $V'+\max W'$ lie in $V'+W'$ and meet in
+one point; then approximate from inside). As $\partial X_i$ is null, $|[a-u,a]\setminus X_i|\ge|V|+|W|>b(\ell)$: each summand $s_q$ of
+$b(\ell)$ is exceeded by the corresponding $|V|$ or $|W|$, and $b(\ell)>0$. But $|[a-u,a]\setminus X_i|\le|[a-u_a,a]\setminus
+X_i|=b(\ell)$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:Rbound}
+For $i\ne j$, $R_{ij}:=\sup\{n_i(h)/m_j(h):h>0,\ n_i(h)>0\}$ satisfies $0<R_{ij}\le2$.
+\end{lemma}
+
+\begin{proof}
+$R_{ij}>0$ as $O_i\ne\emptyset$, and the ratio is finite by Lemma~\ref{lem:rungap}. If $n_i(h)>2m_j(h)$ for some $h$, use
+Lemma~\ref{lem:transferthr} with only $j$ paying ($s_k=0$, $h_k=h_j=h$): side $i$ gains $n_i(h)s_j$ and side $j$ loses at most
+$m_j(h)s_j$; the gain is more than twice the loss, which is excluded for small $s_j$.
+\end{proof}
+
+\begin{proposition}\label{prop:finitearcs}
+Each $O_i$ is a finite union of open arcs; each $X_i$ is a finite union of pairwise disjoint nondegenerate closed arcs.
+\end{proposition}
+
+\begin{proof}
+For $t>0$ let $U_i(t)$, $V_i(t)$ be the total lengths of the runs and of the gaps of side $i$ shorter than $t$. \emph{Edit:} delete the
+runs of side $i$ shorter than $t$; on side $j$ take the open complement of the closures of the gaps of length $\ge t$; then do the same on
+side $k$ relative to the new side $j$. The new trio avoids zero: for a remaining run $I$ of side $i$ and $z$ in side $k$, $-z-I$ is an open
+arc of length $\ge t$ missing the old $O_j$, hence inside a gap of length $\ge t$, whose closure was removed; the step on side $k$ is the same
+with the new side $j$ in place of the old. The new sides $j,k$ gain $V_j(t)$, $V_k(t)$ (boundaries are null), their gaps are exactly the
+old gaps of length $\ge t$ (finitely many, with disjoint closures), and the runs of side $i$ of length $\ge t$ are unchanged.
+
+Fix $h_j,h_k$ with $n_i(h_q)/m_q(h_q)\ge\frac34R_{iq}$ ($q=j,k$). For $t<\min h_q$ apply Lemma~\ref{lem:transferthr} to the edited trio
+with $s_q=V_q(t)/m_q(h_q)$: the counts at the thresholds are unchanged, the missing measure before each eligible start has only grown,
+so the same $\delta$ works, and all edits tend to zero in measure as $t\to0$. Side $i$ has net gain
+$\sum_qn_i(h_q)s_q-U_i(t)\ge\frac34(R_{ij}V_j(t)+R_{ik}V_k(t))-U_i(t)$ and sides $j,k$ have net gain $\ge V_q(t)-m_q(h_q)s_q=0$. If
+the net gain of side $i$ were positive, all strict inequalities would hold. Hence for all small $t$,
+\begin{equation}\label{eq:UV}
+U_i(t)\ge\tfrac34\bigl(R_{ij}V_j(t)+R_{ik}V_k(t)\bigr).
+\end{equation}
+Let $B_i(d)=\sum_{\text{runs}}\min\{\ell,d\}=\int_0^dn_i(h)\,dh$ and $A_q(d)=\sum_{\text{gaps}}\min\{\ell,d\}$. Then $B_i(d)\le
+R_{iq}A_q(d)$, as $n_i\le R_{iq}m_q$ pointwise. For $0<d<c$ with $c$ small, a run of length $\ell$ contributes
+$\int_d^c1_{\{\ell<t\}}\ell\,dt/t^2=\min\{\ell,d\}/d-\min\{\ell,c\}/c$, so
+$\int_d^cU_i(t)\,dt/t^2=B_i(d)/d-B_i(c)/c$, and likewise for gaps. Integrating~\eqref{eq:UV},
+\[
+\frac{B_i(d)}d\ge\frac34\Bigl(R_{ij}\frac{A_j(d)}d+R_{ik}\frac{A_k(d)}d\Bigr)-O_c(1)\ge\frac32\frac{B_i(d)}d-O_c(1).
+\]
+So $B_i(d)/d$ is bounded as $d\to0$, and $n_i(d)\le B_i(d)/d$ is bounded: $O_i$ has finitely many runs. The closures of the runs are
+disjoint and $X_i=\cl O_i$.
+\end{proof}
+
+This proves Step~\ref{C:circle}: there is a fixed radius in measure within which the strict improvements are excluded
+(Proposition~\ref{prop:localopt}), $X_i+X_j=G\setminus(-\inter X_k)$ (Corollary~\ref{cor:closedsums}), $G=\TT$
+(Proposition~\ref{prop:circle}), and each core is a finite union of arcs (Proposition~\ref{prop:finitearcs}).

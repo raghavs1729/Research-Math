@@ -1,0 +1,623 @@
+% Part III.2 of the proof of Theorem C: Steps C3--C6.
+% Drops into Section "Proof of Theorem C" of main.tex.
+%
+% New notation in this part (in addition to Sections 2--3 of main.tex):
+%   Z_p = Z/pZ; lambda_p uniform probability on Z_p; e(t) = exp(2 pi i t);
+%   \hat f(\xi) = E_{a in Z_p} f(a) e(-a\xi/p);
+%   v_X(d) = |(X+d) \ X|  (exits of X at the shift d);
+%   T_p(t) = number of (a,b,c) in X_1 x X_2 x X_3 with a+b+c = t;
+%   \mathbf T = the ambient product of circles, phi_p : Z_p -> \mathbf T, Lambda, G, mu, nu_p, sigma_{i,p};
+%   D_i (measurable limits), X_i (cores), O_i = int X_i, K_i (traces);
+%   1_U * 1_V (x) = \int 1_U(y) 1_V(x-y) d\mu(y).
+
+\newcommand{\T}{\mathbf{T}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\e}{\mathrm{e}}
+
+\subsection{Setting and the facts used from Steps~\ref{C:ext} and~\ref{C:half}}\label{sec:C3setting}
+
+Throughout Sections~\ref{sec:C3setting}--\ref{sec:C6} we fix the sequence of Step~\ref{C:ext}: an
+infinite set of primes $p$ and, for each of them, an admissible failing trio, chosen as there and
+written
+\[
+(X_{1,p},X_{2,p},X_{3,p})=(A,B,C),\qquad x_i=x_{i,p}=|X_{i,p}|,\qquad x_1\le x_2\le x_3,
+\]
+with $0\notin X_{1,p}+X_{2,p}+X_{3,p}$, excess $r=r_p=p-x_1-x_2-x_3$ and $R=r+3$. We write
+$\Zp=\ZZ/p\ZZ$, $\lambda_p$ for the uniform probability on $\Zp$, $\EE_{a}$ for the average over
+$a\in\Zp$, and $\e(t)=e^{2\pi it}$. We shall pass to subsequences of this sequence many times without
+renaming; ``eventually'' means ``for all sufficiently large $p$ in the current subsequence'', and
+$o(\cdot)$ refers to $p\to\infty$ along it. Every statement proved for the current subsequence holds for
+every further subsequence. The sides are indexed by $i\in\{1,2,3\}$, and $(i,j,k)$ always denotes a
+permutation of $(1,2,3)$. For $X\subseteq\Zp$ and $d\in\Zp$ put
+\[
+v_X(d)=|(X+d)\setminus X| = |X\setminus(X-d)|,\qquad\text{so}\qquad |(X+d)\triangle X|=2v_X(d).
+\]
+
+From Step~\ref{C:ext} we use only the following consequences of its statement.
+
+\begin{enumerate}[label=\textup{(E\arabic*)}]
+\item\label{E:min} \emph{Minimality.} Every admissible trio at the prime $p$ (in the sense of
+Section~\ref{sec:notation}) with excess smaller than $r_p$ is solved.
+\item\label{E:sat} \emph{Saturation.} $X_{k,p}=\Zp\setminus\bigl(-(X_{i,p}+X_{j,p})\bigr)$ for every
+permutation $(i,j,k)$. Equivalently: adding any point of $\Zp\setminus X_{k,p}$ to $X_{k,p}$ creates a
+zero-sum triple.
+\item\label{E:range} $r\to\infty$, $4R-3\le p$, and $p/R\to L\in[4,63/4]$. We put $\alpha=1/L\in[4/63,1/4]$,
+so $R/p\to\alpha$.
+\item\label{E:diam} \emph{Diameters.} For $d\ne0$ and $X\subseteq\Zp$ let $\operatorname{diam}_d X$ be the
+least $\ell$ such that $X\subseteq\{u,u+d,\dots,u+\ell d\}$ for some $u$. For every $d\ne0$ and distinct
+$i,j$: $\operatorname{diam}_dX_{i,p}+\operatorname{diam}_dX_{j,p}\ge p$.
+\item\label{E:overlap} \emph{Overlap.} For $i\in\{1,2\}$ and $d\ne0$: $|X_{i,p}\cap(X_{i,p}+d)|\le R$.
+\item\label{E:exch} \emph{Exchange.} If $t>0$ points are deleted from one side, leaving $m>0$ points,
+and the other two sides are enlarged by $g$ points in total so that the new trio still avoids zero,
+then $g\le t-1+\max\{1,R-m\}$.
+\end{enumerate}
+From Step~\ref{C:half} we use:
+\begin{enumerate}[label=\textup{(H)}]
+\item\label{E:half} There is no subsequence and no choice of $d_p\ne0$ along it with
+$\operatorname{diam}_{d_p}X_{i,p}\le p/2+o(p)$ for $i=1,2,3$.
+\end{enumerate}
+
+Since every side has at least $R$ points (admissibility), \ref{E:exch} gives in all cases
+\begin{equation}\label{eq:exch2}
+g\le 2t\qquad(0<t<|X|),
+\end{equation}
+because $R-m=R-|X|+t\le t$. If $t=0$ then $g=0$ by~\ref{E:sat}.
+
+\begin{lemma}[exits on two sides]\label{lem:exits}
+Let $X\ne Y$ be two of the sides at the prime $p$, and $d\in\Zp$ with $v_X(d)<|X|$. Then
+$v_Y(d)\le2v_X(d)$.
+\end{lemma}
+
+\begin{proof}
+If $v_X(d)=0$ then $X+d=X$; as $\emptyset\ne X\ne\Zp$ this forces $d=0$ and then $v_Y(d)=0$. Let
+$v_X(d)>0$ and let $Z$ be the third side. Replace $X$ by $S=X\cap(X+d)$, of size $|X|-v_X(d)>0$, and $Y$
+by $Y\cup(Y-d)$. The trio $(S,Y\cup(Y-d),Z)$ avoids zero: if $s\in S$, $y\in Y$, $z\in Z$, then
+$s-d\in X$ and $s+(y-d)+z=(s-d)+y+z\ne0$. The deletion is $t=v_X(d)$ and the gain is
+$|(Y-d)\setminus Y|=v_Y(d)$, so \eqref{eq:exch2} gives the claim.
+\end{proof}
+
+\subsection{Background}\label{sec:C3background}
+
+We collect the standard facts used below, each quoted from a source we have read.
+
+\emph{Weak convergence} \cite{Bil99}. Let $S$ be a metric space with its Borel $\sigma$-field.
+Probability measures $P_n$ converge weakly to $P$, written $P_n\Rightarrow P$, if $\int f\,dP_n\to\int
+f\,dP$ for every bounded continuous $f$. A Borel set $A$ is a \emph{$P$-continuity set} if
+$P(\partial A)=0$. The portmanteau theorem \cite[Theorem~2.1, p.~16]{Bil99} states that $P_n\Rightarrow
+P$ is equivalent to each of: $\limsup_nP_n(F)\le P(F)$ for all closed $F$; $\liminf_nP_n(G)\ge P(G)$ for
+all open $G$; $P_n(A)\to P(A)$ for all $P$-continuity sets $A$. Every probability measure is regular: for
+every Borel $A$ and $\epsilon>0$ there are $F$ closed and $G$ open with $F\subseteq A\subseteq G$ and
+$P(G\setminus F)<\epsilon$ \cite[Theorem~1.1, p.~7]{Bil99}. A family of probability measures is
+\emph{tight} if for every $\epsilon$ there is a compact $K$ with $P(K)>1-\epsilon$ for all members, and a
+tight family is relatively compact, i.e.\ every sequence in it has a weakly convergent subsequence
+\cite[Theorem~5.1, p.~59]{Bil99}. On a compact metric space every family is tight (take $K=S$), so every
+sequence of probability measures has a weakly convergent subsequence. We apply this also to finite
+measures of total mass converging to a positive number, after normalization.
+
+\emph{Continuous functions} \cite{vNe}. By the Stone--Weierstrass theorem \cite[Theorem~2.5,
+p.~40]{vNe}, if $K$ is a compact Hausdorff space and $Y\subseteq C(K)$ is a subspace containing $1$,
+closed under complex conjugation and products, and separating the points of $K$, then $Y$ is dense in
+$C(K)$. For a finite Radon measure $\mu$ on a locally compact Hausdorff space, $C_c$ is dense in
+$L^1(\mu)$ \cite[Remark~2.31, p.~58]{vNe}. On a compact metric space every finite Borel measure is Radon
+by the regularity theorem quoted above (closed sets are compact). Consequently, for finite Borel measures
+$\sigma,\tau$ on a compact metric space,
+\begin{equation}\label{eq:TV}
+\sup\Bigl\{\Bigl|\int g\,d\sigma-\int g\,d\tau\Bigr| : g\in C(S),\ |g|\le1\Bigr\}
+=\sup\Bigl\{\Bigl|\int g\,d\sigma-\int g\,d\tau\Bigr| : g \text{ Borel},\ |g|\le1\Bigr\},
+\end{equation}
+by approximating a Borel $g$ with $|g|\le1$ in $L^1(\sigma+\tau)$ by continuous functions and clipping
+them to $[-1,1]$. Also, for a Borel probability $\mu$ on a compact metric abelian group $G$ invariant under
+translations and $f\in L^1(\mu)$, the map $g\mapsto f(\cdot-g)$ from $G$ to $L^1(\mu)$ is continuous:
+approximate $f$ by a continuous function and use its uniform continuity.
+
+\emph{Haar measure and characters} \cite{vNe}. Every locally compact abelian group carries a Haar
+measure, a nonzero Borel measure, finite on compact sets, invariant under translations and regular; it
+is unique up to a positive scalar \cite[pp.~662--663]{vNe}. Every continuous homomorphism
+$\TT\to\TT$ (here $\TT$ is the circle) is $z\mapsto z^k$ for some $k\in\ZZ$ \cite[\S16.2.c,
+p.~671]{vNe}; in additive notation on $\TT=\RR/\ZZ$, $t\mapsto kt$. A \emph{character} of a compact
+abelian group is a continuous homomorphism to $\TT$. We shall construct the limit group and its Haar
+measure explicitly (Lemma~\ref{lem:group}); from the facts just quoted we use only the Stone--Weierstrass
+theorem and the description of the characters of $\TT$.
+
+\emph{Removal} \cite{Removal}. We use the case $m=3$, $g$ the identity, of \cite[Theorem~2,
+p.~2]{Removal}, in the quantitative meaning stated there for its Theorem~1 \cite[p.~2]{Removal}: for every
+$\delta>0$ there is $\delta'(\delta)$, with $\delta'(\delta)\to0$ as $\delta\to0$ and independent of the
+group, such that if $X_1,X_2,X_3$ are subsets of a finite group of order $N$ and $x_1+x_2+x_3=0$ has fewer
+than $\delta N^2$ solutions with $x_i\in X_i$, then there are $X_i'\subseteq X_i$ with $|X_i\setminus
+X_i'|\le\delta'N$ and no solution with $x_i\in X_i'$. (Theorem~2 of \cite{Removal} is stated in
+multiplicative notation for an arbitrary finite group of order $N$ and $m\ge2$ sets; its proof gives the
+same quantitative form.)
+
+\emph{Integer sumsets} \cite{BG}. For a finite set $U\subseteq\ZZ$ with $|U|\ge2$, $\gcd^*U=\gcd(U-u_0)$
+for any $u_0\in U$, and $\delta(U,V)=1$ if $x+U\subseteq V$ for some $x\in\ZZ$, and $0$ otherwise
+\cite[p.~335]{BG}. By \cite[Corollary~2, pp.~337--338]{BG}: if $U,V\subseteq\ZZ$ are finite and nonempty
+and $|U+V|\le|U|+|V|-3+\min\{|V|-\delta(U,V),|U|-\delta(V,U)\}$, then $U+V$ contains an arithmetic
+progression of difference $\gcd^*(U+V)$ with $|U|+|V|-1$ terms. We use it in the form: \emph{if
+$|U+V|\le|U|+|V|+\min\{|U|,|V|\}-4$ and $\gcd^*(U+V)=1$, then $U+V$ contains $|U|+|V|-1$ consecutive
+integers.}
+
+\emph{Hausdorff limits.} Let $(\T,\rho)$ be a compact metric space. For nonempty compact $K,K'$ the
+Hausdorff distance is $\max\{\sup_{y\in K}\rho(y,K'),\sup_{y\in K'}\rho(y,K)\}$. We prove the one fact
+we need.
+
+\begin{lemma}\label{lem:hausdorff}
+Every sequence $(K_n)$ of nonempty compact subsets of a compact metric space has a subsequence converging
+in Hausdorff distance to a nonempty compact $K$. Along it, $K$ is the set of limits of convergent sequences
+$y_{n_l}\in K_{n_l}$ for subsequences $(n_l)$, and also the set of $y$ every neighborhood of which meets
+$K_n$ for all large $n$.
+\end{lemma}
+
+\begin{proof}
+Let $(B_q)$ be the countable family of open balls of rational radii about the points of a countable dense
+set. By a diagonal argument pass to a subsequence along which, for each $q$, either $B_q\cap K_n\ne\emptyset$
+for all large $n$, or $B_q\cap K_n=\emptyset$ for all large $n$. Let $K$ be the set of $y$ such that every
+$B_q\ni y$ is of the first kind; $K$ is closed. If $y_{n_l}\in K_{n_l}$ converge to $y$, every $B_q\ni y$
+contains $y_{n_l}$ for large $l$, so it is of the first kind and $y\in K$; in particular $K\ne\emptyset$.
+If $\sup_{y\in K_n}\rho(y,K)\not\to0$, choose $y_n\in K_n$ with $\rho(y_n,K)\ge\epsilon$ on a
+subsequence and a convergent further subsequence: its limit lies in $K$, a contradiction. Given
+$\epsilon>0$, cover $K$ by finitely many $B_q$ of radius $<\epsilon/2$, each containing a point of $K$;
+each is of the first kind, so eventually every point of $K$ is within $\epsilon$ of $K_n$. The two
+descriptions of $K$ follow from the construction and the first part.
+\end{proof}
+
+\subsection{No simultaneous proportional gain}\label{sec:C3gain}
+
+For subsets $Y_1,Y_2,Y_3\subseteq\Zp$ let $T(Y_1,Y_2,Y_3)$ be the number of $(a,b,c)\in Y_1\times
+Y_2\times Y_3$ with $a+b+c=0$.
+
+\begin{proposition}\label{prop:nogain}
+There are no $\eta>0$, subsequence, and supersets $\widetilde X_{i,p}\supseteq X_{i,p}$ with
+$|\widetilde X_{i,p}|\ge x_i+\eta p$ for $i=1,2,3$ and $T(\widetilde X_{1,p},\widetilde
+X_{2,p},\widetilde X_{3,p})=o(p^2)$.
+\end{proposition}
+
+\begin{proof}
+Suppose they exist. Put $\delta_p=2T(\widetilde X_{1,p},\widetilde X_{2,p},\widetilde X_{3,p})/p^2+1/p$, so
+$\delta_p\to0$ and there are fewer than $\delta_pp^2$ solutions. The removal lemma gives $X_i^*\subseteq\widetilde
+X_{i,p}$ with no zero-sum triple and $|\widetilde X_{i,p}\setminus X_i^*|\le\delta'(\delta_p)p$. Put
+$h=\max\{1,\lceil\delta'(\delta_p)p\rceil\}$; then $h=o(p)$, so eventually $\eta p\ge 6h$. We fix such a
+$p$ and drop it from the notation. Write $X_i=X_{i,p}$ and $g_i=|X_i^*|-x_i$. Then
+\[
+g_i\ge\eta p-h\ge5h,\qquad |X_i\setminus X_i^*|\le h .
+\]
+
+\emph{The new trio is solved.} Its excess is $r^*=p-\sum_i|X_i^*|=r-\sum g_i\le r-15h<r$, and each side
+has $|X_i^*|\ge x_i+5h\ge r+3+5h\ge r^*+4$, so it is admissible whatever the corrections are. By
+\ref{E:min} it is solved: there is $d\ne0$ with $\operatorname{diam}_dX_i^*\le|X_i^*|+r^*$ for every $i$.
+Since $|X_i^*|+r^*=x_i+r-g_j-g_k\le x_i+r-10h$, every $X_i^*$ lies in a progression
+$P_i=\{u_i+td:0\le t\le\ell_i\}$ with $\ell_i\le x_i+r-10h$.
+
+\emph{Long sums.} Fix $i$ and the other two indices $j,k$. Let $U\subseteq[0,\ell_j]$ and $V\subseteq[0,\ell_k]$ be the
+integer sets with $u_j+Ud=X_j\cap X_j^*$ and $u_k+Vd=X_k\cap X_k^*$. Then $|U|\ge x_j-h$, $|V|\ge x_k-h$,
+and $U+V\subseteq[0,\ell_j+\ell_k]$ with $\ell_j+\ell_k\le x_j+x_k+2r-20h<p$ (as $x_i\ge r+3$). Hence
+$t\mapsto u_j+u_k+td$ is injective on $U+V$, and its image lies in $X_j^*+X_k^*$, which is disjoint from
+$-X_i^*$. Thus
+\[
+|U+V|\le p-|X_i^*|=p-x_i-g_i\le p-x_i-5h=x_j+x_k+r-5h\le|U|+|V|+r-3h .
+\]
+As $\min\{|U|,|V|\}\ge r+3-h$ and $h\ge1$, we get $|U+V|\le|U|+|V|+\min\{|U|,|V|\}-4$. Moreover
+$\gcd^*(U+V)=1$: otherwise $\gcd^*U\ge2$ and $\ell_j\ge\operatorname{diam}U\ge2(|U|-1)\ge2(x_j-h-1)$,
+contradicting $\ell_j\le x_j+r-10h<2(x_j-h-1)$ (as $x_j\ge r+3$). The integer theorem gives
+$|U|+|V|-1\ge x_j+x_k-2h-1$ consecutive integers in $U+V$, hence an interval $I=\{w+td:0\le t<n\}$ of
+$n\ge x_j+x_k-2h-1$ consecutive residues in step $d$ inside $X_j+X_k$. By $0\notin X_i+X_j+X_k$, the old side
+$X_i$ lies in $\Zp\setminus(-I)$, a progression of difference $d$ with $p-n$ terms. Therefore
+\[
+\operatorname{diam}_dX_i\le p-n-1\le p-x_j-x_k+2h=x_i+r+2h .
+\]
+
+\emph{Conclusion.} This holds for each $i$ with the same $d$. By \ref{E:diam}, for $i\ne j$,
+$(x_i+r+2h)+(x_j+r+2h)\ge p=x_i+x_j+x_k+r$, i.e.\ $x_k\le r+4h$ for every $k$. Hence every
+$\operatorname{diam}_dX_i\le2r+6h$, and $2r\le p/2$ because $p\ge 4r+9$ (sum of $x_i\ge r+3$). So
+$\operatorname{diam}_dX_i\le p/2+6h=p/2+o(p)$ for $i=1,2,3$, along the subsequence, contradicting~\ref{E:half}.
+\end{proof}
+
+\subsection{The limit group}\label{sec:C3group}
+
+For $f:\Zp\to\CC$ put $\hat f(\xi)=\EE_af(a)\e(-a\xi/p)$. Parseval reads
+$\sum_\xi|\hat f(\xi)|^2=\EE_a|f(a)|^2$, and for the zero-sum count at a target $t$,
+\begin{multline}\label{eq:Tfourier}
+T_p(t):=\#\{(a,b,c)\in X_{1,p}\times X_{2,p}\times X_{3,p}:a+b+c=t\}\\
+=p^2\sum_{\xi\in\Zp}\hat1_{X_{1,p}}(\xi)\hat1_{X_{2,p}}(\xi)\hat1_{X_{3,p}}(\xi)\e(t\xi/p),
+\end{multline}
+by expanding and summing the geometric series. Put $M_p(\xi)=\max_i|\hat1_{X_{i,p}}(\xi)|$.
+
+\emph{Construction.} For each $p$ list the nonzero frequencies as $\xi_{p,1},\dots,\xi_{p,p-1}$ in an
+order with $M_p(\xi_{p,1})\ge M_p(\xi_{p,2})\ge\cdots$ (ties broken arbitrarily), and put $\xi_{p,k}=0$ for
+$k\ge p$ (padding; $M_p(0)$ is not used for padded ranks, which we give the value $0$). By a diagonal argument
+pass to a subsequence such that: (i) for every $k\ge1$, $M_p(\xi_{p,k})\to m_k$; (ii) for every finitely
+supported $c\in\ZZ^{(\mathbb N)}$, the congruence $\sum_kc_k\xi_{p,k}\equiv0\pmod p$ either holds for all
+large $p$ or fails for all large $p$ (there are countably many $c$). The limits $m_k$ are nonincreasing in
+$k$. Let $\mathcal K=\{k:m_k>0\}$, an initial segment of $\mathbb N$ (possibly empty or all of $\mathbb N$).
+Let $\T=\TT^{\mathcal K}$ with $\TT=\RR/\ZZ$, metrized by $\rho(x,y)=\sum_{k\in\mathcal K}2^{-k}\|x_k-y_k\|$,
+where $\|\cdot\|$ is the distance to $\ZZ$; it is a compact metric abelian group. For finitely supported
+$c\in\ZZ^{(\mathcal K)}$ write $c\cdot x=\sum c_kx_k\in\TT$. Define the homomorphisms
+\[
+\phi_p:\Zp\to\T,\qquad \phi_p(a)=\bigl(a\xi_{p,k}/p \bmod 1\bigr)_{k\in\mathcal K},
+\]
+\begin{gather*}
+\Lambda=\Bigl\{c\in\ZZ^{(\mathcal K)}:\textstyle\sum_kc_k\xi_{p,k}\equiv0\ (\mathrm{mod}\ p)\text{ for all
+large }p\Bigr\},\\ G=\{x\in\T:c\cdot x=0\text{ for all }c\in\Lambda\}.
+\end{gather*}
+$G$ is a closed subgroup of $\T$. Let $\nu_p=\lambda_p\circ\phi_p^{-1}$, the image of the uniform
+measure. Trigonometric polynomials on $\T$ are the finite linear combinations of $x\mapsto\e(c\cdot x)$;
+they contain $1$, are closed under conjugation and products, and separate points; by Stone--Weierstrass
+they are uniformly dense in $C(\T)$, and their restrictions are dense in $C(G)$. Hence a finite Borel
+measure $\tau$ on $\T$ is determined by its coefficients $\hat\tau(c)=\int\e(-c\cdot x)\,d\tau$, and for
+probability measures, $\tau_n\Rightarrow\tau$ as soon as $\hat\tau_n(c)\to\hat\tau(c)$ for all $c$ (every
+subsequence has a weakly convergent further subsequence, whose limit has the coefficients $\hat\tau(c)$).
+
+\begin{lemma}\label{lem:group}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Lambda$ is a subgroup, and it is saturated: if $c\in\ZZ^{(\mathcal K)}$ and $nc\in\Lambda$ for an
+integer $n\ne0$, then $c\in\Lambda$.
+\item $\nu_p\Rightarrow\mu$, where $\mu$ is a probability measure on $G$ with $\hat\mu=1_\Lambda$. Its
+support is $G$, it is invariant under translations by elements of $G$ and under $x\mapsto-x$, and
+$\{c:\ c\cdot x=0\text{ for all }x\in G\}=\Lambda$. ($\mu$ is the normalized Haar measure of $G$.)
+\item Every character of $G$ is $x\mapsto c\cdot x$ for some $c\in\ZZ^{(\mathcal K)}$, and it is trivial
+exactly when $c\in\Lambda$. A nontrivial character of $G$ maps $G$ onto $\TT$.
+\item For every $g\in G$ there are $a_p\in\Zp$ with $\phi_p(a_p)\to g$; for $g=0$ we may take $a_p=0$.
+Every limit point of a sequence $\phi_p(a_p)$ lies in $G$.
+\item $G$ is either $\{0\}$ or infinite, and in the second case $\mu$ has no atoms.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $nc\in\Lambda$ then $n\sum c_k\xi_{p,k}\equiv0$ for large $p$; as $p>|n|$ eventually, $n$ is
+invertible modulo $p$, so $\sum c_k\xi_{p,k}\equiv0$ eventually. The subgroup property is clear.
+
+(b) $\hat\nu_p(c)=\EE_a\e(-a\sum_kc_k\xi_{p,k}/p)$ equals $1$ if $\sum c_k\xi_{p,k}\equiv0\pmod p$ and $0$
+otherwise. By the choice of the subsequence it converges to $1_\Lambda(c)$. Hence $\nu_p\Rightarrow\mu$ for a
+probability measure $\mu$ with $\hat\mu=1_\Lambda$. For $c\in\Lambda$ the closed set $\{c\cdot x=0\}$ has
+$\nu_p$-measure one eventually, so $\mu$-measure one by the portmanteau theorem; intersecting over the
+countably many $c\in\Lambda$, $\mu(G)=1$. For $c\notin\Lambda$, $\int\e(-c\cdot x)\,d\mu=0$, so $c\cdot x\ne0$ for
+some $x\in G$; with the definition of $G$ this proves the description of $\Lambda$ as the annihilator of $G$.
+For $g\in G$ the translate $\mu_g$ of $\mu$ by $g$ has $\hat\mu_g(c)=\e(-c\cdot g)\hat\mu(c)=\hat\mu(c)$,
+since $\hat\mu(c)\ne0$ only for $c\in\Lambda$; so $\mu_g=\mu$. Likewise $\Lambda=-\Lambda$ gives invariance
+under $x\mapsto-x$. The support of $\mu$ is a nonempty closed subset of $G$ invariant under translations by $G$,
+hence equal to $G$. A $G$-invariant regular Borel probability on $G$ is its normalized Haar measure by the
+uniqueness quoted in Section~\ref{sec:C3background}.
+
+(c) Let $\chi$ be a character of $G$. Choose a trigonometric polynomial $P=\sum_cb_c\e(c\cdot x)$ with
+$|\chi-P|<1$ on $G$. If $\chi(x)\ne\e(c\cdot x)$ on $G$ for every $c$, then for each $c$ the function
+$\chi\,\overline{\e(c\cdot x)}$ is a nontrivial character of $G$, so its $\mu$-integral is zero
+($\mu$ is invariant: $\int\psi\,d\mu=\psi(g)\int\psi\,d\mu$ for a character $\psi$ and $g\in G$). Then
+$1=\int|\chi|^2d\mu=\int\chi(\bar\chi-\bar P)\,d\mu<1$, a contradiction. A character $x\mapsto c\cdot x$
+is trivial iff $c\in\Lambda$ by (b). Its image is a closed subgroup of $\TT$; if it is finite, of order
+$n$, then $nc$ annihilates $G$, so $nc\in\Lambda$ and $c\in\Lambda$ by (a). So a nontrivial character is onto.
+
+(d) If $\phi_p(a_p)\to y$ along a subsequence and $c\in\Lambda$, then $c\cdot\phi_p(a_p)=0$ for large $p$,
+so $c\cdot y=0$. For $g\in G$ and $l\ge1$ the open ball $B$ of radius $1/l$ about $g$ has $\mu(B)>0$
+(support), hence $\nu_p(B)>0$, i.e.\ $B\cap\phi_p(\Zp)\ne\emptyset$, for $p\ge p(l)$, by the portmanteau
+theorem. Choose $a_p$ with $\phi_p(a_p)$ in the ball of radius $1/l$ for $p(l)\le p<p(l+1)$.
+
+(e) If $G$ is finite of order $n$, then $nc\cdot x=0$ on $G$ for every $c$, so $n\ZZ^{(\mathcal K)}\subseteq\Lambda$
+and by (a) $\Lambda=\ZZ^{(\mathcal K)}$, whence $G=\{0\}$. If $G$ is infinite and $\mu(\{x\})>0$, all the
+infinitely many translates of $\{x\}$ by $G$ have the same positive measure, which is impossible.
+\end{proof}
+
+\subsection{Small shifts and the limiting sizes}\label{sec:C3shifts}
+
+\begin{lemma}\label{lem:smallshift}
+Let $d_p\in\Zp$ satisfy $\phi_p(d_p)\to0$ (along the current subsequence or any subsequence of it). Then
+$T_p(-jd_p)=o(p^2)$ for $j=1,2,3$, and $v_{X_{i,p}}(d_p)=o(p)$ for $i=1,2,3$.
+\end{lemma}
+
+\begin{proof}
+Fix $\epsilon>0$. By Parseval each side has at most $\epsilon^{-2}$ frequencies with
+$|\hat1_{X_{i,p}}(\xi)|\ge\epsilon$, so the set $S_\epsilon=\{\xi\ne0:M_p(\xi)\ge\epsilon\}$ consists of the
+first $s\le3\epsilon^{-2}$ ranks. Let $k_0=\lfloor3\epsilon^{-2}\rfloor$. If some $k\le k_0$ has $m_k=0$, then
+eventually $M_p(\xi_{p,k})<\epsilon$, so eventually $S_\epsilon$ consists of ranks $<k$; in all cases eventually
+$S_\epsilon\subseteq\{\xi_{p,k}:k\in\mathcal K,\ k\le k_0\}$. For these $k$,
+$|\e(-j\xi_{p,k}d_p/p)-1|=|\e(-j\,\phi_p(d_p)_k)-1|\to0$. Since $T_p(0)=0$, \eqref{eq:Tfourier} gives
+\[
+\frac{T_p(-jd_p)}{p^2}=\sum_{\xi\ne0}\prod_i\hat1_{X_{i,p}}(\xi)\,\bigl(\e(-j\xi d_p/p)-1\bigr).
+\]
+By Cauchy--Schwarz and Parseval, $\sum_\xi|\hat1_{X_{1,p}}\hat1_{X_{2,p}}\hat1_{X_{3,p}}(\xi)|\le
+\max_\xi|\hat1_{X_{3,p}}(\xi)|\le1$, and off $S_\epsilon$ one factor is below $\epsilon$. So the sum over
+$S_\epsilon$ is $o(1)$ and the rest is at most $2\epsilon$; hence $T_p(-jd_p)\le2\epsilon p^2+o(p^2)$.
+
+Put $X_i'=X_{i,p}\cup(X_{i,p}+d_p)$. A zero-sum triple $(a+\epsilon_1d_p,b+\epsilon_2d_p,c+\epsilon_3d_p)$ with
+$a\in X_{1,p}$ etc.\ and $\epsilon\in\{0,1\}^3$ has $a+b+c=-(\epsilon_1+\epsilon_2+\epsilon_3)d_p$, and
+$T_p(0)=0$; so $T(X_1',X_2',X_3')\le3T_p(-d_p)+3T_p(-2d_p)+T_p(-3d_p)=o(p^2)$. The gains are
+$|X_i'|-x_i=v_{X_{i,p}}(d_p)$. Suppose $v_{X_{i,p}}(d_p)\ge\eta p$ along a subsequence for some $i$ and
+$\eta>0$. For $j\ne i$, either $v_{X_{j,p}}(d_p)=x_j\ge R\ge(\alpha/2)p$ eventually, or
+$v_{X_{j,p}}(d_p)<x_j$ and Lemma~\ref{lem:exits} gives $v_{X_{j,p}}(d_p)\ge v_{X_{i,p}}(d_p)/2\ge\eta p/2$. So all
+three gains are at least $\min\{\eta/2,\alpha/2\}p$, contradicting Proposition~\ref{prop:nogain}.
+\end{proof}
+
+\begin{lemma}\label{lem:sizes}
+There are $d_p\ne0$ with $\phi_p(d_p)\to0$. Consequently
+\[
+x_1/p\to\alpha,\qquad x_2/p\to\alpha,\qquad x_3/p\to1-3\alpha .
+\]
+\end{lemma}
+
+\begin{proof}
+Given $K\ge1$ and $\delta>0$, if $p>\delta^{-K}$ (with $\delta^{-1}$ an integer) two distinct $a,a'\in\Zp$
+have $\phi_p(a)_k,\phi_p(a')_k$ in the same cell of a partition of $\TT$ into $\delta^{-1}$ arcs for all
+$k\le K$, $k\in\mathcal K$; then $d=a-a'\ne0$ has $\|\phi_p(d)_k\|\le\delta$ for those $k$, so
+$\rho(\phi_p(d),0)\le\delta+2^{-K}$. Taking $K=K_p\to\infty$ and $\delta=\delta_p\to0$ with
+$p>\delta_p^{-K_p}$ gives the $d_p$. By Lemma~\ref{lem:smallshift} and \ref{E:overlap}, for $i\in\{1,2\}$,
+$x_i-o(p)=|X_{i,p}\cap(X_{i,p}+d_p)|\le R$; together with $x_i\ge R$ and $R/p\to\alpha$ this gives
+$x_i/p\to\alpha$. Finally $x_3=p-r-x_1-x_2=p-R+3-x_1-x_2$.
+\end{proof}
+
+\subsection{Strong approximation}\label{sec:C3strong}
+
+Let $\sigma_{i,p}=\frac1p\sum_{a\in X_{i,p}}\delta_{\phi_p(a)}$, a measure on $\T$ of mass $x_i/p$. Pass
+to a subsequence with $\sigma_{i,p}\Rightarrow\sigma_i$ (in the sense of finite measures: masses converge
+by Lemma~\ref{lem:sizes}, and the normalized measures converge weakly). For continuous $f\ge0$,
+$\int f\,d\sigma_{i,p}\le\int f\,d\nu_p$, hence $\int f\,d\sigma_i\le\int f\,d\mu$ and, by
+regularity, $\sigma_i(E)\le\mu(E)$ for every Borel $E$; in particular $\sigma_i$ lives on $G$. Pass to a
+further subsequence along which $\phi_p(X_{i,p})$ converges in Hausdorff distance to a nonempty compact
+$K_i\subseteq G$ (Lemmas~\ref{lem:hausdorff} and~\ref{lem:group}(d)): the \emph{traces}.
+
+\begin{lemma}\label{lem:strong}
+For every $\epsilon>0$ and every $i$ there is a continuous $F:\T\to[0,1]$ with
+\[
+\limsup_p\EE_a\bigl|1_{X_{i,p}}(a)-F(\phi_p(a))\bigr|\le\epsilon .
+\]
+There are Borel sets $D_i\subseteq G$ with $\sigma_i=1_{D_i}\mu$; $\mu(D_1)=\mu(D_2)=\alpha$,
+$\mu(D_3)=1-3\alpha$; and for every such $F$, $\|1_{D_i}-F\|_{L^1(\mu)}\le\epsilon$.
+\end{lemma}
+
+\begin{proof}
+\emph{Uniform small exits.} There are an open ball $U$ about $0$ in $\T$ and $p_1$ with
+$v_{X_{i,p}}(d)\le\epsilon p/2$ whenever $p\ge p_1$ and $\phi_p(d)\in U$. Otherwise there are $p_l\to\infty$
+in the subsequence and $d_l\in\ZZ/p_l\ZZ$ with $\rho(\phi_{p_l}(d_l),0)<1/l$ and $v_{X_{i,p_l}}(d_l)>\epsilon
+p_l/2$, contradicting Lemma~\ref{lem:smallshift} along the subsequence $(p_l)$.
+
+\emph{Smoothing.} Let $\kappa:\T\to[0,\infty)$ be continuous, supported in $U$, with $\kappa(0)>0$. Then
+$m_p=\EE_a\kappa(\phi_p(a))\to m=\int\kappa\,d\mu>0$ (as $0\in G=\operatorname{supp}\mu$). Put
+\[
+S_p(a)=\frac1{pm_p}\sum_{b\in\Zp}\kappa(\phi_p(b))1_{X_{i,p}}(a-b)=H_p(\phi_p(a)),\qquad
+H_p(x)=\frac1{m_p}\int\kappa(x-y)\,d\sigma_{i,p}(y).
+\]
+Since $\EE_a|1_X(a)-1_X(a-b)|=2v_X(b)/p\le\epsilon$ whenever $\kappa(\phi_p(b))>0$, averaging gives
+$\EE_a|1_{X_{i,p}}(a)-S_p(a)|\le\epsilon$ for $p\ge p_1$. Let $H(x)=m^{-1}\int\kappa(x-y)\,d\sigma_i(y)$.
+The functions $y\mapsto\kappa(x-y)$, $x\in\T$, are uniformly bounded and equicontinuous ($\kappa$ is uniformly
+continuous); choosing a finite set of $x_l$ such that every $\kappa(x-\cdot)$ is uniformly within $\eta$ of some
+$\kappa(x_l-\cdot)$, weak convergence at the $x_l$ gives $\sup_x|H_p(x)-H(x)|\to0$. Let $F=\min\{1,\max\{0,H\}\}$.
+As $1_X\in\{0,1\}$, $|1_X(a)-F(\phi_p(a))|\le|1_X(a)-H(\phi_p(a))|$, and the first claim follows.
+
+\emph{Density.} Let $F_\epsilon$ be as constructed. For continuous $g$ with $|g|\le1$,
+\[
+\int g\,d\sigma_i-\int gF_\epsilon\,d\mu=\lim_p\Bigl(\frac1p\sum_{a\in X_{i,p}}g(\phi_p(a))-\EE_ag(\phi_p(a))F_\epsilon(\phi_p(a))\Bigr)
+\]
+is at most $\epsilon$ in absolute value. By~\eqref{eq:TV}, $|\sigma_i(E)-\int_EF_\epsilon\,d\mu|\le\epsilon$ for every
+Borel $E$, and so $\|F_\epsilon-F_{\epsilon'}\|_{L^1(\mu)}\le2(\epsilon+\epsilon')$. Hence $F_{1/n}\to f_i$ in
+$L^1(\mu)$, with $0\le f_i\le1$, and $\sigma_i=f_i\mu$. The same computation for any $F$ as in the first claim
+gives $\|f_i-F\|_{L^1(\mu)}\le\epsilon$. Now for $t\in[0,1]$ and $\theta\in\{0,1\}$,
+$\min\{t,1-t\}\le|\theta-t|$, so by weak convergence
+\[
+\int\min\{F,1-F\}\,d\mu=\lim_p\EE_a\min\{F,1-F\}(\phi_p(a))\le\limsup_p\EE_a|1_{X_{i,p}}(a)-F(\phi_p(a))|\le\epsilon,
+\]
+and as $t\mapsto\min\{t,1-t\}$ is $1$-Lipschitz, $\int\min\{f_i,1-f_i\}\,d\mu\le2\epsilon$. Thus $f_i\in\{0,1\}$
+almost everywhere, $f_i=1_{D_i}$, and $\mu(D_i)=\lim x_i/p$ by Lemma~\ref{lem:sizes}.
+\end{proof}
+
+\begin{lemma}[joint counts]\label{lem:joint}
+Let $t_p,s_{1,p},\dots,s_{n,p}\in\Zp$ with $\phi_p(t_p)\to t$ and $\phi_p(s_{l,p})\to s_l$ (so
+$t,s_l\in G$). Then, for all sides $i$ and distinct $i',j'$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\frac1p\bigl|\bigcap_l(X_{i,p}+s_{l,p})\bigr|\to\mu\bigl(\bigcap_l(D_i+s_l)\bigr)$ and
+$\frac1p\bigl|\bigcup_l(X_{i,p}+s_{l,p})\bigr|\to\mu\bigl(\bigcup_l(D_i+s_l)\bigr)$;
+\item $\frac1p\#\{(a,b)\in X_{i',p}\times X_{j',p}:a+b=t_p\}\to(1_{D_{i'}}*1_{D_{j'}})(t)$, where
+$(1_U*1_V)(x)=\int1_U(y)1_V(x-y)\,d\mu(y)$;
+\item $T_p(t_p)/p^2\to\iint1_{D_1}(y)1_{D_2}(z)1_{D_3}(t-y-z)\,d\mu(y)\,d\mu(z)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each count is an average over one or two independent uniform variables in $\Zp$ of a product of indicator
+values $1_{X_{i,p}}(w)$, each argument $w$ being a uniformly distributed variable plus a constant (for (c):
+$a$, $b$, $t_p-a-b$, and for fixed $a$ the last is uniform in $b$). Fix $\epsilon$ and replace the factors one
+at a time by $F(\phi_p(w))$ with $F$ from Lemma~\ref{lem:strong}; each replacement changes the average by at
+most $\epsilon+o(1)$, since the other factors are in $[0,1]$. The resulting averages are integrals of
+continuous functions against $\nu_p$ or $\nu_p\otimes\nu_p$ (which converge weakly to $\mu$, $\mu\otimes\mu$:
+coefficients converge), with integrands depending continuously and uniformly on the parameters
+$\phi_p(t_p),\phi_p(s_{l,p})$; so they converge to the same integrals with $\mu$ and $t,s_l$. Finally replace
+each $F$ by $1_{D_i}$ at cost $\epsilon$ each, using that $\mu$ is invariant under translation by elements of
+$G$ and under $x\mapsto-x$ (Lemma~\ref{lem:group}(b)). Unions are handled through intersections of complements
+by inclusion--exclusion. Let $\epsilon\to0$.
+\end{proof}
+
+\begin{lemma}[no common period]\label{lem:periods}
+If $g\in G$ and $\mu((D_i+g)\triangle D_i)=0$ for one $i$, then $g=0$. Also $\mathcal K\ne\emptyset$, $G$ is
+infinite, and $\mu$ has no atoms.
+\end{lemma}
+
+\begin{proof}
+Choose $a_p$ with $\phi_p(a_p)\to g$ (Lemma~\ref{lem:group}(d)). By Lemma~\ref{lem:joint}(a),
+$2v_{X_{i,p}}(a_p)/p=|(X_{i,p}+a_p)\triangle X_{i,p}|/p\to0$, so eventually $v_{X_{i,p}}(a_p)<x_i$ and by
+Lemma~\ref{lem:exits} $v_{X_{j,p}}(a_p)=o(p)$ for every $j$; by Lemma~\ref{lem:joint}(a) again
+$\mu((D_j+g)\triangle D_j)=0$ for all $j$. Hence $\widehat{1_{D_j}\mu}(c)(1-\e(-c\cdot g))=0$ for all $c$ and
+$j$. For $k\in\mathcal K$ and the unit vector $e_k$, $\hat\sigma_{j,p}(e_k)=\hat1_{X_{j,p}}(\xi_{p,k})$, so
+$\max_j|\widehat{1_{D_j}\mu}(e_k)|=\lim_pM_p(\xi_{p,k})=m_k>0$. Hence $g_k=0$ for every $k\in\mathcal K$, i.e.\
+$g=0$. If $\mathcal K=\emptyset$ or $G$ finite, then $G=\{0\}$ (Lemma~\ref{lem:group}(e)) and
+$\mu(D_1)\in\{0,1\}$, contradicting $\mu(D_1)=\alpha\in(0,1)$. The last claim is Lemma~\ref{lem:group}(e).
+\end{proof}
+
+\subsection{Regularity of the cores}\label{sec:C3regular}
+
+Define the \emph{cores} and the open kernels
+\begin{gather*}
+X_i=\operatorname{supp}(1_{D_i}\mu),\qquad O_i^*=G\setminus\operatorname{supp}(1_{G\setminus D_i}\mu),
+\\ u_i=\mu(X_i)-\mu(D_i),\qquad v_i=\mu(D_i)-\mu(O_i^*).
+\end{gather*}
+Thus $x\in X_i$ iff every neighborhood $B$ of $x$ has $\mu(B\cap D_i)>0$, and $x\in O_i^*$ iff some
+neighborhood $B$ of $x$ has $\mu(B\setminus D_i)=0$. Since $G$ is separable, $\mu(D_i\setminus X_i)=0$ and
+$\mu(O_i^*\setminus D_i)=0$; so $u_i,v_i\ge0$. Clearly $O_i^*\subseteq X_i$ (a point of $O_i^*$ has small
+neighborhoods $B$ with $\mu(B\cap D_i)=\mu(B)>0$). Also $X_i\subseteq K_i$: if $x\in X_i$ and $B$ is an open ball
+about $x$, then $\liminf\sigma_{i,p}(B)\ge\sigma_i(B)=\mu(B\cap D_i)>0$, so $B$ meets $\phi_p(X_{i,p})$
+eventually; apply Lemma~\ref{lem:hausdorff}. For Borel $U,V,W\subseteq G$ put
+\[
+\Theta(U,V,W)=\iint1_U(y)1_V(z)1_W(-y-z)\,d\mu(y)\,d\mu(z).
+\]
+By Lemma~\ref{lem:joint}(c) with $t_p=0$, $\Theta(D_1,D_2,D_3)=0$. For Borel $U,V$ the function $1_U*1_V$ is
+continuous on $G$ (translation continuity in $L^1(\mu)$).
+
+\begin{lemma}\label{lem:oneu}
+Some $u_i$ vanishes.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $\Theta(X_1,X_2,X_3)=0$.} Since $\Theta(D_1,D_2,D_3)=\int1_{D_1}(y)(1_{D_2}*1_{D_3})(-y)\,d\mu(y)=0$ and
+$1_{D_2}*1_{D_3}$ is continuous and nonnegative, it vanishes at $-y$ for every $y\in X_1$ (otherwise it is
+positive on $-B$ for a ball $B\ni y$, and $\mu(B\cap D_1)>0$). So $\Theta(X_1,D_2,D_3)=0$. Repeat with the
+second side, using the continuous function $1_{X_1}*1_{D_3}$, and then with the third.
+
+\emph{Step 2.} Suppose all $u_i>0$. For $\rho>0$ let $N_\rho(X_i)=\{x\in\T:\operatorname{dist}(x,X_i)<\rho\}$.
+The sets $\{x\in G:\operatorname{dist}(x,X_i)=\rho\}$ are disjoint for distinct $\rho$, so for all but countably
+many $\rho$ they are $\mu$-null for $i=1,2,3$; we use only such $\rho$. Then $N_\rho(X_i)$ is a
+$\mu$-continuity set, $\mu(N_\rho(X_i))\ge\mu(X_i)=\mu(D_i)+u_i$, and
+$\Theta_\rho:=\Theta(N_\rho(X_1)\cap G,N_\rho(X_2)\cap G,N_\rho(X_3)\cap G)\to\Theta(X_1,X_2,X_3)=0$ as
+$\rho\downarrow0$ by dominated convergence, since $\bigcap_\rho N_\rho(X_i)=X_i$. For fixed such $\rho$ let
+$Y_{i,p}=X_{i,p}\cup\phi_p^{-1}(N_\rho(X_i))$. Then:
+\begin{itemize}
+\item $|X_{i,p}\setminus\phi_p^{-1}(N_\rho(X_i))|/p=\sigma_{i,p}(\T\setminus N_\rho(X_i))\to0$, because
+$\limsup\le\sigma_i(\T\setminus N_\rho(X_i))\le\mu(D_i\setminus X_i)=0$ (closed set);
+\item $|\phi_p^{-1}(N_\rho(X_i))|/p=\nu_p(N_\rho(X_i))\to\mu(N_\rho(X_i))$ (continuity set);
+\item the number of zero-sum triples in the three preimages, divided by $p^2$, is the
+$\nu_p\otimes\nu_p$-measure of $E_\rho=\{(y,z):y\in N_\rho(X_1),z\in N_\rho(X_2),-y-z\in N_\rho(X_3)\}$, whose
+boundary is contained in the union of the sets where $y$, $z$ or $-y-z$ lies in the corresponding
+$\partial N_\rho(X_i)$; these are $\mu\otimes\mu$-null (for the third use Fubini and the invariance of $\mu$), so
+it converges to $(\mu\otimes\mu)(E_\rho)=\Theta_\rho$.
+\end{itemize}
+A zero-sum triple of $(Y_{i,p})$ either lies in the preimages or uses one of the $o(p)$ omitted old points, so
+$T(Y_{1,p},Y_{2,p},Y_{3,p})/p^2\le\Theta_\rho+o(1)$, while $|Y_{i,p}|-x_i\ge(u_i-o(1))p$. Choosing $\rho=\rho_p\downarrow0$
+slowly enough (diagonally) we obtain supersets with gains at least $\frac12\min_iu_i\,p$ and $o(p^2)$ zero-sum
+triples, contradicting Proposition~\ref{prop:nogain}.
+\end{proof}
+
+\begin{lemma}[two finite moves]\label{lem:firstexit}
+Let $i\ne j$ be sides at the prime $p$ and $P\subseteq\Zp$ finite with $0\in P$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $k_P:=|X_{i,p}-P|-|X_{i,p}|<x_i$, then $|X_{j,p}|-\bigl|\bigcap_{s\in P}(X_{j,p}+s)\bigr|\le2k_P$.
+\item If $\bigcap_{s\in P}(X_{i,p}-s)\ne\emptyset$, then $|X_{j,p}+P|-|X_{j,p}|\le2\bigl(|X_{i,p}|-\bigl|\bigcap_{s\in P}(X_{i,p}-s)\bigr|\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Drop $p$; let $k$ be the third side. (b) The trio $\bigl(\bigcap_{s\in P}(X_i-s),\,X_j+P,\,X_k\bigr)$ (in positions
+$i,j,k$) avoids zero: if $a+s'\in X_i$ for all $s'\in P$, then $a+(b+s)+c=(a+s)+b+c\ne0$. If the loss on side $i$ is
+$0$, the gain on side $j$ is $0$ by~\ref{E:sat}; otherwise apply~\eqref{eq:exch2}.
+
+(a) Put $X=X_i$, $Y=-X_j$, $Z=-X_k$; by~\ref{E:sat}, $Y+Z=\Zp\setminus X=:A$. Order $P$ as $s_0=0,s_1,\dots,s_N$.
+For $V\subseteq\Zp$ and $1\le l\le N$ let $D_l(V)$ be the set of $w\in V$ with $w+s_{l'}\in V$ for $l'<l$ and
+$w+s_l\notin V$, and $b_l(V)=|D_l(V)|$. Every $w\in V\setminus\bigcap_{s\in P}(V-s)$ lies in exactly one
+$D_l(V)$, so $\sum_lb_l(V)=|V|-|\bigcap_s(V-s)|$. For $V=A$ this is $|\{w\notin X:w+s\in X\text{ for some }s\}|=k_P$;
+for $V=Y$ it is $|X_j|-|\bigcap_s(X_j+s)|$. Fix $l$ and replace $Y$ by $Y\cup(D_l(Y)+s_l)$ (adding $b_l(Y)$ new points)
+and $X$ by $X\setminus(D_l(A)+s_l)$ (deleting $b_l(A)\le k_P<x_i$ points, since $D_l(A)+s_l\subseteq X$). The new pair
+still has $(Y'+Z)\cap X'=\emptyset$: a new sum is $w+s_l+z$ with $w\in D_l(Y)$, $z\in Z$; then $w+z\in A$ and
+$w+z+s_{l'}\in Y+Z=A$ for $l'<l$; if $w+z+s_l\in X$, then $w+z\in D_l(A)$ and the sum was deleted from $X$. In terms
+of the sides, side $i$ lost $b_l(A)$ points and side $j$ (namely $-Y'$) gained $b_l(Y)$, and the trio avoids zero.
+By~\eqref{eq:exch2} and~\ref{E:sat}, $b_l(Y)\le2b_l(A)$. Summing over $l$ gives the claim.
+\end{proof}
+
+\begin{lemma}[limits of unions and intersections]\label{lem:unionlimits}
+Let $U_l$ be the open ball of radius $1/l$ about $0$ in $G$, and $Q_l\subseteq U_l$ a countable dense
+symmetric subset containing $0$. Then
+\[
+\lim_{l}\sup_{P}\mu\Bigl(\bigcup_{s\in P}(D_i+s)\Bigr)=\mu(X_i),\qquad
+\lim_l\inf_P\mu\Bigl(\bigcap_{s\in P}(D_i+s)\Bigr)=\mu(O_i^*),
+\]
+where $P$ ranges over the finite subsets of $Q_l$ containing $0$.
+\end{lemma}
+
+\begin{proof}
+The supremum is $\mu(W_l)$ with $W_l=\bigcup_{s\in Q_l}(D_i+s)$. Let $E=X_i\setminus W_l$. For $s\in Q_l$,
+$\mu(E\cap(D_i+s))=0$; the map $s\mapsto\mu(E\cap(D_i+s))$ is continuous, so it vanishes on $U_l$. By Fubini,
+$0=\int_{U_l}\mu(E\cap(D_i+s))\,d\mu(s)=\int_E\mu(D_i\cap(x-U_l))\,d\mu(x)$, and for $x\in X_i$ the set $x-U_l$ is
+an open neighborhood of $x$, so the integrand is positive on $E$; thus $\mu(E)=0$ and $\mu(W_l)\ge\mu(X_i)$.
+Conversely $W_l\subseteq X_i+\overline{U_l}$ up to a null set, and $\bigcap_l(X_i+\overline{U_l})=X_i$ by compactness,
+so $\limsup\mu(W_l)\le\mu(X_i)$. For the intersections apply this to $G\setminus D_i$, whose support is
+$G\setminus O_i^*$.
+\end{proof}
+
+\begin{lemma}\label{lem:uv}
+For distinct $i,j$: $u_i=0\Rightarrow v_j=0$, and $v_i=0\Rightarrow u_j=0$. Hence all $u_i$ and $v_i$ vanish.
+\end{lemma}
+
+\begin{proof}
+Let $u_i=0$, $l\ge1$, and $P\subseteq Q_l$ finite with $0\in P$. Approximate each $s\in P$ by $s_p\in\Zp$
+(with $0_p=0$), and let $P_p$ be the set of the $s_p$. By Lemma~\ref{lem:joint}(a),
+$k_{P_p}/p\to\mu(\bigcup_{s\in P}(D_i-s))-\mu(D_i)\le\mu(W'_l)-\mu(D_i)$, with $W'_l$ as in
+Lemma~\ref{lem:unionlimits} (for $-P\subseteq Q_l$). For $l$ large this is less than $\mu(D_i)/2$, so
+Lemma~\ref{lem:firstexit}(a) applies for large $p$, and in the limit
+\[
+\mu(D_j)-\mu\Bigl(\bigcap_{s\in P}(D_j+s)\Bigr)\le2\Bigl(\sup_{P'}\mu\Bigl(\bigcup_{s\in P'}(D_i+s)\Bigr)-\mu(D_i)\Bigr).
+\]
+Take the infimum over $P$ and let $l\to\infty$: by Lemma~\ref{lem:unionlimits}, $v_j\le2u_i=0$. Symmetrically, if
+$v_i=0$, Lemma~\ref{lem:unionlimits} gives $\mu(\bigcap_{s\in P}(D_i-s))\ge\mu(D_i)/2>0$ for $l$ large, so the
+intersection on the grid is eventually nonempty, Lemma~\ref{lem:firstexit}(b) applies, and in the limit $u_j\le2v_i=0$.
+By Lemma~\ref{lem:oneu} some $u_a=0$; then $v_b=0$ for both $b\ne a$; then $u_c=0$ for every $c$ (every $c$ differs from
+one of the two $b$'s); then $v_a=0$.
+\end{proof}
+
+\begin{proposition}[cores]\label{prop:cores}
+For each $i$: $O_i:=\inter X_i=O_i^*$, $X_i=\cl O_i$ is regular closed, $\mu(\partial X_i)=0$,
+$\mu(X_i\triangle D_i)=0$, and no $g\ne0$ in $G$ satisfies $X_i+g=X_i$. Moreover
+$0\notin O_1+O_2+O_3$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:uv}, $\mu(X_i)=\mu(D_i)=\mu(O_i^*)$, so $X_i$, $D_i$, $O_i^*$ agree up to null sets. If $x\in\inter X_i$
+with an open $B\ni x$ inside $X_i$, then $\mu(B\setminus D_i)\le\mu(X_i\setminus D_i)=0$, so $x\in O_i^*$; hence
+$\inter X_i=O_i^*$ (the other inclusion was noted above). If $x\in X_i$, every neighborhood $B$ has
+$\mu(B\cap D_i)>0$ and hence meets $O_i^*$; so $X_i=\cl O_i^*$. The boundary $X_i\setminus O_i$ is null. A period
+$g$ of $X_i$ is a period of $D_i$ up to null sets, so $g=0$ by Lemma~\ref{lem:periods}. Finally, if $y_1+y_2+y_3=0$
+with $y_i\in O_i$, choose open $B_1\ni y_1$, $B_2\ni y_2$ in $O_1,O_2$ with $-B_1-B_2\subseteq O_3$; then
+$\Theta(D_1,D_2,D_3)\ge\mu(B_1)\mu(B_2)>0$, a contradiction.
+\end{proof}
+
+\subsection{The trace identities}\label{sec:C3traces}
+
+\begin{proposition}\label{prop:traces}
+For every permutation $(i,j,k)$,
+\[
+K_i+O_j\subseteq G\setminus(-X_k),\qquad K_i+X_j=G\setminus(-O_k).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $x\in K_i$ and $a_p\in X_{i,p}$ with $\phi_p(a_p)\to x$ along a subsequence (Lemma~\ref{lem:hausdorff}). There
+are no $(b,c)\in X_{j,p}\times X_{k,p}$ with $b+c=-a_p$, so $(1_{D_j}*1_{D_k})(-x)=0$ by Lemma~\ref{lem:joint}(b). If
+$y\in O_j$ and $-x-y\in X_k$, take an open $B\ni y$ inside $O_j$; then $-x-B$ is a neighborhood of a point of
+$X_k$, so $\mu(\{y'\in B:-x-y'\in D_k\})>0$, and as $B\subseteq D_j$ up to a null set,
+$(1_{D_j}*1_{D_k})(-x)>0$, a contradiction. This proves the first inclusion. Since $K_i$ is compact,
+$K_i+X_j=K_i+\cl O_j\subseteq\cl(K_i+O_j)\subseteq\cl(G\setminus(-X_k))=G\setminus(-O_k)$, the last equality because $X_k$
+is regular closed.
+
+For the reverse inclusion let $N$ be a closed neighborhood of $X_j$ in $\T$, and
+$X'_{j,p}=X_{j,p}\cap\phi_p^{-1}(N)$. Then $\ell_p=x_j-|X'_{j,p}|=o(p)$, as in the proof of Lemma~\ref{lem:oneu}.
+\emph{Claim:} $|X_{i,p}+X'_{j,p}|\ge p-x_k-2\ell_p$. Indeed, let $\Delta=(X_{i,p}+X_{j,p})\setminus(X_{i,p}+X'_{j,p})$;
+the trio with $X'_{j,p}$ in position $j$ and $X_{k,p}\cup(-\Delta)$ in position $k$ avoids zero, and $-\Delta$ is
+disjoint from $X_{k,p}$; so by~\eqref{eq:exch2} (or~\ref{E:sat} if $\ell_p=0$) $|\Delta|\le2\ell_p$, while
+$|X_{i,p}+X_{j,p}|=p-x_k$ by~\ref{E:sat}. Let $\tau_p=\frac1p\sum_{s\in X_{i,p}+X'_{j,p}}\delta_{\phi_p(s)}$ and pass to a
+weak limit $\tau$. As $X_{i,p}+X'_{j,p}\subseteq\Zp\setminus(-X_{k,p})$, $\tau_p\le\nu_p-\bar\sigma_{k,p}$, where
+$\bar\sigma_{k,p}$ is the image of $\sigma_{k,p}$ under $x\mapsto-x$; hence $\tau\le\mu-1_{-D_k}\mu=1_{G\setminus(-D_k)}\mu$.
+Both sides have mass $1-\mu(D_k)$ (by the claim), so $\tau=1_{G\setminus(-D_k)}\mu$, whose support is
+$G\setminus(-O_k^*)=G\setminus(-O_k)$. A point of the support of $\tau$ has every neighborhood meeting
+$\phi_p(X_{i,p}+X'_{j,p})$ eventually (portmanteau), so it is a limit of $\phi_p(a_p)+\phi_p(b_p)$ with $a_p\in X_{i,p}$,
+$\phi_p(b_p)\in N$; passing to a subsequence, it lies in $K_i+N$. So $G\setminus(-O_k)\subseteq K_i+N$ for every closed
+neighborhood $N$ of $X_j$. Taking $N$ the closed $1/l$-neighborhoods and using compactness,
+$G\setminus(-O_k)\subseteq K_i+X_j$.
+\end{proof}
+
+This completes the proof of Step~\ref{C:compact}: the normalized sizes converge to $\alpha,\alpha,1-3\alpha$
+(Lemma~\ref{lem:sizes}); the sides converge strongly to $1_{D_i}$ (Lemma~\ref{lem:strong}); the cores $X_i$ are
+regular closed with null boundary, agree with $D_i$ in measure and have no nonzero period
+(Proposition~\ref{prop:cores}); and the trace identities hold (Proposition~\ref{prop:traces}). The group $G$ is a
+closed subgroup of the countable product $\T$ of circles with $\Lambda$ saturated, hence every nontrivial character is
+onto (Lemma~\ref{lem:group}); a simultaneous proportional gain is impossible (Proposition~\ref{prop:nogain}).
+
+\begin{remark}\label{rem:connected}
+The statement of Step~\ref{C:compact} calls $G$ connected. What is used later is exactly
+Lemma~\ref{lem:group}(a),(c): the annihilator $\Lambda$ of $G$ is saturated, and nontrivial characters are onto.
+(These imply that $G$ is connected, but we do not need that.)
+\end{remark}
+
+\input{parts/w5-windows}
+\input{parts/w5-circle}
+\input{parts/w5-contact}

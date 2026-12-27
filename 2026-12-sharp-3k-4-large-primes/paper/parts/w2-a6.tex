@@ -1,0 +1,1045 @@
+% Part W2, file 1: Step A6 (projected equations and the active orbit).
+% Drops into Section 5 of main.tex.  Uses the notation of main.tex, Sections 2--3.
+
+\subsection{Step~\ref{A:orbit}: projected equations and the active orbit}\label{sec:w2-A6}
+
+\subsubsection*{Notation fixed in this part}
+The following conventions are not in Section~\ref{sec:notation} and are used in the proofs of
+Steps~\ref{A:orbit}--\ref{A:upper}.
+\begin{itemize}[leftmargin=2em]
+\item Arcs are indexed by Greek letters $\alpha,\beta,\gamma$; the letter $v$ is reserved for
+  vectors of $E$ (as in Step~\ref{A:rank}). The lift of arc $\alpha$ is $[b_\alpha,e_\alpha]$ and
+  $K_{\alpha\beta\gamma}=\lfloor b_\alpha+b_\beta+b_\gamma\rfloor$ for $\alpha,\beta,\gamma$ in the
+  lists $1,2,3$ respectively; these are the integers of Step~\ref{A:min}, by Lemma~\ref{lem:floor}. We write $d_{\alpha\beta\gamma}=b_\alpha+b_\beta+b_\gamma-
+  K_{\alpha\beta\gamma}\in[0,1)$.
+\item $m_i=\dim D_i$ is the count of list $i$, and $i,j,l$ always denote list indices; $P_i:D\to D_i$
+  is the projection. We fix $e_i\in D_i$ with $u_i(e_i)=1$ and write
+  $\mathbf e p=\sum_ip_ie_i$ for $p\in\CC^3$, and $u=(u_1,u_2,u_3):D\to\CC^3$, so $E=\ker u$.
+\item $L_t(y)=\iota_y\tau(t)$, an alternating form on $D$; $L_t(y)(a,b)=\tau(t)(y,a,b)$.
+  For an alternating form $\Omega$ on a space $Y$ and a subspace $Z$ we write $\Omega|_Z$ for its
+  restriction to $Z\times Z$.
+\item $h=\dim E-2k$ is the dimension of $H_v=\ker(\iota_vS|_{E\times E})$ for generic $v\in E$.
+\item $q_0$ is a common denominator of all endpoints (Step~\ref{A:min}(iv)), so that every
+  $d_{\alpha\beta\gamma}$ lies in $q_0^{-1}\ZZ$ and every entry of $\tau(t)$ is an integral power of
+  $\xi=e^{t/q_0}$. ``Generic'' for statements involving $t$ means: on a nonempty Zariski open set of
+  $(\xi,x)$; by the identity theorem a statement that holds on a nonempty open set of $(t,x)$ in the
+  analytic topology and is algebraic in $(\xi,x)$ then holds generically.
+\item In Steps~\ref{A:cover}--\ref{A:lower}, $D_j$ with a factor index $j$ is a polynomial (not a list space);
+  $\mathcal D$ denotes the reduced product of such factors, and $d=|\Delta|$ (while $d$, $d_i$ before a function
+  are differentials in $x$). In Step~\ref{A:upper}, $\varkappa=1-3a$.
+\item $\operatorname{Pf}$ is the Pfaffian; for an alternating form $\Omega$ of rank $2s$ and a
+  subspace $W$ on which $\Omega|_W$ is nonsingular, the \emph{residual} of $\Omega$ on a complement
+  $Z$ of $W$ is the Schur complement
+  $R(z,z')=\Omega(z-\pi z,z'-\pi z')$, where $\pi z\in W$ is the unique vector with
+  $\Omega(z-\pi z,W)=0$. Then $\operatorname{rank}\Omega=\dim W+\operatorname{rank}R$ and
+  $\ker\Omega=\{z-\pi z:z\in\ker R\}$.
+\end{itemize}
+
+\subsubsection*{What is used from Steps~\ref{A:min}--\ref{A:dim}}
+The trio is the balanced bad minimum of Step~\ref{A:min}: three lists of $m_1,m_2,m_3\ge2$
+nondegenerate arcs with common mass $a$, $1/4<a\le 1/3$ (and $a\le 2/7$ by Step~\ref{A:dim}),
+rational endpoints, and avoidance $e_\alpha+e_\beta+e_\gamma\le K_{\alpha\beta\gamma}+1$.
+From Step~\ref{A:rank} we use exactly~\eqref{eq:rk}: the generic rank of $L_t(x)$ on $D$ is $2r=2k+2$,
+and for generic $v\in E$,
+\begin{equation}\label{eq:w2-mixed}
+S(v,H_v,D)=0 .
+\end{equation}
+From Step~\ref{A:dim} we use $b_D=b_E$ (in fact only $b_D\le b_E$), with $b_D,b_E$ as defined there:
+$b_D$ is the largest rank, at generic $(t,x)$, of a linear combination
+$\sum c_{pq}B_{p,q}$ of the symmetric forms $B_{p,q}(g,g')=\omega(A_gp,A_{g'}q)$ on $H=\ker L_t(x)$,
+where $p,q$ run over pairs from one and the same list $D_i$ ($i=1,2,3$ all allowed in one
+combination); $b_E$ is the analogous number for the form $S|_E$ on $E$ at generic $v\in E$, with
+$p,q$ in one $E_i$. (Here $\omega$ is the nondegenerate form induced on $D/H$ and $A_g$ is defined by
+$\omega(A_g\bar b,\bar c)=\tau(t)(g,b,c)$; Section~\ref{sec:commuting} for the
+commuting operators.) The inputs of Step~\ref{A:dim} used in the positivity argument of
+Lemma~\ref{lem:w2-posfields} are listed before that lemma.
+
+In Section~\ref{sec:second}, $b_D$ is defined at generic $(z,x)$ with all three lists allowed in one combination; by
+\eqref{eq:expsub} it is the same number when defined through $\tau(t)$ at generic $(t,x)$, as here.
+
+
+\subsubsection{The rank-drop graph}
+
+For $v\in E$ the contraction $L_0(v)=\iota_vJ$ vanishes, since $J=u_1\wedge u_2\wedge u_3$ and
+$u(v)=0$. Hence for $y=v+t\,\mathbf ep$ with $v\in E$, $p\in\CC^3$,
+\begin{equation}\label{eq:w2-M}
+M(t,v,p):=t^{-1}L_t(v+t\,\mathbf ep)=t^{-1}\iota_v\tau(t)+\iota_{\mathbf ep}\tau(t)
+\end{equation}
+is holomorphic in $(t,v,p)$ near $t=0$, with $M(0,v,p)=\iota_vS+\iota_{\mathbf ep}J$.
+
+\begin{lemma}[scalar response]\label{lem:w2-response}
+Let $v\in E$ be generic. There is exactly one $p=-F(v)\in\CC^3$ for which
+$\operatorname{rank}M(0,v,p)=2k$; for every other $p$ the rank is $2k+2$. The map $F:E\to\CC^3$ is
+rational and homogeneous of degree one. Explicitly, if $W\subset E$ is a subspace of dimension $2k$ on
+which $\iota_vS$ is nonsingular and $\tilde e_i=e_i-\pi e_i$ with $\pi e_i\in W$ determined by
+$S(v,\tilde e_i,W)=0$, then $F_l(v)=S(v,\tilde e_i,\tilde e_j)$ for $(i,j,l)$ a cyclic permutation
+of $(1,2,3)$.
+\end{lemma}
+
+\begin{proof}
+Fix $W$ as in the statement; it exists because $\iota_vS|_E$ has rank $2k$, and it works for all $v$
+in a Zariski open set. Since $J(\cdot,w,\cdot)=0$ for $w\in E$, the restriction of $M(0,v,p)$ to $W$
+is $\iota_vS|_W$, nonsingular. Let $W'$ be a complement of $W$ in $E$ and $Z=W'\oplus\operatorname{span}
+(e_1,e_2,e_3)$, a complement of $W$ in $D$. We compute the residual $R$ of $M(0,v,p)$ on $Z$.
+For $w'\in W'$ the vector $w'-\pi w'$ lies in $E$ and is $\iota_vS$-orthogonal to $W$; as
+$\iota_vS|_E$ has rank $2k=\dim W$, it lies in $H_v$. Hence for $z\in Z$,
+$R(w',z)=S(v,w'-\pi w',z-\pi z)+J(\mathbf ep,w'-\pi w',z-\pi z)=0$, the first term by
+\eqref{eq:w2-mixed} and the second because $u(w'-\pi w')=0$. On the representatives,
+$\pi e_i$ is determined by $W$ and $\iota_vS$ alone (since $J$ vanishes when one argument is in
+$E$), and
+\[
+R(e_i,e_j)=S(v,\tilde e_i,\tilde e_j)+J(\mathbf ep,e_i,e_j)=S(v,\tilde e_i,\tilde e_j)+\det(p,\delta_i,
+\delta_j),
+\]
+where $\delta_i$ is the $i$th unit vector, because $u(\tilde e_i)=\delta_i$. For $(i,j,l)$ cyclic,
+$\det(p,\delta_i,\delta_j)=p_l$. So $R$ is zero except on $\operatorname{span}(e_i)$, where it is the
+alternating form with entries $R(e_i,e_j)=p_l+F_l(v)$. This form on a three-dimensional space has rank
+two unless $p=-F(v)$, when it is zero. Since $\operatorname{rank}M=2k+\operatorname{rank}R$, the first
+assertion follows, and it characterizes $F(v)$ independently of the choice of $W$. Rationality is
+clear from the formula, and homogeneity of degree one holds because $\pi e_i$ is homogeneous of
+degree zero in $v$.
+\end{proof}
+
+The function $F=(F_1,F_2,F_3)$ is the vector of \emph{scalar responses}. It does not depend on the
+choice of the representatives $e_i$, since $\iota_{\mathbf ep}J$ depends only on $p$ and $F(v)$ is
+characterized by the rank of $\iota_vS+\iota_{\mathbf ep}J$. In the proof of Step~\ref{A:dim} the
+same characterization defines the response $g(v)$ (for $p\in D$, the form $\iota_vS+\iota_pJ$ drops rank
+exactly when $u(p)+g(v)=0$), so $g=F$ there, and the functions $G_i$ of
+Proposition~\ref{prop:outputs} are the $F_i$ of Lemma~\ref{lem:w2-product} below.
+
+\begin{lemma}[the rank-drop graph]\label{lem:w2-graph}
+Let $v_0\in E$ be generic. There are a neighborhood $\mathcal N$ of $(0,v_0,-F(v_0))$ in
+$\CC\times E\times\CC^3$ and a holomorphic map $p(t,v)$, defined near $(0,v_0)$, with
+$p(0,v)=-F(v)$, such that for $(t,v,p)\in\mathcal N$,
+\[
+\operatorname{rank}M(t,v,p)\le 2k\iff p=p(t,v),
+\]
+and then the rank is exactly $2k$. In particular, for each small $t\neq0$ the set
+\[
+\Gamma_t=\{y(t,v)=v+t\,\mathbf ep(t,v)\}
+\]
+is, near $y(t,v_0)$, the whole locus where $\operatorname{rank}L_t(y)\le 2k=2r-2$ inside the open set
+$\{v+t\mathbf ep:(t,v,p)\in\mathcal N\}$, and it is a connected complex submanifold of $D$ of
+codimension three.
+\end{lemma}
+
+\begin{proof}
+Choose $W,W',Z$ for $v_0$ as in the proof of Lemma~\ref{lem:w2-response}. Near $(0,v_0,-F(v_0))$ the
+restriction of $M(t,v,p)$ to $W$ stays nonsingular, and we let $R(t,v,p)$ be the residual of
+$M(t,v,p)$ on $Z$; it is a holomorphic alternating form on $Z$, and
+$\operatorname{rank}M=2k+\operatorname{rank}R$. Since the generic rank of $L_t$ on $D$ is $2k+2$ and
+rank is lower semicontinuous, $\operatorname{rank}M\le 2k+2$ everywhere, so
+$\operatorname{rank}R\le2$ and every $4\times4$ Pfaffian of $R$ vanishes identically.
+
+Put $\rho_l=R(e_i,e_j)$ for $(i,j,l)$ cyclic. By the proof of Lemma~\ref{lem:w2-response},
+$\rho(0,v,p)=p+F(v)$, so $\partial_p\rho$ is the identity at $t=0$. By the implicit function theorem
+there is a unique holomorphic $p(t,v)$ near $(0,v_0)$ with $\rho(t,v,p(t,v))=0$ and $p(0,v)=-F(v)$,
+and $\partial_p\rho$ is invertible near the solution.
+
+At a solution all of $R$ vanishes. Let $b\in W'$. The Pfaffian on $(b,e_1,e_2,e_3)$ is
+$R(b,e_1)\rho_1+R(b,e_2)\rho_2+R(b,e_3)\rho_3$ (with the signs of the cyclic labelling); it vanishes
+identically. Differentiating in $p$ at a solution, where $\rho=0$, gives
+$\sum_iR(b,e_i)\,\partial_p\rho_i=0$, and invertibility of $\partial_p\rho$ gives $R(b,e_i)=0$ for
+all $i$. For $b,c\in W'$ the Pfaffian on $(b,c,e_i,e_j)$ is
+$R(b,c)\rho_l-R(b,e_i)R(c,e_j)+R(b,e_j)R(c,e_i)$; at a solution the last two products vanish to
+second order, so differentiating in $p$ gives $R(b,c)\,\partial_p\rho_l=0$, and $R(b,c)=0$ since
+$\partial_p\rho_l\ne0$. Thus $R=0$ and $\operatorname{rank}M=2k$ at the solutions. Conversely
+$\operatorname{rank}M\le 2k$ forces $R=0$, in particular $\rho=0$, so $p=p(t,v)$ by uniqueness. The
+rank is at least $2k$ throughout because of the block $W$.
+
+For fixed $t\ne0$, $(v,p)\mapsto v+t\mathbf ep$ is a linear isomorphism $E\times\CC^3\to D$, and
+$L_t(v+t\mathbf ep)=tM(t,v,p)$. Hence the rank-$\le2k$ locus of $L_t$ in the image of $\mathcal N$ is
+the graph of $v\mapsto p(t,v)$, a connected submanifold of codimension three if $\mathcal N$ is
+chosen to be a product of balls.
+\end{proof}
+
+\subsubsection{The normal map and product structure}
+
+Fix small $t\ne0$ and $y=y(t,v)\in\Gamma_t$ with $v$ near $v_0$. Put $K=\ker L_t(y)$, of dimension
+$\dim D-2k=h+3$, and let $T=T_y\Gamma_t$, of codimension three. For $d\in D$ let
+\[
+C(d)=L_t(d)|_K,\qquad C(d)(k_1,k_2)=\tau(t)(d,k_1,k_2)\quad(k_1,k_2\in K).
+\]
+At $t=0$ we use instead $K_0=\ker M(0,v,-F(v))$, the limit of $K$ (the kernel of $M$ has constant
+dimension $h+3$ along the graph, including $t=0$, by Lemma~\ref{lem:w2-graph}, and so it varies
+holomorphically). By the proof of Lemma~\ref{lem:w2-response}, $K_0=H_v\oplus\operatorname{span}(\tilde
+e_1,\tilde e_2,\tilde e_3)$, and $u$ maps $K_0$ onto $\CC^3$ with kernel $H_v$.
+
+\begin{lemma}[the normal map]\label{lem:w2-normal}
+For small $t$ (including $t=0$, where $C(d)$ is replaced by $J(d,\cdot,\cdot)|_{K_0}$) and $y$ on
+the graph near $y(t,v_0)$:
+\begin{enumerate}[label=(\alph*)]
+\item $\dim C(D)=3$ and, for $t\ne0$, $\ker(d\mapsto C(d))=T$.
+\item Let $U\subset K$ be the span of the continuations of $\tilde e_1,\tilde e_2,\tilde e_3$. The
+  restriction $\eta$ of $\tau(t)$ to $U$ is a nonzero volume form (for $t=0$, $\eta=J|_U$), and there
+  is a unique linear map $\nu:D\to U$ with $\nu|_U=\mathrm{id}$ and $C(d)=C(\nu d)$; $\ker\nu=T$ for
+  $t\ne0$, and $\nu=\sum_iu_i(\cdot)\tilde e_i$ at $t=0$.
+\item Put $H_0=K\cap T$ ($=K_0\cap E=H_v$ at $t=0$). Then $K=H_0\oplus U$,
+  $\tau(t)(H_0,K,D)=0$, and
+  \begin{equation}\label{eq:w2-det}
+  \tau(t)(d,k_1,k_2)=\eta(\nu d,\nu k_1,\nu k_2)\qquad(d\in D,\ k_1,k_2\in K).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At $t=0$: $J(d,k_1,k_2)=\det(ud,uk_1,uk_2)$, and $u:K_0\to\CC^3$ is onto with kernel $H_v$, so all
+assertions are immediate with $\nu d=\sum_iu_i(d)\tilde e_i$, $\eta(\tilde e_1,\tilde e_2,\tilde e_3)=1$.
+
+Let $t\ne0$. The rank-drop locus near $y$ is the zero set of the residual $R$ of $L_t$ on $Z$ (with
+respect to the block $W$), and by Lemma~\ref{lem:w2-graph} it is a submanifold of codimension three. The
+derivative of the residual at $y$ in direction $d$ is $(z,z')\mapsto L_t(d)(z-\pi z,z'-\pi z')$, by
+the usual formula for the derivative of a Schur complement at a point where the residual vanishes
+(the terms coming from the variation of $\pi$ are multiplied by $L_t(y)(z-\pi z,\cdot)$, which is zero
+because $z-\pi z\in K$). The map $z\mapsto z-\pi z$ is an isomorphism $Z\to K$ (both have dimension
+$h+3$ and its kernel lies in $W\cap Z=0$). Hence $dR_y(d)$ corresponds to $C(d)$. Since $R$ vanishes
+on the locus, $dR_y$ kills $T$, so $\dim C(D)\le\operatorname{codim}T=3$. On the other hand $C(d)|_U$
+depends continuously on $t$ and at $t=0$ the map $d\mapsto C(d)|_U$ is onto the three-dimensional
+space of alternating forms on $U$. So for small $t$ it is still onto, $\dim C(D)=3$, and
+$d\mapsto C(d)|_U$ is an isomorphism from $C(D)$ to the forms on $U$. Hence $\ker C=\ker dR_y\supseteq
+T$ has codimension three, so equals $T$. This proves~(a).
+
+The value $\eta(\tilde e_1,\tilde e_2,\tilde e_3)$ is continuous in $t$ and equals one at $t=0$,
+so $\eta\ne0$ for small $t$. If $c\in U$ and $C(c)=0$ then $\eta(c,\cdot,\cdot)=0$ and $c=0$; so
+$C|_U$ is injective, $C(U)=C(D)$, and $\nu$ exists and is unique, with $\ker\nu=\ker C=T$.
+
+For (c): $U\cap T=0$ by injectivity of $C$ on $U$; $\dim H_0\ge\dim K-3=h$; and
+$H_0\oplus U\subseteq K$, so $\dim H_0=h$ and $K=H_0\oplus U$. For $g\in H_0$, $k\in K$ and
+$d\in D$,
+$\tau(t)(g,k,d)=\tau(t)(d,g,k)=C(d)(g,k)=C(\nu d)(g,k)=\tau(t)(\nu d,g,k)=C(g)(k,\nu d)=0$,
+since $\nu d\in U\subset K$ and $C(g)=0$ as $g\in T$. Finally, writing $k_s=g_s+\nu k_s$ with
+$g_s\in H_0$ (note $\nu k=k-g$ for $k=g+(k-g)\in H_0\oplus U$ because $\nu$ kills $T\supseteq H_0$),
+\eqref{eq:w2-det} follows from $C(d)=C(\nu d)$ and $\tau(t)(H_0,K,D)=0$.
+\end{proof}
+
+\begin{lemma}[product structure]\label{lem:w2-product}
+Assume $b_D\le b_E$. Then, for small $t$ and $y$ on the graph near $y(t,v_0)$, each $\nu(D_i)$ is a
+line, $\nu(D)=\nu(D_1)\oplus\nu(D_2)\oplus\nu(D_3)$, and $\nu(e_i)$ spans $\nu(D_i)$. Consequently
+$p_i(t,v)$ depends only on $(t,v_i)$, where $v=(v_1,v_2,v_3)$, $v_i\in E_i=\ker u_i\cap D_i$. In
+particular $F_i(v)=F_i(v_i)$: the scalar responses separate by lists.
+\end{lemma}
+
+\begin{proof}
+At $t=0$ the claims on $\nu$ hold by Lemma~\ref{lem:w2-normal}(b). Let $t\ne0$ be small and $y$ as stated,
+with $v_0$ also generic for the definition of $b_E$, i.e.\ some combination of the forms of $S|_E$
+has a nonzero minor of order $b_E$ at $v_0$ (in a fixed basis of $H_{v_0}$).
+
+\emph{A pencil of maximal rank.} Fix $0\ne w\in U$ and a plane $P\subset U$ with $U=\CC w\oplus P$,
+and let $W$ be a $2k$-dimensional subspace with $L_t(y)|_W$ nonsingular (then $W\cap K=0$ and
+$D=W\oplus K$). For small $s\ne0$ put
+$x=y+sw$. By Lemma~\ref{lem:w2-normal}(c), $H_0+\CC w\subseteq\ker L_t(x)$: indeed
+$\tau(t)(x,g,\cdot)=\tau(t)(y,g,\cdot)+s\tau(t)(w,g,\cdot)=0$ for $g\in H_0$, and
+$\tau(t)(x,w,\cdot)=\tau(t)(y,w,\cdot)=0$. On $W\oplus P$ the matrix of $L_t(x)$ is
+\[
+\begin{pmatrix}L_t(y)|_W+O(s)&O(s)\\ O(s)&s\,(\iota_w\eta)|_P\end{pmatrix},
+\]
+because $L_t(y)$ vanishes on pairs involving $K\supseteq P$ and $\tau(t)(w,p_1,p_2)=\eta(w,p_1,p_2)$
+for $p_1,p_2\in P\subset U$. Since $\eta$ is a volume form on $U$ and $w\notin P$, $(\iota_w\eta)|_P$ is
+nonsingular. By block elimination the matrix is nonsingular for small $s\ne0$, its inverse is
+\begin{equation}\label{eq:w2-inv}
+\begin{pmatrix}(L_t(y)|_W)^{-1}+O(s)&O(1)\\ O(1)&s^{-1}\bigl((\iota_w\eta)|_P\bigr)^{-1}+O(1)
+\end{pmatrix},
+\end{equation}
+and therefore $\operatorname{rank}L_t(x)=2k+2=2r$ (maximal) and $\ker L_t(x)=H_0\oplus\CC w$.
+
+\emph{The second forms at $x$.} Write $H_x=\ker L_t(x)$, $Y=W\oplus P$ (a complement of $H_x$), and for
+$g\in H_x$, $p\in D$ let $\mathrm{row}_{g,p}$ be the linear form $c\mapsto\tau(t)(g,p,c)$ on $Y$. If
+$N$ is the matrix of $L_t(x)|_Y$, the defining identity $\omega(A_g\bar p,\bar c)=\tau(t)(g,p,c)$
+gives $A_g\bar p=-N^{-1}\mathrm{row}_{g,p}^{\mathsf T}$ in $Y$, and so
+\begin{equation}\label{eq:w2-Bform}
+B_{p,q}(g,g')=\omega(A_g\bar p,A_{g'}\bar q)=-\,\mathrm{row}_{g,p}\,N^{-1}\,\mathrm{row}_{g',q}^{\mathsf T}.
+\end{equation}
+For $g\in H_0$ the row vanishes on $P\subset K$ by Lemma~\ref{lem:w2-normal}(c). Hence, by
+\eqref{eq:w2-inv}, $B_{p,q}(g,g')$ and $B_{p,q}(g,w)$ are bounded as $s\to0$ for $g,g'\in H_0$, and
+\[
+\lim_{s\to0}B_{p,q}(g,g')=-\,\mathrm{row}_{g,p}|_W\,(L_t(y)|_W)^{-1}\,\mathrm{row}_{g',q}|_W^{\mathsf T}
+=:B^0_{p,q}(g,g').
+\]
+For $g=g'=w$ the row on $P$ is $c\mapsto\tau(t)(w,p,c)=\eta(w,\nu p,c)$ by~\eqref{eq:w2-det}, and the
+coefficient of $s^{-1}$ in $B_{p,q}(w,w)$ is
+\begin{equation}\label{eq:w2-res}
+-\,(\iota_{\nu p}\iota_w\eta)|_P\,\bigl((\iota_w\eta)|_P\bigr)^{-1}\,(\iota_{\nu q}\iota_w\eta)|_P^{\mathsf T}
+=\eta(w,\nu p,\nu q).
+\end{equation}
+To verify~\eqref{eq:w2-res}, take a basis $p_1,p_2$ of $P$ with $\eta(w,p_1,p_2)=1$ and write
+$\nu p=\alpha w+\beta_1p_1+\beta_2p_2$, $\nu q=\alpha'w+\beta_1'p_1+\beta_2'p_2$. The rows are
+$(-\beta_2,\beta_1)$ and $(-\beta'_2,\beta'_1)$, the matrix of $(\iota_w\eta)|_P$ is
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, and the left side equals
+$\beta_1\beta_2'-\beta_2\beta_1'=\eta(w,\nu p,\nu q)$.
+
+\emph{The limit forms have rank at least $b_E$.} Let $p,q\in E_i$. As $t\to0$ along the graph,
+$H_0\to H_v$ (Lemma~\ref{lem:w2-normal}(c)), $t^{-1}L_t(y)|_W\to\iota_vS|_W$ (because $L_t(y)=tM$), and
+for $g\in H_0$, $c\in W$, $t^{-1}\tau(t)(g,p,c)\to S(g_0,p,c)$ where $g_0=\lim g$, because
+$\tau(t)=J+tS+O(t^2)$ and $J(g,p,c)=\det(ug,up,uc)=0$ as $u(p)=0$. Hence, in holomorphic bases of
+$H_0$, $t^{-1}B^0_{p,q}$ tends to $-S(g_0,p,\cdot)|_W(\iota_vS|_W)^{-1}S(g'_0,q,\cdot)|_W^{\mathsf T}$,
+which is the second form of $S|_E$ at $v$ (the formula~\eqref{eq:w2-Bform} for $S|_E$, with $W$ a
+complement of $H_v$ in $E$). By the choice of $v_0$, a fixed combination $\sum c_{pq}t^{-1}B^0_{p,q}$
+has a nonzero minor of order $b_E$ at $t=0$, hence also for small $t\ne0$ and $y$ near $y(t,v_0)$.
+
+\emph{Conclusion.} Suppose $\dim\nu(D_i)\ge2$ for some $i$. Choose $p,q\in D_i$ with $\nu p,\nu q$
+independent and $w\in U$ outside their span, so that $\eta(w,\nu p,\nu q)\ne0$. Consider the
+combination $B=\sum_{p',q'}c_{p'q'}B_{p',q'}$ with coefficients chosen so that (i) its limit $B^0$ has
+a nonzero minor of order $b_E$ on $H_0$ (rows and columns indexed by $g_1,\dots,g_{b_E}\in H_0$), and
+(ii) $c:=\sum c_{p'q'}\eta(w,\nu p',\nu q')\ne0$; both are nonempty Zariski open conditions on the
+coefficients, so a common choice exists. The minor of $B$ at $x=y+sw$ on $(g_1,\dots,g_{b_E},w)$ equals
+$c\,s^{-1}\det\bigl(B^0(g_a,g_b)\bigr)+O(1)$, which is nonzero for small $s\ne0$. So $B$ has rank at
+least $b_E+1$ at the point $(t,x)$, where $L_t(x)$ has maximal rank $2r$.
+
+This contradicts $b_D\le b_E$. Indeed the set of $(\xi,x)$ with $\operatorname{rank}L_t(x)=2r$ is a
+nonempty Zariski open subset of an irreducible variety; on it the forms $B_{p,q}$, written in a kernel
+basis given by Cramer's rule on a fixed nonvanishing minor, are regular functions, and the condition
+``some combination has rank $\ge b_E+1$'' is Zariski open there. Being nonempty, it would hold at the
+generic point, so $b_D\ge b_E+1$.
+
+Hence each $\nu(D_i)$ has dimension at most one. Since $\nu(D)=U$ has dimension three and
+$\nu(D)=\sum_i\nu(D_i)$, each $\nu(D_i)$ is a line and the sum is direct. At $t=0$, $\nu(e_i)=\tilde
+e_i\ne0$, so $\nu(e_i)$ spans $\nu(D_i)$ for small $t$.
+
+\emph{Separation.} Let $t\ne0$. For $\delta\in E_i$ the derivative of $y(t,v)$ in the direction of
+$v_i$ is $\delta+t\sum_j(\partial_\delta p_j)e_j\in T=\ker\nu$. Applying $\nu$ and using the direct sum,
+the component in $\nu(D_j)$ for $j\ne i$ is $t(\partial_\delta p_j)\nu(e_j)=0$, so $\partial_\delta p_j=0$.
+By continuity this also holds at $t=0$. On a product neighborhood of $(0,v_0)$ this gives that $p_j$
+depends on $(t,v_j)$ only. With $p(0,v)=-F(v)$ we get $F_j(v)=F_j(v_j)$.
+\end{proof}
+
+
+\begin{lemma}[irreducible homogeneous factors]\label{lem:w2-factors}
+For each small $t\ne0$ there are irreducible hypersurfaces $X_i\subset D_i$, each the zero set of an
+irreducible homogeneous polynomial $f_{i,t}$, such that $X=X_1\times X_2\times X_3$ is the Zariski
+closure of the germ of $\Gamma_t$ at $y(t,v_0)$, and $X$ is an irreducible component of the algebraic
+set $\Sigma_t=\{y:\operatorname{rank}L_t(y)\le 2k\}$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:w2-product}, near $y(t,v_0)$ we have $\Gamma_t=\Gamma_{t,1}\times\Gamma_{t,2}\times
+\Gamma_{t,3}$ with $\Gamma_{t,i}=\{v_i+tp_i(t,v_i)e_i\}\subset D_i$ a connected smooth hypersurface
+germ. Fix $y_j\in\Gamma_{t,j}$ for $j\ne i$. The set of $y_i\in D_i$ with
+$\operatorname{rank}L_t(y_1,y_2,y_3)\le 2k$ is algebraic, contains $\Gamma_{t,i}$ near the base point,
+and is proper: by Lemma~\ref{lem:w2-graph} the points $y_i+\epsilon e_i$ with small
+$\epsilon\neq0$ are off the graph and inside the chart. A connected smooth analytic germ has an
+irreducible Zariski closure (if $fg$ vanishes on it, one factor vanishes on a nonempty open subset,
+hence on the germ by the identity theorem). So the closure $X_i$ of $\Gamma_{t,i}$ is irreducible, of
+dimension at least $m_i-1$ and contained in a proper algebraic subset, hence an irreducible
+hypersurface. The Zariski closure of a product of sets is the product of the closures, so $X$ is the
+closure of the germ of $\Gamma_t$.
+
+$X\subseteq\Sigma_t$, and $X$ is irreducible of dimension $\dim D-3$. Any irreducible component
+$Y\supseteq X$ of $\Sigma_t$ has local dimension $\dim D-3$ at the points of the germ, where $\Sigma_t$
+coincides with the manifold $\Gamma_t$ (Lemma~\ref{lem:w2-graph}); so $\dim Y=\dim D-3$ and $Y=X$.
+
+For $c\in(\CC^\times)^3$ let $g_c$ multiply $D_i$ by $c_i$. Since $\tau(t)$ is tripartite,
+$\tau(t)(g_ca,g_cb,g_cd)=c_1c_2c_3\,\tau(t)(a,b,d)$, so $L_t(g_cy)=c_1c_2c_3\,(g_c^{-1})^*L_t(y)$ has
+the same rank as $L_t(y)$, and $\Sigma_t$ is invariant. The connected group $(\CC^\times)^3$ permutes
+the finitely many irreducible components of $\Sigma_t$ and therefore fixes each; so $X$ is invariant,
+and each $X_i$ is invariant under scalar multiplication. An irreducible hypersurface that is a cone has
+a homogeneous irreducible equation.
+\end{proof}
+
+\subsubsection{Central commutators on the graph}
+
+Keep $t$ small (now $t=0$ is allowed throughout, by continuity) and write the graph of
+Lemma~\ref{lem:w2-product} as
+\[
+y_i=v_i-t\,e_iG_i(t,v_i),\qquad G_i=-p_i,\qquad G_i(0,v_i)=F_i(v_i),
+\]
+for $v=(v_i)$ near $v_0$. Write $\pi_i:D_i\to E_i$, $\pi_iz_i=z_i-e_iu_i(z_i)$, and $\pi=\oplus_i\pi_i$.
+Derivatives $dG_i$, $d^2G_i$, $d^3G_i$ are in $v_i\in E_i$. Define $\nu=(\nu_1,\nu_2,\nu_3):D\to\CC^3$ by
+\[
+\nu_i(z)=u_i(z_i)+t\,dG_i(\pi_iz_i).
+\]
+For $t\ne0$ its kernel is the tangent space $T$ of the graph (a tangent vector is
+$\delta-t\sum_ie_i\,dG_i(\delta_i)$ with $\delta\in E$), and at $t=0$, $\nu=u$. Since $\nu$ and the map
+of Lemma~\ref{lem:w2-normal}(b) are surjective with the same kernel, they differ by an isomorphism of the
+targets, and~\eqref{eq:w2-det} becomes
+\begin{equation}\label{eq:w2-detrho}
+\tau(t)(p,g,l)=\rho\,\det(\nu p,\nu g,\nu l)\qquad(p\in D,\ g,l\in K),
+\end{equation}
+with a holomorphic scalar $\rho=\rho(t,v)$, $\rho(0,v)=1$; $\nu:K\to\CC^3$ is onto with kernel $H_0$.
+Note that $\nu_i$ depends only on $z_i$, so $T=\bigoplus_i(T\cap D_i)$ and $T\cap D_i=\ker\nu_i|_{D_i}$,
+and $\pi_i(T\cap D_i)=E_i$.
+
+Put
+\[
+\theta=t^{-1}\bigl(\tau(t)-\rho\det(\nu\cdot,\nu\cdot,\nu\cdot)\bigr).
+\]
+It is holomorphic at $t=0$, alternating and \emph{tripartite} (both terms are: $\nu_i$ sees only the
+$i$th component), and $\theta(K,K,D)=0$ by~\eqref{eq:w2-detrho}. Also $y\in H_0$: $y\in K$ and
+$\tau(t)(y,K,K)=0$, so $\det(\nu y,\nu K,\nu K)=0$ with $\nu K=\CC^3$, whence $\nu y=0$. Put
+$V=D/K\cong T/H_0$ and, for $g\in K$,
+\[
+\omega(\bar z,\bar p)=\theta(y,z,p),\qquad\omega(A_g\bar z,\bar p)=\theta(g,z,p).
+\]
+Since $\nu y=0$, $\omega$ is the form induced by $t^{-1}L_t(y)$, hence nondegenerate on $V$; the $A_g$ are
+well defined because $\theta(g,\cdot,\cdot)$ kills $K$, and they are self-adjoint for $\omega$. (These
+operators are defined on $K$, which contains the kernels $H_x$ of the nearby maximal-rank points; they
+should not be confused with the operators of Step~\ref{A:dim}, which are related to them in the proof of
+Lemma~\ref{lem:w2-central}.) For $p,q\in D_i$ and $g,l\in K$ put
+\[
+B_{p,q}(g,l)=\tfrac12\bigl[\omega(A_g\bar p,A_l\bar q)+\omega(A_l\bar p,A_g\bar q)\bigr].
+\]
+At $t=0$: $K=K_0$, $T=E$, $H_0=H_v$, and for $g,p\in E$, $c\in E$ one has $\theta(g,p,c)=S(g,p,c)$, since
+$\partial_t[\rho\det(\nu\cdot,\nu\cdot,\nu\cdot)]$ at $t=0$ is a sum of terms each containing at least
+two of the factors $u(g),u(p),u(c)$, and $u(g)=u(p)=0$. Hence at $t=0$ the forms $B_{p,q}$ on
+$H_v$ with $p,q\in E_i$ are exactly the forms of $S|_E$ at $v$ entering the definition of $b_E$.
+
+\begin{lemma}[central commutators]\label{lem:w2-central}
+Assume $b_D\le b_E$. For small $t$ and $v$ near $v_0$:
+\begin{enumerate}[label=(\alph*)]
+\item Every linear combination of the $B_{p,q}$ (all lists allowed) has rank at most $b_E$ on $K$, and
+  some combination $B$ has rank exactly $b_E$ on $H_0$; the radical of such a $B$ in $K$ maps onto
+  $\CC^3$ under $\nu$.
+\item Let $v_1^*,v_2^*,v_3^*\in K$ be lifts of the unit vectors under $\nu$ taken in the radical of such a
+  $B$, and $A_j=A_{v_j^*}$. Then for all $j,l\in\{1,2,3\}$ (equal or not) and all $p,q$ in one list,
+  \begin{equation}\label{eq:w2-anti}
+  \omega(A_j\bar p,A_l\bar q)=-\,\omega(A_l\bar p,A_j\bar q).
+  \end{equation}
+\item Put $\Theta_i(z,p)=\rho\,d^2G_i(\pi_iz_i,\pi_ip_i)$ and $\Theta=(\Theta_1,\Theta_2,\Theta_3)$. For
+  $z,p\in T$ and $g,l\in K$,
+  \begin{equation}\label{eq:w2-hess}
+  \omega([A_g,A_l]\bar z,\bar p)=\det(\nu g,\nu l,\Theta(z,p)).
+  \end{equation}
+  In particular $[A_g,\cdot]=0$ for $g\in H_0$ and $\Theta(H_0,D)=0$.
+\item For $(i,j,l)$ a cyclic permutation of $(1,2,3)$ put $B_i=[A_j,A_l]$; it does not depend on the
+  choice of lifts. Then
+  \begin{equation}\label{eq:w2-central}
+  \Theta_i(v_j^*,D)=\Theta_i(v_l^*,D)=0,\qquad[A_j,B_i]=[A_l,B_i]=0,
+  \end{equation}
+  for any lifts, and $B_i$ is nilpotent.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $t\ne0$. Fix a complement $W$ of $H_0$ in $T$; then $W\cap K=0$ and $D=W\oplus K$. Let
+$U'\subset K$ be any complement of $H_0$, $0\ne w\in U'$, $P$ a complement of $w$ in $U'$, and
+$x=y+sw$. By~\eqref{eq:w2-detrho}, $\tau(t)$ restricted to $U'$ is $\rho$ times the pull-back of the
+volume form by the isomorphism $\nu|_{U'}$, so the proof of Lemma~\ref{lem:w2-product} applies with $U'$ in
+place of $U$: for small $s\ne0$, $L_t(x)$ has maximal rank $2r$ and kernel $H_x=H_0\oplus\CC w$. The
+matrix of $L_t(x)$ on $W\oplus P$ is now exactly block diagonal, because
+$L_t(x)(c,c')=\tau(t)(y+sw,c,c')$ and for $c\in W\subset T$, $c'\in P\subset K$, both
+$\tau(t)(y,c,c')$ and $\tau(t)(w,c,c')=\rho\det(\nu w,\nu c,\nu c')$ vanish ($\nu c=0$). The blocks are
+$L_t(x)|_W=t\,\omega|_W+s\,\tau(t)(w,\cdot,\cdot)|_W$ and $s\,\tau(t)(w,\cdot,\cdot)|_P$.
+
+We compute the forms $B^x_{p,q}(g,g')=\omega_x(A^x_g\bar p,A^x_{g'}\bar q)$ of Step~\ref{A:dim} at $x$
+(for $L_t(x)$, kernel $H_x$) by~\eqref{eq:w2-Bform}, for $p,q\in D_i$ and $g,g'\in H_x$. On $P$ the row
+is $c\mapsto\tau(t)(g,p,c)=\rho\det(\nu g,\nu p,\nu c)$ (as $\theta(K,K,D)=0$), and $\nu g$ is a multiple
+of $\nu w$; the computation~\eqref{eq:w2-res} shows that the $P$-block contributes a multiple of
+$\det(\nu w,\nu p,\nu q)$, which is zero since $\nu p,\nu q$ lie on the line $\nu(D_i)$
+(Lemma~\ref{lem:w2-product}). On $W$ the row is $c\mapsto\tau(t)(g,p,c)=t\,\theta(g,p,c)=t\,\omega(A_g\bar
+p,\bar c)$, because $\nu c=0$. As $s\to0$ the $W$-block of the inverse tends to $(t\omega|_W)^{-1}$, and
+by~\eqref{eq:w2-Bform} applied to $\omega$,
+\[
+\lim_{s\to0}B^x_{p,q}(g,g')=t\,\omega(A_g\bar p,A_{g'}\bar q)\qquad(g,g'\in H_0\oplus\CC w).
+\]
+The left side is symmetric in $(g,g')$ (because the $A^x$ commute and are self-adjoint), hence so is the
+right side, and it equals $t\,B_{p,q}(g,g')$. Every combination of the $B^x_{p,q}$ has rank at most $b_D$
+at the maximal-rank point $x$ (end of the proof of Lemma~\ref{lem:w2-product}), hence at most $b_E$. So
+every combination of the $B_{p,q}$ has rank at most $b_E$ on $H_0\oplus\CC w$, for every $w\in K$ (every
+$w\notin H_0$ lies in some complement $U'$). By continuity this holds at $t=0$ too.
+
+At $t=0$ the forms on $H_0=H_v$ with $p,q\in E_i$ are those of $S|_E$, so for $v_0$ generic some
+combination has rank $b_E$ on $H_0$, and by semicontinuity for small $t$; thus the maximum on $H_0$ is
+exactly $b_E$. Let $B$ attain it and eliminate a nonsingular block $N_0\subset H_0$ of size $b_E$. For every
+$w\in K$ the residual of $B$ on a complement of $N_0$ in $H_0\oplus\CC w$ vanishes, by the rank bound.
+Thus the residual form on $K/N_0$ (a symmetric bilinear form) vanishes on $H_0\times K$ and on the
+diagonal $\{(w,w)\}$, hence everywhere by polarization. So $B$ has rank $b_E$ on $K$. Its radical $R_B$
+has dimension $\dim K-b_E=h+3-b_E$, while $R_B\cap H_0$ lies in the radical of $B|_{H_0}$, of dimension
+$h-b_E$; so $\nu(R_B)=\CC^3$. For an arbitrary combination $B'$, $B+\epsilon B'$ attains $b_E$ on $H_0$ for
+small $\epsilon$, so has rank $b_E$ on $K$; rank $\le b_E$ is a closed condition, so $B'$ has rank at most
+$b_E$ on $K$.
+
+(b) For any $p,q$ in one list, $\operatorname{rank}(B+\epsilon B_{p,q})\le b_E$ on $K$ for all $\epsilon$.
+The residual of $B+\epsilon B_{p,q}$ after eliminating $N_0$ vanishes identically in $\epsilon$; its
+coefficient of $\epsilon$ is the restriction of $B_{p,q}$ to $R_B\times R_B$. Hence
+$B_{p,q}(v_j^*,v_l^*)=0$, which is~\eqref{eq:w2-anti} by the definition of $B_{p,q}$ (for $j=l$ it says
+$\omega(A_j\bar p,A_j\bar q)=0$).
+
+(c) Let $t\neq0$. Extend $g,l\in K$ to holomorphic sections of $K$ along the graph, and let $z\in T$ be a
+velocity (parameter velocity $\pi z$); write $dg[z]$ for the derivative. Differentiating
+$\tau(t)(y,g,p)=0$ ($p\in D$ fixed) gives $\tau(t)(z,g,p)+\tau(t)(y,dg[z],p)=0$. Here
+$\tau(t)(z,g,p)=\tau(t)(g,p,z)=t\,\theta(g,p,z)=-t\,\omega(A_g\bar z,\bar p)$ by~\eqref{eq:w2-detrho}
+and $\nu z=0$, and $\tau(t)(y,dg[z],p)=t\,\omega(\overline{dg[z]},\bar p)$. Hence
+\begin{equation}\label{eq:w2-dsec}
+\overline{dg[z]}=A_g\bar z .
+\end{equation}
+Now differentiate $\theta(g,l,p)=0$ for fixed $p\in T$. The form $\theta$ depends on the graph point
+through $\rho$ and $\nu$; as $\nu p=0$, the only surviving term of the derivative of
+$-t^{-1}\rho\det(\nu g,\nu l,\nu p)$ is $-t^{-1}\rho\det(\nu g,\nu l,(\partial_z\nu)p)$, and
+$(\partial_z\nu_i)(p)=t\,d^2G_i(\pi_iz_i,\pi_ip_i)$. So this term is $-\det(\nu g,\nu l,\Theta(z,p))$.
+The section derivatives contribute $\theta(dg[z],l,p)+\theta(g,dl[z],p)=-\omega(A_lA_g\bar z,\bar
+p)+\omega(A_gA_l\bar z,\bar p)$ by~\eqref{eq:w2-dsec}. The sum is zero, which is~\eqref{eq:w2-hess}.
+Both sides are holomorphic in $t$, so~\eqref{eq:w2-hess} holds at $t=0$ as well. If $g\in H_0$ then
+$\nu g=0$ and $[A_g,A_l]=0$. If $z\in H_0$ then $\bar z=0$ and $\det(\nu g,\nu l,\Theta(z,p))=0$ for all
+$\nu g,\nu l\in\CC^3$, so $\Theta(z,p)=0$ for $p\in T$; since $\Theta_i(z,p)$ depends on $p$ only through
+$\pi_ip_i$ and $\pi_i(T\cap D_i)=E_i$, $\Theta(H_0,D)=0$.
+
+(d) By~\eqref{eq:w2-hess}, $\omega(B_i\bar z,\bar p)=\det(\delta_j,\delta_l,\Theta(z,p))=\Theta_i(z,p)$
+for $z,p\in T$; changing a lift by an element of $H_0$ does not change $B_i$ by~(c).
+
+\emph{First identity.} Since $\theta$ is tripartite, for $g\in K$ and $p\in D_j$ ($j\ne i$, and $l$ the
+third list), $0=\theta(y,g,p)=\theta(P_iy,P_lg,p)+\theta(P_ly,P_ig,p)$, while
+$\theta(g,P_iy,p)=\theta(P_lg,P_iy,p)$ and $\theta(y,P_ig,p)=\theta(P_ly,P_ig,p)$; hence
+$\theta(g,P_iy,p)=\theta(y,P_ig,p)$, and this also holds (both sides zero) for $p\in D_i$. So
+\[
+A_g\overline{P_iy}=\overline{P_ig}\qquad(g\in K).
+\]
+Now $P_iy\in T$ (as $\nu y=0$ and $\nu$ is listwise) and $\Theta_i(P_iy,p)=\Theta_i(y,p)=0$ by
+$y\in H_0$ and~(c). Hence $B_i\overline{P_iy}=0$, i.e.\ $A_j\overline{P_iv_l^*}=A_l\overline{P_iv_j^*}$.
+Both $P_iv_j^*$ and $P_iv_l^*$ lie in $D_i\cap T$ (as $\nu_i(v_j^*)=\nu_i(v_l^*)=0$). For $p,q\in D_i\cap T$,
+\eqref{eq:w2-anti}, self-adjointness and~\eqref{eq:w2-hess} give
+\begin{gather*}
+\Theta_i(p,q)=\omega(B_i\bar p,\bar q)=\omega(A_jA_l\bar p,\bar q)-\omega(A_lA_j\bar p,\bar q)=
+-2\,\omega(A_j\bar p,A_l\bar q),\\ \omega(A_j\bar p,A_j\bar q)=\omega(A_l\bar p,A_l\bar q)=0 .
+\end{gather*}
+Pair $A_j\overline{P_iv_l^*}=A_l\overline{P_iv_j^*}$ with $A_j\bar p$: the left side gives $0$ and the
+right side gives $-\omega(A_j\bar p,A_l\overline{P_iv_j^*})=\Theta_i(p,P_iv_j^*)/2$. Pair it with
+$A_l\bar p$: the left side gives $\omega(A_j\overline{P_iv_l^*},A_l\bar p)=-\Theta_i(P_iv_l^*,p)/2$ and
+the right side $0$. Thus $\Theta_i(v_j^*,p)=\Theta_i(v_l^*,p)=0$ for $p\in D_i\cap T$, hence for all
+$p\in D$ (as in~(c)), first for the lifts of~(b) and then for any lifts, by $\Theta(H_0,D)=0$.
+
+\emph{Second identity.} Take holomorphic lifts $v_j^*(v)$ along the graph and $z\in T$.
+Differentiating $\nu_i(v_j^*)=0$ gives $\nu_i(dv_j^*[z])=-(\partial_z\nu_i)(v_j^*)=-t\rho^{-1}\Theta_i(z,v_j^*)
+=0$. So $z':=dv_j^*[z]-\sum_{l'\ne i}\nu_{l'}(dv_j^*[z])\,v_{l'}^*$ lies in $T$, and
+$\Theta_i(z',p)=\Theta_i(dv_j^*[z],p)$ by the first identity, while
+$\bar z'=\overline{dv_j^*[z]}=A_j\bar z$ by~\eqref{eq:w2-dsec}. Hence, for $z,p\in T$,
+\[
+\Theta_i(dv_j^*[z],p)=\omega(B_i\bar z',\bar p)=\omega(B_iA_j\bar z,\bar p).
+\]
+Differentiating the identity $\Theta_i(v_j^*,p)=0$ (valid at every graph point) gives
+$\Theta_i(dv_j^*[z],p)=-\rho\,d^3G_i(\pi_iz_i,\pi_iv_{j,i}^*,\pi_ip_i)-(\partial_z\rho)\rho^{-1}\Theta_i(v_j^*,p)$,
+and the last term is zero; so the left side is symmetric in $(z,p)$. Thus $B_iA_j$ is skew-adjoint for
+$\omega$. As $B_i^*=-B_i$ and $A_j^*=A_j$, $(B_iA_j)^*=-A_jB_i$, so $A_jB_i=B_iA_j$. The same argument
+applies to $l$. Finally, $\operatorname{tr}(B_i^n)=\operatorname{tr}(A_jA_lB_i^{n-1})-
+\operatorname{tr}(A_lA_jB_i^{n-1})=0$ for $n\ge1$, using $A_jB_i=B_iA_j$ and cyclicity of the trace; so
+$B_i$ is nilpotent.
+\end{proof}
+
+\subsubsection{Tangency to each hypersurface}
+
+For small fixed $t\ne0$ let $X=X_1\times X_2\times X_3$ and $f_{i,t}$ be as in Lemma~\ref{lem:w2-factors}.
+We view $f_{i,t}$ as a polynomial on $D$ through $P_i$.
+
+\begin{lemma}[tangency]\label{lem:w2-tangency}
+Assume $b_D\le b_E$ and let $t\ne0$ be small.
+\begin{sloppypar}
+\begin{enumerate}[label=(\alph*)]
+\item For every $x\in D$ with $x_i\in X_i$ at which $L_t(x)$ has maximal rank $2r$,
+  $df_{i,t}(x_i)\bigl(\ker L_t(x)\bigr)=0$. The set of such $x$ is nonempty.
+\item If $Y(x)$ is a polynomial map with $Y(x)\in\ker L_t(x)$ for all $x$, then $f_{i,t}(x_i)$ divides
+  $df_{i,t}(x_i)Y_i(x)$.
+\item For generic $x$ the restriction of $f_{i,t}$ to $H_x=\ker L_t(x)$ is, up to the factor
+  $f_{i,t}(x_i)\ne0$, a product of powers of the joint eigenforms $\lambda_s\in H_x^*$ of the commuting
+  operators of Section~\ref{sec:commuting} (normalized by $\lambda_s(x)=1$).
+\end{enumerate}
+\end{sloppypar}
+\end{lemma}
+
+\begin{proof}
+(a) \emph{Linear fibres of the Gauss map.} Let $Z\subset\CC^m$ be a smooth hypersurface germ which is a
+cone, $e$ a vector transverse to it, and $n(z)\in(\CC^m)^*$ the conormal at $z$ normalized by
+$n(z)e=1$. Near a point where $dn$ has maximal rank $\varrho$, the image of $n$ is a submanifold of
+dimension $\varrho$ and the fibres of $n$ are submanifolds of dimension $m-1-\varrho$ (constant rank
+theorem). At a fibre point $z$ with $n(z)=n_0$ we have $n_0z=0$ (Euler: $z$ is tangent to the cone), and
+$\psi z=0$ for every tangent vector $\psi$ of the image at $n_0$ (differentiate $n(\gamma(s))\gamma(s)=0$
+along a curve $\gamma$ in $Z$ and use $n(\gamma(0))\gamma'(0)=0$). The tangent space of the image lies in
+$\{\psi:\psi e=0\}$ while $n_0e=1$, so these annihilate a linear space $\Lambda$ of dimension
+$m-1-\varrho$ containing the fibre; hence the fibre is open in $\Lambda$, and $\Lambda$ is the tangent
+space of the fibre, $\Lambda=\ker(dn|_{T_zZ})$. Since $n_0$ kills $\Lambda$, every point of the fibre has
+tangent space $\ker n_0\supseteq\Lambda$.
+
+\emph{Application.} On the graph germ, the normalized conormal of $\Gamma_{t,i}\subset D_i$ (normalized
+on $e_i$) is $\nu_i|_{D_i}$, and its derivative in a direction $z\in T$ is
+$p\mapsto t\,d^2G_i(\pi_iz,\pi_ip)=t\rho^{-1}\Theta_i(z,p)$. Choose $y$ on the graph with $v$ near $v_0$
+such that this conormal has maximal differential rank at $y_i$, and let $\Lambda_i\subset D_i$ be the
+linear space through its fibre. If $w\in K$ and $\nu_iw=0$, then $w\in H_0\oplus\CC v_j^*\oplus\CC
+v_l^*$ ($j,l\ne i$), so by Lemma~\ref{lem:w2-central}(c),(d), $\Theta_i(w,\cdot)=0$; also $w_i=P_iw\in T\cap
+D_i$. Hence $w_i\in\ker(dn|_{T})=\Lambda_i$ and, for $w$ small, $y_i+w_i$ lies on the same fibre; in
+particular $y_i+w_i\in X_i$ with tangent space $\ker\nu_i(y)|_{D_i}$.
+
+Let $w=c_jv_j^*+c_lv_l^*$ with holomorphic lifts and small $(c_j,c_l)$, and $x=y+w$. The map
+$(y,c_j,c_l)\mapsto x$ (with $y$ on the graph) has, at $c=0$, image of the differential
+$T+\CC v_j^*+\CC v_l^*=\ker\nu_i$, which is the tangent space at $y$ of the cylinder
+$\mathcal C_i=X_i\times\prod_{j\ne i}D_j$ (of the same dimension $\dim D-1$). So the map is a local
+diffeomorphism onto a neighbourhood of $y$ in $\mathcal C_i$. For $(c_j,c_l)$ small and nonzero, the
+proof of Lemma~\ref{lem:w2-central}(a) (with $w$ in a complement $U'$ of $H_0$ in $K$ and $s=1$ after
+rescaling) together with openness of maximal rank shows that $L_t(x)$ has maximal rank on a nonempty
+open set of such $x$; there $\ker L_t(x)\supseteq H_0\oplus\CC w$ (as $\tau(t)(H_0,K,D)=0$ and
+$\tau(t)(y+w,w,\cdot)=\tau(t)(y,w,\cdot)=0$), with equality by dimension. Every element of
+$H_0\oplus\CC w$ has $\nu_i=0$, so its $i$th component lies in $\Lambda_i$, which is killed by the
+conormal at $x_i$ (same fibre). This proves $df_{i,t}(x_i)\ker L_t(x)=0$ on a nonempty open subset of
+$\mathcal C_i$.
+
+On the maximal-rank part of $\mathcal C_i$, a basis of $\ker L_t(x)$ is given locally by Cramer's rule
+on a nonvanishing minor, with regular entries; the functions $df_{i,t}(x_i)h(x)$ are regular and vanish on
+a nonempty open subset of the irreducible variety $\mathcal C_i$, hence identically. This proves~(a).
+
+(b) By~(a), $df_{i,t}(x_i)Y_i(x)$ vanishes on the dense maximal-rank part of $\{f_{i,t}(x_i)=0\}$,
+hence on all of it; $f_{i,t}$ is irreducible, so it divides.
+
+(c) Let $x$ be generic, $H=H_x$, and $\lambda_s$ the joint eigenforms (Section~\ref{sec:commuting}); off
+$\bigcup_s\{\lambda_s=0\}$ the points of $H$ have maximal rank and kernel $H$. The polynomial
+$\phi=f_{i,t}|_H$ is not zero, as $\phi(x)=f_{i,t}(x_i)\neq0$. Let $z\in H$ be of maximal rank with
+$\phi(z)=0$. Fix a nonvanishing minor at $z$ and let $Y(x')$ be the kernel vector of $L_t(x')$ whose free
+coordinates (those not in the minor) equal those of $x$; it is regular near $z$, and $Y(x')=x$ whenever
+$\ker L_t(x')=H$. By~(a) and clearing the minor denominator, $df_{i,t}(x'_i)Y_i(x')=g(x')f_{i,t}(x'_i)$
+with $g$ regular near $z$. On the line $x'=z+\sigma x\subset H$ this reads $\psi'(\sigma)=g\,\psi(\sigma)$
+for $\psi(\sigma)=f_{i,t}(z_i+\sigma x_i)$, with $\psi(0)=0$, so $\psi\equiv0$ near $0$, hence as a
+polynomial. But $\psi$ has leading coefficient $f_{i,t}(x_i)\ne0$. So every zero of $\phi$ lies on
+$\bigcup_s\{\lambda_s=0\}$, and every irreducible factor of $\phi$ is proportional to some $\lambda_s$.
+\end{proof}
+\subsubsection{The projected equations over the parameter field}
+
+From now on we work in full arc coordinates: $z=e^t$, $x=Zy$ with $(Zy)_\alpha=z^{b_\alpha}y_\alpha$, so
+that $\tau(t)(y,y',y'')=\tau_z(Zy,Zy',Zy'')$ and $L_t(y)$ has the rank of $\iota_x\tau_z$. All entries of
+$\tau_z$ are integral powers of $z$, so rank conditions on $\iota_x\tau_z$ are algebraic over $\CC(z)$.
+Put $\mathbb K=\CC(z,x)$ (independent indeterminates), $H=\ker\iota_x\tau_z$ over $\mathbb K$, $V=D/H$,
+and $A_g$ ($g\in H$) the commuting operators of Section~\ref{sec:commuting}, defined by
+$\tau_z(x,A_g\bar b,\bar c)=\tau_z(g,b,c)$. We write $s=z-1$ and, near $s=0$,
+\begin{equation}\label{eq:w2-sz}
+x_i=v_i+s\,t_ie_i\quad(v_i\in E_i,\ t_i\in\CC),\qquad r_i=t_i+\alpha_i(v_i),\qquad
+\alpha_i(v_i)=F_i(v_i)-\textstyle\sum_{\alpha\in i}b_\alpha v_\alpha .
+\end{equation}
+(The $t_i$ here are coordinates, not the exponential parameter; we write the latter $\log z$ from now on.)
+
+\begin{lemma}[the focal equations]\label{lem:w2-focaleq}
+Assume $b_D\le b_E$. For each list $i$ there is a polynomial $f_i(z,x_i)\in\CC[z,z^{-1}][x_i]$,
+homogeneous in $x_i$, with primitive coefficients (no nonunit common factor in $\CC[z^{\pm1}]$),
+irreducible over $\CC(z)$, such that:
+\begin{enumerate}[label=(\alph*)]
+\item for every small $\log z\ne0$, $f_i(z,\cdot)$ vanishes on $Z\Gamma_{\log z,i}$; the set
+  $\{(z,x_i)\}$ swept by these germs is Zariski dense in $\{f_i=0\}$;
+\item at the generic point of the cylinder $\{f_i(z,x_i)=0\}\subset\CC^\times\times D$ the contraction
+  $\iota_x\tau_z$ has rank $2r$ and $d_{x_i}f_i(z,x_i)$ kills its kernel; for every kernel field $Y$
+  polynomial in $x$ over $\CC(z)$, $f_i$ divides $d_{x_i}f_i(Y_i)$;
+\item over $\mathbb K$, $f_i(z,g_i)=f_i(z,x_i)\prod_\lambda\lambda(g)^{m_{i,\lambda}}$ for $g\in H$, the
+  product over the joint eigenforms $\lambda\in H^*\otimes\overline{\mathbb K}$ of the $A_g$
+  (normalized $\lambda(x)=1$) with integers $m_{i,\lambda}\ge0$ constant on Galois orbits over
+  $\mathbb K$; hence $d_{x_i}f_i(Y_i)/f_i=\sum_\lambda m_{i,\lambda}\lambda(Y)$ for $Y\in H$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:w2-graph}, letting $\log z$ vary, the rank-$\le2r-2$ locus $\Sigma=\{(z,x):
+\operatorname{rank}\iota_x\tau_z\le2r-2\}$ coincides, near the points $(z,Zy(\log z,v))$ with
+$\log z\ne0$ small, with the smooth germ $\{(z,Zy(\log z,v))\}$ of dimension $1+\dim E=\dim D-2$, which
+is connected. So its Zariski closure $\mathcal X$ is irreducible, of dimension $\dim D-2$, and, as in
+Lemma~\ref{lem:w2-factors}, an irreducible component of $\Sigma$. Its projection to $(z,x_i)$ contains the
+germ $\{(z,Z_ix_i)\}$, $x_i\in\Gamma_{\log z,i}$, of dimension $1+(m_i-1)=m_i$ by
+Lemma~\ref{lem:w2-product}. In characteristic zero the dimension of the closure of the image equals the
+generic rank of the differential, which is attained on the dense germ, so the closure $\mathcal X_i$ of
+the projection is an irreducible hypersurface of $\CC^\times\times D_i$, not of the form
+$\{z=c\}\times D_i$ (it dominates the $z$-line). Let $f_i$ be its equation, normalized to be primitive.
+It is irreducible in $\CC[z^{\pm1}][x_i]$ and of positive degree in $x_i$, hence irreducible over
+$\CC(z)$ by Gauss's lemma. The torus $(\CC^\times)^3$ of listwise scalings preserves $\Sigma$ and hence
+$\mathcal X$, so $\mathcal X_i$ is invariant under scaling $x_i$ and $f_i$ is homogeneous in $x_i$.
+This gives~(a).
+
+(b) Fix small $\log z\ne0$ outside the finitely many values where $f_i(z,\cdot)$ vanishes identically.
+The irreducible hypersurface $Z_iX_i$ (Lemma~\ref{lem:w2-factors}, transported) lies in
+$\{f_i(z,\cdot)=0\}$, so $f_{i,\log z}\circ Z_i^{-1}$ divides $f_i(z,\cdot)$. At a point of $Z_iX_i$ off the
+other components of $\{f_i(z,\cdot)=0\}$, $d_{x_i}f_i(z,\cdot)$ is a multiple of
+$d(f_{i,\log z}\circ Z_i^{-1})$, so it kills $\ker\iota_x\tau_z$ whenever the rank is maximal, by
+Lemma~\ref{lem:w2-tangency}(a). The points $(z,x)$ obtained this way, with $\log z$ in an open set, form a
+set with nonempty interior in the irreducible hypersurface $\{f_i(z,x_i)=0\}$ of $\CC^\times\times D$;
+maximal rank holds on a nonempty open part of it (Lemma~\ref{lem:w2-tangency}(a)). On minor charts of the
+maximal-rank locus the kernel has a regular basis, and the regular functions
+$d_{x_i}f_i(z,x_i)h(z,x)$ vanish on an open set of the irreducible hypersurface, hence on all of its
+maximal-rank part. The divisibility follows by irreducibility, as in Lemma~\ref{lem:w2-tangency}(b).
+
+(c) The proof of Lemma~\ref{lem:w2-tangency}(c) applies verbatim at the generic point $(z,x)$, using~(b):
+every zero of $f_i(z,\cdot)$ on $H$ lies on a hyperplane $\lambda=0$, so the restriction of $f_i$ to
+$H$ is $f_i(z,x_i)\prod\lambda^{m_{i,\lambda}}$ over $\overline{\mathbb K}$. The Galois group of
+$\overline{\mathbb K}/\mathbb K$ fixes $f_i$ and $H$ and permutes the $\lambda$, so the multiplicities
+are constant on orbits. Logarithmic differentiation at $x$ along $Y\in H$ gives the last formula.
+\end{proof}
+
+\subsubsection{Positive fields}
+
+The rest of Step~\ref{A:orbit} uses the order-$Q$ grid of Step~\ref{A:dim}. We record exactly what is
+used. $Q$ runs through large multiples of $q_0$; $q=e^{2\pi i/Q}$; the digit sets are the closed digits
+on lists $1,2$ and the open digits on list $3$; $B_\alpha,E_\alpha$ are the first and last digits of arc
+$\alpha$ in its lift; $N_i$ is the number of digits of list $i$ and $L_i=N_i-m_i$, so $L_1=L_2=aQ$ and
+$L_3=aQ-2m_3$. Let $L$ be the fixed integer of Step~\ref{A:dim}, $L>3s$ with $s=m_1+m_2+m_3$ the number of arcs
+(Section~\ref{sec:grid}; in particular $L>2m_3$), and put
+$\mathcal S=\{1,\dots,aQ-L\}$, $\Omega'=\{aQ+1,\dots,Q\}$; the frequencies $aQ-L<n\le aQ$ form the
+\emph{band}. For a list $i$ let $D_i(Z)=\prod_u(Z-q^u)$ over its digits, and define the $m_i\times m_i$
+matrix
+\begin{equation}\label{eq:w2-G}
+G_i(T)_{j\alpha}=\sum_{u=B_\alpha}^{E_\alpha}\frac{q^{(j-1)u}T^u}{D_i'(q^u)}\qquad(0\le j<m_i,\ \alpha\in i),
+\end{equation}
+and the input family $x_i(T,p)=G_i(T)^{\mathsf T}p_i$, $z=T^Q$, with independent parameter columns
+$p_i\in\CC^{m_i}$.
+
+\begin{lemma}[the input family]\label{lem:w2-inputs}
+Fix a list $i$, write $m=m_i$, $N=N_i$, $L_i=N-m$, $d_u=1/D_i'(q^u)$ for the digits $u$ of list $i$, and
+$\mathcal B(Z)=\prod_{\alpha\in i}(Z-q^{B_\alpha})$, $\mathcal E(Z)=\prod_{\alpha\in i}(Z-q^{E_\alpha})$.
+\begin{enumerate}[label=(\alph*)]
+\item $u_i(x_i(T_n,p))=0$ for $T_n=q^n$, $1\le n\le L_i$, and all $p$. The zeros of $\det G_i$ on
+  $\CC^\times$ are exactly these $T_n$, each simple. Writing $G_i=G_i^0\operatorname{diag}(T^{B_\alpha})$,
+  $G_i^0$ is regular and invertible at $T=0$; likewise with $T^{E_\alpha}$ at $T=\infty$.
+\item Near $T_n$, $1\le n\le L_i$, the map $p_i\mapsto(v_i,t_i)$ with $v_i=x_i-u_i(x_i)e_i$ and
+  $t_i=u_i(x_i)/(z-1)$ is linear, regular in $T$, and invertible at $T_n$.
+\item $G_i(qT)=M_i(T)G_i(T)$, where $M_i(T)$ is the companion matrix (shift the rows up, last row
+  given by the recurrence) of the monic polynomial $(T\mathcal E(Z)-q^{L_i}\mathcal B(Z))/(T-q^{L_i})$
+  in $Z$. Hence $M_i$ is regular on $\mathbb P^1$ except at $T=q^{L_i}$, and $M_i^{-1}$ except at the
+  zero of $T\mathcal E(0)-q^{L_i}\mathcal B(0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $u_i(x_i(T,p))=\sum_jp_j\sum_uq^{(j-1)u}T^ud_u$, the sum over all digits of list $i$. At $T=T_n$ the
+inner sum is $\sum_u(q^u)^{j-1+n}/D_i'(q^u)$, the leading coefficient of the Lagrange interpolation
+polynomial of $Z^{j-1+n}$ at the $N$ digit points, which vanishes when $0\le j-1+n\le N-2$; for
+$0\le j\le m-1$ and $1\le n\le L_i$ this holds. Thus $G_i(T_n)\mathbf 1=0$ and $\det G_i(T_n)=0$. Column
+$\alpha$ of $G_i$ is $T^{B_\alpha}(q^{(j-1)B_\alpha}d_{B_\alpha}+O(T))_j$, and $(q^{(j-1)B_\alpha})_{j,\alpha}$ is
+a nonsingular Vandermonde matrix times a diagonal one; the same holds at infinity with $E_\alpha$. So
+$\det G_i=T^{\sum_\alpha B_\alpha}\Delta(T)$ with $\Delta$ a polynomial of degree exactly
+$\sum_\alpha(E_\alpha-B_\alpha)=L_i$ and $\Delta(0)\ne0$. Having the $L_i$ distinct zeros $T_n$, $\Delta$
+has no others and they are simple.
+
+(b) Regularity of $t_i$ follows from $u_i(x_i(T_n,p))=0$, because $z-1=T^Q-1$ has a simple zero at
+$T_n$. As $\det G_i$ has a simple zero, $G_i(T_n)^{\mathsf T}$ has corank one, with image in $E_i=\ker u_i$,
+hence equal to $E_i$; let $p^*$ span its kernel. If $(v_i,t_i)$ vanished at $p^*$, then, as $v_i=0$
+already, we would need $u_i(\partial_TG_i^{\mathsf T}(T_n)p^*)=0$, i.e.\
+$\partial_TG_i^{\mathsf T}(T_n)p^*\in\operatorname{im}G_i^{\mathsf T}(T_n)$; but for an analytic matrix
+whose determinant has a simple zero this is impossible (otherwise, after a change of bases making
+$G_i^{\mathsf T}(T_n)p^*=0$ the first column, the first column of $G_i^{\mathsf T}(T)$ would be
+$O(T-T_n)$ with derivative in the span of the other columns, and the determinant would vanish to order
+two). So $p\mapsto(v_i,t_i)$ is injective at $T_n$, and it is a map between spaces of dimension $m$.
+
+(c) Put $R(Z)=\prod_\alpha(Z-q^{B_\alpha-1})/(Z-q^{E_\alpha})$. Since the digits form the runs
+$B_\alpha,\dots,E_\alpha$, $D_i(qZ)=q^ND_i(Z)R(Z)$ (telescoping in each run). Differentiating at a digit
+$Z=q^u$ which is not the last of its run gives $qD_i'(q^{u+1})=q^ND_i'(q^u)R(q^u)$, that is,
+\[
+\textstyle\prod_\alpha(q^u-q^{B_\alpha-1})\,d_{u+1}=q^{1-N}\,\mathcal E(q^u)\,d_u .
+\]
+Extend $d$ by zero off the digits and consider $u$ ranging over $B_\alpha-1,\dots,E_\alpha$ with $d$
+restricted to run $\alpha$: at $u=B_\alpha-1$ both sides vanish (the left factor is zero), and at
+$u=E_\alpha$ both vanish ($\mathcal E(q^{E_\alpha})=0$, and the left factor vanishes if $E_\alpha+1$ is a
+digit of the next run). Using $\prod_\alpha(q^{w-1}-q^{B_\alpha-1})=q^{-m}\mathcal B(q^w)$, multiplying by
+$T^{u+1}$ and summing over the run,
+\[
+\textstyle\sum_{w\in\alpha}\mathcal B(q^w)d_wT^w=q^{m+1-N}\,T\sum_{u\in\alpha}\mathcal E(q^u)d_uT^u .
+\]
+With $g_P(T)_\alpha=\sum_{u\in\alpha}P(q^u)q^{-u}d_uT^u$ (so that $g_{Z^j}$ is row $j$ of $G_i$, for every
+integer $j$, and row $j$ of $G_i(qT)$ is row $j+1$ of $G_i(T)$) this reads
+$g_{Z(T\mathcal E-q^{L_i-1}\mathcal B)}(T)=0$, i.e.\ $\sum_kP_k(T)\,\mathrm{row}_k(G_i(qT))=0$ for
+$P=T\mathcal E(Z)-q^{L_i-1}\mathcal B(Z)=\sum_kP_kZ^k$. Replacing $T$ by $T/q$ and dividing by the leading
+coefficient $(T-q^{L_i})/q$ gives row $m$ of $G_i$ as the combination of rows $0,\dots,m-1$ prescribed by
+the stated monic polynomial; together with the row shift this is $G_i(qT)=M_i(T)G_i(T)$. The entries of
+$M_i$ are polynomial in $T$ divided by $T-q^{L_i}$, and $\det M_i=\pm(T\mathcal E(0)-q^{L_i}\mathcal
+B(0))/(T-q^{L_i})$; at $T=\infty$, $M_i$ tends to the companion matrix of $\mathcal E$, invertible.
+\end{proof}
+
+\paragraph{Input from Step~\ref{A:dim}.} We use Proposition~\ref{prop:outputs} (outputs with
+prescribed proportionality), with $\Omega'=\{aQ+1,\dots,Q\}$. We refer to it as \textbf{(O)}: for generic
+inputs vanishing in Fourier coordinates on $\mathcal S$, the space of output digit triples whose Fourier
+coefficients are, at each $n\in\Omega'$, a common multiple of the three input sums and, at each
+$n\in\mathcal S$, a common multiple of the three scalar responses $r_i=t_i+\alpha_i(v_i)$, has dimension
+at least $(4a-1)Q-O(1)$; and the matrix of these conditions, whose entries are rational in the inputs, has
+rank at most $N-(4a-1)Q+O(1)$ at every input where its entries are defined. In that proposition $t_i$
+carries the weight $u/Q$ for the digit $u$, which is the value at $T_n$ of $u_i(x_i)/(z-1)$ in
+Lemma~\ref{lem:w2-inputs}(b) (differentiate $T^u$ with respect to $z=T^Q$); and $\alpha_i=G_i-b\cdot v_i$ with
+$G_i$ the separated response of the proof of Step~\ref{A:dim}, which is the $F_i$ of
+Lemma~\ref{lem:w2-response} (see the remark after that lemma).
+
+\begin{proposition}[positive fields]\label{lem:w2-posfields}
+There are an integer $\mathsf d\ge0$ and $\eta>0$ with the following property for every sufficiently
+large $Q$. Let $W$ be the space of polynomial vector fields $Y=(Y_\alpha)$ on $D$ whose component on an
+arc of list $i$ is homogeneous of degree $\mathsf d+1$ in $x_i$ and of degree $\mathsf d$ in each other
+list. Let $\mathcal H_Q$ be the vector bundle on the $T$-line $\mathbb P^1$ whose sections are the fields
+$Y\in W\otimes\CC(T)$ written in the variables $p$ (through $x_i=G_i(T)^{\mathsf T}p_i$) with: order
+$\ge B_\alpha$ at $T=0$ and $\ge-E_\alpha$ at $T=\infty$ in each output $\alpha$; regularity at all
+finite nonzero $T$; and at $T_n$, $n\in\Omega'$, the value condition that the three output sums are
+$u_i(x_i)f$ for one rational function $f$, at $T_n$, $n\in\mathcal S$, the value condition that they are
+$(t_i+\alpha_i(v_i))g$ for one rational function $g$ in the coordinates of Lemma~\ref{lem:w2-inputs}(b).
+Then $\mathcal H_Q$ has a direct summand $\mathcal F\neq0$ all of whose line summands have degree at
+least $\eta Q$, and whose complement has all line summands of degree at most the least degree in
+$\mathcal F$ minus $\eta Q$. The generic fibre of $\mathcal F$, written in the variables $x$, is
+$P(z)\otimes\CC(T)$ for a subspace $P(z)\subseteq W\otimes\CC(z)$, $z=T^Q$.
+\end{proposition}
+
+\begin{proof}
+\emph{Global sections.} A global section is a family of Laurent polynomials $Y_\alpha(T)$ with powers
+$B_\alpha,\dots,E_\alpha$ (output digit vectors) whose coefficients are polynomials in $p$ of the stated
+degrees, satisfying the value conditions at the $T_n$; at $T=T_n$ the value is the $n$th Fourier
+coefficient. For a fixed generic $p$ the conditions are those of (O) for the inputs $x_i(\cdot,p)$:
+these vanish on $\mathcal S$ by Lemma~\ref{lem:w2-inputs}(a), and the conditions of (O) are rational in the
+inputs, so the rank bound behind (O) persists under this specialization wherever the coefficients are
+defined, which is the case for generic $p$ by Lemma~\ref{lem:w2-inputs}(b). So at each generic $p$ the
+conditions on the $N=\sum_iN_i$ values have rank at most $N-(4a-1)Q+O(1)$ (the rank clause of (O)). After clearing the (fixed)
+denominators of the responses, which are homogeneous of degree one in their own list, the conditions
+are multihomogeneous polynomial identities in $p$ of multidegree at most $\mathsf d+c$ in each list, for a
+constant $c$; they hold identically if they hold at $n_{\mathsf d+c}=\prod_i\binom{\mathsf
+d+c+m_i-1}{m_i-1}$ suitably generic points $p$ (choose the points successively so that each new point is
+not a zero of a remaining nonzero polynomial of the relevant space). The number of unknown coefficients
+is at least $Nn_{\mathsf d}$. Hence the space of global sections has dimension at least
+\[
+Nn_{\mathsf d}-n_{\mathsf d+c}\bigl(N-(4a-1)Q+O(1)\bigr)\ \ge\ n_{\mathsf d}\Bigl((4a-1)Q-\bigl(\tfrac{n_{\mathsf
+d+c}}{n_{\mathsf d}}-1\bigr)N-O(1)\Bigr).
+\]
+Since $N\le 3aQ+O(1)$ and $n_{\mathsf d+c}/n_{\mathsf d}\to1$ as $\mathsf d\to\infty$, and $4a-1>0$, a fixed
+$\mathsf d$ gives at least $\epsilon Q$ global sections, $\epsilon>0$, for all large $Q$.
+
+\emph{Splitting.} $\mathcal H_Q$ is a vector bundle of rank $\mathsf b=\dim W$: at an unconstrained point
+the lattice is the regular one, and at a point with a linear value condition it is spanned by a basis of
+the allowed subspace completed by a local parameter times a complementary basis. By Grothendieck's
+theorem (in the form of \cite[Theorem~4.1, p.~211]{HM82}: an algebraic vector bundle of rank $m$ over $\mathbb P^1_k$ defined over $k$ is
+isomorphic over $k$ to $\mathcal O(\kappa_1)\oplus\dots\oplus\mathcal O(\kappa_m)$, the $\kappa_i$ being
+unique) write $\mathcal H_Q\cong\bigoplus_{j=1}^{\mathsf b}\mathcal O(d_j)$, $d_1\ge\dots\ge d_{\mathsf b}$.
+$\mathcal O(d)$ has $\max(0,d+1)$ sections, so $d_1\ge\epsilon Q/\mathsf b-1$. In the sequence
+$d_1,\dots,d_J,0$, where $d_J$ is the last positive degree, the total descent is $d_1$ in at most $\mathsf
+b$ steps, so some step $d_{j_0}-d_{j_0+1}$ (with $d_{J+1}:=0$) is at least $d_1/\mathsf b$. Let
+$\mathcal F=\bigoplus_{j\le j_0}\mathcal O(d_j)$; then $\eta=\epsilon/(2\mathsf b^2)$ works for large $Q$.
+$\mathcal F$ is canonical: it is the subsheaf generated by the images of all maps
+$\mathcal O(d_{j_0})\to\mathcal H_Q$, since $\operatorname{Hom}(\mathcal O(d),\mathcal O(d'))=0$ for
+$d>d'$.
+
+\emph{Descent.} Let $\psi(T)=qT$. Define a map $\psi^*\mathcal H_Q\dashrightarrow\mathcal H_Q$ by sending
+a section $Y(T,p)$ to $Y(qT,M(T)^{-\mathsf T}p)$, where $M=\oplus_iM_i$. By Lemma~\ref{lem:w2-inputs}(c),
+$x_i(qT,M_i(T)^{-\mathsf T}p_i)=x_i(T,p_i)$, so in the variables $x$ this map just replaces $T$ by $qT$ in
+the coefficients; the quantities $z$, $v_i$, $t_i$ are unchanged. At $T=0,\infty$ it is regular and respects
+the output orders; at a point $T_n$ with $T_{n+1}$ also constrained by the same kind of condition, and
+$M^{\pm1}$ regular, it carries the value condition at $T_{n+1}$ to that at $T_n$; the remaining
+points (the boundary of $\mathcal S$, of $\Omega'$, the band, and the two exceptional points of each
+$M_i^{\pm1}$) are boundedly many, and at each of them the map has a pole of order bounded in terms of
+$\mathsf d$ and the fixed data (at most one extra order for a value condition). Hence
+$\psi^*\mathcal H_Q\to\mathcal H_Q(\mathsf D)$ for a divisor $\mathsf D$ of bounded degree. The composite
+$\psi^*\mathcal F\to\mathcal H_Q(\mathsf D)\to(\mathcal H_Q/\mathcal F)(\mathsf D)$ is zero, because every
+summand of $\psi^*\mathcal F$ has degree at least $d_{j_0}$ and every summand of the target at most
+$d_{j_0}-d_1/\mathsf b+\deg\mathsf D<d_{j_0}$ for large $Q$. So the generic fibre of $\mathcal F$,
+written in the variables $x$, is a subspace $\mathcal F_\eta\subseteq W\otimes\CC(T)$ with
+$\mathcal F_\eta(qT)=\mathcal F_\eta(T)$ (equality by dimension). Take a nonzero pivot minor of a basis
+and the unique basis with the identity in those rows: its entries are rational functions $\phi$ with
+$\phi(qT)=\phi(T)$, hence lie in $\CC(T^Q)$ (expand $\phi$ in the basis $1,T,\dots,T^{Q-1}$ of
+$\CC(T)$ over $\CC(T^Q)$; invariance forces all but the first coordinate to vanish). This gives $P(z)$.
+\end{proof}
+
+
+
+\subsubsection{The single active orbit}
+
+Fix $Q$ large, $\mathcal F$, $P(z)$ as in Proposition~\ref{lem:w2-posfields}, and let $\mathcal U$ be the
+$\mathbb K$-span of the fields $Y(z,x)\in P(z)$ evaluated at the generic $x$.
+
+\begin{lemma}[positive fields are kernel fields]\label{lem:w2-inker}
+$\mathcal U\subseteq H$. For a polynomial kernel field $Y(x)$ the Jacobian $dY$ preserves $H$ and induces
+$A_Y$ on $V=D/H$.
+\end{lemma}
+
+\begin{proof}
+The global sections of $\mathcal F(-\mathsf D')$, where $\mathsf D'$ is the (bounded) divisor of the band
+points, still span the generic fibre, since all line summands have degree $\ge\eta Q>\deg\mathsf D'$ for
+large $Q$. Take such a section, and a fixed $p$. Consider an arc $\gamma$ of list $3$ and the Laurent
+polynomial $\Phi(T)=\tau_{T^Q}(x(T,p),Y(T,p),e_\gamma)$, where $e_\gamma$ is the coordinate vector. At
+$T=T_n$ ($n\in\ZZ/Q$), $z=1$ and $\tau_1=J$, so
+$\Phi(T_n)=\det(u(x),u(Y),\delta_3)$: this vanishes for $n\in\Omega'$ (output sums proportional to input
+sums), for $n\in\mathcal S$ (input sums zero, Lemma~\ref{lem:w2-inputs}(a)), for $n$ in the band (output
+values zero), and for $n=0$, where $T_0=1$ is a point of $\Omega'$ modulo $Q$. A monomial of $\Phi$ comes
+from $z^{-K_{\alpha\beta\gamma}}x_\alpha Y_\beta$ with powers of $T$ in
+$[Q(b_\alpha+b_\beta-K_{\alpha\beta\gamma}),\,Q(e_\alpha+e_\beta-K_{\alpha\beta\gamma})]\subseteq
+[-Qb_\gamma,\,Q-Qe_\gamma]$, by $K_{\alpha\beta\gamma}\le b_\alpha+b_\beta+b_\gamma$ and by avoidance. This
+interval has length $Q(1-(e_\gamma-b_\gamma))<Q$, so $\Phi$, vanishing at all $Q$th roots of unity, is
+zero. The same holds for arcs of lists $1,2$. Hence $Y(T,p)\in\ker\iota_{x(T,p)}\tau_{T^Q}$ identically,
+and, changing variables by the generically invertible $G_i$, $Y(z,x)\in H$ for $Y\in P(z)$.
+Differentiating $\tau_z(x,Y(x),c)=0$ along $\delta\in D$ gives
+$\tau_z(x,dY\delta,c)=-\tau_z(\delta,Y,c)=\tau_z(Y,\delta,c)$, i.e.\ $\overline{dY\delta}=A_Y\bar\delta$;
+for $\delta\in H$ the right side is zero.
+\end{proof}
+
+In the exponent count of Lemma~\ref{lem:w2-inker} the powers of $T$ in $x_\alpha$ lie in $[Qb_\alpha,Qe_\alpha]$ for the closed digits and
+strictly inside for the open list $3$, the lifts being those of Step~\ref{A:rank} (the digits of Section~\ref{sec:grid} are defined from
+these lifts).
+
+
+\begin{lemma}[the polar pair]\label{lem:w2-polar}
+Work near $s=z-1=0$ in the coordinates~\eqref{eq:w2-sz}, with $(v,t)$ generic, over the discrete valuation
+ring $\mathcal O$ of $s$ (residue field $\CC(v,t)$). (a) There is $Y\in\mathcal U$, regular over
+$\mathcal O$ in the output coordinates, whose output sums satisfy $y_i=r_ig+O(s)$ with $g\ne0$ independent of
+$i$. (b) For such $Y$, the operator $A_Y$ on $V$ has exactly two eigenvalues, counted with multiplicity,
+with a pole at $s=0$; both are $g/s+O(1)$, and all other eigenvalues have nonnegative valuation.
+\end{lemma}
+
+\begin{proof}
+(a) At a point $T_n$, $n\in\mathcal S$, the lattice of $\mathcal F$, written in the output coordinates
+and the variables $(v,t)$ of Lemma~\ref{lem:w2-inputs}(b), consists of the regular fields in the
+generic fibre, i.e.\ in $P(z)$ with the substitution~\eqref{eq:w2-sz}, satisfying the value condition
+(because $\mathcal F$ is a direct summand of $\mathcal H_Q$, hence saturated). As $z-1$ is a local
+parameter at $T_n$, this lattice is the same for all $n\in\mathcal S$ after identifying the parameter
+$s$. Suppose every element has $g\equiv0$ at $s=0$, i.e.\ output sums vanishing at $s=0$. Transform
+the outputs to $\widehat Y_i=G_i^{-\mathsf T}Y_i$. Since $G_i^{\mathsf T}(T_n)$ has image $E_i$ and
+$\det G_i$ has a simple zero (Lemma~\ref{lem:w2-inputs}), $\widehat Y_i$ is regular at $T_n$ for
+$n\in\mathcal S$; it is regular at $0,\infty$ by Lemma~\ref{lem:w2-inputs}(a) and the output orders, regular
+on $\Omega'$ and at all other points where $\det G_i\ne0$, and has at most simple poles at the band.
+Since $\mathcal F$ is generated by global sections twisted down, this defines a nonzero map from
+$\mathcal F$ to a trivial bundle twisted by a divisor of bounded degree (the coefficients of
+$\widehat Y$ as polynomials in $p$, of bounded degree), which vanishes for large $Q$ because all
+degrees of $\mathcal F$ are at least $\eta Q$. This contradiction proves~(a).
+
+(b) In the coordinates $(v,t)$ the field $Y$ is $Y'=(\pi Y,y/s)$, which has a simple pole with residue
+$(0,rg)$ at $s=0$. The Jacobian $dY'$ (in $(v,t)$, at fixed $s$) is conjugate to $dY$ by a linear change
+depending on $s$, and $s\,dY'$ is regular with reduction $C=d(0,rg)$. $C$ maps into
+$N=\{(0,t)\}\cong\CC^3$ and acts on $N$ as $gI+r\otimes\partial_tg$, i.e.\ as $gI$ modulo the line of
+$(0,r)$. Let $H'$ be the kernel in $(v,t)$-coordinates and $\overline{H'}$ the reduction of its saturated
+lattice. Then $\overline{H'}\cap N=\CC(0,r)$: the vector $sY'\in H'$ reduces to $(0,rg)$; conversely if a
+regular $h'=(\pi h,u(h)/s)\in H'$ reduces to $(0,b)$ then $h=O(s)$ and $h/s$ is a regular kernel vector whose
+sums reduce to $b$. The normalized contraction $s^{-1}\iota_x\tau_z$ is regular at $s=0$ and its reduction
+is, in exponential coordinates, $M(0,v,p)$ with $p+F(v)$ corresponding to $r$ (by the computation
+in~\eqref{eq:w2-sz}); for $r$ generic this has rank $2r$ and its kernel has sums proportional to
+$p+F(v)$ (proof of Lemma~\ref{lem:w2-response}). Hence $b\in\CC r$. Now $s\,dY'$ preserves the saturated
+lattice of $H'$ (Lemma~\ref{lem:w2-inker}), so on the free quotient its reduction is induced by $C$; this
+induced map has image $N/\CC(0,r)$ (of dimension two) and acts there as $gI$, so its characteristic
+polynomial is $(\lambda-g)^2\lambda^{\dim V-2}$. Hence $sA_Y$ has exactly two eigenvalues reducing to $g$
+and the others reduce to $0$. In a basis lifting the image and the kernel of the reduced induced map (the kernel is a complement of the
+image, since that map acts on its image as $g\ne0$; with another complement the off-diagonal block would only be $O(1/s)$),
+$A_Y=\left(\begin{smallmatrix}(g/s)I_2+O(1)&O(1)\\O(1)&O(1)\end{smallmatrix}\right)$. If an eigenvalue
+$\lambda$ (in a finite extension of the valued field) had valuation in $(-1,0)$, then the first diagonal
+block of $A_Y-\lambda$ would be invertible with inverse $O(s)$ and the Schur complement
+$O(1)-\lambda I-O(s)$ would be invertible because $\lambda$ dominates; so $A_Y-\lambda$ would be
+invertible, a contradiction. So the eigenvalues reducing to $0$ after multiplication by $s$ have nonnegative valuation. Let $\lambda$ be one of
+the two others, of valuation $-1$. Then the second diagonal block of $A_Y-\lambda$, which is $O(1)-\lambda I$, is invertible with inverse $O(s)$,
+and the Schur complement of it, $(g/s-\lambda)I_2+O(1)+O(s)$, is singular, as $A_Y-\lambda$ is. So $\lambda-g/s$ is an eigenvalue of a $2\times2$
+matrix with entries $O(1)$, hence is itself $O(1)$: $\lambda=g/s+O(1)$.
+\end{proof}
+
+\begin{remark}\label{rem:w2-signs}
+In Lemma~\ref{lem:w2-polar}(b) the reduction of $s^{-1}\iota_x\tau_z$ in full coordinates is identified with $M(0,v,p)$,
+$p+F(v)\leftrightarrow r$, through the change $x=Zy$: $u_i(x)=u_i(y)+s\sum_{\alpha\in i}b_\alpha y_\alpha+O(s^2)$, so $t_i=p_i+b_i\cdot v_i+O(s)$
+and $p_i+F_i=t_i+\alpha_i$, with $\alpha_i$ as in~\eqref{eq:w2-sz}; this agrees with the response of Step~\ref{A:dim}
+(Proposition~\ref{prop:outputs}, where $r_i=t_i+\alpha_i$).
+\end{remark}
+
+
+\begin{proposition}[the active orbit]\label{prop:w2-orbit}
+Let $\Delta$ be the $\operatorname{Gal}(\overline{\mathbb K}/\mathbb K)$-orbit of joint eigenforms
+containing the eigenform $\ell$ with $\ell(Y)=g/s+O(1)$ of Lemma~\ref{lem:w2-polar}. Then: every member of
+$\Delta$ has a joint generalized eigenspace of dimension two; every joint eigenform not in $\Delta$
+vanishes on $\mathcal U$; no member of $\Delta$ vanishes on $\mathcal U$; and
+$\tfrac12\operatorname{tr}A_Y=\sum_{\lambda\in\Delta}\lambda(Y)$ for $Y\in\mathcal U$.
+\end{proposition}
+
+\begin{proof}
+The joint eigenforms and their joint multiplicities (dimension $2d_\lambda$ of the joint generalized
+eigenspace $V_\lambda$, which is even because the $V_\lambda$ are pairwise $\omega$-orthogonal and
+symplectic) are defined over $\overline{\mathbb K}$ (Section~\ref{sec:commuting}), and $\operatorname{Gal}$
+permutes them preserving multiplicities. By Lemma~\ref{lem:w2-polar}(b) the polar eigenvalue $g/s$ of $A_Y$
+has multiplicity exactly two; it equals $\lambda(Y)$ for every $\lambda$ with that value, each contributing
+$2d_\lambda$; so it comes from a single $\ell$ with $d_\ell=1$, and the same holds for all of $\Delta$ by
+conjugacy. The orbit $\Delta$ does not depend on the point $n\in\mathcal S$ used (the lattices are
+identical and the orbit polynomials below are rational in $(z,x)$), nor on the choice of $Y$ in (a): if $Y_1,Y_2$ both satisfy Lemma~\ref{lem:w2-polar}(a), with polar eigenforms $\ell_1\ne\ell_2$, then for a
+generic constant $c$, $Y_1+cY_2$ satisfies it too (its sums are $r_i(g_1+cg_2)+O(s)$ with $g_1+cg_2\ne0$), so by
+Lemma~\ref{lem:w2-polar}(b) exactly one eigenform has a pole on it; but $\ell_1(Y_1)$ has a pole and $\ell_1(Y_2)$ has none, so $\ell_1$ has a
+pole on $Y_1+cY_2$, and so has $\ell_2$, a contradiction.
+
+For an orbit $\Lambda\ne\Delta$ put $\Pi_\Lambda(Z;Y)=\prod_{\lambda\in\Lambda}(Z-\lambda(Y))$, a monic
+polynomial with coefficients $c_j(Y)\in\mathbb K[Y]$, homogeneous of degree $j$ in $Y\in H$. We show
+$c_j=0$ on $\mathcal U$ for $j\ge1$. Apply $c_j$ to a field $Y$ from $\mathcal F$ written in the
+variables $p$ on the $T$-line; by polarization $c_j$ defines a map from $\operatorname{Sym}^j\mathcal F$
+to the bundle of polynomials in $p$ of bounded degree, with coefficients rational in $T$. Its
+coefficients are polynomials in $p$: $\Pi_\Lambda^{d}$, $d$ the common joint multiplicity, divides the
+characteristic polynomial of $A_Y$, which divides that of the Jacobian of the field in the parameter
+frame, a matrix with entries polynomial in $p$ over $\CC(T)$; a monic divisor of a monic polynomial over
+the integrally closed ring $\CC(T)[p]$ has coefficients in that ring. The degrees in $p$ are bounded
+independently of $Q$ by the total degree of that characteristic polynomial. At $T=0$, $\infty$, on
+$\Omega'$, and at every point where the parameter-frame field is regular, its Jacobian is regular, and the
+same monic argument over the local ring gives regular coefficients; in the band, multiplying the field
+by a local parameter costs pole order at most $j$. Over $\mathcal S$ the roots $\lambda(Y)$,
+$\lambda\in\Lambda$, have nonnegative valuation for the generic local section by
+Lemma~\ref{lem:w2-polar}(b) (a polar $\lambda\in\Lambda$ would add at least two further polar eigenvalues),
+so $c_j$ is regular there for generic combination coefficients, hence for all (a polynomial in $p$ and the
+combination parameters that is regular at generic values of the residue field has regular
+coefficients, by its first nonzero Laurent coefficient). So $c_j$ is a map from
+$\operatorname{Sym}^j\mathcal F$, whose line summands have degree $\ge j\eta Q$, to a trivial bundle
+twisted by a divisor of bounded degree; it vanishes for large $Q$. Since $\mathcal U$ is the span of the
+generic fibre, using independent combination coefficients, $\Pi_\Lambda(Z;Y)=Z^{|\Lambda|}$ on
+$\mathcal U$, so every $\lambda\in\Lambda$ vanishes on $\mathcal U$ (the $\lambda$ are linear). The orbit
+$\Delta$ does not vanish on $\mathcal U$, and by conjugacy no member does. Finally
+$\tfrac12\operatorname{tr}A_Y=\sum_\lambda d_\lambda\lambda(Y)=\sum_{\lambda\in\Delta}\lambda(Y)$ on
+$\mathcal U$.
+\end{proof}
+
+\begin{lemma}[the multiplicity of the active orbit in the focal equations]\label{lem:w2-mstar}
+For each list $i$, the multiplicities $m_{i,\lambda}$ of Lemma~\ref{lem:w2-focaleq}(c) are equal on
+$\Delta$ to a common integer $m_i^*>0$, and with $f_i(1+s,v_i+st_ie_i)=s^{j_i}(p_{0,i}(v_i,t_i)+O(s))$,
+$p_{0,i}\ne0$, one has $p_{0,i}=c_i(v_i)(t_i+\alpha_i(v_i))^{m_i^*}$.
+\end{lemma}
+
+\begin{proof}
+Constancy on $\Delta$ is Lemma~\ref{lem:w2-focaleq}(c). By Lemma~\ref{lem:w2-focaleq}(c) and
+Proposition~\ref{prop:w2-orbit}, for $Y\in\mathcal U$,
+$d_{x_i}f_i(Y_i)/f_i=m_i^*\sum_{\lambda\in\Delta}\lambda(Y)$, whose coefficient of $s^{-1}$ for the field of
+Lemma~\ref{lem:w2-polar} is $m_i^*g$. On the other hand, in the coordinates $(v,t)$ the derivative along
+$Y'=(\pi Y,y/s)$ of $\log f_i(1+s,v_i+st_ie_i)$ at fixed $s$ has coefficient of $s^{-1}$ equal to
+$g\,r_i\,\partial_{t_i}p_{0,i}/p_{0,i}$. The local graph in full coordinates is $u_i(x)=-s\alpha_i(v_i)+O(s^2)$
+with zero-sum part $v_i+O(s)$ (Remark~\ref{rem:w2-signs}), so
+$p_{0,i}(v_i,-\alpha_i(v_i))=0$ for generic $v_i$, and $p_{0,i}$ has positive degree in $t_i$. Hence
+$\partial_{t_i}p_{0,i}\ne0$ and $m_i^*g=g\,r_i\,\partial_{t_i}p_{0,i}/p_{0,i}\ne0$. So $m_i^*>0$ and
+$m_i^*p_{0,i}=(t_i+\alpha_i)\partial_{t_i}p_{0,i}$, whose polynomial solutions in $t_i$ are as stated.
+\end{proof}
+
+\subsubsection{The active planes and the specialization at one}
+
+\begin{proposition}[active planes]\label{prop:w2-planes}
+Let $\lambda\in\Delta$ and $V_\lambda\subseteq V\otimes\overline{\mathbb K}$ its joint space. (a) The
+projections of $D_1,D_2,D_3$ to $V_\lambda$ (through $V$, along the other joint spaces) are three
+pairwise distinct lines. (b) $m_i^*=1$ for every $i$, so $d_{x_i}f_i(Y_i)/f_i=\tfrac12\operatorname{tr}A_Y$
+on $\mathcal U$. (c) Normalize $f_i$ to be regular at $z=1$ with $f_i(1,\cdot)\ne0$ (possible as $f_i$ is
+primitive). Then $f_i(1,x_i)=u_i(x_i)B_i^0(x_i)$ with $u_i\nmid B_i^0$. This is~\eqref{eq:fi1}.
+\end{proposition}
+
+\begin{proof}
+\emph{An eigenform in the graph chart.} In full coordinates the graph is $y_i(v,s)=v_i-se_i\alpha_i(v_i)
++O(s^2)$ and Lemmas~\ref{lem:w2-normal}--\ref{lem:w2-central} transfer by the diagonal change $Z$; in
+particular $\nu$ is listwise, $\nu(D_i)$ is the $i$th coordinate line, $\nu(K_y)=\CC^3$, and
+$\tau_z(p,g,l)=\rho\det(\nu p,\nu g,\nu l)$ for $g,l\in K_y$, $p\in D$, $\rho\ne0$. Take holomorphic lifts
+of the unit vectors in $K_y$ and $w$ their combination with coefficients $b\in\CC^3$. At fixed $s$,
+$(v,b)\mapsto x=y+w$ is a local coordinate change near $b=0$ (at $s=0$ the $v$-directions span $E$ and the
+lifts supply the three sums). Writing $x_i=v_i+st_ie_i$ with generic $(v,t)$ in these coordinates gives
+graph parameters $v'=v+O(s)$ and $b=\nu w=sr+O(s^2)$ (apply the sum maps). For small $s\neq0$, $x$ has maximal rank and $H=H_0\oplus\CC w\subseteq K_y$ (Lemma~\ref{lem:w2-central}(a); here $w$ has size $O(s)$,
+and the proof there gives the claim for every small $w\in K_y$ with $\nu w\ne0$: on $W\oplus P$ the contraction by $y+w$ is block diagonal,
+the block on $W$ being a small perturbation of the nonsingular form induced by $\omega$ (namely $\omega+\theta(w,\cdot,\cdot)$ up to the factor
+$\log z$) and the block on $P$ being $\rho\det(\nu w,\nu\cdot,\nu\cdot)|_P$, nonsingular as $\nu w=b\ne0$); $K_y/H$ is a plane in $V$,
+symplectic since $\tau_z(x,\cdot,\cdot)=\tau_z(w,\cdot,\cdot)$ on $K_y$ and $b\ne0$. For $g=g_0+cw\in H$
+and $k\in K_y$, $\tau_z(g,k,\cdot)=c\,\tau_z(w,k,\cdot)=c\,\tau_z(x,k,\cdot)$, so $A_g=c$ on $K_y/H$: the
+form $\ell(g)=c$ is a joint eigenform. For the field $Y$ of Lemma~\ref{lem:w2-polar}, $\nu H_0=0$ gives
+$\ell(Y)=\nu_iY/b_i=(r_ig+O(s))/(sr_i+O(s^2))=g/s+O(1)$, for each $i$. (The coordinates $x=v+ste$ with
+independent $v,t$ embed $\mathbb K$ into a field of meromorphic germs, and the joint eigenforms there
+come from those over $\overline{\mathbb K}$.) So $\ell$ is the polar eigenform, $\ell\in\Delta$, and
+by Proposition~\ref{prop:w2-orbit} $K_y/H=V_\ell$.
+
+(a) For $p\in D_i$ and $k\in K_y$, the pairing of the projection of $\bar p$ to $V_\ell$ with $\bar k$ is
+$\omega(\bar p,\bar k)=\tau_z(x,p,k)=\tau_z(w,p,k)=\rho\det(b,\nu p,\nu k)$, using orthogonality of the
+other joint spaces. Identifying $V_\ell\cong K_y/H\cong\CC^3/\CC b$ by $\nu$, the projection of $D_i$
+corresponds to the image of the coordinate line $\CC\delta_i$ in $\CC^3/\CC b$, a line since $b_i\ne0$
+for generic $(v,t)$ ($r_i\ne0$); the three lines are distinct since $\delta_i,\delta_j,b$ are independent
+when all entries of $b$ are nonzero. Galois conjugation preserves the lists and the joint
+decomposition, so (a) holds for every $\lambda\in\Delta$.
+
+(b) $f_i$ has nonzero differential at the generic point of its graph germ, proportional to $\nu_i$ in the
+list variables (the graph is dense in the hypersurface and is a graph also at fixed $z$). Restrict $f_i$
+to $H$ near $y\in H_0\subset H$: $f_i(y_i)=0$, and the derivative along $w$ is proportional to
+$\nu_i(w)=b_i\ne0$; so the zero at $y$ is simple. The hyperplane $H_0=\ker\ell$ of $H$ lies in the zero
+set: for $g\in H_0$ small, $y_i+g_i$ lies in the linear fibre of the Gauss map through $y_i$
+(proof of Lemma~\ref{lem:w2-tangency}(a)), hence in the hypersurface, and the restriction is a polynomial.
+So $\ell$ occurs in $f_i|_H$ with multiplicity exactly one, i.e.\ $m_i^*=1$.
+
+(c) Write $f_i(1,x_i)=u_i^{j}B_i^0$ with $u_i\nmid B_i^0$; $j\ge1$ because $f_i(1,\cdot)$ vanishes on
+the limit $\{u_i=0\}$ of the graph. Let $h=Y+cx$ with $Y$ as in Lemma~\ref{lem:w2-polar} and $c$ an
+independent scalar. In $f_i(z,h_i)=f_i(z,x_i)\prod_\lambda(\lambda(Y)+c)^{m_{i,\lambda}}$ exactly one
+factor has a pole, simple and of multiplicity one by~(b); the others are units (as $c$ is free). At
+$s=0$, $h_i$ has sum $r_ig\ne0$ and zero-sum part $\pi_iY_i+cv_i$, so
+$f_i(1,h_i)=(r_ig)^jB_i^0(\pi_iY_i+cv_i)+\dots$, whose top coefficient in $c$ is $(r_ig)^jB_i^0(v_i)\ne0$;
+hence $\operatorname{ord}_sf_i(z,h_i)=0$ and $\operatorname{ord}_sf_i(z,x_i)=1$ in the coordinates
+$x_i=v_i+st_ie_i$. Expanding, $f_i(1+s,v_i+st_ie_i)=s^jt_i^jB_i^0(v_i)+s\,\partial_zf_i(1,v_i)+O(s^2)$.
+If $j\ge2$ the coefficient of $s$ would be $\partial_zf_i(1,v_i)$, independent of $t_i$, contradicting
+Lemma~\ref{lem:w2-mstar} ($p_{0,i}=c_i(t_i+\alpha_i)$ with $c_i\ne0$). So $j=1$.
+\end{proof}
+
+\begin{proof}[Proof of Step~\ref{A:orbit}]
+Lemmas~\ref{lem:w2-graph}--\ref{lem:w2-factors} give the rank-$2k$ graph and its product structure (using
+$b_D=b_E$); Lemma~\ref{lem:w2-focaleq} gives the equations $f_i$ over $\CC(z)$, homogeneous, primitive,
+irreducible, and the tangency; Proposition~\ref{lem:w2-posfields} gives the positive bundle (slope $\ge\eta
+Q$ by~\eqref{eq:dimP} through (O)); Proposition~\ref{prop:w2-orbit} gives the unique orbit $\Delta$ nonzero on
+the fields, with two-dimensional joint spaces; Proposition~\ref{prop:w2-planes} gives the three distinct
+lines and~\eqref{eq:fi1}. The orbit $\Delta$ is the orbit of the eigenform $\ell$ of the graph chart,
+which does not involve $Q$; so it is the same for every sufficiently large $Q$.
+\end{proof}

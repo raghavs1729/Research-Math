@@ -1,0 +1,17 @@
+% Standalone wrapper for Part W8b. Build: sh code/w8b/build.sh (from parts/).
+% It inputs Part III.1 (w4.tex) and Part W8 (w8.tex) so that the references to their statements resolve.
+\input{code/w4/preamble}
+\providecommand{\todo}[1]{\par\noindent\fbox{\parbox{0.95\linewidth}{\textbf{To do.} #1}}\par}
+\begin{document}
+\title{Proof of Theorem C, Step C2: the limiting forms, index three, Stages 4 and 5 (standalone draft)}
+\maketitle
+\setcounter{section}{0}
+\input{code/w4/context}
+\setcounter{section}{6}
+\section{Proof of Theorem C}
+\input{w4}
+\input{w8}
+\input{w8b}
+\bibliographystyle{amsplain}
+\bibliography{../refs}
+\end{document}

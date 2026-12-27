@@ -1,0 +1,272 @@
+% Part II, file 6: Step B5, the norm estimates at one quarter.
+
+\subsection{Step~\ref{B:cover}: the norm estimates at one quarter}\label{sec:w3-norm}
+
+In Section~\ref{sec:w2-A7} the positive fields enter in three ways: through the algebraic properties of a polynomial
+kernel field $Y$ (integral eigenvalues, nilpotence modulo the active planes), through the polar behaviour of a local field at the
+simultaneous zero, and through the norm count (Lemma~\ref{lem:w2-norm}), which used sections of the positive bundle with $\epsilon Q$
+additional zeros. The first two are supplied by $\mathcal U$; the third is replaced by sections with $\epsilon Q$ additional
+\emph{poles} at $\infty$, and the limit $\epsilon\to0$ turns the strict inequalities of Section~\ref{sec:w2-A7} into non-strict ones.
+
+Throughout, $Q$ runs through the large multiples of $q_0$, $\mathcal U$, $\Delta$, $\ell$ are as in Proposition~\ref{prop:w3-orbit},
+$r_U=\dim\mathcal U\ge1$, $d=|\Delta|$, and the grid notation is that of Section~\ref{sec:w3-grid}, with parameters $p$ (we write $p$ for the
+column $P$ there), $x=G(T)^tp$, $z=T^Q$. Let $G$ (by abuse of notation, as in Section~\ref{sec:w2-A7}) also denote the sum of the inverse
+images in $D$ of the joint spaces of the members of $\Delta$; the context distinguishes it from the grid matrix.
+
+\subsubsection{Polynomial fields in $\mathcal U$}
+Take a Pl\"ucker vector of $\mathcal U$ with coordinates in $\CC[z^{\pm1}][x]$ without common factor, and contract it by all choices of
+$r_U-1$ coordinate covectors: this gives finitely many polynomial kernel fields $Z_1,\dots,Z_\mu$ spanning $\mathcal U$. Let
+$Z=\sum_\kappa\gamma_\kappa Z_\kappa$ with independent indeterminates $\gamma_\kappa$.
+
+\begin{lemma}\label{lem:w3-Zprops}
+Let $Y$ be a kernel field with values in $\mathcal U$, polynomial in $x$ (over $\CC(z)$, possibly with further indeterminate
+coefficients). Then: \textup{(a)} every $\lambda(Y)$ is integral over the polynomial ring and $\prod_{\lambda\in\Delta}\lambda(Y)$ is a
+polynomial; \textup{(b)} $d_xY$ preserves $H$ and $G$, and induces on $D/G$ a nilpotent operator; \textup{(c)} every joint eigenform
+outside $\Delta$ vanishes on $Y$. These are the only properties of positive fields used in Lemmas~\ref{lem:w2-ram}, \ref{lem:w2-tangdiv},
+Propositions~\ref{prop:w2-mixed}, \ref{prop:w2-sep} besides the norm count and the polar behaviour; so these statements hold with
+``positive field'' replaced by ``polynomial kernel field with values in $\mathcal U$'', the norm count replaced by Lemma~\ref{lem:w3-norm}
+below, and the local positive section at a simultaneous zero replaced by the field of Proposition~\ref{prop:w3-orbit}(iii).
+Proposition~\ref{prop:w2-tri} and Lemma~\ref{lem:w2-leaves} also hold, with $\mathcal U$ in place of the span of the positive fields.
+\end{lemma}
+
+\begin{proof}
+(a) $d_xY$ has polynomial entries and preserves $H$, inducing $A_Y$; so $\lambda(Y)$ is a root of the monic characteristic polynomial of
+$d_xY$. The product over $\Delta$ is invariant under $\operatorname{Gal}(\overline{\mathbb K}/\mathbb K)$, hence rational, and integral over
+the integrally closed polynomial ring, hence a polynomial. (b) $A_Y$ preserves every joint generalized eigenspace, hence $d_xY$ preserves
+their inverse images and $G$; on $D/G$, which is the sum of the joint spaces of the eigenforms outside $\Delta$, $A_Y$ has the
+eigenvalues $\lambda(Y)=0$ by (c). (c) is Proposition~\ref{prop:w3-orbit}(i). For the last sentence we went through the proofs: in
+Lemma~\ref{lem:w2-ram}(b),(c) only (a), (b), $Y\in H$ and the logarithmic equations are used; in Lemma~\ref{lem:w2-tangdiv}(b) only (c) and
+(a) of that lemma; in Lemma~\ref{lem:w2-tangdiv}(c) a regular local kernel field with values in $\mathcal U$ whose sums reduce to $gr$, $g\ne0$;
+in Propositions~\ref{prop:w2-mixed} and~\ref{prop:w2-sep}, (a), (b), (c), Lemmas~\ref{lem:w2-ram}, \ref{lem:w2-tangdiv}, the norm count, and,
+in Proposition~\ref{prop:w2-sep}(d), the polar calculation of Lemma~\ref{lem:w2-polar} (here Lemma~\ref{lem:w3-polar}).
+
+\emph{Proposition~\ref{prop:w2-tri} and Lemma~\ref{lem:w2-leaves}.} Here ``active'' means ``in $\Delta$''. Lemmas~\ref{lem:w2-tri1},
+\ref{lem:w2-cycles} and~\ref{lem:w2-inv}, on which parts (i), (ii) and (iv) of the proof of Proposition~\ref{prop:w2-tri} rest, use only
+Lemma~\ref{lem:w2-central} and linear algebra, and Lemma~\ref{lem:w2-central} is available by (I8). Part (iii) uses the following properties of
+the span of the positive fields, which $\mathcal U$ has:
+\begin{itemize}[leftmargin=2em]
+\item it is spanned by finitely many fields polynomial in $x$: these are $Z_1,\dots,Z_\mu$, so that $\lambda(Z_\kappa(x))$ is analytic along the
+loop in $a_1$ (which is chosen as there, with the $Z_\kappa$ as the chosen fields);
+\item every joint eigenform outside $\Delta$ vanishes on $\mathcal U$, and no member of $\Delta$ does: Proposition~\ref{prop:w3-orbit}(i);
+\item the distinguished eigenform $\ell(g_0+\beta w)=\beta$ of the chart $x=y+w$ is a member of $\Delta$, the joint spaces of the members of
+$\Delta$ are planes, and the three lists project to them along three distinct lines: Proposition~\ref{prop:w3-orbit}(i) and~(iv).
+\end{itemize}
+So the proof of part (iii), and with it the proposition, applies as written. The proof of Lemma~\ref{lem:w2-leaves} uses the proposition, the
+same chart, and the last two properties.
+\end{proof}
+
+\subsubsection{A section seen by every active eigenform}
+
+\begin{lemma}\label{lem:w3-section}
+Let $0<\epsilon<\eta_0$ and $k_Q=\lfloor\epsilon Q\rfloor$. For all large $Q$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item there is a nonzero $Y_0$ with values in $\mathcal U$ (after the substitution), whose coordinate $Y_{0,\alpha}$ is a Laurent polynomial in
+$T$ with exponents in $[B_\alpha,E_\alpha+k_Q]$, with coefficients polynomial in $p$ of degree bounded in terms of $\epsilon$ only, and which is
+not of the form $gx$;
+\item some member of $\Delta$ has a pole on $Y_0$ at some point of $\mathcal S$ (for some extension of the valuation);
+\item there is $Y$ with the properties of (a), except that the exponents lie in $[B_\alpha,E_\alpha+k_Q+O_\epsilon(1)]$, such that
+$\lambda(Y)\neq0$ for every $\lambda\in\Delta$, and $Y$ is regular at every finite nonzero $T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Twist $\mathcal U_Q$ up by $k_Q$ at $\infty$. By Lemma~\ref{lem:w3-degU} and the splitting $\mathcal U_Q\cong\bigoplus_j\mathcal O(d_j)$,
+the twisted bundle has $\sum_j\max(0,d_j+k_Q+1)\ge\sum_jd_j+r_U(k_Q+1)\ge r_U(k_Q+1)$ independent global sections over $\mathsf k=\CC(p)$;
+by saturation they are exactly the tuples $Y$ with the stated exponents, coefficients in $\mathsf k$, and $Y\wedge\widehat{\mathcal P}=0$, where
+$\widehat{\mathcal P}$ is the substituted Pl\"ucker vector of $\mathcal U$. Let $\mathsf N=3R+M(k_Q+1)$ be the number of coefficients of such a
+tuple, $c$ the degree in $p$ of $\widehat{\mathcal P}$ (independent of $Q$), and $n_b=\binom{b+M}{M}$ the number of monomials of degree $\le b$
+in $p$. Look for $Y$ with coefficients polynomial in $p$ of degree $\le b$: $\mathsf Nn_b$ unknowns. The condition $Y\wedge\widehat{\mathcal P}=0$
+is polynomial of degree $\le b+c$ in $p$, so it holds identically if it holds at $n_{b+c}$ points $p$ chosen successively outside the zero sets of
+the remaining nonzero polynomials of degree $\le b+c$ and generic for the dimension count above; at each such point the solutions $Y(p_0)$ form
+a space of codimension at most $\mathsf N-r_U(k_Q+1)$ (the rank of a matrix of polynomials does not increase on specialization). So the
+solution space has dimension at least $\mathsf Nn_b-n_{b+c}(\mathsf N-r_U(k_Q+1))$. As $Q\to\infty$, $r_U(k_Q+1)/\mathsf N\to r_U\epsilon/(3a+M\epsilon)>0$,
+and $n_{b+c}/n_b\to1$ as $b\to\infty$; so a fixed $b$ gives, for all large $Q$, a nonzero solution space, of dimension
+$\ge n_b\bigl(2(k_Q+1)-(n_{b+c}/n_b-1)\mathsf N\bigr)>(k_Q+1)n_b$ if $r_U\ge2$ (as $\mathsf N=O(Q)$ and $k_Q+1\ge\epsilon Q$).
+
+\emph{Multiples of $x$.} Write $\mathsf R=\CC[T,T^{-1},p]$. If $g\in\CC(T,p)$ and
+$gx_\alpha\in\mathsf R$ for every $\alpha$, then $g\in\mathsf R$. Indeed the denominator of $g$
+in lowest terms in this factorial ring divides every $x_\alpha$. No factor involving
+$p$ is common to them, since they are independent linear forms over $\CC(T)$.
+Any remaining nonunit factor has a root $\xi\in\CC^\times$ and would force
+$G(\xi)^t=0$. Off $\mathcal S$ this matrix is invertible, and on $\mathcal S$ its
+image is $E\ne0$ by Lemma~\ref{lem:w3-grid}(a), since each list has at least three arcs.
+
+For $g\ne0$ the least and greatest exponents of $gx_\alpha$ are those of $g$ plus
+$B_\alpha$ and $E_\alpha$, respectively, since the extreme coefficients of $x_\alpha$
+are nonzero and $\CC[p]$ is a domain. The window therefore forces $g$ to have exponents
+in $[0,k_Q]$. Also $\deg_p(gx_\alpha)=1+\deg_p g$, so $\deg_p g\le b-1$.
+Thus the multiples in our space have dimension at most $(k_Q+1)n_{b-1}$,
+strictly less than the dimension found for $r_U\ge2$.
+If $r_U=1$, no nonzero solution can be a multiple of $x$: that would make
+$\mathcal U$ the line spanned by $x$ (linear independence persists under the substitution,
+a field extension). In the simultaneous-zero chart $x$ reduces to a nonzero $v\in E$,
+so any regular multiple must have regular scalar and hence zero reduced sums,
+contrary to Lemma~\ref{lem:w3-response}.
+
+(b) Suppose no member of $\Delta$ has a pole on $Y_0$ over any $\xi\in\mathcal S$.
+Write $N=\dim(D/H)=2\sum_\lambda d_\lambda$ in the notation of Section~\ref{sec:w3-orbit}. Since $A_x=I$, every kernel vector $Y$ decomposes as
+\[
+ Y=Y^\circ+\frac{\operatorname{tr}A_Y}{N}\,x,\qquad
+ \operatorname{tr}A_{Y^\circ}=0.
+\]
+Indeed $A_Y$ is linear in $Y$, and this identity persists after substitution.
+By Proposition~\ref{prop:w3-orbit}(i), $\operatorname{tr}A_{Y_0}=2\sum_{\lambda\in\Delta}\lambda(Y_0)$
+is regular at $\xi$. The scalar multiple of $x$ in this decomposition is therefore regular
+with zero reduced sums. Hence $Y_0^\circ$ is a regular kernel vector there.
+If its sums reduced to a nonzero multiple $gr$ of the response vector,
+Lemma~\ref{lem:w3-polar}(a),(b) would give trace $2g/s+O(1)$, impossible.
+Here the lattice calculation applies after the regular invertible change of parameters
+of Lemma~\ref{lem:w3-grid}(a), with $s=T^Q-1$. Thus both summands, and hence $Y_0$,
+have sums vanishing on $\mathcal S$. It follows that $c=G^{-t}Y_0$ is regular at
+$\mathcal S$ (proof of Lemma~\ref{lem:w3-response}), at the other finite nonzero points, and at $0$, and has a pole of order $\le k_Q$ at
+$\infty$ (Lemma~\ref{lem:w3-grid}(a)): $c$ is a polynomial in $T$ of degree $\le k_Q<\eta_0Q$. At $\eta\in\Omega$ the kernel equation with
+$\tau_1=J$ gives~\eqref{eq:w3-short}. By Proposition~\ref{prop:w3-short}, $c=gp$, i.e.\ $Y_0=gx$, contrary to (a).
+
+(c) $\mathsf k(T)=\CC(T,p)$ is the extension of $\mathbb K=\CC(z,x)$ obtained by adjoining $T$ with $T^Q=z$ ($G$ is generically invertible).
+Since $z$ is not a power in $\mathbb K$, $T^Q-z$ is irreducible and the extension is cyclic of degree $Q$, generated by $\sigma:T\mapsto qT$,
+$p\mapsto M(T)^{-t}p$, which fixes $z$ and $x$ (Lemma~\ref{lem:w2-inputs}(c)). The group $\mathfrak N=\operatorname{Gal}(\overline{\mathbb K}/
+\mathsf k(T))$ is normal in $\operatorname{Gal}(\overline{\mathbb K}/\mathbb K)$, which is transitive on $\Delta$; so the $\mathfrak N$-orbits on
+$\Delta$ are permuted transitively by any lift $\tilde\sigma$ of $\sigma$, and there are at most $d$ of them. If $\mu(Y_0)\neq0$, then
+$(\nu\mu)(Y_0)=\nu(\mu(Y_0))\neq0$ for $\nu\in\mathfrak N$, and $(\tilde\sigma^j\mu)(\sigma^jY_0)=\tilde\sigma^j(\mu(Y_0))\neq0$. By (b) some
+$\mu\in\Delta$ has $\mu(Y_0)\neq0$; so the translates $\sigma^jY_0$, $0\le j<d$, which lie in $\mathcal U$ (it is defined over $\mathbb K$),
+detect every member of $\Delta$. Apart from the original Laurent powers with $T$ replaced by $q^jT$, the new coefficients come from the
+linear change of $p$. They are rational in $T$, regular at $0$ and $\infty$ (where $M$ is invertible),
+with poles only at the boundedly many points where some $M(q^{l}T)^{-1}$, $l<d$, has a pole, of
+bounded order (the degree in $p$ is bounded). Multiply $\sigma^jY_0$ by a polynomial $\pi_j(T)$ of bounded degree with $\pi_j(0)\neq0$
+clearing these poles, and let $Y$ be a generic constant combination of the $\pi_j\sigma^jY_0$.
+This preserves the lower exponent bounds and adds at most $O_\epsilon(1)$ to the upper bounds.
+The combinations proportional to $x$ form a proper subspace since the term with $j=0$ is not proportional to $x$.
+\end{proof}
+
+\subsubsection{The norm count}
+
+\begin{lemma}[norm count at the quarter]\label{lem:w3-norm}
+Let $L\in\CC[z^{\pm1}][x]$ be primitive, with $L(1,v)\not\equiv0$ on $E$, and suppose that for some integer $b\ge1$, $L$ divides
+$\bigl(\prod_{\lambda\in\Delta}\lambda(Z)\bigr)^b$ as polynomials in $x$ and the $\gamma_\kappa$ over $\CC(z)$. Then $w(L)\le ba$.
+\end{lemma}
+
+\begin{proof}
+Fix $\epsilon$, a large $Q$ and $Y$ as in Lemma~\ref{lem:w3-section}(c), and put $\widehat L=L(T^Q,G^tp)$ and $N=\prod_{\lambda\in\Delta}\lambda(Y)$.
+As in Lemma~\ref{lem:w3-Zprops}(a) (with the variables $p$, the Jacobian $d_p(G^{-t}Y)=G^{-t}(d_xY)G^t$ at fixed $T$),
+$N\in\CC(T)[p]$, and $N\neq0$.
+
+\emph{Divisibility.} $\widehat L$ divides $N^b$ in $\CC(T)[p]$. Indeed let $\varpi$ be an irreducible factor of $\widehat L$ in $\CC(T)[p]$. The
+Pl\"ucker vector of $\mathcal U$ stays primitive after the substitution: a common factor over $\CC(T)$ would give, with its conjugates under
+$T\mapsto qT$, a common factor over $\CC(z)$; and the substitution $x=G^tp$ is invertible over $\CC(T)$. So some coordinate is a unit at
+$\varpi$, and the corresponding $r_U$ fields among the $Z_\kappa$ have a maximal minor that is a unit at $\varpi$; by Cramer's rule $Y$ is a
+combination of them with coefficients regular at $\varpi$. Substituting these coefficients for the $\gamma_\kappa$ in
+$\bigl(\prod\lambda(Z)\bigr)^b=L\cdot\mathsf Q$ ($\mathsf Q$ a polynomial in $x,\gamma$ over $\CC(z)$, whose denominators involve $T$ only, and
+$\varpi$ involves $p$ as shown below) gives $\operatorname{ord}_\varpi\widehat L\le b\operatorname{ord}_\varpi N$.
+
+\emph{Zeros of $\widehat L$.} The extreme $T$-exponents of $\widehat L$ are $Q\min(j+\beta\cdot b)$ and $Q\max(j+\beta\cdot e)$ over the
+terms $z^jx^\beta$ of $L$ (the extreme coefficients of the $x_\alpha$ are independent linear forms in $p$, so the extreme parts do not cancel);
+so for generic $p_0\in\CC^M$, $\widehat L(T,p_0)$ has $Qw(L)$ zeros in $\CC^\times$ counted with multiplicity. No $T_1\in\CC^\times$ is a
+\emph{constant point}, i.e.\ has $\widehat L(T_1,\cdot)\equiv0$: for $T_1\notin\mathcal S$ by primitivity of $L$ and invertibility of $G(T_1)$, for
+$T_1\in\mathcal S$ because $G(T_1)^tp$ ranges over $E$ and $L(1,\cdot)\not\equiv0$ on $E$. Write $N^b=\widehat L\,\widehat{\mathsf Q}$ with
+$\widehat{\mathsf Q}=\mathsf Q'/\delta(T)$, $\mathsf Q'\in\CC[T][p]$, $\delta\in\CC[T]$; for generic $p_0$, $\widehat L(\cdot,p_0)$ does not vanish at
+the zeros of $\delta$, so all its $Qw(L)$ zeros are zeros of $N(\cdot,p_0)^b$, with multiplicity.
+
+\emph{Poles of $N$.} At $T=0$ the eigenvalues of $d_p(G^{-t}Y)$ in the frame of Lemma~\ref{lem:w3-grid}(a) are integral, so $N$ is regular; at $\infty$
+the entries of the Jacobian in the frame at $\infty$ have poles of order $\le k_Q+O_\epsilon(1)$, so every eigenvalue does (if the entries of a
+matrix are $O(|T|^\kappa)$, its eigenvalues satisfy a monic equation whose $j$th coefficient is $O(|T|^{j\kappa})$), and $N$ has a pole of order
+$\le d(k_Q+O_\epsilon(1))$; at finite nonzero $T\notin\mathcal S$, $G^{-t}Y$ is regular and $N$ is regular; at $\xi\in\mathcal S$, $Y\in\mathcal
+U_{\mathcal O}$, and by Lemma~\ref{lem:w3-polar}(c) every member of $\Delta$ other than one has nonnegative valuation on
+$\mathcal H_{\mathcal O}$ while the exceptional one has valuation $\ge-1$ (its minimum over a basis is $-1$); so $N$ has at most a simple pole.
+Hence $N(\cdot,p_0)$ has at most $aQ+dk_Q+O_\epsilon(1)$ poles on $\mathbb P^1$, hence at most that many zeros, and
+\[
+Qw(L)\le b\bigl(aQ+dk_Q+O_\epsilon(1)\bigr).
+\]
+Divide by $Q$, let $Q\to\infty$ and then $\epsilon\to0$.
+\end{proof}
+
+(In the divisibility step, $\varpi$ is not a polynomial in $T$ alone, because no point is a constant point of $\widehat L$.)
+
+\subsubsection{Mixed derivatives, the power cover and separation}
+
+\begin{proposition}\label{prop:w3-mixed}
+The conclusions of Proposition~\ref{prop:w2-mixed} hold: $\partial_u\partial_v\log S_\lambda=0$ for $\lambda\in\Delta$ and coordinates $u,v$ on
+different lists, and there is an extension $\mathbb L$ of $\CC(z)$ of degree $d$ with $\lambda(g)\in\mathbb L[x]$ for every polynomial kernel
+field $g$.
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:w2-mixed} applies with $Z$ in place of the positive field (Lemma~\ref{lem:w3-Zprops}), except for the step
+``Width'': there the denominator $\Lambda$ is a product of tangent polynomials with $\Lambda\mid N^2$, $N=\prod_{\lambda\in\Delta}\lambda(Z)$;
+it is primitive, and $\Lambda(1,v)\not\equiv0$ on $E$ by Lemma~\ref{lem:w2-tangdiv}(c); so Lemma~\ref{lem:w3-norm} with $b=2$ gives
+$w(\Lambda)\le2a=1/2<1$, which is all the rest of that proof uses.
+\end{proof}
+
+\begin{proposition}[the power cover]\label{prop:w3-cover}
+Let $C$ be the smooth projective curve with function field $\mathbb L$, with $z:C\to\mathbb P^1$ of degree $d$. Then $C\cong\mathbb P^1_w$ with
+$z=w^d$, and the distinguished sheet lies over $w=1$.
+\end{proposition}
+
+\begin{proof}
+We follow the proof of Proposition~\ref{prop:w2-cover} and indicate the changes. Fix $0<\epsilon<\min(\eta_0,1/(8d))$, a large $Q$, and the
+section $Y_0$ of Lemma~\ref{lem:w3-section}(a),(b) (before taking translates). Let $C_Q$ be the normalization of $C\times_{\mathbb P^1}\mathbb P^1_T$
+($z=T^Q$). The evaluation $\ell(Y_0)$ is a polynomial in $p$ whose coefficients are rational functions on $C_Q$; by the Jacobian argument of
+Lemma~\ref{lem:w3-norm} they are regular over $T=0$ and over the finite nonzero $T\notin\mathcal S$, and have pole order at most $k_Q$ in the base
+parameter $T$ over $T=\infty$ (i.e.\ $\operatorname{ord}_{\tilde P}\ge k_Q\operatorname{ord}_{\tilde P}T$ at points $\tilde P$ over $T=\infty$).
+Over each $\xi\in\mathcal S$ only one branch can have a pole, at most simple (Lemma~\ref{lem:w3-polar}(c)), and it is the same point $P_*$ of $C$
+over $z=1$ for all $\xi$ (the local situation at every $\xi$ is the same, by the invertible change to $(v,t)$); $P_*$ is unramified over $z=1$,
+since otherwise the $e\ge2$ branches at $P_*$, being conjugate, would have the polar part $g/s$ together. By Lemma~\ref{lem:w3-section}(b) some
+coefficient $f$ of $\ell(Y_0)$ has a pole over some point of $\mathcal S$.
+
+Write $f=\sum_{k=0}^{Q-1}T^kf_k$ with $f_k\in\mathbb L$; each $T^kf_k=Q^{-1}\sum_{\zeta^Q=1}\zeta^{-k}f(\zeta T)$ is an average of translates.
+With $n_P=\operatorname{ord}_Pz$, comparing orders at the points of $C_Q$ over $P$ (where $\operatorname{ord}T=e\,n_P/Q$) gives
+\begin{equation}\label{eq:w3-div}
+\operatorname{div}f_k+P_*+\sum_{n_P>0}\Bigl\lfloor\frac{kn_P}Q\Bigr\rfloor P+\sum_{n_P<0}\Bigl\lfloor\frac{(k-k_Q)n_P}Q\Bigr\rfloor P\ge0 ;
+\end{equation}
+compared with Proposition~\ref{prop:w2-cover}, only the last sum has changed ($k$ replaced by $k-k_Q$). The residues $r_k$ of $f_k$ at $P_*$ give
+the residue $\sum_kr_k\eta^k$ of $f$ at the point over $(P_*,\eta)$ for $\eta^Q=1$; this vanishes for $\eta\in\Omega$ and not for some
+$\xi\in\mathcal S$. A nonzero polynomial with $n$ nonzero coefficients among $T^0,\dots,T^{Q-1}$ cannot vanish at $n$ consecutive powers of $q$
+(Vandermonde), so more than $|\Omega|=(1-a)Q$ of the $f_k$ are nonzero. For $n_P<0$, the two floors $\lfloor kn_P/Q\rfloor$ and
+$\lfloor(k-k_Q)n_P/Q\rfloor$ differ only if an integer lies in $(kn_P/Q,(k-k_Q)n_P/Q]$, an interval of length $k_Q|n_P|/Q$ whose left end moves by
+$|n_P|/Q$ as $k$ increases by one; so for each of the at most $|n_P|+1$ relevant integers this happens for at most $k_Q+1$ values of $k$. Since
+$\sum_{n_P<0}|n_P|=d$, at least $(1-a)Q-2d(k_Q+1)>(1-a-2d\epsilon)Q-2d\ge Q/2+(1/4-2d\epsilon)Q-2d$ indices $k$ have $f_k\neq0$ and satisfy the
+inequality of Proposition~\ref{prop:w2-cover} (with $k_Q=0$). The section ``the endpoint fibres'' of that proof uses only that more than
+$Q/2+O(1)$ indices have this property; it gives $z=w^d$ and $w(P_*)=1$.
+\end{proof}
+
+\begin{proposition}[separation at the quarter]\label{prop:w3-sep}
+The conclusions of Proposition~\ref{prop:w2-sep} hold with $\W(\mathcal D)\le a=1/4$ in place of $\W(\mathcal D)<a$. Moreover each $F_i$ is
+irreducible over the algebraic closure of $\CC(w)$, so the $d$ factors $F_i(\zeta^sw,x_i)$ are pairwise nonassociate and absolutely irreducible.
+\end{proposition}
+
+\begin{proof}
+Parts (a), (c), (d) of Proposition~\ref{prop:w2-sep} are proved there from Lemma~\ref{lem:w2-dual}, the logarithmic equations, the polar
+calculation and part (b); in (c) the window is now of width at most $2\W(\mathcal D)/d\le1/(2d)<1/d$, still enough. In (b), the tangency of the
+factors of $\mathcal D$ and $\mathcal D\mid\ell(Y)$ use only Lemma~\ref{lem:w3-Zprops}; then $\Lambda=\prod_{s}\mathcal D(\zeta^sw,x)$ divides
+$\prod_{\lambda\in\Delta}\lambda(Z)$, is primitive, and has $\Lambda(1,v)\not\equiv0$ (each of its distinct factors over $\CC(z)$ is tangent,
+Lemma~\ref{lem:w2-tangdiv}(c)); Lemma~\ref{lem:w3-norm} with $b=1$ gives $d\,w(\mathcal D)=w(\Lambda)\le a$, i.e.\ $\W(\mathcal D)\le a$.
+
+\emph{Absolute irreducibility.} By the proof of Proposition~\ref{prop:w2-sep}(a), $F_i(w,\cdot)$ vanishes on $L_i\cap\ker n_i$, where $n_i$ is the
+normalized conormal and $L_i$ the linear space of Lemma~\ref{lem:w2-dual}, and the points of the projected graph with fixed $n$ fill an open
+subset of $L_i\cap\ker n_i$ of the same dimension. The $n_i$ are rational in $(w,x)$ ($n_i$ is proportional to $\alpha_i=d_i\log S_*$) and $L_i$ is
+the kernel on $D_i$ of the differential of $x\mapsto n$ (Lemma~\ref{lem:w2-dual}), so $L_i\cap\ker n_i$ has a basis rational in $(w,x)$.
+Evaluating a combination of this basis with independent indeterminate coefficients $\theta$ gives a rational map whose image is dense in
+$\{F_i=0\}$; hence $\CC(w)[x_i]/(F_i)$ embeds into the purely transcendental extension $\CC(w)(x,\theta)$. Tensoring over $\CC(w)$ with an
+algebraic closure $\overline{\CC(w)}$ preserves injectivity, and $\CC(w)(x,\theta)\otimes_{\CC(w)}\overline{\CC(w)}$ is a localization of the
+domain $\overline{\CC(w)}[x,\theta]$. So $\overline{\CC(w)}[x_i]/(F_i)$ is a domain, and $F_i$ is irreducible over $\overline{\CC(w)}$. The
+conjugates $F_i(\zeta^sw,x_i)$ are then absolutely irreducible as well, and pairwise nonassociate by Proposition~\ref{prop:w2-sep}(d).
+\end{proof}
+
+\emph{Dependencies.} Proposition~\ref{prop:w3-sep} depends on Lemma~\ref{lem:w2-dual} (the dual potential) and, through the active planes $G$, on
+Lemma~\ref{lem:w2-leaves} and Proposition~\ref{prop:w2-tri}; the absolute irreducibility also uses the rationality of $L_i\cap\ker n_i$ in
+$(w,x)$, which rests on the description of $L_i$ in Lemma~\ref{lem:w2-dual}. Lemmas~\ref{lem:w2-dual} and~\ref{lem:w2-leaves} are proved in
+Section~\ref{sec:w2-A7}; the proof of Lemma~\ref{lem:w2-leaves} uses Proposition~\ref{prop:w2-tri}, whose part (i) uses Lemma~\ref{lem:w2-inv},
+whose part (iii) uses the properties of $\mathcal U$ listed in the proof of Lemma~\ref{lem:w3-Zprops}, and whose parts (ii)--(iv) use the three
+algebraic inputs proved in Appendix~\ref{sec:alg-inputs}.
+
+\begin{proof}[Proof of Step~\ref{B:cover}]
+As in the proof of Step~\ref{A:cover} at the end of Section~\ref{sec:w2-A7}, with Propositions~\ref{prop:w3-mixed}, \ref{prop:w3-cover} and
+\ref{prop:w3-sep} in place of Propositions~\ref{prop:w2-mixed}, \ref{prop:w2-cover} and \ref{prop:w2-sep}: over $z=w^d$, $d=|\Delta|$, for each list
+\begin{equation}\label{eq:w3-sep}
+F_i(1,x_i)=u_i(x_i)\,C_i\prod_jD_j(1,x_i)^{m_j},\quad\W\Bigl(\prod_jD_j\Bigr)\le\frac14,\quad
+f_i(w^d,x_i)=c_iw^{r_i}\prod_{s=0}^{d-1}F_i(\zeta^sw,x_i),
+\end{equation}
+with $C_i\neq0$, $\W(F_i)=w(f_i)$, and the factors $F_i(\zeta^sw,x_i)$ pairwise nonassociate and absolutely irreducible over $\CC(w)$.
+\end{proof}
+
+\emph{Uses:} $a=1/4$ and rationality in the grid; (c), (n) through Sections~\ref{sec:w3-mono}--\ref{sec:w3-orbit}. Compare~\eqref{eq:sep}: the
+only change is $\le$ in place of $<$.

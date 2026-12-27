@@ -1,0 +1,1294 @@
+% Part III.1, slice W4b: the cost-two endgame of finite input 3 (Proposition \ref{prop:loss}).
+%
+% New notation in this slice (in addition to Sections 2--3 and to Part III.1):
+%   ordinary runs: for a finite X\subseteq\ZZ and an integer d\ge1, the d-runs of X are its maximal
+%       subsets {x,x+d,...,x+kd}; their number is \rho_d(X)=|\{x\in X: x-d\notin X\}|;
+%   for a lift (A,B) of a pair we write T=A+B (ordinary sumset), W=A\cup B;
+%   for an integer n\ge1 and S\subseteq\ZZ, \bar S^{(n)} or "S mod n" is the image in \ZZ/n\ZZ;
+%   a hole is an integer H\in[0,2m]\setminus T (Definition \ref{def:w4b-hole});
+%   \mathbf 1[\,\cdot\,] is the indicator of a statement.
+
+\subsubsection{The case of projection loss two}\label{sec:w4b}
+
+This subsection proves part (iii) of Proposition~\ref{prop:loss}: in an extremal failure with $r$
+large, the projection loss of the two smaller sets is not two. Parts (i) and (ii) of that proposition
+(loss at least two; loss at least the least size minus $r+1$) and the results listed in
+\S\ref{sec:w4b-inputs} are used only through their statements.
+
+\paragraph{Ordinary runs and runs modulo $p$.}
+For a finite $X\subseteq\ZZ$ and an integer $d\ge1$ put $\rho_d(X)=|\{x\in X:x-d\notin X\}|$, the
+number of $d$-runs of $X$. If $X\subseteq[0,n]$ with $n<p$ and $1\le d\le n$, then the reduction
+$\bar X$ of $X$ modulo $p$ has at most $\rho_d(X)$ runs in the direction $d\not\equiv0$: reduction is
+injective on $X$, and if $x\in X$ and $x-d\in X$ then $\bar x-\bar d\in\bar X$, so every run of
+$\bar X$ starts at the image of a point $x\in X$ with $x-d\notin X$. Runs are preserved by
+translations, and a dilation by a unit $u$ maps the runs of direction $d$ onto those of direction
+$ud$. Hence:
+
+\begin{lemma}\label{lem:w4b-runs}
+Let $T$ be an extremal failure with $r\ge1$, let $u\in(\Zp)^\times$, $t\in\Zp$, and let
+$X'\subseteq[0,n]$ be a set of integers with $n<p$ whose reduction modulo $p$ is $u^{-1}(X-t)$ for a
+set $X$ of $T$. Then $\rho_d(X')\ge4$ for every integer $1\le d\le n$.
+\end{lemma}
+
+\begin{proof}
+Otherwise $X=u\bar X'+t$ has at most three runs in the direction $ud\ne0$, contradicting
+Proposition~\ref{prop:fourruns}.
+\end{proof}
+
+\paragraph{The inputs.}\label{sec:w4b-inputs}
+Let $T$ be an extremal failure with $r\ge4$ and let $X,Y$ be its two smaller sets and $Z$ the third,
+$|X|\le|Y|\le|Z|$; ties are allowed and the statements below hold for every such choice
+(they are proved for $r\ge11$, see Proposition~\ref{prop:w9-inputs}). Write
+$a=|X|$, which is the least size, and $e=e(X,Y)$. We use the following results through their
+statements.
+\begin{enumerate}[label=(I\arabic*)]
+\item\label{in:THR} (Part (ii) of Proposition~\ref{prop:loss}, including translates.) $e\ge a-r-1$.
+\item\label{in:norm} (Normalized minimizing lift.) There are a lift of $(X,Y)$ of loss $e$, a unit $u$
+and elements $t,t'\in\Zp$ such that, after exchanging the names $X$ and $Y$ if necessary, the lift
+consists of $A\subseteq[0,l]$ and $B\subseteq[0,m]$ with $0,l\in A$, $0,m\in B$, $l\le m$,
+$\gcd(A\cup B)=1$, $\bar A=u^{-1}(X-t)$ and $\bar B=u^{-1}(Y-t')$ (bars denote reduction modulo $p$).
+Indeed $e$ is invariant under translations and a common unit dilation, and if $g=\gcd(A\cup B)$ for a
+lift translated to have minima $0$, then $p\nmid g$ (each side has at least two residues) and $A/g$,
+$B/g$ is a lift of the $g^{-1}$-dilates with the same ordinary sumset structure.
+\item\label{in:rigid} (Rigidity of a minimizing lift.) For a lift as in \ref{in:norm} every pair of
+functions $f:A\to\mathbb Q$, $g:B\to\mathbb Q$ with $f(x)+g(y)=f(x')+g(y')$ whenever $x+y=x'+y'$ in
+$\ZZ$ is affine with a common slope: $f(x)=\lambda x+\mu$, $g(y)=\lambda y+\nu$.
+\item\label{in:sizes} (Sizes in a minimizing lift.) If $l<m$ then $|A|\le r+e+1$; if $l=m$ then
+$|A|,|B|\le r+e+2$.
+\item\label{in:unequal} (Unequal diameters at the bound.) If $l<m$ and $e=a-r-1$, then, with $b$ the
+size of the other smaller set and $c=|Z|$: $|A|=a$, $|B|=b$, $m=a+b$, $c-b\le1$, $m-2\le l<m$; the
+reduction of $T=A+B$ modulo $m$ misses exactly one residue, and no residue outside $A\bmod m$ has two
+representatives in $T$. For $e=2$: $a=r+3$, $c=b$, $p=2m-3$.
+\end{enumerate}
+Item \ref{in:THR} is Proposition~\ref{prop:threshold}; \ref{in:norm}--\ref{in:sizes} are the normalization of a minimizing lift,
+Lemma~\ref{lem:minheights}(b), Theorem~\ref{thm:minimum}(a) and Lemma~\ref{lem:w9-eqsize}; \ref{in:unequal} is
+Proposition~\ref{prop:unequal}. Each is checked against the statement that supplies it in Proposition~\ref{prop:w9-inputs}.
+
+\begin{lemma}[no heights on reductions]\label{lem:w4b-noheight}
+Let $(A,B)$ be as in \ref{in:norm} with $l=m$, let $n\ge2$ divide $m$, and let $\pi:\ZZ\to\ZZ/n\ZZ$
+be reduction. Let $U=\pi(A)$, $V=\pi(B)$, and let $f:U\to\mathbb Q$, $g:V\to\mathbb Q$ satisfy
+$f(x)+g(y)=f(x')+g(y')$ whenever $x+y=x'+y'$ in $\ZZ/n\ZZ$. Then $f$ and $g$ are constant. The same
+holds for the images of $U,V$ in any quotient of $\ZZ/n\ZZ$.
+\end{lemma}
+
+\begin{proof}
+The functions $f\circ\pi$, $g\circ\pi$ satisfy the hypothesis of \ref{in:rigid}, since an integer
+equality $x+y=x'+y'$ reduces to one modulo $n$. Hence $f(\pi(x))=\lambda x+\mu$ on $A$. As $0,m\in A$
+and $\pi(0)=\pi(m)$, $\lambda m=0$, so $\lambda=0$ and $f\circ\pi$, $g\circ\pi$ are constant; as $\pi$
+maps $A$ onto $U$ and $B$ onto $V$, $f$ and $g$ are constant. A height on images in a quotient
+composes with the quotient map to a height on $(U,V)$.
+\end{proof}
+
+\paragraph{The standing data at loss two.}
+From now on $e=2$. By \ref{in:THR}, $a\le r+3$, and $a\ge r+3$ by admissibility, so $a=R=r+3$. The
+sets $X$ and $Y$ are not translates of each other: otherwise the first correction gives
+$\delta_X=1$ and $|X|\ge R+1$. Take a lift as in \ref{in:norm}; if $l=m$ we name the two integer sets
+so that $|A|\le|B|$ (the conditions of \ref{in:norm} are symmetric when $l=m$). Write
+\[
+ b=|B|,\quad c=|Z|,\quad T=A+B,\quad W=A\cup B .
+\]
+By saturation (Lemma~\ref{lem:saturated}), $\Zp\setminus(X+Y)=-Z$, so $|X+Y|=p-c=|X|+|Y|+r$. Since
+$X+Y=u\,\overline{T}+t+t'$, the loss of the lift is $|T|-|\overline T|=2$, so
+\begin{equation}\label{eq:w4b-T}
+ |T|=|X|+|Y|+r+2 .
+\end{equation}
+Since $T\subseteq[0,l+m]$, and a subset of an interval loses on reduction modulo $p$ at most as many
+points as the interval (in each residue class a nonempty intersection with $T$ loses at most what the
+intersection with the interval loses), $2\le\max(0,l+m+1-p)$, that is
+\begin{equation}\label{eq:w4b-window}
+ l+m\ge p+1 .
+\end{equation}
+Moreover the loss of $T$ is exactly the number of pairs $\{s,s+p\}\subseteq T$ when $l+m<2p$, since
+then no residue has three representatives in $[0,l+m]$.
+
+\subsubsection*{Equal diameters}
+
+In this part $l=m$, $|A|=a\le b=|B|\le c$. By \ref{in:sizes}, $b\le r+4=a+1$. By \eqref{eq:w4b-T},
+$|T|=2a+b-1$, and by \eqref{eq:w4b-window} and $p=a+b+c+r=2a+b+c-3$,
+\begin{equation}\label{eq:w4b-m}
+ 2m\ge 2a+b+c-2\ge 2a+2b-2 .
+\end{equation}
+Reduce modulo $m$: write $P,Q,\Lambda,D$ for the images of $A,B,W,T$ in $\ZZ/m\ZZ$. As $0,m\in A\cap
+B$ and the other points of $A$ and $B$ lie in $[1,m-1]$, $|P|=a-1$, $|Q|=b-1$, $|\Lambda|=|W|-1$, and
+$D=P+Q$. For a residue $s$ let $n_s=|T\cap(s+m\ZZ)|$ (all points of $T$ lie in $[0,2m]$).
+
+\begin{lemma}[counting]\label{lem:w4b-count}
+$n_0\ge3$; $n_s\ge2$ for $s\in\Lambda$; $n_s\ge1$ for $s\in D$; $n_s=0$ for $s\notin D$. Consequently
+$|T|\ge|D|+|\Lambda|+1$, and the number of residues $s\notin\Lambda$ with $n_s\ge2$ is at most
+$|T|-|D|-|\Lambda|-1$.
+\end{lemma}
+
+\begin{proof}
+$0,m,2m\in T$ since $0,m\in A\cap B$. If $s\in\Lambda\setminus\{0\}$, let $w\in W\cap[1,m-1]$
+represent $s$; if $w\in A$ then $w=w+0$ and $w+m$ lie in $T$ (as $0,m\in B$), and similarly if $w\in
+B$. The last two assertions are the definition of $D$. Summing over residues gives the inequalities.
+\end{proof}
+
+\begin{proposition}[the reduction to two diameters]\label{prop:w4b-E0}
+In the situation above (loss two, equal diameters), if $a\ge13$:
+\begin{enumerate}[label=(\alph*)]
+\item $|D|=|P|+|Q|=a+b-2$, $|\Lambda|=a$, $|W|=a+1$, and $n_s\le1$ for every $s\notin\Lambda$;
+\item $m\le 2a$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Beginning of the proof]
+By Lemma~\ref{lem:w4b-count} and \eqref{eq:w4b-T}, $|D|\le 2a+b-1-|\Lambda|-1$. Put
+$k=|\Lambda|-(a-1)\ge(b-1)-(a-1)\ge0$. If $k=0$ then $Q\subseteq P$ and $b\ge a$ give $P=Q$, so
+$A=B$ and $X,Y$ are translates, excluded; so $k\ge1$ and $|D|\le|P|+|Q|+1-k\le|P|+|Q|$. Hence (a)
+follows once $|D|<|P|+|Q|$ is excluded: then $k=1$ and the bound on the number of doubled residues
+outside $\Lambda$ is $0$. The rest of the proof, for $a\ge13$, is given after
+Proposition~\ref{prop:w4b-Q} below.
+\end{proof}
+
+\begin{corollary}[the three configurations]\label{cor:w4b-three}
+In the situation above exactly one of the following holds.
+\begin{enumerate}[label=(\Roman*)]
+\item $b=a$, $m=2a-1$, $c=a$, $p=2m-1$; $|D|=m-1$.
+\item $b=a+1$, $m=2a$, $c=a+1$, $p=2m-1$; $|D|=m-1$; $W=B$ and $A=B\setminus\{\alpha\}$ with
+$0<\alpha<m$.
+\item $b=a$, $m=2a$, $c\in\{a,a+2\}$, $p\in\{2m-3,2m-1\}$; $|D|=m-2$.
+\end{enumerate}
+In cases (I) and (III), $A=W\setminus\{\alpha\}$ and $B=W\setminus\{\beta\}$ with $\alpha\ne\beta$
+in $[1,m-1]$. In all cases $p>m$, and in cases (I) and (II) $1,m-1\in W$.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:w4b-m}, $m\ge a+b-1+(c-b)/2$, and $m\le2a$ by Proposition~\ref{prop:w4b-E0}(b);
+also $a\le b\le a+1$. If $b=a+1$ then $m=2a$ and $c=b$; $p=a+b+c+r=4a-1=2m-1$. As $|\Lambda|=a=|Q|$,
+$\Lambda=Q\supseteq P$, so $W=B$ and $A=B\setminus\{\alpha\}$ for one $\alpha\in B$, and
+$\alpha\notin\{0,m\}$. If $b=a$ then $m\in\{2a-1,2a\}$. For $m=2a-1$, $c=a$ and $p=4a-3=2m-1$. For
+$m=2a$, $c\le a+2$ and $p=3a+c-3$ is an odd prime, so $c\ne a+1$. In both cases with $b=a$,
+$|A|=|B|=a$ and $|W|=a+1$, so each of $A,B$ omits exactly one point of $W$; these points are distinct
+since $A\ne B$, and they are not $0,m$. The values of $|D|$ are $a+b-2$. In cases (I) and (II),
+$T\subseteq[0,2m]=[0,p+1]$, the only pairs $\{s,s+p\}$ in $[0,2m]$ are $\{0,p\}$ and $\{1,p+1\}$, and
+the loss is two; so $1\in T$ and $p=2m-1\in T$. Now $1\in T$ forces $1\in A\cup B$ (write $1=x+y$ with
+$x,y\ge0$), and $2m-1\in T$ forces $m-1\in A\cup B$.
+\end{proof}
+
+\begin{definition}\label{def:w4b-hole}
+A \emph{hole} is an integer $H\in[0,2m]\setminus T$. If $s\in[1,m-1]$, $s\notin\Lambda$ and $n_s=1$,
+exactly one of $s$, $s+m$ is a hole; if $s=q\notin D$, both are.
+\end{definition}
+
+\subsubsection*{Case (I): the smallest diameter}
+
+\begin{lemma}\label{lem:w4b-E1}
+Let $m\ge3$ be odd, $a=(m+1)/2$, and let $A,B\subseteq[0,m]$ be sets of integers with $0,m\in A\cap
+B$, $|A|=|B|=a$, $|A\cup B|=a+1$ and $1,m-1\in W=A\cup B$. Put $T=A+B$, and let $\Lambda$, $D$ be the
+images of $W$, $T$ in $\ZZ/m\ZZ$. Suppose that $D$ misses exactly one residue and that no
+$s\in[1,m-1]$ with $s\notin\Lambda$ has both $s,s+m\in T$. Then $A$ or $B$ has at most three ordinary
+$d$-runs for some integer $1\le d\le m$.
+\end{lemma}
+
+The hypotheses hold in case (I) of Corollary~\ref{cor:w4b-three}, by
+Proposition~\ref{prop:w4b-E0}(a). Since $m<p$, Lemma~\ref{lem:w4b-runs} then gives a contradiction.
+So case (I) does not occur.
+
+\begin{proof}
+Let $q$ be the missing residue. Since $0\in A\cap B$ we have $\Lambda=P\cup Q\subseteq P+Q=D$, so
+$q\notin\Lambda$ and $q\ne0$. Write $A=W\setminus\{\alpha_0\}$, $B=W\setminus\{\beta_0\}$; since
+$|A|=|B|=|W|-1$ and $0,m\in A\cap B$, $\alpha_0,\beta_0$ are distinct points of $[1,m-1]$, and with
+$\alpha,\beta$ their residues, $P=\Lambda\setminus\{\alpha\}$, $Q=\Lambda\setminus\{\beta\}$.
+
+\emph{Step 1: reflection.} Let $w\in\Lambda$. If $w\ne q-w$ and both lie in $\Lambda$, then since
+$q\notin P+Q$ neither ($w\in P$ and $q-w\in Q$) nor ($w\in Q$ and $q-w\in P$); the first fails only if
+$w=\alpha$ or $q-w=\beta$, the second only if $w=\beta$ or $q-w=\alpha$; each of the four combinations
+forces $\alpha=\beta$ or $w=q-w$, a contradiction. If $w=q-w\in\Lambda$, then $w\notin P\cap Q$, so
+$w\in\{\alpha,\beta\}$. Since $m$ is odd, $w\mapsto q-w$ has exactly one fixed point $x_0$, and the
+other $(m-1)/2$ classes are pairs, each containing at most one point of $\Lambda$. As $|\Lambda|=a=
+(m-1)/2+1$, the fixed point lies in $\Lambda$ and every pair meets $\Lambda$ once. Thus
+\begin{equation}\label{eq:w4b-E1refl}
+ q-\Lambda=(\ZZ/m\ZZ\setminus\Lambda)\cup\{x_0\},\qquad x_0\in\{\alpha,\beta\},\qquad
+ q-(\ZZ/m\ZZ\setminus\Lambda)=\Lambda\setminus\{x_0\},
+\end{equation}
+the third identity being the complement of the first.
+
+\emph{Step 2: normalization.} The hypotheses are invariant under exchanging $A$ and $B$, and under the
+reflection $z\mapsto m-z$ applied to $A$ and $B$; the latter maps $T$ to $2m-T$, $\Lambda$ to
+$-\Lambda$, $q$ to $-q$, and exchanges $1$ and $m-1$. The conclusion is invariant under both. Since
+$m$ is odd, one of the representatives of $q$ and $-q$ in $[1,m-1]$ is even. So we may assume that $q$
+(represented in $[1,m-1]$) is even and that $x_0=\alpha$. Then $x:=q/2\in[1,(m-1)/2]$ is the integer
+representing $x_0$, $x=\alpha_0\in B\setminus A$, and $y:=\beta_0\in A\setminus B$, $y\ne x$. Put
+$j=(q-y)\bmod m$; by \eqref{eq:w4b-E1refl}, $j\notin\Lambda$ as $y\in\Lambda$, $y\ne x_0$.
+
+\emph{Step 3: holes.} By the hypothesis and Definition~\ref{def:w4b-hole}, a residue
+$s\in[1,m-1]\setminus\Lambda$, $s\ne q$, has exactly one hole among $s,s+m$; $q$ and $q+m$ are
+holes; there are no holes in residues of $\Lambda$.
+
+\emph{Hole rule.} If $H$ is a hole and $w\in W$ with $0\le H-w\le m$, then
+$(q-H+w)\bmod m\in\Lambda$, unless $w=y$ and $(q-H+w)\bmod m=j$.
+
+Indeed, $H-w\notin\{0,m\}$: if $w\in B$ then $w,w+m\in T$; if $w=y\in A$ then $y=y+0$ and $y+m\in T$.
+So $H-w\in[1,m-1]$. If $w\in B$, then $H-w\notin A$ (else $H\in T$), so the residue of $H-w$ is not in
+$P=\Lambda\setminus\{x_0\}$, and $q-(H-w)\in q-\bigl((\ZZ/m\ZZ\setminus\Lambda)\cup\{x_0\}\bigr)
+=(\Lambda\setminus\{x_0\})\cup\{x_0\}=\Lambda$ by \eqref{eq:w4b-E1refl} and $q-x_0=x_0$. If $w\notin
+B$, then $w=y\in A$, $H-y\notin B$, the residue of $H-y$ is not in $Q=\Lambda\setminus\{y\}$, and
+$q-(H-y)\in(\Lambda\setminus\{x_0\})\cup\{j\}$.
+
+We use repeatedly that for $s\in[1,m-1]$, ``$s\in\Lambda$'' means $s\in W$.
+
+\emph{Step 4: the case $q\ge4$.} By \eqref{eq:w4b-E1refl} applied to $1\in\Lambda$ and $m-1\in
+\Lambda$ (both different from $x_0$: $x=1$ would give $q=2$, and $x\le(m-1)/2<m-1$), the residues
+$q-1$ and $q+1$ are not in $\Lambda$; they are different from $x_0$ ($q-1=x$ would give $q=2$;
+$q+1\equiv x$ would give $x\equiv-1$). Hence $q+1\ne m$, i.e.\ $q\le m-3$, and each of $q\pm1$ has
+exactly one hole.
+
+(a) \emph{$q-1+m$ is a hole.} Suppose $q-1$ is a hole. Let $w$ be the largest point of $W$ below $q$
+($w\ge1$ as $1\in W$, $q\ge4$). The hole rule with $H=q-1$ applies ($0\le q-1-w\le m$) and gives
+$w+1\in\Lambda$ unless $w=y$ and $w+1\equiv q-y$, i.e.\ $2y+1\equiv q\pmod m$. Since $1\le2y+1\le2q-1
+<q+m$ and $q$ is even, this congruence is impossible. So $w+1\in\Lambda$; as $w+1\le q$ and
+$q\notin\Lambda$, $w+1\in W\cap[1,q-1]$, contradicting the maximality of $w$.
+
+Consequently, for every $w\in W$ with $q<w<m$ the hole rule with $H=q-1+m$ ($0\le H-w\le m-2$) gives
+$w+1\in\Lambda$, i.e.\ $w+1\in W$ ($w+1\le m$), unless $w=y$. So every point of $W\cap(q,m]$ other
+than $y$ and $m$ has its successor in $W$: $W\cap(q,m]$ is the union of a final interval ending at $m$
+and, if $y>q$, possibly one more interval ending at $y$.
+
+(b) \emph{If $q+1$ is a hole,} the hole rule with $H=q+1$ and $w\in W\cap[1,q-1]$ ($2\le H-w\le q$)
+gives $w-1\in\Lambda$ unless $w=y$ and $2y-1\equiv q$; as $1\le2y-1\le2q-3<q+m$ and $q$ is even, this
+is impossible. So $W\cap[0,q-1]$ is an initial interval $[0,z]$. With (a), $W$ has at most three
+$1$-runs, and if it has three, the middle one ends at $y$. Removing $y$ from $W$ creates at most one
+new run, and none if $y$ ends a run; so $B=W\setminus\{y\}$ has at most three $1$-runs.
+
+(c) \emph{If $q+1+m$ is a hole.} For $w\in W$ with $q+1\le w\le m$, $0\le H-w\le m$ for $H=q+1+m$, and
+the hole rule gives $w-1\in\Lambda$ unless $w=y$ and $2y-1\equiv q$. Let $w_0$ be the least point of
+$W$ above $q$ (it exists: $m-1\in W$). As $q+1\notin\Lambda$, $w_0\ge q+2$, so $w_0-1\in[q+1,m-1]$ is
+not in $W$. Hence $w_0=y$ and $2y-1\equiv q$; as $2q+3\le2y-1\le2m-1$, $2y-1=q+m$. Every other $w\in W$
+above $q$ has $w-1\in W$, so going down from $m$ one stays in $W$ until $y$:
+\[
+ W\cap(q,m]=[y,m],\qquad h:=m-y\ge1,\qquad m=q+2h+1 .
+\]
+Let $S=W\cap[0,q]$ and $g=\min([0,q]\setminus S)$; $g\ge2$ since $0,1\in W$, and $g\le q-1$ (if
+$S=[0,q-1]$ then $|S|=q$; but by \eqref{eq:w4b-E1refl} the $q+1$ integers of $[0,q]$ contain exactly
+one point of each pair $\{s,q-s\}$, $s<x$, together with $x$, so $|S|=x+1<q$).
+
+\emph{Reflection on $[0,q]$.} For $s\in[0,q]$, $s\ne x$: $s\in S$ if and only if $q-s\notin S$. (By
+\eqref{eq:w4b-E1refl}, as $q-s\in[0,q]$ and $\Lambda\cap[0,q]$ corresponds to $S$.)
+
+If $S=[0,g-1]$, then $W=[0,g-1]\cup[y,m]$ and $B=[0,g-1]\cup[y+1,m]$ has two $1$-runs. Otherwise let
+$k$ be the least point of $S$ above $g$. If $g>x$ then $[0,g-1]\ni x$ and by reflection
+$S\cap[q-g+1,q]\subseteq\{x\}$; as $q-g+1\le x<g$, $S\cap[g,q]=\emptyset$, i.e.\ $S=[0,g-1]$. So
+$g<x$ ($g\ne x$ as $x\in S$). If $k=x$, then $S\cap[g,x-1]=\emptyset$ gives, by reflection,
+$[x+1,q-g]\subseteq S$, and $[0,g-1]\subseteq S$ gives $S\cap[q-g+1,q]=\emptyset$; so
+$S=[0,g-1]\cup[x,q-g]$ and $B=[0,g-1]\cup[x,q-g]\cup[y+1,m]$ has three $1$-runs.
+
+It remains to exclude $g<k<x$. Note $S\subseteq A\cap B$ except for $x\notin A$, and $[y,m]\subseteq
+A$, $[y+1,m]\subseteq B$; in particular $[0,g-1]\subseteq A\cap B$ (as $g<x$) and $k\in A\cap B$. We
+show five facts.
+\begin{enumerate}[label=(\roman*)]
+\item $[0,2g-2]\subseteq T$, and $[m+g,m+2g-2]\cap T=\emptyset$, and $k\ge2g$. The first since
+$[0,g-1]\subseteq A\cap B$. For $s\in[g,k-1]$, $s\notin W$ and $s<q$, so $s\notin\Lambda$, $s\ne q$,
+and $n_s=1$. Now $k-1+m=k+(m-1)\in T$: $k\in B$ and $m-1\in A$ (the only point of $W$ missing from $A$
+is $x<q$). Hence $k-1\notin T$, so
+$k-1>2g-2$. Then $[g,2g-2]\subseteq[g,k-1]$ and those residues are taken by $[g,2g-2]\subseteq T$.
+\item $k\ge2g+h-1$. For $w\in[y,m]$, $k+w\in T$ ($w\in A$, $k\in B$), so $[m+k-h,m+k]\subseteq T$.
+By (i) and $k\ge2g>2g-2$, $k-h\ge2g-1$.
+\item $S\cap[2g+2h+1,\,k+2g+2h-2]=\emptyset$. Each integer $t$ of this interval is
+$t=r'+s+2h+1$ with $r'\in[g,2g-2]$ and $s\in[g,k-1]$. For such $s$, $s\notin S$, $s\ne x$, so
+$q-s\in S$ by reflection, and $q-s\ne x$. If $t\in S$, then $t+(q-s)=r'+q+2h+1=r'+m$; one of $t,q-s$
+lies in $A$ and the other in $B$ (both are in $S\subseteq W$, neither equals $y$, at most one equals
+$x$, and if $t=q-s$ then $t\ne x$ and $t\in A\cap B$), so $r'+m\in T$, contradicting (i).
+\item $q-k$ is a hole. As $k\in S$, $k\ne x$, $q-k\notin S$, so $q-k\notin\Lambda$ ($1\le q-k\le
+q-1$). As $k-1\notin S$ and $k-1\ne x$, $q-k+1\in S$, and $q-k+1\ne x$ (this would mean $k=x+1$); so $q-k+1\in A\cap B$, and $(q-k+1)+(m-1)=q-k+m\in T$. Hence $q-k$ is
+the hole of its residue.
+\item $[k,k+g-1]\subseteq S$ and $2k\in S$. Apply the hole rule to $H=q-k$ and $w\in[0,g-1]\cup\{k\}$:
+$0\le q-k-w\le m$ since $w\le k<x$ and $g<k$, and $w\ne y$. The outputs $k+w$ lie in $\Lambda$, and
+$k+w\le 2k<q$, so they lie in $S$.
+\end{enumerate}
+By (iii) and (v), the interval $[k,k+g-1]$ avoids $[2g+2h+1,k+2g+2h-2]$; since $k+g-1\le k+2g+2h-2$,
+this means $k+g-1\le2g+2h$, i.e.\ $k\le g+2h+1$. By (ii), $2k\ge2(2g+h-1)\ge2g+2h+1$ (as $g\ge2$). If
+$g\ge3$ then $2k\le k+g+2h+1\le k+2g+2h-2$, so $2k$ lies in the interval of (iii), contradicting (v).
+If $g=2$, the same argument excludes $k\le2h+2$; with $h+3\le k\le2h+3$ there remains $k=2h+3$.
+
+In this last case $S\cap[0,k-1]=\{0,1\}$. As $2\notin\Lambda$ and $2=1+1\in T$ ($1\in A\cap B$, since
+$1<g<x$), $m+2$ is a hole. For $w\in S$ with $w\ge k$ the hole rule with $H=m+2$ ($0\le m+2-w\le m$)
+gives $q-m-2+w=w-k\in\Lambda$ ($w\ne y$), and $0\le w-k<q$, so $w-k\in S$. By induction
+$S\subseteq\{0,1\}+k\ZZ_{\ge0}$, so $x+1=|S|\le2(\lfloor q/k\rfloor+1)\le4x/k+2$. As $k=2h+3\ge5$, this
+gives $x(1-4/k)\le1$, so $x\le5$, while $x>k\ge5$. Contradiction.
+
+\emph{Step 5: the case $q=2$.} Then $x=1$, $\alpha_0=1$, $A=W\setminus\{1\}$, $y\ne1$. By reflection
+(for $s\ne1$: $s\in\Lambda$ iff $2-s\notin\Lambda$) $2\notin\Lambda$ (as $0\in\Lambda$) and
+$3\notin\Lambda$ (as $-1\equiv m-1\in\Lambda$). So $W=\{0,1\}\cup H_W$ with $H_W\subseteq[4,m]$ and
+$m-1,m\in H_W$. For $s\in[2,m]$, $s\in W$ iff $m+2-s\notin W$ (reflection, $m+2-s\equiv2-s$), and
+$s\mapsto m+2-s$ has no fixed point. Call $s\in H_W$ a start if $s-1\notin W$. If $s$ is a start then
+$m+3-s\in W$ and $m+2-s\notin W$, so $m+3-s$ is a start: the starts are symmetric under $s\mapsto
+m+3-s$.
+
+If $H_W$ has at most two $1$-runs, $A=\{0\}\cup H_W$ has at most three. Otherwise let $[z,E]$ be the
+first run of $H_W$ and $t$ the second start; $4\le z\le E\le t-2$. By the symmetry of starts and since
+there are at least three, $t\le m+3-t$, so $2t\le m+3$, and $t\le m-2$ (three runs in $[4,m]$ separated by
+gaps need $m\ge8$, so $m\ge9$ and $(m+3)/2\le m-2$).
+
+$E+1\in T$ ($1\in B$ as $y\ne1$; $E\in A$), $E+1\notin W$, $E+1\le m-1$, so $n_{E+1}=1$ and $E+1+m$
+is a hole. The hole rule with $H=E+1+m$ and $w\in W$, $w>E+1$ ($0\le H-w\le m$) gives
+$(w-E+1)\bmod m\in\Lambda$ unless $w=y$ and $w-E+1\equiv2-y$, i.e.\ $2y\equiv E+1\pmod m$; as
+$w>E+1$ this means $2y=m+E+1$. For such $w$, $w-E+1\in[3,m-1]$, so $w-E+1\in W$.
+
+If $E\le z+1$, put $d=E-1\ge3$. A point $w\in W$ with $w-d\notin W$ is $0$, $1$, $y$, or a point of
+$[z,E]$; but for $w\in[z,E]$, $w-d=w-E+1\in\{0,1\}$ as $z\ge E-1$. So $\rho_d(W)\le3$ with starts among
+$0,1,y$; removing the start $1$ from $W$ does not increase the number of $d$-runs, so $\rho_d(A)\le3$.
+
+If $E\ge z+2$: $2t\le m+3<m+E+1$, so $t$ is not the exception, and $t-E+1\in W$. Also $t-1+m=t+(m-1)
+\in T$ (if $m-1\ne y$, $t\in A$, $m-1\in B$; if $m-1=y$, $t\in B$, $m-1\in A$), and $t-1\notin W$,
+$t-1\ge E+1\ge3$, so $t-1$ is a hole. But $E-2\in[z,E]\subseteq W$ and $t-1=(t-E+1)+(E-2)$. For
+$u,v\in W$, $u+v\in T$ if ($u\in A$ and $v\in B$) or ($v\in A$ and $u\in B$); with
+$A=W\setminus\{1\}$ and $B=W\setminus\{y\}$, $y\ne1$, this fails exactly when $u=v=1$ or $u=v=y$. Here $t-E+1\ge3$ and
+$E-2\ge z\ge4$, so $t-E+1=E-2=y$. If $z\le E-3$, then also $t-1=(E-1)+(E-3)$ with $E-1\ne E-3$, both
+in $W\setminus\{1\}$, not both $y$: so $t-1\in T$, a contradiction. Hence $z=E-2=y$ and $t=2z+1$. Let
+$s$ be the last start, so $s=m+3-z$ by symmetry, and $s>t$ (three starts). As before $s-1$ is a hole:
+$s-1\notin W$, $3\le s-1\le m-2$, and $s-1+m=s+(m-1)\in T$ because $s,m-1\in W\setminus\{1,y\}$
+($y=z<t<s$). The hole rule
+with $H=s-1=m+2-z$ and $w=z$ ($0\le m+2-2z\le m$, since $2z<t\le(m+3)/2$) gives
+$(2-H+z)\bmod m=(2z)\bmod m=t-1$, which is not in $\Lambda$; so $w=z=y$ and $2z\equiv j=2-z$, i.e.\
+$m\mid3z-2$. But $2z+1=t\le(m+3)/2$ gives $z\le(m+1)/4$, so $0<3z-2\le 3(m+1)/4-2<m$, a
+contradiction.
+\end{proof}
+
+The two side conditions of Step~5, $t\le m-2$ and $s-1\le m-2$, hold in the range used (Remark~\ref{rem:w9-sidecond}).
+
+\subsubsection*{Case (II): equal diameter $m=2a$ and $b=a+1$}
+
+\begin{lemma}\label{lem:w4b-E2}
+Let $a\ge3$, $m=2a$, let $B\subseteq[0,m]$ with $0,m\in B$, $|B|=a+1$, $1,m-1\in B$, and let
+$A=B\setminus\{\alpha_0\}$ with $0<\alpha_0<m$. Put $T=A+B$, $W=B$, and let $\Lambda,P,D$ be the images
+of $B,A,T$ in $\ZZ/m\ZZ$. Suppose that $D$ misses exactly one residue $q$ and that every
+$s\in[1,m-1]$ with $s\notin\Lambda$, $s\ne q$, has exactly one of $s,s+m$ in $T$. Then
+$\rho_1(B)\le3$ or $\rho_4(A)\le3$.
+\end{lemma}
+
+In case (II) of Corollary~\ref{cor:w4b-three} the hypotheses hold by Proposition~\ref{prop:w4b-E0}(a)
+and Lemma~\ref{lem:w4b-count} (a residue of $D$ outside $\Lambda$ has $n_s\ge1$, and $n_s\le1$), and
+$4<m<p$; Lemma~\ref{lem:w4b-runs} excludes the conclusion. So case (II) does not occur.
+
+\begin{proof}
+Here $|\Lambda|=a=m/2$, $P=\Lambda\setminus\{\alpha\}$ with $\alpha$ the residue of $\alpha_0$, and
+$q\notin\Lambda\subseteq D$, $q\ne0$. Holes are as in Definition~\ref{def:w4b-hole}: residues of
+$\Lambda$ have none, $q$ and $q+m$ are holes, and every other residue $s\in[1,m-1]$ has exactly one.
+
+\emph{Step 1: reflection.} If $w\ne q-w$ both lie in $\Lambda$, then one of them is not $\alpha$, say
+$w\in P$, and $w+(q-w)=q\in P+\Lambda=D$; impossible. If $w=q-w\in\Lambda$ then $w\in P$ would give
+$q=w+w\in D$; so $w=\alpha$. Let $\bar P=\ZZ/m\ZZ\setminus P$ (of size $a+1$) and $Y=q-\bar P$. Then
+$\Lambda\subseteq Y$ (if $w\in\Lambda$ and $q-w\in P$ then $q\in D$), so $Y=\Lambda\cup\{\varepsilon\}$
+for one $\varepsilon\notin\Lambda$.
+
+\emph{Step 2: hole rule.} Let $H$ be a hole and $w\in W$ with $0\le H-w\le m-1$. Then
+$(q-H+w)\bmod m\in Y$; if moreover $w\in A$, then $(q-H+w)\bmod m\in
+q-(\ZZ/m\ZZ\setminus\Lambda)$. Indeed $H-w\notin A$ as $w\in B$; since $A\cap[0,m-1]$ maps
+bijectively onto $P$, the residue of $H-w$ lies in $\bar P$. If $w\in A$, $H-w\notin B$ and similarly
+its residue is outside $\Lambda$.
+
+\emph{Choices.} Let $x\in Y\setminus\{0\}$ with $q-x\notin\Lambda$ (residues). Then $q-x\ne q$, so the
+residue $q-x$ has exactly one hole $H_x$; with $x$ represented in $[1,m-1]$, either $q-H_x=x-m$
+(\emph{outer}) or $q-H_x=x$ if $x<q$ and $q-H_x=x-2m$ if $x>q$ (\emph{inner}); $x=q$ does not occur as
+$q-q=0\in\Lambda$. (The representatives of the residue $q-x$ in $[0,2m]$ are $q-x,q-x+m$ if $x<q$ and
+$q-x+m,q-x+2m$ if $x>q$; $q-x+2m\le 2m$, and $0$ is not a representative as $q-x\not\equiv0$.)
+Applying the hole rule to $H=H_x$: for $y\in W$, the output is $q-H_x+y$, and the condition
+$0\le H_x-y\le m-1$ reads $q-H_x+y\in[q-m+1,q]$.
+
+\emph{Step 3: $q$ odd.} Then $w\mapsto q-w$ has no fixed point ($m$ even), so each of its $m/2$ pairs
+contains exactly one point of $\Lambda$, i.e.\ $q-\Lambda=\ZZ/m\ZZ\setminus\Lambda$. Then
+$Y=q-(\bar\Lambda\cup\{\alpha\})=\Lambda\cup\{q-\alpha\}$, $\varepsilon=q-\alpha$, and
+$q-\bar\Lambda=\Lambda$. So the hole rule gives outputs in $\Lambda$, except for $w=\alpha_0$ (the only
+point of $W\setminus A$), whose output is in $\Lambda\cup\{\varepsilon\}$. Every nonzero $x\in\Lambda$
+has a choice ($q-x\notin\Lambda$). As $0,1\in\Lambda$ and $0,m-1\in\Lambda$ are pairs of
+$\Lambda$-points, $q\ne1$ and $q\ne m-1$; so $3\le q\le m-3$.
+
+If $1$ is outer ($H_1=q-1+m$), then for $w\in W$ with $q<w<m$ the output $w+1-m\in[q-m+1,q]$, so
+$w+1\in\Lambda$, i.e.\ $w+1\in W$, unless $w=\alpha_0$. If $m-1$ is outer ($H_{m-1}=q+1$), then for
+$w\in W$ with $0<w<q$ the output $w-1\in[q-m+1,q]$, so $w-1\in W$ unless $w=\alpha_0$. If both are
+outer, $W\cap[0,q)$ is an initial interval together with at most one interval starting at $\alpha_0$,
+and $W\cap(q,m]$ is a final interval together with at most one interval ending at $\alpha_0$; as
+$\alpha_0$ lies on one side only and $q\notin W$, $\rho_1(B)=\rho_1(W)\le3$.
+
+Otherwise, after the reflection $z\mapsto m-z$ of $A$ and $B$ if necessary, $m-1$ is inner. (The
+reflection preserves the hypotheses, maps $T$ to $2m-T$, $q$ to $m-q$, holes $H$ to $2m-H$, $x\in Y$
+to $m-x$, exchanges $1$ and $m-1$, and preserves the conclusion. If $q-H_x=x-m$ then
+$(m-q)-(2m-H_x)=-x=(m-x)-m$: outer choices go to outer choices, hence inner to inner.) Then
+$H_{m-1}=q+1+m$. As $m-1\in\Lambda$, $q+1=q-(m-1)\notin\Lambda$. For $w\in W$ with $q+2\le w\le m$
+the output $w-1-m\in[q-m+1,q]$, so $w-1\in Y$. Let $w_0$ be the least point of $W$ above $q$
+($w_0\le m-1$, and $w_0\ge q+2$). Then $w_0-1\in[q+1,m-2]$ is not in $\Lambda$, so $w_0=\alpha_0$ and
+$w_0-1\equiv\varepsilon=q-\alpha_0$, i.e.\ $2\alpha_0\equiv q+1$; as $2q<2\alpha_0<2m$ and $q+1$ is
+even, $2\alpha_0=m+q+1$. Every other point $w$ of $W$ above $q$ has $w-1\in W$, so
+\[
+W\cap(q,m]=[\alpha_0,m],\qquad h:=m-\alpha_0\ge1,\qquad m=q+2h+1 .
+\]
+Put $S=W\cap[0,q]$; for $s\in[0,q]$, $s\in S$ iff $q-s\notin S$. Let $g=\min([0,q]\setminus S)\ge2$
+and, if it exists, $k$ the least point of $S$ above $g$. If $k$ does not exist, or $k>q/2$, then by
+reflection $S=[0,g-1]$ or $S=[0,g-1]\cup[k,q-g]$ (for $s\in[k,q-g]$, $q-s\in[g,q-k]\subseteq[g,k-1]$
+is not in $S$), so $\rho_1(W)\le3$.
+
+Suppose $k<q/2$. Now $S\subseteq A\cap B$ ($\alpha_0>q$) and $[\alpha_0,m]\subseteq B$. The argument of
+Lemma~\ref{lem:w4b-E1}, Step 4(c), facts (i)--(v), applies word for word with $x$ replaced by the
+absent fixed point, $y$ by $\alpha_0$, and the hole rule of Step 2 (for $w\in S\subseteq A$ the output
+is in $q-\bar\Lambda=\Lambda$): (i) $[0,2g-2]\subseteq T$, $k+(m-1)\in T$, so $k\ge2g$ and
+$[m+g,m+2g-2]\cap T=\emptyset$; (ii) $k+[\alpha_0,m]\subseteq T$ gives $k\ge2g+h-1$; (iii) $S$ avoids
+$[2g+2h+1,k+2g+2h-2]$, as $t=r'+s+2h+1\in S$ with $s\in[g,k-1]$ would give $t+(q-s)=r'+m\in T$;
+(iv) $q-k$ is a hole, as $q-k\notin S$ and $q-k+m=(q-k+1)+(m-1)\in T$; (v) the hole rule at $H=q-k$
+with $w\in[0,g-1]\cup\{k\}$ gives $[k,k+g-1]\cup\{2k\}\subseteq S$ (all these are $<q$). As there,
+$g\ge3$ is impossible and $g=2$ forces $k=2h+3$; then $m+2$ is a hole ($2\notin\Lambda$, $2=1+1\in T$)
+and the hole rule gives $w-k\in S$ for $w\in S$, $w\ge k$, so $S\subseteq\{0,1\}+k\ZZ_{\ge0}$. Here
+$|S|=(q+1)/2$ (one point from each of the $(q+1)/2$ pairs $\{s,q-s\}$ in $[0,q]$), $k=2h+3\ge5$ is odd,
+and $q>2k\ge10$, so $q\ge11$. Since $q\notin S$, $|S|\le|\{s\in[0,q-1]:s\equiv0,1\ (k)\}|$. For $q\ge17$
+this is at most $2(q-1)/k+2\le2q/5+2<(q+1)/2$. For $q=11$ ($k=5$) it is $5<6$; for $q=13$ ($k=5$) it is
+$6<7$; for $q=15$ ($k\in\{5,7\}$) it is at most $6<8$. Contradiction.
+
+\emph{Step 4: $q$ even.} The map $w\mapsto q-w$ has the two fixed points $q/2$ and $q/2+a$, and
+$(m-2)/2$ pairs, each with at most one point of $\Lambda$. As $|\Lambda|=m/2$, a fixed point lies in
+$\Lambda$; it must be $\alpha$ (Step~1). So exactly one fixed point, $\alpha$, lies in $\Lambda$, the
+other, $\beta$, does not, and every pair is split. After the reflection $z\mapsto m-z$ if necessary
+(it maps $q$ to $m-q$ and the fixed points $q/2$, $q/2+a$ to $(m-q)/2+a$, $(m-q)/2$), we may assume
+$\beta=q/2$, $\alpha_0=\beta+a$; then $\alpha_0>q$. Now $q-\Lambda=(\bar\Lambda\setminus\{\beta\})\cup
+\{\alpha\}$, hence $q-\bar\Lambda=(\Lambda\setminus\{\alpha\})\cup\{\beta\}$ and
+\[
+ Y=q-(\bar\Lambda\cup\{\alpha\})=\Lambda\cup\{\beta\},\qquad \varepsilon=\beta .
+\]
+As $1\in\Lambda$ and $\beta\notin\Lambda$, $\beta\ne1$, so $\beta\ge2$, $q\ge4$. Every $x\in Y\setminus
+\{0,\alpha\}$ has a choice ($q-x\notin\Lambda$; for $x=\beta$, $q-\beta=\beta$). The hole rule now gives
+outputs in $\Lambda\cup\{\beta\}$ for every $w$.
+
+\emph{(a) $\alpha_0=m-1$.} Then $\beta=a-1$, $q=m-2$, $W=S\cup\{m-1,m\}$ with $S=W\cap[0,q]$, and for
+$s\in[0,q]\setminus\{\beta\}$: $s\in S$ iff $q-s\notin S$; $\beta\notin S$. Let $g\ge2$ be the least
+integer not in $S$ and $k$ the least point of $S$ above $g$. If $k$ does not exist or $k>\beta$, then
+by reflection $S$ has at most two $1$-runs and $\rho_1(W)\le3$. Let $g<k<\beta$. All of $S$ lies in
+$A\cap B$. (i) $[0,2g-2]\subseteq T$; $k-1+m=k+\alpha_0\in T$, and $k-1\notin\Lambda$, so $k-1\notin
+T$, $k\ge2g$, and $[m+g,m+2g-2]\cap T=\emptyset$. (ii) $q-k$ is a hole: $q-k\notin\Lambda$ and
+$q-k+1\in S$ (as $k-1\notin S$, $k-1\ne\beta$), so $q-k+m=(q-k+1)+\alpha_0\in T$. (iii) The hole rule
+at $H=q-k$ with $w\in[0,g-1]\subseteq A$ gives $[k,k+g-1]\subseteq S\cup\{\beta\}$ ($k+g-1<2k<q$).
+(iv) $S$ avoids $[2g+2,k+2g-1]$: such $t$ is $r'+s+2$ with $r'\in[g,2g-2]$, $s\in[g,k-1]$; then
+$q-s\in S$ and $t+(q-s)=r'+m\notin T$, while $t,q-s\in A\cap B$. By (iii), (iv), the intervals
+$[k,k+g-1]$ and $[2g+2,k+2g-1]$ meet at most in $\{\beta\}$; as $k+g-1\le k+2g-1$ and $g\ge2$, this
+forces $k<2g+2$ and $k+g-1\le2g+2$, so $2g\le k\le g+3$, i.e.\ $(g,k)\in\{(2,4),(2,5),(3,6)\}$. For
+$(2,5)$ the intervals are $[5,6]$ and $[6,8]$, so $\beta=6$, $q=12$; $4\notin S$ gives $8\in S$ and
+$8+8=16=m+2\in T$, but $m+2\in[m+g,m+2g-2]$. For $(3,6)$: $[6,8]$, $[8,11]$, $\beta=8$, $q=16$;
+$5\notin S$ gives $11\in S$ and $22=m+4\in[m+3,m+4]$, again a contradiction. For $(2,4)$: $m+2$ is a
+hole ($2\notin\Lambda$, $1+1\in T$); for $w\in S$, $w\ge4$, the hole rule ($0\le m+2-w\le m-1$) gives
+$w-4\in S\cup\{\beta\}$; also $q-2\in S$ ($2\notin S$, $2\ne\beta$). So in $A=S\cup\{m\}$ every point
+other than $0,1,\beta+4$ has its $4$-predecessor in $A$ ($m-4=q-2$), and $\rho_4(A)\le3$.
+
+\emph{(b) $\alpha_0<m-1$.} Then $m-1\in Y\setminus\{0,\alpha\}$ has a choice. If it were inner,
+$H_{m-1}=q+m+1$, and for the least point $w_0$ of $W$ above $q$ ($w_0\ge q+2$ as $q+1=q-(m-1)\notin
+\Lambda$) the output $w_0-1-m\in[q-m+1,q]$ gives $w_0-1\in\Lambda\cup\{\beta\}$; but $w_0-1\in[q+1,
+w_0-1]$ is not in $\Lambda$ and $\beta<q$. So $m-1$ is outer, $H_{m-1}=q+1$, and for $w\in W$,
+$0<w<q$: $w-1\in\Lambda\cup\{\beta\}$.
+
+If $1$ is outer, $H_1=q-1+m$, and for $w\in W$, $q<w<m$: $w+1\in\Lambda\cup\{\beta\}$, hence $w+1\in
+W$ ($w+1>q>\beta$). So $W\cap(q,m]$ is a final interval and $W\cap[0,q)$ is an initial interval plus
+possibly one interval starting at $\beta+1$: $\rho_1(W)\le3$.
+
+If $1$ is inner, $H_1=q-1$, and for $w\in W$, $0\le w\le q-2$: $w+1\in\Lambda\cup\{\beta\}$. Starting
+from $0$, $[0,\beta-1]\subseteq W$; and by reflection ($s\in\Lambda$ iff $q-s\notin\Lambda$ for $s\in
+[0,q]\setminus\{\beta\}$) $W\cap[0,q]=[0,\beta-1]$. Next $2\in Y\setminus\{0,\alpha\}$ (if $\beta=2$,
+$2=\beta$), and $q-2=(\beta-1)+(\beta-1)\in T$, so $q-2$ is not a hole and $2$ is outer:
+$H_2=q-2+m$. For $w\in W$, $q<w\le m-2$, the output $w+2-m\in[q-m+1,q]$ gives $w+2\in W$. Let $z$ be
+the least point of $W$ above $q$. If $z=\alpha_0$, the high part has $a-\beta$ points (as
+$|W\cap[0,m-1]|=a$ and $|W\cap[0,q]|=\beta$) in $[\alpha_0,m-1]$, which has $m-1-\beta-a+1=a-\beta$
+points; so $W=[0,\beta-1]\cup[\alpha_0,m]$. If $z\ne\alpha_0$, $z$ has a choice. If it were inner,
+$H_z=q-z+2m$ and the output for $w=m-1$ is $z-m-1\in[q-m+1,q]$ (as $z\ge q+2$), so $z-1\in\Lambda
+\cup\{\beta\}$, impossible as before. So $z$ is outer, $H_z=q-z+m$, and the output for $w=1$ is
+$z+1-m$, so $z+1\in W$. With $z,z+1\in W$ and closure under $+2$ up to $m$, $W\cap(q,m]=[z,m]$. In
+both cases $\rho_1(W)\le2$.
+\end{proof}
+
+\subsubsection*{Case (III): equal diameter $m=2a$, $b=a$, two missing residues}
+
+\begin{lemma}\label{lem:w4b-E3}
+Let $a\ge10$, $m=2a$, and let $A,B\subseteq[0,m]$ with $0,m\in A\cap B$, $|A|=|B|=a$,
+$W=A\cup B$, $|W|=a+1$. Put $T=A+B$, and let $\Lambda,P,Q,D$ be the images of $W,A,B,T$ modulo $m$.
+Suppose that $D$ misses exactly two residues and that no $s\in[1,m-1]\setminus\Lambda$ has both
+$s,s+m\in T$. Then $A$ or $B$ has at most three ordinary $d$-runs for some $1\le d\le m$, or there is
+a nonconstant rational additive height on $(P,Q)$ or on its image in a quotient of $\ZZ/m\ZZ$.
+\end{lemma}
+
+In case (III) of Corollary~\ref{cor:w4b-three} the hypotheses hold (Proposition~\ref{prop:w4b-E0}(a);
+$a=r+3\ge10$ for $r\ge7$), and both alternatives are excluded by Lemmas~\ref{lem:w4b-runs}
+and~\ref{lem:w4b-noheight}. So case (III) does not occur.
+
+\begin{proof}
+Write $A=W\setminus\{\alpha_0\}$, $B=W\setminus\{\beta_0\}$ ($\alpha_0\ne\beta_0$ in $[1,m-1]$), with
+residues $\alpha,\beta$; $P=\Lambda\setminus\{\alpha\}$, $Q=\Lambda\setminus\{\beta\}$, $|\Lambda|=a=m/2$.
+Let $q\ne q'$ be the missing residues. For $u,v\in W$, $u+v\in T$ unless $u=v\in\{\alpha_0,\beta_0\}$
+(as in the proof of Lemma~\ref{lem:w4b-E1}, Step~5).
+
+\emph{Reflections.} As in Lemma~\ref{lem:w4b-E1}, Step~1, for each missing residue $\kappa$ the set
+$\Lambda\cap(\kappa-\Lambda)$ consists of fixed points of $w\mapsto\kappa-w$ lying in
+$\{\alpha,\beta\}$. A residue $w$ is a fixed point for at most one of $q,q'$ ($2w$ determines
+$\kappa$). If $\kappa$ is odd there are no fixed points, so $\kappa-\Lambda=\bar\Lambda$ (the complement,
+by size). If $\kappa$ is even there are two fixed points $\kappa/2$, $\kappa/2+a$ and $(m-2)/2$ pairs,
+so at least one fixed point lies in $\Lambda$. Let $f_\kappa=|\Lambda\cap(\kappa-\Lambda)|$; then
+$f_q+f_{q'}\le2$ and $|(\kappa-\Lambda)\cap\bar\Lambda|=a-f_\kappa$. Put $d=q'-q$. Since
+$(q-\Lambda)\cap(q'-\Lambda)=q-(\Lambda\cap(\Lambda-d))$ contains at least $(a-f_q)+(a-f_{q'})-a$
+points of $\bar\Lambda$,
+\begin{equation}\label{eq:w4b-E3pairs}
+ |\Lambda\cap(\Lambda+d)|\ge a-f_q-f_{q'}\ge a-2 .
+\end{equation}
+Let $h\in[1,m/2]$ be the representative of $\pm d$, $H=\langle h\rangle$, $k=|H|$. Since an even
+missing residue has $f\ge1$, the cases are: both odd ($f_q=f_{q'}=0$); one odd and one even with
+$f_q+f_{q'}=1$; $f_q+f_{q'}=2$.
+
+\emph{Both odd.} Then $\Lambda=\Lambda+d$ by \eqref{eq:w4b-E3pairs}: $\Lambda$ is a union of $H$-cosets.
+If $k\ge3$, for cosets $x+H$, $y+H$ of $\Lambda$, the sets $P\cap(x+H)$, $Q\cap(y+H)$ have at least
+$k-1$ points each, so their sum is $x+y+H$ (two subsets of a group of order $k$ with sizes adding to
+more than $k$ sum to the whole group); hence $D=\Lambda+\Lambda$ is $H$-periodic and $k\mid m-2$; with
+$k\mid m$ this gives $k\le2$, a contradiction. If $k=2$: the same argument fails only for the pair of
+cosets containing $\alpha$ and $\beta$ respectively, which loses at most one residue, so
+$|\Lambda+\Lambda|\le m-1$; as $\Lambda+\Lambda$ is $H$-periodic and contains $D$ ($|D|=m-2$),
+$D=\Lambda+\Lambda$. Here $a=|\Lambda|=2n$ with $n$ the number of cosets; $n\ge5$. Let $U$ be the image
+of $\Lambda$ in $G'=(\ZZ/m\ZZ)/H$ (order $a$), $F$ the $n-1$ classes over which $P$ is full, $G_0$ the
+$n-1$ classes over which $Q$ is full. For $x\in F$, $y\in G_0$, the integers of $A$ over $x$ and of $B$
+over $y$ are two pairs, whose ordinary sums take at least three values in the two residues of $x+y+H$;
+so some residue of $x+y+H$ has two representatives in $T$ and lies in $\Lambda$: $F+G_0\subseteq U$.
+Then $n-1\le|F+G_0|\le n<2n-3=|F|+|G_0|-1$, so by Kneser's theorem \cite[Theorem~A]{LevCrit} $F+G_0$ has
+a nontrivial period $K$. If $|F+G_0|=n-1$, then $F+g=F+G_0$ for each $g\in G_0$, so $G_0-G_0$ stabilizes
+$F$; $F$ is a union of $\langle G_0-G_0\rangle$-cosets and $|G_0|\le|\langle G_0-G_0\rangle|\le|F|$
+forces $G_0$, $F$ to be cosets of a subgroup of order $n-1$, which divides $2n$: $n\le3$, impossible.
+If $|F+G_0|=n$ then $F+G_0=U$, so $U$ is $K$-periodic and so is $2U=D/H$, of size $(m-2)/2=2n-1$; but
+$|K|$ divides $|U|=n$ and $2n-1$, so $K$ is trivial, a contradiction.
+
+\emph{One odd, one even, $f_q+f_{q'}=1$.} Say $q$ odd, $q'$ even, and (exchanging $A$ and $B$, which
+preserves all hypotheses) the fixed point of $q'$ in $\Lambda$ is $\alpha$; let $\gamma\notin\Lambda$
+be the other one. Then $q-\Lambda=\bar\Lambda$ and $q'-\Lambda=(\bar\Lambda\setminus\{\gamma\})\cup
+\{\alpha\}$; as $q'-\Lambda=d+(q-\Lambda)=d+\bar\Lambda$, complements give
+\[
+ \Lambda+d=(\Lambda\setminus\{\alpha\})\cup\{\gamma\} .
+\]
+So $\alpha$ is the only point of $\Lambda$ not in $\Lambda+d$: $\Lambda$ is a union of full
+$H$-cosets and of one more coset in which it is a single $d$-progression starting at $\alpha$ and not
+the whole coset. If $k=m$, $\Lambda=\{\alpha+id:0\le i<a\}$ and $f(\alpha+id)=i$ is a height on
+$(P,Q)$: sums $2\alpha+(i+j)d$ with $i+j\le2a-2<m$ determine $i+j$. It is nonconstant. Otherwise let
+$N=m/k$ and $f$ the number of full cosets; $a=fk+t$ with $0<t<k$ and $a=Nk/2$ force $N=2f+1$ and
+$t=k/2$; so $k$ is even. Let $U$ ($f+1$ classes) be the image of $\Lambda$ in the quotient of order
+$N$ and $F$ the $f$ full classes; $P$ is full over $F$ ($\alpha$ is in the partial class) and $Q$
+misses at most one point of $F$-fibers.
+
+If $k\ge4$: for $x,y\in F$ the integers of $A$ over $x$ and of $B$ over $y$ ($k$ and at least $k-1$ of
+them) have at least $2k-2>k$ ordinary sums in the $k$ residues of $x+y+H$, so $x+y\in U$: $F+F\subseteq
+U$. For $f\ge3$, $f\le|F+F|\le f+1<2f-1$, so $F+F$ has a nontrivial period $K$ (Kneser), and $|K|$
+divides $N=2f+1$ and $|F+F|\in\{f,f+1\}$, both coprime to $2f+1$: impossible. For $f=1$, $U=\{u_1,u_2\}$
+in a group of order $3$; $u_1\mapsto0$, $u_2\mapsto1$ is a height on $(U,U)$ (the three sums
+$2u_1,u_1+u_2,2u_2$ are distinct), and the images of $P$ and $Q$ are both $U$ ($Q$ meets the partial
+class, which has $k/2\ge2$ points). For $f=2$, $|F+F|=3$ in a group of order $5$, so $U=F+F$ is a
+progression of three terms, and positions along it are a height, as $2\cdot2<5$. These heights are
+nonconstant on the images of $P,Q$.
+
+If $k=2$: the partial class is $\{\alpha\}$, $a=2f+1$, $f\ge5$. $P$ is full over $F$ and $Q$ is full
+over a set $G_0\subseteq F$ of $f-1$ classes ($\beta\ne\alpha$ lies in a full class). As before
+$F+G_0\subseteq U$, so $f\le|F+G_0|\le f+1<2f-2$, and Kneser gives a nontrivial period of order
+dividing $2f+1$ and $f$ or $f+1$: impossible.
+
+\emph{$f_q+f_{q'}=2$.} Then $\{\alpha,\beta\}$ are the fixed points lying in $\Lambda$; each is
+the fixed point of one missing residue, so $2\alpha_0\notin T$, $2\beta_0\notin T$, and these doubles
+are uniquely represented in $2W=T\cup\{2\alpha_0,2\beta_0\}$. We show that $W$ has at most three
+ordinary $e'$-runs for some $1\le e'\le m$; then so does $A=W\setminus\{\alpha_0\}$, since $\alpha_0$
+is not interior to an $e'$-run of $W$ ($\alpha_0\pm e'\in W$ would give $2\alpha_0=(\alpha_0-e')+
+(\alpha_0+e')$). Suppose not: every positive step has at most $|W|-4=a-3$ ordinary pairs in $W$.
+
+By \eqref{eq:w4b-E3pairs} there are at least $a-2$ pairs $(w,w+h)$ in $\Lambda$ (indices mod $m$). Put
+\[
+ X=\{x\in[0,m-h]:x,x+h\in W\},\qquad S=\{0,h\}\cup\{z\in[1,h-1]:z,\,z+m-h\in W\} .
+\]
+A pair $(w,w+h)$ of $\Lambda$ with $w\in[0,m-1]$ and $w+h\le m$ gives $w\in X$ (the residue $0$ is
+represented by $m$); one with $w+h>m$ gives $z=w+h-m\in[1,h-1]$ in $S$. Hence $|X|+|S|\ge a$. The
+$|S|-2$ pairs $\{z,z+m-h\}$ are disjoint subsets of $W\setminus\{0,m\}$ ($z<h\le m-h<z+m-h$), so
+$2(|S|-2)\le a-1$, and $|X|\ge a-(a+3)/2\ge2$.
+
+$X+S\subseteq W$: for $x\in X$ and $z\in\{0,h\}$ this is the definition; for $z\in[1,h-1]$, both
+$x+z$ and $x+z+m=(x+h)+(z+m-h)$ lie in $2W$. If $2\alpha_0$, $2\beta_0$ have distinct residues, every
+residue outside $\Lambda$ has at most one representative in $2W$, so the residue of $x+z\in[0,m-1]$ lies
+in $\Lambda$ and $x+z\in W$. If they have the same residue (both fixed points belong to one missing
+residue $\kappa$, $\{\alpha,\beta\}=\{\kappa/2,\kappa/2+a\}$), a duplicate outside $\Lambda$ can only be
+$\{x+z,x+z+m\}=\{2\alpha_0,2\beta_0\}$ with unique representations: $x=z$ and $x+h=z+m-h$, so $h=m/2$.
+Then $\{q,q'\}=\{\kappa,\kappa+a\}$; the other missing residue $\kappa'$ has no fixed point in $\Lambda$,
+so it is odd and $\kappa'-\Lambda=\bar\Lambda$, whence $\kappa-\Lambda=a+\bar\Lambda$; as $\alpha\in
+\kappa-\Lambda$, $\alpha-a\notin\Lambda$; but $\alpha-a$ is the other fixed point of $\kappa$, which is
+$\beta\in\Lambda$. Contradiction. So $X+S\subseteq W$ in all cases.
+
+If $|X|=2$, $X=\{x_1<x_2\}$, then $S+x_1,S+x_2\subseteq W$ give $|S|\ge a-2$ pairs of $W$ at
+difference $x_2-x_1$. If $|S|=2$, $X$ gives $|X|\ge a-2$ pairs at difference $h$. If
+$|X|,|S|\ge4$: $|X+S|\le|W|=a+1\le|X|+|S|+1\le|X|+|S|+\min(|X|,|S|)-3-\delta$ (as
+$\min\ge4$, and if $X,S$ are translates of size $4$ then $|X|+|S|=8<a$), so by
+Lemma~\ref{lem:integer} $X+S$, hence $W$, contains an arithmetic progression with
+$|X|+|S|-1\ge a-1$ terms, giving $a-2$ pairs. Each of these contradicts the assumption ($a-2>a-3$).
+
+So one of $X,S$ has three points; call it $V$ and the other $U'$; $|U'|\ge a-3$. Translate $V$ to
+$\{0,u,v\}$, $0<u<v$. If $v=2u$, the sets $U'+\{0,u\}$ give $|U'+\{0,u\}|\ge|U'|+1\ge a-2$ pairs at
+difference $u$; contradiction. Otherwise, for each difference $\delta'\in\{u,v,v-u\}$ the $|U'|\ge a-3$
+pairs $(y+v_i,y+v_j)$, $y\in U'$, at difference $\delta'$ are distinct, and there are at most $a-3$ pairs
+at difference $\delta'$ in $W$; so every pair of $W$ at difference $\delta'$ is of this form and lies in
+a translate $y+V\subseteq W$, and $|U'|=a-3$, $\rho_u(W)=4$. Since $u,v,v-u$ each occur exactly once as
+a difference in $V$, the translate is determined: if two of $x,x+u,x+v$ lie in $W$ then $x+V\subseteq
+W$. By Lemma~\ref{lem:triangle}, $|W|\le10$, contradicting $|W|=a+1\ge11$.
+\end{proof}
+
+\begin{remark}
+The lemma is stated and proved for $a\ge10$ only, which is all that is used ($r\to\infty$). A test by program
+(\texttt{eq\_twoholes.py}, Section~\ref{sec:programs}; all configurations of the hypotheses, $9\le a\le14$, both $p$) found that every
+configuration has $A$ or $B$ with at most three ordinary runs.
+\end{remark}
+
+
+\subsubsection*{A quotient proposition}
+
+We use the following two statements. The first is contained in Lemma~\ref{lem:qlemma}, the second is
+Lemma~\ref{lem:w9-2s} (Proposition~\ref{prop:w9-inputs}). A \emph{height} on a pair $(U,V)$ of subsets of an abelian group is
+a pair of functions $f:U\to\mathbb Q$, $g:V\to\mathbb Q$ with $f(x)+g(y)=f(x')+g(y')$ whenever
+$x+y=x'+y'$; it is nonconstant if $f$ or $g$ is.
+
+\begin{lemma}[quotient lemma]\label{lem:w4b-ql}
+In a finite cyclic group let $U,V$ have sizes $u\ge2$, $v\ge1$, $0\in V$ and $|U+V|=u+v-1$. If $v\le2$,
+$(U,V)$ has a nonconstant height. If $v\ge3$, it has one in each of the following cases:
+(1) $(U\setminus\{\alpha\})+V\subseteq U$ for some $\alpha\in U$; (2) there are $\alpha\in U$,
+$\beta\in V$ such that $\alpha+\beta$ has a unique representation in $U+V$ and
+$(U\setminus\{\alpha\})+(V\setminus\{\beta\})\subseteq U$.
+\end{lemma}
+
+\begin{lemma}[two singletons]\label{lem:w4b-2s}
+In a finite cyclic group let $0\in K$, $|K|=k\ge1$, $\alpha\ne\beta$ outside $K$, $U=K\cup\{\alpha\}$,
+$V=K\cup\{\beta\}$, such that $\alpha+\beta$ has a unique representation in $U+V$, $|U+V|=2k+1$ and
+$K+K\subseteq K\cup\{\alpha,\beta\}$. Then $(U,V)$ has a nonconstant height.
+\end{lemma}
+
+(For $k=1$ this is the case $v\le2$ of Lemma~\ref{lem:w4b-ql}.) Heights on a quotient pull back:
+if $\phi$ is a homomorphism and $(f,g)$ a height on $(\phi(U),\phi(V))$, then $(f\circ\phi,g\circ\phi)$ is
+a height on $(U,V)$, nonconstant if $(f,g)$ is.
+
+\begin{proposition}\label{prop:w4b-Q}
+Let $n\ge3$, $G=\ZZ/n\ZZ$, $P,Q\subseteq G$ with $0\in P\cap Q$, $u=|P|\ge2$, $v=|Q|\ge2$, $P\cup Q$
+generating $G$; $\Lambda=P\cup Q$, $\lambda=|\Lambda|$, $D=P+Q$. Let $A,B\subseteq\ZZ$ be finite sets
+mapping onto $P$, $Q$, let $T=A+B$, $n_s=|T\cap(s+n\ZZ)|$, and
+$\beta=\sum_{s\in D\setminus\Lambda}(n_s-1)$. Let $\kappa$ be an integer with $\kappa\le\min(u,v)$.
+Suppose
+\[
+ \text{(a) }\lambda\ge\kappa+1,\qquad \text{(b) }|D|+\beta\le u+v-1-(\lambda-\kappa-1),\qquad
+ \text{(c) }|D|\le n-2 .
+\]
+Then $(P,Q)$, or its image in a quotient of $G$ by a proper subgroup, has a nonconstant height.
+\end{proposition}
+
+\begin{proof}
+Write $\delta=\lambda-\kappa-1\ge0$. For a subgroup $H$ and a coset $X$ of $H$ let $A_X$ be the set of
+integers of $A$ whose residues lie in $X$, and similarly $B_Y$. The integer sumset $A_X+B_Y$ has at least
+$|A_X|+|B_Y|-1$ elements, all with residues in $X+Y$, so if $X+Y$ does not meet $\Lambda$ it contributes
+at least $|A_X|+|B_Y|-1-|H|$ to $\beta$; we call this the \emph{fibre bound}. Let $U$, $V$ denote images
+in $G/H$.
+
+\emph{$D$ aperiodic.} By Kneser's theorem \cite[Theorem~A]{LevCrit}, $|D|\ge u+v-1$, so by (b)
+$\beta=0$, $\delta=0$ and $|D|=u+v-1$. As $\pi(D)=\{0\}$, conditions (1) and (2) of \cite{LevCrit}
+hold, and Kemperman's theorem \cite[Theorem~C]{LevCrit} gives a nonzero subgroup $H$ and $P_0\subseteq
+P$, $Q_0\subseteq Q$ with (i)--(iv) there. If $H=G$, $(P,Q)$ is an elementary pair: type (I) is excluded
+by $u,v\ge2$; type (III) gives $D=G$ and type (IV) gives $|D|=n-1$, both against (c); in type (II), $P$
+and $Q$ are progressions with a common difference $d$ of order at least $u+v-1$; as $0\in P\cap Q$ and
+$P\cup Q$ generates, $\langle d\rangle=G$, and $g+id\mapsto i$ ($1\le i\le u$, resp.\ $\le v$) is a
+nonconstant height, because the index sums lie in $[2,u+v]$, an interval shorter than the order of $d$.
+So $H$ is proper; $P\setminus P_0$ and $Q\setminus Q_0$ are unions of $H$-cosets, $|U+V|=|U|+|V|-1$, and
+the class $\gamma=\alpha+\beta$ of $P_0+Q_0$ has a unique representation in $U+V$ ($\alpha$, $\beta$ the
+classes of $P_0$, $Q_0$). If $X\in U\setminus\{\alpha\}$ and $Y\in V\setminus\{\beta\}$, the fibres are
+full and the fibre bound gives $\beta\ge h-1\ge1$ unless $X+Y$ meets $\Lambda$; so
+$(U\setminus\{\alpha\})+(V\setminus\{\beta\})\subseteq U\cup V$. If $V\subseteq U$ (or symmetrically),
+Lemma~\ref{lem:w4b-ql}(2) applies when $|V|\ge3$ (with $0\in V$, $|U|\ge2$ since $P\cup Q$ generates
+and $H$ is proper), and its first part when $|V|\le2$; if $|U|=1$, $U=\{0\}$ and $V$ has at least two
+classes, and $0\mapsto0$ on $U$ with any nonconstant function on $V$ is a height. If $U$ and $V$ are not
+nested: $\delta=0$ means $\lambda=\kappa+1\le\min(u,v)+1$, and as $\lambda>\max(u,v)$ (non-nested),
+$u=v=\kappa=\lambda-1$: $P=\Lambda\setminus\{\alpha'\}$, $Q=\Lambda\setminus\{\beta'\}$. A class of $U$
+not in $V$ carries a fibre of $P$ disjoint from $Q$, hence inside $P\setminus Q=\{\alpha'\}$; full fibres
+have $h\ge2$ points, so this fibre is $P_0=\{\alpha'\}$; likewise $Q_0=\{\beta'\}$, and $U=K\cup\{\alpha\}$,
+$V=K\cup\{\beta\}$ with $K=U\cap V\ni0$, $|U+V|=2|K|+1$, $\alpha+\beta$ unique, and
+$K+K\subseteq K\cup\{\alpha,\beta\}$ by the inclusion above. Lemma~\ref{lem:w4b-2s} gives a height.
+
+\emph{$D$ periodic.} Let $H=\pi(D)$, $h=|H|\ge2$, $u'=|U|$, $v'=|V|$, $i=u'h-u$, $j=v'h-v$. By Kneser,
+$|D|=(u'+v'-1)h$ (proper, by (c)), $U+V$ is aperiodic with $|U+V|=u'+v'-1$, and $i+j\le h-1$. By (b),
+\[
+ \beta\le u+v-1-|D|-\delta=h-1-i-j-\delta .
+\]
+If $\min(u',v')\le2$, Lemma~\ref{lem:w4b-ql} (first part, with the roles chosen so that the set of size
+at most two contains $0$, which both do) gives a height on $(U,V)$ (if one image is a singleton, vary
+the other as above). So let $u',v'\ge3$. Suppose $U\not\subseteq V$ and $V\not\subseteq U$. A class of
+$U\setminus V$ carries at least $h-i$ points of $P$ outside $Q$, so $\lambda\ge v+h-i$ and
+$\delta\ge v+h-i-\kappa-1$, whence $\beta\le\kappa-v-j\le-j$; so $\beta=0$, $j=0$, $\kappa=v$, and
+symmetrically $i=0$, $\kappa=u$. Then $\lambda\ge v+h$ and $\delta\ge h-1$, while $\beta\ge0$ forces
+$\delta\le h-1$: so $U$, $V$ have equal size and $|U\cup V|=u'+1$. As $|U+V|=2u'-1>u'+1$, some class of
+$U+V$ is outside $U\cup V$; its full fibres give $\beta\ge h-1\ge1$ by the fibre bound, a contradiction.
+So the images are nested; let $U$ denote the larger one (exchanging the roles of $P,Q$ and of $i,j$ if
+necessary) and $V\subseteq U$. The $v'-1\ge2$ classes of $U+V$ outside $U$ each have a representation
+$X+Y$, and the fibre bound gives a contribution at least $h-1-i-j\ge0$ from each; so
+$2(h-1-i-j)\le h-1-i-j-\delta$, whence $h-1-i-j=0=\delta$ and $\beta=0$. Then for every
+representation $X+Y$ of a class outside $U$ the fibre bound forces $|A_X|+|B_Y|\le h+1=2h-i-j$, i.e.\
+$X$ carries all $i$ missing points of $P$ and $Y$ all $j$ missing points of $Q$. If $i>0$, let $\alpha$
+be the unique deficient class of $U$: $(U\setminus\{\alpha\})+V\subseteq U$, and
+Lemma~\ref{lem:w4b-ql}(1) gives a height. If $i=0$ then $j=h-1>0$; with $\beta_0$ the deficient class of
+$V$, $U+(V\setminus\{\beta_0\})\subseteq U$, so every element of $V\setminus\{\beta_0\}$, at least one of
+which is nonzero ($v'\ge3$), stabilizes $U$; then $U$, hence $U+V$, is periodic, a contradiction.
+\end{proof}
+
+
+\subsubsection*{Proof of Proposition~\ref{prop:w4b-E0}}
+
+We assume $a\ge13$ (in the application $a=r+3$ and $r\to\infty$; the source treats smaller $a$ by
+other means, which are not needed here). Recall $u:=|P|=a-1\le v:=|Q|=b-1\le u+1$, $\Lambda=P\cup Q$,
+$\lambda=|\Lambda|=u+k$; $\Lambda$ generates $\ZZ/m\ZZ$ (as $\gcd(A\cup B)=1$ and $m\in A$); no
+reduction of $(A,B)$ modulo $m$, nor any quotient of it, has a nonconstant height
+(Lemma~\ref{lem:w4b-noheight}). Let $\beta=\sum_{s\in D\setminus\Lambda}(n_s-1)$. By
+Lemma~\ref{lem:w4b-count} and \eqref{eq:w4b-T}, $|T|\ge|D|+\lambda+1+\beta$, i.e.
+\begin{equation}\label{eq:w4b-E0budget}
+ |D|+\beta\le u+v+1-k .
+\end{equation}
+We showed $k\ge1$. For a subgroup $H$ and cosets $X,Y$ write $A_X$, $B_Y$ for the integers of $A$, $B$
+with residues in $X$, $Y$; $|A_X|\ge|P\cap X|$. If $X+Y$ does not meet $\Lambda$, the class $X+Y$
+contributes at least $|A_X|+|B_Y|-1-|H|$ to $\beta$ (\emph{fibre bound}).
+
+\paragraph{(a) $|D|\ge u+v$.} Suppose $|D|\le u+v-1$; as $m\ge a+b-1=u+v+1$ by \eqref{eq:w4b-m},
+$|D|\le m-2$.
+
+\emph{Quotient test.} Let $H^*$ be a proper subgroup of order $h^*\ge3$ such that $P=P^*\cup P_0$,
+$Q=Q^*\cup Q_0$ with $P^*$, $Q^*$ unions of $H^*$-cosets up to at most $\eta$ missing points in total,
+$\emptyset\ne P_0$, $Q_0$ contained in cosets $\alpha$, $\beta'$, and with images $U$, $V$ in
+$G/H^*$ satisfying $|U+V|=|U|+|V|-1$ and $\alpha+\beta'$ uniquely represented. Suppose
+$h^*-1-\eta>\beta$ and $h^*-\eta>k$. Then $(U,V)$ has a nonconstant height. Indeed, for classes
+$X\ne\alpha$ of $U$ and $Y\ne\beta'$ of $V$ the fibre bound gives a contribution $\ge2h^*-\eta-1-h^*
+>\beta$ unless $X+Y$ meets $\Lambda$, so $(U\setminus\{\alpha\})+(V\setminus\{\beta'\})\subseteq U\cup
+V$. If $V\subseteq U$ or $U\subseteq V$, Lemma~\ref{lem:w4b-ql} applies to the pair, labelled so that
+the larger image plays the role of $U$ (part (2) if the smaller has at least three elements, the first
+part otherwise; $|U\cup V|\ge2$ as $\Lambda$ generates). Otherwise a class $X\in U\setminus V$,
+$X\ne\alpha$, would carry at least $h^*-\eta>k\ge\lambda-v=|P\setminus Q|$ points of $P\setminus Q$; so
+$U\setminus V=\{\alpha\}$, and likewise $V\setminus U=\{\beta'\}$ ($|Q\setminus P|=k$); with
+$K=U\cap V$, the classes of $K$ are not $\alpha,\beta'$, so $K+K\subseteq K\cup\{\alpha,\beta'\}$, and
+Lemma~\ref{lem:w4b-2s} gives a height.
+
+\emph{$D$ aperiodic.} By Kneser, $|D|=u+v-1$, so $\beta\le2-k$: $k\le2$, $\beta\le1$. As $D$ is aperiodic
+and critical, Kemperman's structure theorem in the form of \cite[pp.~5--6]{GryKST} applies: there are
+quasi-periodic decompositions $P=P_1\cup P_0$, $Q=Q_1\cup Q_0$ with a common quasi-period $H_1$ such that
+the class of $P_0+Q_0$ has a unique representation in the quotient, the quotient pair is critical, and
+$(P_0,Q_0)$ is of type (I)--(IV). If $H_1=G$: type (I) needs $u$ or $v$ equal to $1$; type (II) gives
+progressions with a common generating difference and position heights; type (III) gives $D=G$; type (IV)
+gives $|D|=m-1$; all excluded. If $h_1=|H_1|\ge3$, the quotient test applies with $H^*=H_1$, $\eta=0$
+($h_1-1\ge2>\beta$, $h_1\ge3>k$). If $h_1=2$: if $P_0$ were a full coset, then all classes of $D$
+(including that of $P_0+Q_0$) would be full $H_1$-cosets and $D$ periodic; so $P_0$ and likewise $Q_0$ are
+singletons. The quotient pair is critical with a uniquely represented element, so the structure theorem
+applies to it again (the second step of the recursion in \cite[p.~5]{GryKST}). If its quasi-period is the
+whole quotient: type (I) would put $P$ or $Q$ in one $H_1$-coset ($u,v\le2$); type (II) gives position
+heights on the quotient; type (III) gives a full quotient sum and $|D|\ge m-1$; type (IV) has no uniquely
+represented element. Otherwise its quasi-period lifts to a subgroup $H_2$ of order $h_2\ge4$, and by the
+alignment property stated in \cite[pp.~5--6]{GryKST} ($P_0$, $Q_0$ lie in the aperiodic parts of the
+decompositions with quasi-period $H_2$), $P$ and $Q$ are unions of $H_2$-cosets apart from one coset each,
+with critical images and a uniquely represented sum of the two exceptional classes: the quotient test
+applies with $H^*=H_2$, $\eta=0$.
+
+\emph{$D$ periodic.} Let $H=\pi(D)$, $h\ge2$, $U,V$ the images, $u'=|U|$, $v'=|V|$, $i=u'h-u$,
+$j=v'h-v$. Kneser gives $|U+V|=u'+v'-1$, $U+V$ aperiodic, $i+j\le h-1$, and
+$|D|=(u'+v'-1)h=u+v+i+j-h$, so by \eqref{eq:w4b-E0budget}
+\[
+ \beta\le h+1-k-i-j,\qquad\text{in particular }k+i+j\le h+1 .
+\]
+If $\min(u',v')\le2$, Lemma~\ref{lem:w4b-ql} gives a height. So $u',v'\ge3$, and if $h=2$, $u'\ge u/2\ge6$
+and $v'\ge6$. Apply the structure theorem to $(U,V)$ (critical, aperiodic sum).
+
+If its quasi-period is a proper subgroup of $G/H$, let $H'\supseteq H$ be its preimage, $h'\ge2h$. Then
+$P$, $Q$ are unions of $H'$-cosets up to $\eta=i+j$ missing points, apart from one coset each, with
+critical images and a uniquely represented sum; and $h'-1-\eta\ge2h-1-i-j>h+1-k-i-j\ge\beta$,
+$h'-\eta>k$ (as $k+i+j\le h+1<h'$). The quotient test applies.
+
+If its quasi-period is $G/H$, $(U,V)$ is elementary: type (I) is excluded ($u',v'\ge3$), type (II) gives
+position heights, type (III) gives $D=G$. In type (IV), $|G/H|=u'+v'$ (as $U+V$ is the group minus one
+element and $|U+V|=u'+v'-1$) and every element of $U+V$ has at least two representations. For a class
+$c$ of $U+V$ outside $U\cup V$, two representations $(X_1,Y_1)$, $(X_2,Y_2)$ have $X_1\ne X_2$, $Y_1\ne
+Y_2$, so one of them meets at most $(i+j)/2$ missing points, and the fibre bound gives
+$c$ a contribution at least $h-1-(i+j)/2$ (\emph{cost}).
+
+\emph{Nested images}, say $V\subseteq U$ (the other case is symmetric): $v'-1$ classes lie outside
+$U\cup V=U$, so $(v'-1)(h-1-\tfrac{i+j}2)\le h-i-j$; with $v'\ge3$ this gives $h\le2$, and then $v'\ge6$ and
+$i+j\le1$ give $5(1-\tfrac{i+j}2)\le2-i-j$, false.
+
+\emph{Non-nested images.} Put $t=v-u\in\{0,1\}$. A class of $V\setminus U$ carries at least $h-j$ points
+of $Q\setminus P$, and $|Q\setminus P|=\lambda-u=k$; a class of $U\setminus V$ carries at least $h-i$
+points of $P\setminus Q$, $|P\setminus Q|=k-t$. So $k\ge h-j$, $k-t\ge h-i$, and the budget gives
+$\beta\le1-i$ and $\beta\le1-t-j$; hence $i\le1$, $j\le1-t$, and $h(v'-u')=t+j-i\in[-1,1]$ forces
+$u'=v'$ and $t+j=i$. Two classes in $V\setminus U$ would need $k\ge2h-j>h+1-i-j$, and two in $U\setminus V$ would need
+$k\ge2h-i+t>h+1-i-j$; so $U=K\cup\{x_1\}$,
+$V=K\cup\{y_1\}$, and $U+V$ has $2u'-1-(u'+1)=u'-2\ge1$ classes outside $U\cup V$. If $i=0$: $t=j=0$,
+no missing points, each outside class costs $h-1\ge1$, and $(u'-2)(h-1)\le\beta\le1$ forces $u'=3$,
+$h=2$, against $u'\ge6$ for $h=2$. If $i=1$ and $j=0$: the cheaper representation meets no missing
+point, cost $\ge h-1\ge1>\beta=0$. If $i=j=1$ ($t=0$): $\beta\le1-i=0$. If $h\ge3$, each outside class costs at least
+$h-2\ge1>\beta$; so $h=2$, and $k\ge h-j=1$ with $0\le\beta\le h+1-k-i-j=1-k$ gives $k=1$. Every representation $(X,Y)$ of an outside class must cost $0$, i.e.\
+$|A_X|+|B_Y|\le3$, so $X$ is the deficient class of $P$ or $Y$ that of $Q$. Since $|P\setminus Q|=
+|Q\setminus P|=1$ and a class of $U\setminus V$ carries a point of $P\setminus Q$ only, $x_1$ is the
+deficient class of $P$ and $y_1$ that of $Q$; the classes of $K$ are full on both sides. Hence $K+K
+\subseteq U\cup V=K\cup\{x_1,y_1\}$, with $|K|=u'-1\ge5$ in the group $G/H$ of order $2u'$. If $K+K$ is
+aperiodic, Kneser gives $2|K|-1\le|K|+2$, false. If $K+K$ has a period $L\ne0$, then $|L|$ divides
+$|K+K|\in\{u'-1,u',u'+1\}$ and $2u'$, and $|K+K|=2|K+L|-|L|\ge2(u'-1)-|L|$ gives $|L|\ge u'-3\ge3$; as
+$\gcd(2u',u'\pm1)\le2$, $|K+K|=u'$ and $K+K=K\cup\{x_1\}=U$ or $K\cup\{y_1\}=V$ is $L$-periodic; then
+$U+V$ is $L$-periodic, a contradiction. This proves (a).
+
+(Remark: in the last case the source states that the cost per outside class is positive; for $h=2$ and
+$i=j=1$ it can be $0$, and quotient pairs with all the properties used above except $u'\ge6$ exist in
+the group of order $8$, e.g.\ $U=\{0,1,2,5\}$, $V=\{0,1,5,6\}$. The Kneser argument above closes this case
+for $u'\ge6$.)
+
+\paragraph{(b) $m\le2a$.} By (a), $k=1$, $|W|=w:=a+1$, and no class outside $\Lambda$ has two
+representatives in $T$. For $x,y\in W$, $x+y\in T$ unless $x=y\in W\setminus A$ or $x=y\in W\setminus
+B$; so $2W=T\cup\{2z:z\in W\setminus A\text{ or }z\in W\setminus B\}$. If $b=a+1$ then $W=B$, $A=B\setminus
+\{\alpha_0\}$ and $|2W|\le|T|+1=3a+1$; if $b=a$, $|2W|\le|T|+2=3a+1$. So $|2W|\le3w-2$. Every rational
+function $f$ on $W$ with $f(x)+f(y)=f(x')+f(y')$ whenever $x+y=x'+y'$ restricts to a height on $(A,B)$,
+hence is affine on $A$ and on $B$ with a common slope, and as $0,m\in A\cap B$ it is affine on $W$.
+Also $\min W=0$, $\gcd W=1$ and $w=a+1\ge14$. By Lemma~\ref{lem:w9-intthr} (for an integer set
+with these properties, the diameter is at most twice the size, and at equality the set has at most three
+ordinary runs in some positive step), $m\le2w$, and at $m=2w$, $\rho_d(W)\le3$ for some $d\ge1$.
+
+\emph{From $W$ to $A$ or $B$.} Suppose $\rho_d(W)\le3$, $1\le d\le m$. If $b=a+1$, $B=W$. If $b=a$, let
+$A=W\setminus\{\alpha_0\}$, $B=W\setminus\{\beta_0\}$. Removing a point that is not interior to a $d$-run
+of $W$ does not increase the number of $d$-runs. If $\alpha_0$ is interior, $2\alpha_0=(\alpha_0-d)+
+(\alpha_0+d)\in T$; similarly for $\beta_0$. If both are interior, $2W=T$ and $|2W|=3a-1=3w-4$; then
+Lemma~\ref{lem:integer} (with $U=V=W$, translates, $s=3w-4\le3w-3-1$) gives
+$\operatorname{diam}W\le|2W|-w=2w-4<m$, a contradiction. So $\rho_d(A)\le3$ or $\rho_d(B)\le3$, which is
+excluded by Lemma~\ref{lem:w4b-runs} as $d\le m<p$ (here $m\le2w=2a+2<p$).
+
+So $m\le2w-1$ and it remains to exclude $m=2w-1=2a+1$. Then $|\Lambda|=w-1=(m-1)/2$, coprime to $m$.
+Every class of $\Lambda$ has two representatives in $2W$ (add $0$ and $m$) and $0$ three, so
+$|2\Lambda|\le|2W|-w\le2w-2=m-1$, and at most $|2W|-|2\Lambda|-w$ classes outside $\Lambda$ have two
+representatives in $2W$. If $2\Lambda$ had a stabilizer of order $h>1$ ($h$ odd, $h\ge3$), the image of
+$\Lambda$ would occupy more than half of the quotient and $2\Lambda$ would be full; so by Kneser
+$|2\Lambda|\ge m-2$. Suppose $2\Lambda$ misses $q\ne q'$. Then $q-\Lambda$ and $q'-\Lambda$ lie in
+$\bar\Lambda$, which has $|\Lambda|+1$ elements, so $|\Lambda\cup(\Lambda+(q'-q))|\le|\Lambda|+1$; as
+$|\Lambda|$ is coprime to $m$, $\Lambda$ is not periodic, so $\Lambda$ is a union of full
+$\langle q'-q\rangle$-cosets and one further coset in which it is a single progression of difference
+$q'-q$. If $\langle q'-q\rangle$ is the whole group, positions give a height on $(\Lambda,\Lambda)$
+(index sums at most $m-3$); restricted to $(P,Q)$ it is nonconstant ($P$, $Q$ are $\Lambda$ minus at most
+one point each), which Lemma~\ref{lem:w4b-noheight} excludes. Otherwise let $h$ ($\ge3$, odd) be the order of $\langle q'-q\rangle$, $2f+1=m/h$,
+$F$ the $f$ full classes and $\alpha$ the partial one. At most one class outside $\Lambda$ has two
+representatives ($|2W|-|2\Lambda|-w\le1$), while two full classes have at least $2h-1$ integer sums in
+$h$ residues (at least $h-1\ge2$ repetitions); so $F+F\subseteq F\cup\{\alpha\}$. For $f\ge3$, $|F+F|\le
+f+1<2f-1$, so $F+F$ has a nontrivial period, whose order divides $2f+1$ and $|F+F|\in\{f,f+1\}$:
+impossible. For $f=1$, $F\cup\{\alpha\}$ has two elements in a group of order $3$ and $0,1$ is a height;
+for $f=2$, $F+F=F\cup\{\alpha\}$ is a three-term progression in a group of order $5$ and positions are a
+height. In both cases the height takes two values already on the full classes and the partial class;
+$P$ and $Q$ each miss at most one point of $\Lambda$, and not the same one, so one of them meets every
+class: the restriction to $(P,Q)$ is nonconstant, excluded by Lemma~\ref{lem:w4b-noheight}. Hence $2\Lambda$ misses exactly one class $q$, and all
+the inequalities above are equalities: $|2W|=3w-2$, $2z\notin T$ for $z\in W\setminus A$ (and $z\in
+W\setminus B$), and no class outside $\Lambda$ has two representatives in $2W$.
+
+Let $z\in W\setminus A$. If $2z\bmod m\in\Lambda$, represented by $y\in W\cap[0,m-1]$, then $2z\in
+\{y,y+m\}\subseteq T$; so $q':=2z\bmod m\notin\Lambda$, its only representative in $2W$ is $2z$, and in
+$2\Lambda$ it is represented only as $z+z$. Hence $q-\Lambda\subseteq\bar\Lambda$ and $q'-\Lambda
+\subseteq\bar\Lambda\cup\{z\}$, both of size $w-1$, inside a set of size $w+1$: $|\Lambda\cap(\Lambda+
+h)|\ge w-3$ for $h\in[1,(m-1)/2]$ the representative of $\pm(q-q')$. Now repeat the cut of
+Lemma~\ref{lem:w4b-E3} (case $f_q+f_{q'}=2$) for $W$ in place of $W$ there: with
+$X=\{x\in[0,m-h]:x,x+h\in W\}$ and $S=\{0,h\}\cup\{y\in[1,h-1]:y,y+m-h\in W\}$ we get
+$|X|+|S|\ge w-1$, $2(|S|-2)\le w-2$, $|X|\ge2$, and $X+S\subseteq W$ (for $y\in S\cap[1,h-1]$, $x+y$ and
+$x+y+m$ lie in $2W$, so the class of $x+y$ lies in $\Lambda$). If $\rho_d(W)\ge4$ for all $d$ (at most
+$w-4$ pairs in each step), then as there: $|X|=2$ or $|S|=2$ gives $w-3$ pairs in one step; $|X|,|S|\ge4$
+gives by Lemma~\ref{lem:integer} a progression with $|X|+|S|-1\ge w-2$ terms in $W$ ($|X+S|\le w\le
+|X|+|S|+1$; translates of size $4$ would need $w-1\le8$); a three-element summand $V$ with partner of
+size $\ge w-4$ gives (unless $V$ is a progression, which gives $w-3$ pairs) the closure property for
+$V$ and, by Lemma~\ref{lem:triangle}, $w\le10$. As $w\ge14$, $\rho_d(W)\le3$ for some $d\le m$. Since
+$2z\notin T$, $z$ is not interior to a $d$-run of $W$ ($z\pm d\in W$ would give $2z\in T$), so
+$\rho_d(A)\le\rho_d(W)\le3$ (and $A=W\setminus\{z\}$ in both cases $b=a$, $b=a+1$, with $z=\alpha_0$),
+excluded as before. This proves (b). \qed
+
+\subsubsection*{Unequal diameters}
+
+\begin{lemma}[the last missing class at loss two]\label{lem:w4b-L}
+Let $T$ be an extremal failure with $r\ge4$ and $e(X,Y)=2$, and let the lift of \ref{in:norm} have
+$l<m$. Then, with the data of \ref{in:unequal} ($|A|=a=r+3\le b=|B|=c$, $m=a+b$, $l\in\{m-1,m-2\}$,
+$p=2m-3$), $A$ or $B$ has at most three ordinary $d$-runs for some $1\le d\le m$, or $(A,B)$ has a
+non-affine rational additive height, or two sets of $T$ have covers in a common direction of total
+length at most $p+2$.
+\end{lemma}
+
+All three alternatives are excluded: the first by Lemma~\ref{lem:w4b-runs} ($m<p$), the second by
+\ref{in:rigid}, the third by part (i) of Proposition~\ref{prop:loss} for the two smaller sets (covers of
+total length at most $p+2$ give a lift of loss at most one) and by Lemma~\ref{lem:2.11}(i) when one of
+the two sets is $Z$ and the total is at most $p+1$; in the one place where the source uses a cover
+of length $p+2$ involving $Z$ (the pair $X$, $Z$ with $|Y|=|Z|$), $X,Z$ are two smaller sets because
+$b=c$.
+
+\begin{proof}[Preliminaries]
+We record the counting facts used throughout. $T\subseteq[0,l+m]\subseteq[0,2m-1]$, $|T|=2a+b-1=m+a-1$
+by \eqref{eq:w4b-T}. Write $P$, $Q$, $D$ for the images of $A$, $B$, $T$ modulo $m$; $|P|=a$ (as
+$A\subseteq[0,m-1]$), $|Q|=b-1$. For $s\in P$ both $s$ and $s+m$ lie in $T$ ($0,m\in B$); by
+\ref{in:unequal} the residue $q\notin D$ has no representative, every other residue outside $P$ has
+exactly one, and $q\in[1,m-1]$. Modulo $p=2m-3$, the pairs $\{s,s+p\}$ inside $[0,l+m]$ are those with
+$0\le s\le l+m-p=l-m+3$: three pairs ($s=0,1,2$) if $l=m-1$, two ($s=0,1$) if $l=m-2$; no residue has
+three representatives. As the loss is two, exactly two of these pairs lie in $T$. If $l=m-2$, both
+pairs lie in $T$, so $1,2m-3,2m-2\in T$. If $l=m-1$, at most one of the three pairs is incomplete,
+so at least two of $2m-3,2m-2,2m-1$ lie in $T$.
+\end{proof}
+
+\paragraph{Standing assumptions and notation for the proof of Lemma~\ref{lem:w4b-L}.}
+Assume, to reach a contradiction, that $\rho_d(A)\ge4$ and $\rho_d(B)\ge4$ for every $1\le d\le m$,
+that every rational additive height on $(A,B)$ is affine, and that no two sets of $T$ have covers as
+in the third alternative. By the argument of Lemma~\ref{lem:w4b-noheight}, there is then no
+nonconstant rational additive height on the reductions of $(A,B)$ modulo $n$, or on their images in a
+quotient, whenever one of $A,B$ contains two points differing by a nonzero multiple of $n$ (the pulled
+back affine height has slope $0$). The window facts of the preliminaries are used as stated there.
+
+Since $q\notin P+Q$, $Q$ is contained in $F:=\ZZ/m\ZZ\setminus(q-P)$, which has $m-a=b$ elements; so
+$F=Q\cup\{z\}$ for one residue $z\notin Q$, and $z\ne0$, $q\notin F$ (as $0\in P$). Put $M=m-q\ge1$,
+\begin{gather*}
+ L=F\cap[0,q-1],\quad U=\{u\in[0,M-1]:-u\in F\},\quad L_Q=Q\cap[0,q-1],\\ U_Q=\{u\in[0,M-1]:-u\in Q\},
+\end{gather*}
+residues being represented in $[0,m-1]$. For $x\in F\setminus\{0\}$ the residue $q-x$ is not in $P$
+and is not $q$, so exactly one of its two representatives in $[0,2m-1]$ is missing from $T$; these are
+$q-x$, $q-x+m$ if $x<q$ and $q-x+m$, $q-x+2m$ if $x>q$. Call $x$ \emph{outer} if $q+m-x\notin T$
+and \emph{inner} otherwise.
+
+\begin{enumerate}[label=(F\arabic*)]
+\item\label{F1} For $x\in F\setminus\{0\}$ there is $y\in Q$ with $x+y\notin F$ (residues): $q-x\ne q$
+lies in $D$, so $q-x=x'+y$ with $x'\in P$, $y\in Q$, and $x+y=q-x'\in q-P$.
+\item\label{F2} Let $x\in F\setminus\{0\}$ and $y\in Q$ (represented in $[0,m-1]$). If $x$ is outer and
+$q<x+y\le q+m$, then $x+y\in F$. If $x$ is inner and $x+y\le q$ or $x+y>q+m$, then $x+y\in F$. Indeed
+let $H$ be the missing representative; in each case $H-y\in[0,m-1]$ (for $x$ outer $H=q+m-x$; for
+$x$ inner $H=q-x$ if $x<q$ and $H=q-x+2m$ if $x>q$). As $H\notin T$ and $y\in B$, $H-y\notin A$; as
+$A\subseteq[0,m-1]$, the residue $q-x-y$ is not in $P$, i.e.\ $x+y\in F$.
+\item\label{F3} Two elements of $Q\setminus\{0\}$ with different labels have their sum in $F$: if $x$ is
+outer and $y$ inner, use \ref{F2} for $x$ when $q<x+y\le q+m$ and for $y$ otherwise. In particular
+their sum is not $q$.
+\item\label{F4} If $x\in L\setminus\{0\}$ is outer and $u\in U_Q\setminus\{0\}$, then
+$(x-u)\bmod m\in F$; if $-u\in F$ ($u\in U\setminus\{0\}$) is outer and $y\in L_Q\setminus\{0\}$, then
+$(y-u)\bmod m\in F$. Indeed $q<x+(m-u)\le q+m$ since $x<q$ and $u<M$. If $-u\in F$ is inner and
+$v\in U_Q$ with $u+v<M$, then $u+v\in U$, since $(m-u)+(m-v)>q+m$.
+\item\label{F5} By the definition of $F$, for $s\in[0,q-1]$: $s\in A$ iff $q-s\notin L$; $q\notin A$;
+and for $t\in[1,M-1]$: $q+t\in A$ iff $t\notin U$. Hence if $L$ and $U$ are initial intervals,
+$\rho_1(A)\le2$, and if one of them is an initial interval and the other the union of an initial
+interval and one more interval, $\rho_1(A)\le3$.
+\end{enumerate}
+
+\paragraph{The reprojection.} \emph{Suppose $l=m-1$, $m-2\in A$, $m-1\notin B$ and $1\in B$.} Put
+$B'=B-1\subseteq[-1,l]$; $0,l\in A\cap B'$, $-1\in B'$, and $l-1=m-2\notin B'$. Let $P'$, $Q'$ be the
+images of $A$, $B'$ modulo $l$; $|P'|=a-1$, $|Q'|=b-1$ ($-1$ is the only point of $B'$ in its class);
+$\Lambda'=P'\cup Q'$, $L'=|\Lambda'|+1\ge a$, $D'=P'+Q'$, $T'=A+B'=T-1$. Every class of $\Lambda'$ has
+two representatives in $T'$ (add $0$ and $l$, which lie in both sets; for $-1\in B'$ these are $-1$ and
+$l-1$), the class $0$ has three ($0,l,2l$), and the class $-1$ has three ($-1$, $l-1$ and
+$2l-1=(l-1)+l$, as $l-1=m-2\in A$). Hence
+\begin{equation}\label{eq:w4b-reproj}
+ |D'|\le|T|-L'-1=a+b-2-(L'-a)\le l-1,
+\end{equation}
+and at most $|T|-|D'|-L'-1$ classes outside $\Lambda'$ have two representatives in $T'$.
+
+If $L'=a$, then $Q'\subseteq P'$, so $b=a$, $P'=Q'$ and $l=2a-1$, $|P'|=(l-1)/2$. If $D'=2P'$ were
+periodic with stabilizer $K$, $|K|=k>1$, then $k\ge3$ ($l$ odd) and the image of $P'$ in the quotient
+of order $N=l/k$ has at least $|P'|/k>(N-1)/2$ elements, hence more than $N/2$, so its double is the
+whole quotient and $D'=\ZZ/l\ZZ$, against \eqref{eq:w4b-reproj}. By Kneser's theorem
+\cite[Theorem~A]{LevCrit}, $|D'|\ge2|P'|-1=l-2$, so at most one class outside $\Lambda'$ has two
+representatives in $T'$. For $i\in A\cap[1,l-2]$ we have $i\in P'=Q'$, so $i\in B'$; then $i-1=i+(-1)$
+and $i-1+l=(l-1)+i$ lie in $T'$. So $i-1\in A$ for all such $i$ but at most one, and $A$ is the union of
+at most two intervals in $[0,l-2]$ and the interval containing $l-1,l$: $\rho_1(A)\le3$, a
+contradiction.
+
+If $L'\ge a+1$, apply Proposition~\ref{prop:w4b-Q} below in $\ZZ/l\ZZ$ to $P'$, $Q'$ and the integer
+sets $A$, $B'$, with $u=a-1$, $v=b-1$, $\lambda=L'-1$, $\kappa=a-1$. Its hypotheses hold: $P'$ contains
+the unit $-1$ (as $l-1\in A$), so $P'\cup Q'$ generates; (a) is $L'\ge a+1$; summing the multiplicities
+above, $|T|\ge|D'|+\lambda+2+\beta$, so $|D'|+\beta\le|T|-L'-1=u+v-1-(\lambda-\kappa-1)$, which is (b);
+and (b) gives (c) since $|D'|\le a+b-3=l-2$. So $(P',Q')$ or a quotient has a nonconstant height; it
+pulls back to a height on $(A,B')$, hence on $(A,B)$ (shift the second function by one), which is
+$l$-periodic on $A\ni0,l$, hence not affine unless constant: a contradiction with the standing
+assumptions. So the reprojection hypothesis is contradictory.
+
+\paragraph{A neighbour of an endpoint in $B$.} Suppose $1\in B$ or $m-1\in B$. The reflection
+$x\mapsto l-x$ of $A$, $y\mapsto m-y$ of $B$ preserves all hypotheses (it maps $T$ to $l+m-T$, the
+window pairs to window pairs, $q$ to $l-q$, and exchanges $1$ and $m-1$ in $B$) and the conclusion, so
+we may assume $1\in B$. Then $q\ne1$ (as $1\in Q\subseteq F$ and $q-1=0\in P$). We note: $q\le l-1$
+(as $l\in P$, $q\ne l$, and $q=m-1$ with $l=m-2$ would put $m-1\notin F$, so $m-1\notin B$).
+
+\emph{Case 1: $1$ is inner.} By \ref{F2} with $x=1$, $y+1\in F$ for $y\in L_Q$ ($y+1\le q$), and
+$y+1\ne q$; so $y+1\in L$. As $L\setminus L_Q\subseteq\{z\}$, every point of $L$ other than $z$ has
+its successor in $L$, and the largest point of $L$ is not in $L_Q$; so $L=[0,z]$ with $z<q$, and
+$z\ge2$ because $0,1\in L_Q$. Then $U=U_Q$. If $2$ were inner, \ref{F2} with $y=z-1\in L_Q$ gives
+$z+1\in F$, $z+1\le q$, impossible. So $2$ is outer, and \ref{F4} gives $u-2\in U$ for $u\in U$,
+$u\ge2$. If $1\in U$: for $t\in U$ with $t-1\notin U$, $t\ge2$, the point $-t$ is inner (if outer,
+\ref{F4} with $y=1$ gives $t-1\in U$), so if $t<M-1$, \ref{F4} with $v=1$ gives $t+1\in U$ and then
+$t-1\in U$; contradiction. So $U$ is an initial interval, possibly with one more point $M-1$, and
+\ref{F5} gives $\rho_1(A)\le3$. If $1\notin U$, $U$ consists of even numbers; if $U=\{0\}$,
+$\rho_1(A)\le2$; otherwise $2\in U$, $-2$ is inner (if outer, \ref{F4} with $y=1$ gives $1\in U$), and
+\ref{F4} with $v\in U$ gives all even numbers below $M$ in $U$. Then $A\cap[0,q-1]$ is an interval and
+$A\cap[q+1,m-1]=q+\{\text{odd }t<M\}$, so $\rho_2(A)\le3$.
+
+\emph{Case 2: $1$ outer, $m-1\in B$.} If $m-1$ is inner, apply the reflection: it maps $q$ to
+$q'=l-q\in[1,m-1]$, the hole $q+m+1$ of the inner $m-1$ to $q'-1$, so in the reflected configuration
+$1\in B$ is inner: Case 1. If $m-1$ is outer, then by \ref{F4} (with $x=1$, and with $-u=-1$) every
+$u\in U_Q\setminus\{0\}$ has $u-1\in U$ and every $y\in L_Q\setminus\{0\}$ has $y-1\in L$. Hence each of
+$L$, $U$ is an initial interval, except that the one containing the exceptional point ($z$ or $-z$)
+may have one more interval starting there; by \ref{F5}, $\rho_1(A)\le3$.
+
+\emph{Case 3: $1$ outer, $m-1\notin B$, $U_Q=\{0\}$, $z>q$.} So $Q\subseteq[0,q-1]$, $L=L_Q=Q$,
+$U=\{0,E\}$ with $E=m-z\in[1,M-1]$. If $M=2$, $A\cap[q,m-1]=\emptyset$ by \ref{F5}, contradicting
+$l\in A$. If $M=3$, then $m-3=q\notin A$, $m-1,m-2,m-3\notin B$, and one of $m-1,m-2$ is not in $A$
+(\ref{F5}); so $2m-3\notin T$ and at most one of $2m-2$, $2m-1$ is in $T$, contradicting the window
+facts. So $M\ge4$. If $E=1$, then $m-2,m-1\in A$, so $l=m-1$, and $m-1\notin B$, $1\in B$: the
+reprojection applies. Let $E\ge2$.
+
+(3a) \emph{Some positive element of $L$ is inner.} Let $h$ be the largest and $d=m-h-1$. By \ref{F3}
+($1$ outer, $h$ inner) $h+1\in F$, $h+1\ne q$, so $h+1\in L$ and it is outer (maximality); $d\ge M+1$.
+By \ref{F2} for the outer $h+1$ and $t\in Q$: (1) if $t\ge d$ then $t-d\in Q$ (the sum is $m+t-d$ with
+$0\le t-d<q$); (2) if $d+1-M\le t\le d-1$ then $h+1+t\in[q+1,m-1]$, so $h+1+t=z$, i.e.\ $t=d-E$. Now
+$h+(d-E)=z-1$ is not in $F$ ($z-1\ge q$ and $z-1\ne z$), so if $d-E\in Q$ it is inner (\ref{F3}) and
+positive, and for $z=q+1$ \ref{F2} at $h$ gives $q\in F$; otherwise \ref{F3} with $1$ gives
+$d-E+1\in F$, $d-E+1<q$, so $d-E+1\in Q$, against (2) ($E\ge2$). So $d-E\notin Q$, and
+$V:=Q\cap[0,d-1]\subseteq[0,d-M]$. For $t\in V$, \ref{F2} at the inner $h$ gives $h+t\in F$, $h+t\le
+q-1$, so $h+t\in Q$; by (1) the reductions modulo $d$ of $Q$ lie in $V$, so $(h+V)\bmod d=V$. By
+\ref{F1} some $y\in Q$ has $h+y\notin F$; $y$ is inner by \ref{F3}, so $y\le h$, and $y\notin V$, so
+$h\ge y\ge d$. Taking $t\in V$ with $d\mid h+t$ and applying (1), $d\in Q$. For positive $t\in V$,
+$h+t$ is outer (maximality of $h$), and \ref{F2} with $d\in Q$ ($h+t+d=m+t-1$) gives $t-1\in Q$; so
+$V=[0,f]$, $f\ge1$. As $V$ is a proper interval of $\ZZ/d\ZZ$ invariant under $+h$, $d\mid h$. If
+$f\ge2$, $h+2\in Q$ and (1) gives $d+2\in Q$; \ref{F2} at the outer $h+f$ with $d+2$
+($h+f+d+2=m+f+1$) gives $f+1\in Q$, and $f+1<d$: contradiction. So $V=\{0,1\}$, every point of $Q$ is
+congruent to $0$ or $1$ modulo $d$ and (by (1)) has its $d$-predecessor in $Q$ unless it is $0$ or
+$1$; also $m-d=h+1\in B$. So $\rho_d(B)\le2$.
+
+(3b) \emph{No positive element of $L$ is inner.} Then all of $Q\setminus\{0\}$ is outer, and for $x,y\in
+Q$ with $x+y\in[q+1,m-1]$, \ref{F2} gives $x+y\in F$, i.e.\ $x+y=z$. So $2Q$ misses
+$G:=[q+1,m-1]\setminus\{z\}$, which has $M-2\ge2$ elements; take $g,g+d\in G$ with $1\le d\le M-2$.
+Then $(g-Q)\cup(g+d-Q)$ misses $Q$, so $|Q\cup(Q+d)|\le m-|Q|=a+1$. As $Q\subseteq[0,q-1]$ and
+$q-1+d<m$, $|Q\cup(Q+d)|=|Q|+\rho_d(Q)$, so $\rho_d(Q)\le a+2-b\le2$ and $\rho_d(B)\le3$.
+
+\emph{Case 4: $1$ outer, $m-1\notin B$, $U_Q\ne\{0\}$.} By \ref{F4} at $x=1$, $u-1\in U$ for $u\in
+U_Q\setminus\{0\}$; as $1\notin U_Q$, the least positive point of $U$ is not in $U_Q$, so it is
+$E:=m-z$ (and $z>q$), and $U=\{0\}\cup[E,K]$, $U_Q=\{0\}\cup[E+1,K]$, $K\ge E+1$. If $E=1$ and $-1=z$
+is outer, \ref{F4} gives $y-1\in L$ for $y\in L_Q=L$, so $L$ is initial and $\rho_1(A)\le2$. If $E=1$
+and $z$ is inner, \ref{F4} with $v=K$ gives $K+1\in U$ unless $K=M-1$; so $K=M-1$, $U=[0,M-1]$ and
+$A\cap[q,m-1]=\emptyset$, contradicting $l\in A$. Let $E\ge2$ and $g=M-K$. If $g=1$, $m-1,m-2\notin A$
+(\ref{F5}), contradicting $l\in A$. If $g=2$, $m-2,m-3\notin A$ and $m-1,m-2\notin B$ ($1,2\notin
+U_Q$), so $2m-2,2m-3\notin T$, contradicting the window facts. So $g\ge3$, $m-1,m-2\in A$, $l=m-1$,
+$m-1\notin B$, $1\in B$: the reprojection applies.
+
+\emph{Case 5: $1$ outer, $m-1\notin B$, $U_Q=\{0\}$, $z<q$.} Then $U=\{0\}$ and
+$A\cap[q+1,m-1]=[q+1,m-1]$. If $M=1$, $q=m-1$ and $q-1\notin A$ ($1\in L$), so $A\cap\{m-2,m-1\}=
+\emptyset$, contradicting $l\in A$. So $m-1\in A$, $l=m-1$. If $M=2$, $m-2=q\notin A$, $m-3\notin A$,
+$m-1,m-2\notin B$, so $2m-2,2m-3\notin T$, contradicting the window facts. So $M\ge3$, $m-1,m-2\in A$,
+and the reprojection applies.
+
+These five cases exhaust the configurations with $1\in B$.
+
+\paragraph{Neither neighbour in $B$.} Now $1,m-1\notin B$. By the preliminaries, for $0\le s\le m-1$
+(indicator notation $S_s=\mathbf1[s\in S]$)
+\begin{equation}\label{eq:w4b-modm}
+ T_s+T_{s+m}=1+A_s-\mathbf1[s=q].
+\end{equation}
+
+\emph{The case $l=m-1$.} Reduce modulo $l$: $A'=A\bmod l$ has $a-1$ elements ($0\equiv l$), and
+$B'=B\bmod l$ has $b$ elements ($m\equiv1$ and $1\notin B$, $m-1\notin B$); $|A'|+|B'|=l$; $1\in B'$ (as
+the class of $m$), so $A'\cup B'$ generates. For $y\in B$, $y$ and $y+l$ lie in $T$; these $b$ pairs have
+distinct first points, so reduction modulo $l$ loses at least $b$ points of $T$ and $D':=A'+B'$ has
+$|D'|\le|T|-b=2a-1$.
+
+(i) \emph{$D'$ is not periodic and $b\in\{a,a+1\}$.} If $D'$ is periodic with stabilizer $H$ of order
+$h\ge2$ and is proper, Kneser's theorem gives $|D'|=|A'+H|+|B'+H|-h\ge l-h$, hence (a proper union of
+cosets) $|D'|=l-h$ and $A'$, $B'$ are unions of $H$-cosets, with $u$, $v$ classes; the images satisfy
+$|U+V|=u+v-1$. If $u\le2$ or $v\le2$, Lemma~\ref{lem:w4b-ql} gives a height on $(U,V)$, which pulls
+back to $(A,B)$ and is constant on $A\ni0,l$ only if it is constant: excluded. So $u,v\ge3$. Now
+$|T|-|D'|=a+h$, of which $b$ are the pairs above; each of the $u-1$ classes of $U+V$ outside $V$ has a
+representation $X+Y$ with full fibres, whose $\ge2h-1$ integer sums in $h$ residues lose at least
+$h-1$ further points. So $2(h-1)\le(u-1)(h-1)\le a+h-b$, $h\le2+a-b\le2$, $h=2$, $b=a$; but $h$ divides
+$|A'|=a-1$ and $|B'|=b=a$. So $D'$ is aperiodic or full; by Kneser, $|D'|\ge l-1$, and $|D'|\le2a-1=
+l-(b-a)$ gives $b\le a+1$; if $b=a+1$, $D'$ misses one class.
+
+(ii) \emph{Bookkeeping.} If $D'$ misses a class $w$, then $B'\subseteq\ZZ/l\ZZ\setminus(w-A')$, and both
+have $b$ elements, so $B'=\ZZ/l\ZZ\setminus(w-A')$, equivalently $A'=\ZZ/l\ZZ\setminus(w-B')$. The
+representatives in $[0,2l+1]=[0,2m-1]$ of a class $s$ are $s,s+l$ for $2\le s\le l-1$, and $0,l,2l$, resp.
+$1,l+1,2l+1$, for the classes $0$, $1$; the pairs above already give two of them in $T$ for each class
+of $B'$ ($0,l$ and $l+1,2l+1$ for the classes $0,1$). Counting $|T|-|D'|$: if $b=a+1$ there is no further
+repetition; if $b=a$ and $D'$ misses $w$ there is exactly one further repetition, namely $1\in T$, or
+$2l\in T$, or a class $d\notin B'\cup\{w\}$ with $d,d+l\in T$ (an \emph{interior duplication}); if $D'$
+is full, $b=a$ and there is none. In all cases $1\notin T$ or $2l\notin T$. With $p=2l-1$, the three
+possible collisions are $\{0,2l-1\}$, $\{1,2l\}$, $\{2,2l+1\}$; exactly two lie in $T$, so it is the
+second that fails: $2,\,2l-1\in T$. Consequently, if $w$ exists, $w\ne0,1,2,l-1$ ($0,l+1,2,2l-1\in T$),
+so $3\le w\le l-2$.
+
+(iii) \emph{$D'$ misses $w$, no interior duplication.} For $x\in A'\setminus\{0\}$ (represented by $x\in
+A\cap[1,l-1]$) the class $w-x$ is not in $B'$, is not $w$, $0$ or $1$, and has no interior duplication;
+so exactly one of its representatives $w-x+l$ and ($w-x$ if $x<w$, $w-x+2l$ if $x>w$) is a hole. Call $x$
+\emph{outer} if $w+l-x\notin T$ and \emph{inner} otherwise.
+
+\emph{Mixed identity.} If $x$ is outer and $y$ inner, then $x+y\bmod l\in A'$. Indeed, it suffices that
+$w-x-y\notin B'$. If $w<x+y\le w+l$, take $H=w+l-x$: $H-y\in[0,l-1]$ and $H-y\notin B$ (else $H\in T$);
+an integer of $[0,l-1]$ not in $B$ has its class outside $B'$ unless it is $1$ (the class of $m$). If
+$x+y\le w$, then $y<w$; take $H=w-y$, $H-x\in[0,l-1]$, same conclusion unless $H-x=1$. If $x+y>w+l$, then
+$y>w$; take $H=w-y+2l$, $H-x\in[0,l-1]$ and $H-x=1$ is impossible ($x+y\le2l-2$). The exceptional cases
+are $x+y=w+l-1$ and $x+y=w-1$. If $x+y\equiv w-1\pmod l$, the classes $w-x\equiv y+1$ and $w-y\equiv x+1$
+have the upper representatives $y+1+l=y+m$ and $x+1+l=x+m$ in $T$, so their holes are $y+1$ and $x+1$;
+then $x$ and $y$ are both inner if $x+y=w-1$ (the hole of $x$ is $w-x$) and both outer if $x+y=w+l-1$
+(it is $w+l-x$). So for opposite labels no exception occurs; also $x+y=w$ is impossible ($H-x=0\in B$).
+
+Let $O$, $I$ be the sets of outer and inner $x$. By the mixed identity $(O\cup\{0\})+(I\cup\{0\})=A'$,
+and $|O\cup\{0\}|+|I\cup\{0\}|=|A'|+1$. If $O,I\ne\emptyset$, this is a critical pair whose sum $A'$ is
+aperiodic (otherwise $D'=A'+B'$ would be periodic, but it misses exactly one class). Kemperman's theorem
+applies. If its subgroup $H$ is proper, $A'$ is a union of $H$-cosets and one further partial class, so
+by complementation $B'$ is too. Then, with $\alpha,\beta$ the partial classes of $A'$, $B'$: the class
+$\alpha+\beta$ has a unique representation in the quotient (otherwise every class of $D'$ would be full
+and $D'$ periodic); $A'_\alpha+B'_\beta$ is aperiodic (same reason) so by Kneser in $H$ has at least
+$|A'_\alpha|+|B'_\beta|-1$ elements, and by the Kemperman--Scherk theorem \cite[Theorem~B]{LevCrit}
+$|U+V|\ge|U|+|V|-1$; adding, $|D'|\ge|A'|+|B'|-1=|D'|$, so $|U+V|=|U|+|V|-1$. Two full fibres $X\subseteq
+A'$, $Y\subseteq B'$ have at least $2h-1>h$ integer sums, so their class has a repetition and lies in
+$V$ (no repetition outside $B'$ except at the classes $0,1\in B'$). Lemma~\ref{lem:w4b-ql}(2) (or its
+first part) gives a height on $(U,V)$. If $H$ is the whole group, the pair $(O\cup\{0\},I\cup\{0\})$ is
+elementary: type (I) is excluded ($O,I\ne\emptyset$), type (III) gives $A'=\ZZ/l\ZZ$, type (IV) gives
+$|A'|=l-1$, both impossible ($l\ge2a-1$); in type (II), $A'$ is a progression of difference $d$; if
+$\langle d\rangle\ne\ZZ/l\ZZ$, $A'\subseteq\langle d\rangle$ while $B'$ meets another coset ($A'\cup
+B'$ generates), and labelling $B'$ by cosets of $\langle d\rangle$ ($0$ on $A'$) is a height; if
+$\langle d\rangle=\ZZ/l\ZZ$, $B'=\ZZ/l\ZZ\setminus(w-A')$ is a progression of difference $d$ too, and
+positions are a height (index sums at most $a+b-3<l$). Each height pulls back to $(A,B)$ and is constant
+on $A\ni0,l$, hence excluded. So all $x$ have the same label.
+
+\emph{All inner.} The holes in $[0,2l+1]$ are: $w$, $w+l$; for each $x\in A'\setminus\{0\}$ the hole
+$w-x$ ($x<w$) or $w-x+2l$ ($x>w$); possibly $1$ and $2l$; there are no others. As $p=2l-1$, the
+residues $w-H$ modulo $p$ of these holes are $0$, $-l\equiv l-1$, $x\in[1,w-1]$, $x-2l\equiv x-1\in
+[w,l-2]$, $w-1$ and $w-2l\equiv w-1$: all in $[0,l-1]$. Every residue missing from $T\bmod p$ has a hole
+among its representatives in $[0,2l+1]$, so in the normalized coordinates $w-(\Zp\setminus\overline
+T)\subseteq[0,l-1]$. Hence (undoing the dilation and translations) $Z$ lies in a progression of $l$
+terms and $X$ in one of $l+1$ terms with the same difference, total $2l+1=p+2$: the third alternative.
+
+\emph{All outer.} For $x<w<y$ in $A'\setminus\{0\}$, $H=w+l-x$ gives $H-y\in[2,l-1]$, so $x+y\bmod l\in
+A'$. If both $\{x<w\}$ and $\{y>w\}$ are nonempty, $(\{0\}\cup\{x<w\})+(\{0\}\cup\{y>w\})=A'$ and the
+argument of the mixed case gives a contradiction. By the reflection ($w\mapsto l+1-w$, $A'\mapsto-A'$,
+outer choices preserved as holes map to holes through $2l+1$) we may assume $A'\subseteq[0,w-1]$, and
+$w-1\notin A'$ as $1\in B'$. If $x,y\in A'\setminus\{0\}$, $x+y=w-1$, then both would be inner (above);
+so $w-1\notin A'+A'$ (integers, $A'\subseteq[0,w-2]$). Hence $A'$ and $w-1-A'$ are disjoint subsets of
+$[0,w-1]$: $2a-2\le w\le l-2=a+b-3$, so $b=a+1$, $w=2a-2=l-2$, and they partition $[0,w-1]$. If $x+y=l-1$
+with $x,y\in A'\setminus\{0\}$, $H=w+l-x$ gives $H-y=w+1=l-1\in[2,l-1]$, so $l-1\in A'$, which is false;
+so $l-1\notin A'+A'$. For $x\in A'$, $x\ge2$: if $x-2\notin A'$, then $w-1-(x-2)=l-1-x\in A'$ and
+$x+(l-1-x)=l-1\in A'+A'$; so $x-2\in A'$. Then $\rho_2(A)\le3$ (starts among $0,1,l$).
+
+(iv) \emph{$D'$ full, or $D'$ misses $w$ with an interior duplication $d$.} Then $b=a$, $m=2a$, $1,2l\notin
+T$, so $1\notin A$ and $l-1=m-2\notin A$ ($l-1+m=2l$). Put $N=m-2$. For $2\le s\le N$ the class $s$
+modulo $l$ has the representatives $s$, $s+l=(s-1)+m$, and by (ii) $T_s+T_{s+l}=1+B_s+\mathbf1[s=d]-
+\mathbf1[s=w]$ (omit $d$, $w$ when absent); subtracting \eqref{eq:w4b-modm} at $s-1$:
+\begin{equation}\label{eq:w4b-rec1}
+ T_s-T_{s-1}=B_s-A_{s-1}+\mathbf1[s-1=q]+\mathbf1[s=d]-\mathbf1[s=w]\qquad(2\le s\le N).
+\end{equation}
+At $s=2$: $T_2=1$, $T_1=A_1=0$, $w\ge3$, so exactly one of $2\in B$, $q=1$, $d=2$ holds. The reflection
+maps $q\mapsto l-q$, $d\mapsto m-d$, $B\ni s\mapsto m-s$; so also exactly one of $N\in B$, $q=N$, $d=N$.
+
+(iv.1) \emph{$2,N\in B$.} Reduce modulo $N$: $A\bmod N$ has $a$ elements ($N\notin A$, $N+1=l\in A$,
+$1\notin A$), $B\bmod N$ has $b-2$ ($0\equiv N$, $2\equiv m$; $1,m-1\notin B$); total $N$. For $x\in A$,
+the pairs $(x,x+N)$ and $(x+2,x+2+N)$ lie in $T$ ($0,N,2,N+2\in B$), with $|A\cup(A+2)|=a+\rho_2(A)\ge
+a+4$ distinct first points; so the reduction has at most $|T|-a-4=N-3$ points. By Kneser it is periodic,
+of order $k\ge3$, with both reductions unions of cosets and sum of size $N-k$. Let $u,v$ be the numbers
+of classes. As in (i), $u,v\ge3$ (else a height, constant on $B\ni0,N$ only if constant). Beyond the $a$
+pairs $(x,x+N)$ the reduction loses $|T|-(N-k)-a=k+1$ points, and each of the $v-1$ classes of the
+quotient sum outside the image of $A$ loses at least $k-1$ (full fibres); so $2(k-1)\le k+1$, $k=3$,
+$v=3$. Then $B\cap[0,N-1]$ is a union of three cosets of $\langle N/3\rangle$, and $N$, $N+2$ extend the
+runs of $0$, $2$: $\rho_{N/3}(B)=3$. Contradiction.
+
+(iv.2) \emph{Exactly one of $2,N$ is in $B$}; by the reflection, $N\in B$, $2\notin B$. Then $B\bmod N$ has
+$b-1$ elements, the sizes add to $N+1$, the reduction of $T$ modulo $N$ is full, and it loses
+$|T|-N=a+1$ points: $a$ from the pairs $(x,x+N)$, $x\in A$, and one more, in a class $c_0$. Let
+$\delta_s=\mathbf1[s\equiv c_0]$. For $3\le s\le N$ the representatives of the class $s$ in $[0,2N+3]$ are
+$s,s+N$ and, for $s=3$, also $2N+3=l+m\in T$; so $T_s+T_{s+N}=1+A_s+\delta_s-\mathbf1[s=3]$ (for $s=N$
+this uses $T_0=1$, $A_0=1$, $A_N=0$). With $s+N=(s-2)+m$ and \eqref{eq:w4b-modm} at $s-2$, the
+quantities $E_s=T_s-A_s$ satisfy
+\begin{equation}\label{eq:w4b-rec2}
+ E_s=E_{s-2}+\mathbf1[q=s-2]+\delta_s-\mathbf1[s=3]\qquad(3\le s\le N),
+\end{equation}
+with $E_1=0$, $E_2=0$ ($T_2=1$ and $2\notin B$ give $2\in A$) and $E_N=1$ ($N\in T$, $N\notin A$).
+
+If $q\ne1$, then $d=2$; $E_3\ge0$ (if $3\in A$ then $3\in T$), so \eqref{eq:w4b-rec2} at $s=3$ gives
+$\delta_3=1$, $\delta_s=0$ for $s\ge4$, and $E_s=\mathbf1[s\ge q+2,\ s\equiv q\ (2)]$; as $E_N=1$, $q$ is
+even. Rewrite \eqref{eq:w4b-rec1} as $B_s=T_s-E_{s-1}-\mathbf1[s-1=q]-\mathbf1[s=d]+\mathbf1[s=w]$. At
+$s=w$: $T_w=0$, $B_w=0$ ($w\notin B'$), so $E_{w-1}+\mathbf1[w-1=q]=1$, whence $w>q$ ($w=q$ would give
+$B_q=1$). If $w=q+1$, then $q=w-1\in B'$ ($1\notin A'$ and $B'$ is the complement of $w-A'$), i.e.\
+$q\in Q$: impossible; so $w\ge q+2$. For $3\le s\le q$: $B_s=T_s=A_s$; so a point $s\in B\cap[3,q-2]$
+gives $s+2\in T$ ($2\in A$) and $s+2\in B$; as $q\notin B$, there is no even point of $B$ in $[3,q]$, and
+$B\cap[3,q]$ is one step-two run of odd numbers. For $q+1\le s\le N$: $B_{q+1}=T_{q+1}-1\le0$; for even
+$s\ge q+2$, $E_s=1$ forces $T_s=1$, $A_s=0$, and $B_s=1$ (and $s\ne w$); for odd $s\ge q+3$,
+$B_s=T_s-1+\mathbf1[s=w]=0$. So $B=\{0\}\cup(\text{odd run})\cup\{q+2,q+4,\dots,N,N+2\}$ and
+$\rho_2(B)\le3$. Contradiction.
+
+If $q=1$: \eqref{eq:w4b-rec2} becomes $E_s=E_{s-2}+\delta_s$; with $E_N=1$, $c_0$ is an even class
+$t\ge4$, $E_s=0$ for odd $s$ and $E_s=\mathbf1[s\ge t]$ for even $s$. If $w$ exists, \eqref{eq:w4b-rec1}
+at $s=w$ ($B_w=T_w=0$, $w\ne d$, $w\ne2$) gives $E_{w-1}=1$, so $w$ is odd; $w\ne3$ (else $w-1=2\in B'$
+below), so $5\le w\le l-2$. As $1\notin A'$ and $1\in B'$, $w-1\in B'$ and $w-1\notin A'$, so $w-1\in B$,
+$w-1\notin A$. Put $x=m+2-w\in[5,m-3]$. Then $x\in F$ ($q-x\equiv w-1\notin P$). Also $3\in F$
+($1-3\equiv N\notin A$) and $3\notin B$: indeed $3\notin A$ (else $3+N=m+1\equiv q$ lies in $T$),
+$E_3=0$ gives $T_3=0$, and $3=0+3$. So $z=3$ and $x\in Q$, $x\in B$; $x$ is odd, $E_x=0$, $T_x=1$, so
+$x\in A$; then $x+(w-1)=m+1\equiv q$ lies in $T$: contradiction. If $w$ does not exist ($D'$ full, no
+$d$), for $3\le s<t$: $B_s=T_s=A_s$, so points of $B$ in $[3,t-1]$ propagate by $+2$ up to $t-1$; for
+$t\le s\le N$, even $s$ are in $B$ and odd $s$ are not. So $B\cap[3,N]$ consists of one odd step-two run
+and the even step-two run ending at $N$, which $m=N+2$ continues; with $\{0\}$, $\rho_2(B)\le3$.
+Contradiction.
+
+(iv.3) \emph{$2,N\notin B$.} By the two ``exactly one'' statements, $\{q,d\}=\{1,N\}$ in some order; by
+the reflection, $q=N$, $d=2$. As $2\in T$ and $2m-3\in T$ while $2,N,1,m-1\notin B$: $2\in A$ and $n:=m-3
+\in A$ ($2m-3=(m-3)+m$ is the only possible representation). Now $n\in F$ ($q-n=1\notin A$) and $1\notin
+F$ ($q-1=n\in A$). If $n\notin B$, then $z=n$, so $2\notin F$ and $q-2=m-4\in A$; then
+\eqref{eq:w4b-rec1} at $s=n$ reads $1-1=0-1+0+0-\mathbf1[n=w]$: impossible. So $n\in B$. Reduce modulo
+$n$: $A\bmod n$ has $a-2$ elements ($0\equiv n$, $2\equiv n+2=l$, and $n+1=N\notin A$); the pairs
+$(y,y+n)$, $(y+2,y+2+n)$, $y\in B$, lie in $T$, with $|B\cup(B+2)|\ge b+4=a+4$ first points, so the
+reduced sum has at most $|T|-a-4=n-2$ points. If $3\notin B$, $B\bmod n$ has $a-1$ elements ($0\equiv
+n$ only), the sizes add to $n$, and Kneser forces a period $h\ge2$ with both reductions unions of
+cosets, so $h\mid a-2$ and $h\mid a-1$: impossible. So $3\in B$ ($3\equiv m$) and both reductions have
+$a-2=(n-1)/2$ elements. A nontrivial period of the reduced sum (of odd order $h$) is impossible: each
+reduction meets more than half of the classes modulo the period, so the sum would be full. By Kneser the
+reduced sum has exactly $n-2$ points, so $|B\cup(B+2)|=a+4$ and $\rho_2(B)=4$. Now $0$ and $m$ are
+isolated $2$-runs of $B$ ($2,N\notin B$), and $B\setminus\{0,m\}\subseteq[3,n]$ ($1,2,N,m-1\notin B$)
+consists of $a-2$ points, including the odd numbers $3$ and $n$, in two $2$-runs. The odd numbers of
+$[3,n]$ are $a-2$; if there is one odd run, it contains $3$ and $n$, so it is all of them and there is no
+room for another run; if both runs are odd, again all odd numbers are taken and they form one run.
+Contradiction.
+
+\emph{The case $l=m-2$.} Both possible collisions occur, so $1,2m-3\in T$; as $1,m-1\notin B$, $1\in A$
+and $n:=m-3\in A$. Reduce modulo $n$: $A\bmod n$ has $a-2$ elements ($0\equiv n$, $1\equiv n+1=l$);
+$B\bmod n$ has $b-\varepsilon$, where $\varepsilon=|\{3,n\}\cap B|$ ($3\equiv m$, $0\equiv n$; $1\equiv
+n+1$, $2\equiv m-1$ are not in $B$). The pairs $(y,y+n)$, $(y+1,y+1+n)$, $y\in B$, have
+$|B\cup(B+1)|\ge b+4$ first points, so the reduced sum $S$ has $|S|\le|T|-b-4=2a-5=n-2-(b-a)$. If
+$\varepsilon=0$ the sizes add to $n+1$ and $S$ is full; so $\varepsilon\ge1$.
+
+Suppose $S$ has a stabilizer $H$ of order $h\ge2$; let $i,j$ be the numbers of points missing from the
+occupied cosets of the two reductions. Kneser gives $|S|=(a-2+i)+(b-\varepsilon+j)-h=n+1-\varepsilon+i+
+j-h$, a proper union of cosets: so $h\mid1-\varepsilon+i+j$ with $1-\varepsilon\le1-\varepsilon+i+j\le0$,
+hence $i+j=\varepsilon-1$ and $|S|=n-h$, and $h\ge2+b-a$. Also $h$ divides $(b-\varepsilon+j)-(a-2+i)$,
+which is $b-a+1$ if $\varepsilon=1$ and $b-a\pm1$ if $\varepsilon=2$; its absolute value is at most
+$b-a+1<h$, so it vanishes: $\varepsilon=2$, $b=a+1$, $i=1$, $j=0$, $h\ge3$. Both reductions occupy
+$t=(a-1)/h$ cosets, the one of $B$ fully. If $t\le3$, $B\cap[0,n-1]$ is a union of $t$ cosets of
+$\langle n/h\rangle$ and $n$, $m=n+3$ extend the runs of $0$ and $3$, so $\rho_{n/h}(B)\le3$; hence
+$t\ge4$. The quotient sum has $2t-1$ classes (Kneser in the quotient: it is aperiodic), $t-1$ of them
+outside the image $V$ of $B$. The reduction of $T$ loses $|T|-(n-h)=b+h+1$ points, $b$ of them from the
+pairs $(y,y+n)$; each class outside $V$ loses at least $h-2$ more (fibres of sizes $\ge h-1$ and $h$),
+and if all lost only $h-2$, every representation of such a class would use the deficient class $\alpha$
+of $A$, so $(U\setminus\{\alpha\})+V\subseteq V$ and a nonzero element of $U\setminus\{\alpha\}$ would
+stabilize $V$, making the quotient sum periodic. So $(t-2)(h-2)+(h-1)\le h+1$, i.e.\ $(t-1)(h-2)\le h$:
+$t=4$, $h=3$. Then $U$, $V$ have four elements each in a group of order $8$, $|U+V|=7$, aperiodic. By
+Kemperman's theorem, a proper quasi-period would have order $2$ or $4$, dividing $|U|=|V|=4$, so the
+partial classes would be full and $U$, $V$, $U+V$ periodic; so $(U,V)$ is elementary in the whole group:
+not of type (I) or (III); of type (II) only with a generating difference, giving position heights (which
+pull back and are constant on $B\ni0,n$ only if constant); of type (IV), every class has at least two
+representations, so each of the three classes outside $V$ has one with both fibres full, losing at
+least $h-1=2$: $3\cdot2>h+1=4$. Contradiction. Hence $S$ is aperiodic.
+
+By Kneser, $|S|\ge(a-2)+(b-\varepsilon)-1$, so $b-a\le\varepsilon-2$: $\varepsilon=2$, $b=a$, $|S|=n-2$,
+and $|B\cup(B+1)|=b+4$: $\rho_1(B)=4$. As $1,m-1\notin B$, $\{0\}$ and $\{m\}$ are $1$-runs; the other
+two contain $3$ and $n$, in different runs (an interval containing both has $n-2=2a-5>a-2$ points). So
+$B\bmod n$ has at most two cyclic $1$-runs ($0$, $m$ reduce to $0\equiv n$ and $3$). Both reductions have
+$(n-1)/2$ elements and $S$ misses two residues $q_1\ne q_2$; for each, $q_k-B''$ lies in the complement of
+$A''$ (size $(n+1)/2$), so $|B''\cap(B''+h')|\ge(n-3)/2$ with $h'=q_2-q_1$, and likewise for $A''$. A set
+of size $(n-1)/2$, coprime to $n$, with at most one $h'$-run start is not a union of $\langle h'\rangle$-cycles,
+so it is a union of full cycles and one $h'$-progression in a further cycle. If $\langle h'\rangle$ is the
+whole group, $A''$ and $B''$ are progressions of difference $h'$ and positions give a height (index sums
+$\le n-3$), excluded. Otherwise the cycles have odd length $k\ge3$, their number $N'=n/k\ge3$ is odd, and
+$(n-1)/2=fk+(k-1)/2$ with $f=(N'-1)/2$ full cycles of $B''$ and as many empty ones. A full cycle and an
+empty cycle alternate in the cyclic order of $\ZZ/n\ZZ$, which forces at least $k\ge3$ cyclic $1$-runs of
+$B''$. Contradiction.
+
+This completes the proof of Lemma~\ref{lem:w4b-L}. \qed
+
+\subsubsection*{Conclusion: loss at least three}
+
+\begin{proposition}[part (iii) of Proposition~\ref{prop:loss}]\label{prop:w4b-iii}
+Let $T$ be an extremal failure with $r\ge11$ and let $X,Y$ be its two smaller sets. Then $e(X,Y)\ne2$.
+Together with part (i), $e(X,Y)\ge3$.
+\end{proposition}
+
+The bound $r\ge11$ (so $a=r+3\ge14$) is where the input \ref{in:unequal} is proved (Lemma~\ref{w4c:main} uses
+$a\ge14$); Proposition~\ref{prop:w4b-E0} needs only $a\ge13$, and the other lemmas need less ($a\ge10$ for Lemma~\ref{lem:w4b-E3}, no bound for Lemmas~\ref{lem:w4b-E1},
+\ref{lem:w4b-E2}, and $r\ge4$ for Lemma~\ref{lem:w4b-L}). Since $r\to\infty$ along the sequence of
+extremal failures (Corollary~\ref{cor:rinfty}), this is all that is used; the smaller values of $a$ treated
+in the sources are not needed and are not proved here.
+
+\begin{proof}
+Suppose $e(X,Y)=2$. By \ref{in:THR} and admissibility, the least size is $a=r+3$, and $X,Y$ are not
+translates (first correction). Take a lift as in \ref{in:norm}. If $l=m$, Corollary~\ref{cor:w4b-three}
+puts it in case (I), (II) or (III), excluded by Lemmas~\ref{lem:w4b-E1}, \ref{lem:w4b-E2} and
+\ref{lem:w4b-E3}. If $l<m$, \ref{in:unequal} applies (its hypothesis $e=a-r-1$ holds) and
+Lemma~\ref{lem:w4b-L} excludes the configuration. Hence $e\ne2$; part (i) gives $e\ge2$.
+\end{proof}
+
+The proof uses the first correction (to exclude translates of size $R$; in the source also through
+\ref{in:sizes} and \ref{in:THR}) and, through \ref{in:unequal} and part (i), the second correction
+(Lemma~\ref{lem:wraptranslate}).

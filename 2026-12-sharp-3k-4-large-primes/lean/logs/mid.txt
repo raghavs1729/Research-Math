@@ -1,0 +1,176 @@
+/workspace/scratch/circlecheck/Mid.lean:113:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.CirclePlan.Sampling.prime_real`:
+  [BorelSpace 𝕋]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace 𝕋] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/circlecheck/Mid.lean:113:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:115:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:118:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:133:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.CirclePlan.Sampling.mem_cell`:
+  [BorelSpace 𝕋]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace 𝕋] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/circlecheck/Mid.lean:133:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:145:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.CirclePlan.Sampling.measure_cells`:
+  [IsFiniteMeasure μ]
+  [μ.InnerRegularCompactLTTop]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure μ] [μ.InnerRegularCompactLTTop] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/circlecheck/Mid.lean:145:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:158:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:183:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.CirclePlan.Sampling.mem_sample`:
+  [BorelSpace 𝕋]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace 𝕋] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/circlecheck/Mid.lean:183:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:187:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:193:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.CirclePlan.Sampling.sample_size`:
+  unit_volume
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit unit_volume in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/circlecheck/Mid.lean:193:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:202:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:250:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.CirclePlan.Sampling.covers_sorted`:
+  [BorelSpace 𝕋]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace 𝕋] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/circlecheck/Mid.lean:250:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:278:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:290:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.CirclePlan.Sampling.frequency`:
+  [BorelSpace 𝕋]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [BorelSpace 𝕋] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/circlecheck/Mid.lean:290:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:300:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:329:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:381:2: warning: Try this:
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/scratch/circlecheck/Mid.lean:365:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:404:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.CirclePlan.Sampling.bounded`:
+  [IsFiniteMeasure μ]
+  [μ.InnerRegularCompactLTTop]
+  volume_arc
+  unit_volume
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure μ] [μ.InnerRegularCompactLTTop] volume_arc unit_volume in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/circlecheck/Mid.lean:404:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:435:8: warning: automatically included section variable(s) unused in theorem `_private._stdin.0.CirclePlan.Sampling.closed_exists`:
+  [IsFiniteMeasure μ]
+  [μ.InnerRegularCompactLTTop]
+  [BorelSpace 𝕋]
+  volume_arc
+  unit_volume
+  steinhaus
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure μ] [μ.InnerRegularCompactLTTop] [BorelSpace 𝕋] volume_arc unit_volume steinhaus in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/circlecheck/Mid.lean:435:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:445:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:478:14: warning: The instance assumption `[BorelSpace 𝕋]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace 𝕋 := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+/workspace/scratch/circlecheck/Mid.lean:502:14: warning: The instance assumption `[BorelSpace UnitAddCircle]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : BorelSpace UnitAddCircle := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`

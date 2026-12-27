@@ -1,0 +1,104 @@
+% Part W8, Stage 1: sizes and the forbidden lift.
+
+\subsection{Stage 1: sizes and the forbidden lift}\label{sec:w8-S1}
+
+\subsubsection{Two reflection counts}
+
+The first lemma is the count behind all reflection arguments of this part. It is a finite statement about
+an arbitrary normalized failure (in fact it uses only $0,L_X\in X$ and the avoidance of $\bar q$).
+
+\begin{lemma}[strip identity]\label{lem:w8-strip}
+Let $(A,B,C;\bar q)$ be a normalized failure, $(X,Y,Z)$ a permutation, and $q$ a lift with $0\le q\le P$;
+put $q'=P-q\ge0$. Let
+\[
+Y_0=Y\cap[0,q],\quad Z_0=Z\cap[0,q],\quad Y_1=V_Y\cap[0,q'],\quad Z_1=V_Z\cap[0,q'],
+\]
+\[
+\sigma_0=q+1-|Y_0|-|Z_0|,\qquad \sigma_1=q'+1-|Y_1|-|Z_1|,
+\]
+and let $h_Y$ be the number of integers in the \emph{strip} $[q-D_Y,q]$ that do not belong to $Y$
+(integers outside $[0,L_Y]$ count as not belonging to $Y$), and $h_Z$ the same for $Z$ and the strip
+$[q-D_Z,q]$. Then $\sigma_0,\sigma_1\ge0$ and
+\[
+E_X=h_Y+h_Z-\sigma_0-\sigma_1 .
+\]
+In particular $E_X\le h_Y+h_Z\le D_Y+D_Z+2$.
+\end{lemma}
+
+\begin{proof}
+Since $0,L_X\in X$, the integers $y+z$ ($y\in Y$, $z\in Z$) are not congruent to $q$ nor to $q-L_X$.
+If $y\in Y_0$ and $q-y\in Z_0$, then $y+(q-y)+0=q$ is a forbidden sum; so $Y_0$ and $q-Z_0$ are disjoint
+subsets of $[0,q]$ and $\sigma_0\ge0$. In high coordinates, $(L_Y-y)+(L_Z-z)=q'$ if and only if
+$y+z=L_Y+L_Z-q'=p+q-L_X$, which gives the forbidden sum $y+z+L_X=p+q$; so $Y_1$ and $q'-Z_1$ are disjoint
+subsets of $[0,q']$ and $\sigma_1\ge0$.
+
+The set $Y_1$ is the image under $y\mapsto L_Y-y$ of $Y\cap[L_Y-q',L_Y]$, and $L_Y-q'=L_Y-P+q=q-D_Y$. As
+$Y\subseteq[0,L_Y]$, the two sets $Y\cap[0,q]$ and $Y\cap[q-D_Y,L_Y]$ have union $Y$ (since $q-D_Y\le q$)
+and intersection $Y\cap[q-D_Y,q]$, which has $D_Y+1-h_Y$ elements. Hence $|Y_0|+|Y_1|=y+D_Y+1-h_Y$, and
+likewise $|Z_0|+|Z_1|=z+D_Z+1-h_Z$. Therefore
+\[
+\sigma_0+\sigma_1=q+q'+2-y-z-D_Y-D_Z-2+h_Y+h_Z=P-D_Y-D_Z-y-z+h_Y+h_Z .
+\]
+Now $P-D_Y-D_Z=(L_X+L_Y+L_Z-p)-(L_X+L_Z-p)-(L_X+L_Y-p)=p-L_X$, and $p-L_X-y-z=-E_X$ by
+Lemma~\ref{lem:w8-ids}(b). This is the identity; the last assertion follows from $\sigma_0,\sigma_1\ge0$
+and $h_Y\le D_Y+1$, $h_Z\le D_Z+1$.
+\end{proof}
+
+\begin{lemma}[exterior count]\label{lem:w8-exterior}
+Let $(A,B,C;\bar q)$ be a normalized failure with $P<p$, let $q$ be the least nonnegative lift and suppose
+$q>P$. Then for every permutation $(X,Y,Z)$
+\[
+y+z\le L_Y+L_Z-L_X+2+(L_X-L_Z-1)_++(L_X-L_Y-1)_+ ,
+\]
+where $t_+=\max\{t,0\}$.
+\end{lemma}
+
+\begin{proof}
+Put $a'=q-L_X$ and $b'=p+D_X-q$. Since $P=L_X+D_X<q<p$, we have $D_X<a'<p-L_X$ and $D_X<b'<p$. All
+integer sums $y+z$ lie in $[0,L_Y+L_Z]=[0,p+D_X]$. The only integer in this interval congruent to $q-L_X$
+is $a'$ (as $a'+p>p+D_X$ and $a'-p<0$), and the only one congruent to $q$ is $q$ (as $q+p>p+D_X$, because
+$q>P\ge D_X$). Since $0,L_X\in X$, $y+z\ne a'$ and $y+z\ne q$; the latter says that the deficits
+$(L_Y-y)+(L_Z-z)\ne L_Y+L_Z-q=b'$.
+
+Let $Y_\ell=Y\cap[0,a']$, $Z_\ell=Z\cap[0,a']$. Then $Y_\ell$ and $a'-Z_\ell$ are disjoint subsets of
+$[0,a']$, so $|Y_\ell|+|Z_\ell|\le a'+1$. Let $Y_h=Y\cap[L_Y-b',L_Y]$, $Z_h=Z\cap[L_Z-b',L_Z]$; their deficit
+sets are disjoint from each other's reflection in $b'$ inside $[0,b']$, so $|Y_h|+|Z_h|\le b'+1$. The part
+of $Y$ in neither window lies in the integer interval $[a'+1,L_Y-b'-1]$, which has
+$(L_Y-b'-a'-1)_+$ elements; since $a'+b'=p-L_X+D_X=L_Y+L_Z-L_X$, this is $(L_X-L_Z-1)_+$. Likewise for $Z$,
+with $(L_X-L_Y-1)_+$. Adding,
+$y+z\le a'+b'+2+(L_X-L_Z-1)_++(L_X-L_Y-1)_+$, which is the claim.
+\end{proof}
+
+\subsubsection{Proof of Stage 1 (a) and (b)}
+
+\begin{proof}[Proof of Proposition~\ref{prop:w8-S1}(a),(b)]
+Write $\varepsilon=\varepsilon_p$. By Lemma~\ref{lem:w8-normalize}, $L_X\le(1/2+\varepsilon)p$ for each
+set, and by \ref{I:diam} $L_X\ge p-L_Y\ge(1/2-\varepsilon)p$. Hence
+$0\le D_X=L_Y+L_Z-p\le2\varepsilon p$ and $P\le3(1/2+\varepsilon)p-p=(1/2+3\varepsilon)p<p$. This is (a).
+
+For (b), let $q$ be the least nonnegative lift. By Lemma~\ref{lem:w8-ids}(e), $q\ne0$ and $q\ne P$. If
+$0<q<P$, Lemma~\ref{lem:w8-strip} and Lemma~\ref{lem:w8-ids}(b) give, for every permutation,
+\[
+y+z=p-L_X+E_X\le p-L_X+D_Y+D_Z+2=P+2\le(1/2+3\varepsilon)p+2 .
+\]
+If $q>P$, Lemma~\ref{lem:w8-exterior} gives
+$y+z\le(1+2\varepsilon)p-(1/2-\varepsilon)p+2+2\cdot2\varepsilon p=(1/2+7\varepsilon)p+2$. So in both cases
+\begin{equation}\label{eq:w8-pairsize}
+y+z\le(1/2+7\varepsilon)p+2\qquad\text{for every pair}.
+\end{equation}
+By Lemma~\ref{lem:w8-ids}(a), $r=(p-9-e)/4\le(p-9)/4$, so $x+y+z=p-r\ge(3p+9)/4$. With
+\eqref{eq:w8-pairsize} for the pair $(Y,Z)$, $x\ge(3p+9)/4-(1/2+7\varepsilon)p-2\ge p/4-7\varepsilon p$.
+Using this for $y$ and \eqref{eq:w8-pairsize} for $(X,Y)$, $x\le(1/2+7\varepsilon)p+2-y\le
+p/4+14\varepsilon p+2$. Hence $r=p-x-y-z\ge p/4-42\varepsilon p-6$, and $r\le p/4$. Then
+$e_X=x-r-3\le56\varepsilon p+5$ (and $e_X\ge0$ by \ref{I:adm}),
+$E_X=L_X-x-r\le(1/2+\varepsilon)p-(p/4-7\varepsilon p)-(p/4-42\varepsilon p-6)=50\varepsilon p+6$, and
+$E_X\ge(1/2-\varepsilon)p-(p/4+14\varepsilon p+2)-(p-9)/4=-15\varepsilon p+1/4$. Finally
+$R=r+3=p/4+O(\varepsilon p+1)$, so $p/R\to4$.
+\end{proof}
+
+\begin{remark}\label{rem:w8-S1-numbers}
+The only inputs of (a),(b) are \ref{I:diam}, \ref{I:adm} and the definitions; Lemmas~\ref{lem:w8-strip}
+and~\ref{lem:w8-exterior} use only $0,L_X\in X$ and the avoidance of $\bar q$. The identities of
+Lemma~\ref{lem:w8-strip} and the bound of Lemma~\ref{lem:w8-exterior} were checked by exact computation
+(Section~\ref{sec:programs}).
+\end{remark}

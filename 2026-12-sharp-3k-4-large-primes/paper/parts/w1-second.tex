@@ -1,0 +1,358 @@
+% Part I: Step A5, the second-variation rank comparison b_D=b_E.
+%
+% New notation: B_{p,q} (forms on the generic kernel), b_D, b_E, g; the simultaneous test M_0=B(v,p),
+% its kernel H', the maps C_\alpha, the forms B'_{\alpha\beta}; n_0 pairs of directions, auxiliary space
+% \mathbb C^\nu with \nu=2^{n_0}, P_j=e_{12}, Q_j=e_{21} on the j-th factor; q=(2r+b_D)\nu;
+% Pl(W) Pluecker vector; shifted degrees c_j.
+%
+\subsubsection{The second-variation ranks}\label{sec:second}
+
+\paragraph{Definitions.} Let $(z,x)\in\CC^\times\times D$ be generic, $\Omega_y=\iota_y\tau_z$, $H$ the kernel of
+$\Omega_x$, and $A_h$ ($h\in H$) the commuting operators of Lemma~\ref{lem:commuting} on $\bar D=D/H$. For
+$p,q\in D$ put $B_{p,q}(h,l)=\bar\omega(A_h\bar p,A_l\bar q)$ ($h,l\in H$). Let $b_D$ be the generic value of the
+largest rank of an element of the span of $\{B_{p,q}:p,q\in D_i,\ i=1,2,3\}$. Likewise, for generic $v\in E$
+let $A^E_h$ ($h\in H_v$) be the operators of Lemma~\ref{lem:commuting} for the three-form $S|_E$ on $E$ at $v$,
+$\omega_E$ the induced form on $E/H_v$, $B^E_{p,q}(h,l)=\omega_E(A^E_h\bar p,A^E_l\bar q)$, and $b_E$ the
+generic largest rank in the span of $\{B^E_{p,q}:p,q\in E_i,\ i=1,2,3\}$. (By \eqref{eq:expsub} the
+exponential tensor $\tau(t)$ gives the same $b_D$: a diagonal substitution transports kernels, operators and
+forms.)
+
+\begin{theorem}[Step~\ref{A:dim}, second part]\label{thm:bDbE}
+$b_D=b_E$.
+\end{theorem}
+
+\paragraph{A second-order calculation.} The following lemma is used three times.
+
+\begin{lemma}\label{lem:schur2}
+Let $M_0$ be an alternating form on a finite-dimensional space $V$ over a field of characteristic zero, with
+radical $H'$, and let $\mathcal M$ be a linear space of alternating forms such that
+$\operatorname{rk}(M_0+\varepsilon M)\le\operatorname{rk}M_0$ for every $M\in\mathcal M$ and every scalar
+$\varepsilon$ (or every $\varepsilon$ in a neighbourhood of $0$). Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $M(H',H')=0$ for $M\in\mathcal M$, so there is a unique linear $C_M:H'\to V/H'$ with
+$M_0(C_Mh,z)=M(h,z)$ for $h\in H'$, $z\in V$;
+\item the forms $B'_{M,M'}(h,l)=M_0(C_Mh,C_{M'}l)$ on $H'$ are symmetric in $(h,l)$ and satisfy
+$B'_{M,M'}=-B'_{M',M}$, $B'_{M,M}=0$;
+\item for matrices $X_1,\dots,X_n$ (any size $\nu$) and $M_1,\dots,M_n\in\mathcal M$, let
+$\mathcal L(\delta)=M_0\otimes I+\delta\sum_\alpha M_\alpha\otimes X_\alpha$, a matrix on $V\otimes\CC^\nu$.
+Choose a complement $V'$ of $H'$. In the decomposition $(V'\otimes\CC^\nu)\oplus(H'\otimes\CC^\nu)$ the block
+$\mathcal L_{11}(\delta)$ is invertible near $\delta=0$ and the Schur complement
+$\mathcal L_{22}-\mathcal L_{21}\mathcal L_{11}^{-1}\mathcal L_{12}$ equals $\delta^2\Gamma+O(\delta^3)$ with
+\[
+\Gamma=-\sum_{\alpha,\beta}B'_{M_\alpha,M_\beta}\otimes X_\alpha X_\beta
+=-\sum_{\alpha<\beta}B'_{M_\alpha,M_\beta}\otimes[X_\alpha,X_\beta].
+\]
+\end{enumerate}
+(Matrices of bilinear forms are taken with the convention $M(y,z)=y^tMz$; on $H'\otimes\CC^\nu$, $\Gamma$ is the
+bilinear form $(h\otimes e,l\otimes e')\mapsto\sum\dots$ given by the displayed tensor.)
+\end{lemma}
+
+\begin{proof}
+In the decomposition $V'\oplus H'$, $M_0=\left(\begin{smallmatrix}A_0&0\\0&0\end{smallmatrix}\right)$ with $A_0$
+invertible. For one $M\in\mathcal M$ write $M=\left(\begin{smallmatrix}a&\beta\\-\beta^t&d\end{smallmatrix}
+\right)$. For small $\varepsilon\ne0$, $\operatorname{rk}(M_0+\varepsilon M)=\operatorname{rk}A_0+
+\operatorname{rk}(\varepsilon d+\varepsilon^2\beta^t(A_0+\varepsilon a)^{-1}\beta)$; as this is
+$\le\operatorname{rk}A_0$, the Schur complement vanishes for all small $\varepsilon$, so $d=0$ (this is (a)) and
+$\beta^tA_0^{-1}\beta=0$. Now $C_Mh$ is represented by the vector $c\in V'$ with $c^tA_0=M(h,\cdot)|_{V'}$, i.e.\
+$c^t=-(\beta^t)_hA_0^{-1}$ in matrix terms, and $B'_{M,M}(h,l)=c_h^tA_0c_l=\pm(\beta^tA_0^{-1}\beta)(h,l)=0$.
+Applying this to $M+M'$ and using linearity of $M\mapsto C_M$: $B'_{M,M'}+B'_{M',M}=0$. Symmetry:
+$B'_{M,M'}(h,l)=-M_0(C_{M'}l,C_Mh)=-B'_{M',M}(l,h)=B'_{M,M'}(l,h)$. (c) The blocks are
+$\mathcal L_{11}=A_0\otimes I+O(\delta)$, $\mathcal L_{22}=\delta\sum_\alpha d_\alpha\otimes X_\alpha=0$ by (a),
+$\mathcal L_{12}=\delta\sum_\beta\beta_\beta\otimes X_\beta$, $\mathcal L_{21}=\delta\sum_\alpha(-\beta_\alpha^t)
+\otimes X_\alpha$. So the Schur complement is $\delta^2\sum_{\alpha,\beta}(\beta_\alpha^tA_0^{-1}\beta_\beta)
+\otimes X_\alpha X_\beta+O(\delta^3)$. With $c_{\alpha,h}^t=M_\alpha(h,\cdot)|_{V'}A_0^{-1}$ (representing
+$C_{M_\alpha}h$), $(\beta_\alpha^tA_0^{-1}\beta_\beta)(h,l)=-M_\alpha(h,\cdot)A_0^{-1}M_\beta(\cdot,l)=
+-M_\beta(C_{M_\alpha}h,l)=M_\beta(l,C_{M_\alpha}h)=M_0(C_{M_\beta}l,C_{M_\alpha}h)=-B'_{M_\alpha,M_\beta}(h,l)$.
+This gives the first expression; the second follows from (b).
+\end{proof}
+
+\emph{Two instances.} (i) \emph{The full tensor.} Take $M_0=\Omega_x$ at generic $(z,x)$ and
+$\mathcal M=\{\Omega_p:p\in D\}$ (as $\Omega_{x+\varepsilon p}$ has rank at most the generic rank). Then
+$H'=H$ and, by \eqref{eq:dker} applied to the path $x+\varepsilon p$ and a kernel section, $C_{\Omega_p}h=
+-A_h\bar p$ (indeed $\bar\omega(C_{\Omega_p}h,\bar z)=\tau(p,h,z)=-\tau(h,p,z)=-\bar\omega(A_h\bar p,\bar z)$).
+Hence $B'_{\Omega_p,\Omega_q}=B_{p,q}$. (ii) \emph{The simultaneous test.} Take $M_0=B(v,p)$ at generic
+$(v,p)\in E\times D$, of rank $2r$ (Proposition~\ref{prop:localtest} and Theorem~\ref{thm:rk}), and
+$\mathcal M=\{B(v',p'):(v',p')\in E\times D\}$, allowed since $B(v+\varepsilon v',p+\varepsilon p')$ has rank
+$\le2r$ (Proposition~\ref{prop:localtest}). Write $H'$ for the radical of $B(v,p)$ and $B'_{(v_1,p_1),(v_2,p_2)}$
+for the forms of Lemma~\ref{lem:schur2}(b). Let $g$ be the generic value of the largest rank of an element of
+the span of $\{B'_{(v_1,p_1),(v_2,p_2)}:v_1,v_2\in E_i,\ p_1,p_2\in D_i,\ i=1,2,3\}$.
+
+\begin{lemma}[the simultaneous test on $H_v$]\label{lem:simrestrict}
+For generic $(v,p)$: $H_v\subseteq H'$ with $\dim H'/H_v=1$; for $h,l\in H_v$ and $v_1,v_2\in E$,
+$B'_{(v_1,p_1),(v_2,p_2)}(h,l)=B^E_{v_1,v_2}(h,l)$. Consequently $g\ge b_E$; and if for generic data some element
+of maximal rank $g$ of the span has a radical vector outside $H_v$, then $g=b_E$.
+\end{lemma}
+
+\begin{proof}
+$H'\supseteq H_v$ and $u(H')$ is a line, by the proof of Proposition~\ref{prop:localtest} with $j=0$ (the
+radical is $H_v\oplus\{c+c':c\in\operatorname{rad}M\}$ with $u(\operatorname{rad}M)$ a line); so
+$\dim H'/H_v=1$. Let $g(v)$ be as after Lemma~\ref{lem:kerneleq} and $N_v=B(v,p_0)$ with $u(p_0)=-g(v)$. By that
+elimination $N_v$ has rank exactly $2k$, its radical $K_v$ satisfies $K_v\cap E=H_v$ and $u(K_v)=\CC^3$, and this
+holds for all $v$ in a nonempty Zariski open set; there $v\mapsto N_v$ (with $p_0$ chosen rationally) has
+constant rank $2k$. Differentiating along $v+\varepsilon z$ ($z\in E$) with a kernel section through
+$\kappa\in K_v$, paired with a fixed $\kappa'\in K_v$, gives $\dot N(\kappa,\kappa')=0$, where
+$\dot N=\iota_zS+\iota_{\dot p_0}J$ (\S\ref{sec:commuting}, proof of Lemma~\ref{lem:commuting}). For
+$\kappa=h\in H_v\subseteq E$ the $J$-term vanishes, so
+\begin{equation}\label{eq:SHK}
+S(z,h,\kappa')=0\qquad(z\in E,\ h\in H_v,\ \kappa'\in K_v).
+\end{equation}
+Also $B(v,p)(e,\kappa')=S(v,e,\kappa')=N_v(e,\kappa')=0$ for $e\in E$. Now let $h\in H_v$ and
+$M_1=B(v_1,p_1)$ with $v_1\in E$. Choose $c\in E$ with $\iota_vS(c,e)=S(v_1,h,e)$ for all $e\in E$ (possible:
+the right side vanishes for $e\in H_v$ by \eqref{eq:SHK}, as $H_v\subseteq K_v$, and $\iota_vS$ is
+nondegenerate on $E/H_v$). Then $B(v,p)(c,z)=M_1(h,z)$ for $z\in E$ (both sides reduce to the $S$-terms), and
+for $z\in K_v$ both sides vanish (by the previous sentence and \eqref{eq:SHK}). As $D=E+K_v$, $C_{M_1}h=c$
+modulo $H'$. In $E/H_v$, $\omega_E(\bar c,\bar e)=S(v,c,e)=S(v_1,h,e)=-S(h,v_1,e)=-\omega_E(A^E_h\bar v_1,
+\bar e)$, so $\bar c=-A^E_h\bar v_1$. Hence $B'_{M_1,M_2}(h,l)=B(v,p)(c_1,c_2)=\omega_E(A^E_h\bar v_1,
+A^E_l\bar v_2)$. The restriction to $H_v$ of a form on $H'$ has rank at most that of the form, which gives
+$g\ge b_E$ (choose the directions so that the restricted combination has rank $b_E$). If a form $\Phi$ of rank
+$g$ has a radical vector $y\notin H_v$, then $H'=H_v\oplus\CC y$ and $\operatorname{rk}\Phi=
+\operatorname{rk}\Phi|_{H_v}\le b_E$.
+\end{proof}
+
+\paragraph{Pairs of directions.} The span of all forms $B_{p,q}$ is finite-dimensional, every element is a sum
+of finitely many $B_{p,q}$ (scalars absorbed into $p$), and similarly for the other two tests. Fix
+$n_0$ large enough that, for each of the three tests, a sum of $n_0$ forms of pairs (each pair from one list)
+attains the largest rank; for each pair $j$ fix its list $i(j)$. On $\CC^\nu=(\CC^2)^{\otimes n_0}$ let $P_j$
+and $Q_j$ act as $e_{12}$ and $e_{21}$ on the $j$-th factor. Then $[P_j,Q_j]$ acts as $\operatorname{diag}(1,-1)$
+on the $j$-th factor, and $P_j,Q_j$ commute with $P_{j'},Q_{j'}$ for $j'\ne j$. So, in Lemma~\ref{lem:schur2}(c)
+with $X_{2j-1}=P_j$, $X_{2j}=Q_j$,
+\begin{equation}\label{eq:Gammasigns}
+\Gamma=-\sum_jB'_{M_{2j-1},M_{2j}}\otimes[P_j,Q_j]=\bigoplus_{\epsilon\in\{\pm1\}^{n_0}}\Bigl(-\sum_j\epsilon_j
+B'_{M_{2j-1},M_{2j}}\Bigr)\quad\text{on }\bigoplus_\epsilon H'\otimes e_\epsilon .
+\end{equation}
+As $\epsilon_jB'_{M,M'}=B'_{\epsilon_jM,M'}$, and finitely many nonempty Zariski open conditions on the
+directions can be imposed at once, for generic directions every sign pattern has the largest rank; then
+$\operatorname{rk}\Gamma=\nu$ times that rank.
+
+\begin{lemma}[leading minors]\label{lem:leadminor}
+In the situation of Lemma~\ref{lem:schur2}(c), let $\operatorname{rk}M_0=2\varrho$, let $\beta\ge0$ be an
+integer with $\operatorname{rk}\Gamma\le\beta\nu$, and $q=(2\varrho+\beta)\nu$. Then all minors of order $q$ of $\mathcal L(\delta)$ are
+$O(\delta^{2\beta\nu})$, and the array of their coefficients of $\delta^{2\beta\nu}$ equals the array of order-$q$
+minors of $\mathcal L_*=G^t\operatorname{diag}(A_0\otimes I,\Gamma)G$, where $G$ is the (constant) change of basis
+to the decomposition of Lemma~\ref{lem:schur2}(c) (only minors containing the whole first block contribute). If
+$\operatorname{rk}\Gamma=\beta\nu$, then $\mathcal L_*$ has rank exactly $q$, its right kernel is $\ker\Gamma\subseteq H'\otimes\CC^\nu$ and its
+left kernel is $\ker\Gamma^t$; if $\Gamma$ is symmetric, as in~\eqref{eq:Gammasigns}, the only case used, both are $\ker\Gamma$. The same holds with analytic dependence on
+an extra parameter $t$ (with $\operatorname{rk}\Gamma(t)\le\beta\nu$ for all $t$), the $O(\delta^{2\beta\nu+1})$ being uniform.
+\end{lemma}
+
+\begin{proof}
+In the adapted basis, $\mathcal L=\mathcal U\operatorname{diag}(\mathcal L_{11},\Sigma)\mathcal U'$ with
+$\mathcal U=\left(\begin{smallmatrix}I&0\\\mathcal L_{21}\mathcal L_{11}^{-1}&I\end{smallmatrix}\right)$,
+$\mathcal U'=\left(\begin{smallmatrix}I&\mathcal L_{11}^{-1}\mathcal L_{12}\\0&I\end{smallmatrix}\right)$ and
+$\Sigma=\delta^2\Gamma+O(\delta^3)$; $\mathcal U,\mathcal U'$ are $I+O(\delta)$. By the Cauchy--Binet formula
+the array of order-$q$ minors is multiplicative. The order-$q$ minors of a block diagonal matrix are products of
+an order-$i$ minor of the first block and an order-$(q-i)$ minor of the second; those of $\Sigma$ of order
+$q-i\ge q-2\varrho\nu=\beta\nu$ are $O(\delta^{2(q-i)})$, and for $i=2\varrho\nu$ (the size of the first block)
+the $\delta^{2\beta\nu}$-coefficient is $\det(A_0\otimes I)$ times the order-$\beta\nu$ minors of $\Gamma$; for
+$i<2\varrho\nu$ the product is $O(\delta^{2\beta\nu+2})$. On the side of $\mathcal L_*$, the order-$q$ minors of
+$\operatorname{diag}(A_0\otimes I,\Gamma)$ with $i<2\varrho\nu$ contain a minor of $\Gamma$ of order $q-i>\beta\nu$ and vanish by the
+hypothesis on $\operatorname{rk}\Gamma$ (without it the two arrays differ in these minors). So the two arrays agree.
+Multiplying by $\mathcal U,\mathcal U'$ only adds higher orders. The kernels: as $A_0\otimes I$ is invertible, $\operatorname{diag}(A_0\otimes I,
+\Gamma)$ has right kernel $0\oplus\ker\Gamma$ and left kernel $0\oplus\ker\Gamma^t$.
+\end{proof}
+
+\begin{lemma}[multilinear algebra]\label{lem:plucker}
+Let $\mathcal V=F^n$ over a field $F$, and $M$ an $n\times n$ matrix of rank $q$. For $W\subseteq\mathcal V$ of
+dimension $w$ with basis $w_1,\dots,w_w$, the Pl\"ucker vector $\operatorname{Pl}(W)=w_1\wedge\cdots\wedge w_w$
+(coordinates: the $w\times w$ minors) is defined up to a nonzero factor.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The array of order-$q$ minors of $M$ is $\operatorname{Pl}(\operatorname{col}M)\otimes
+\operatorname{Pl}(\operatorname{row}M)$ up to a nonzero factor.
+\item For $W$ of dimension $q$ and $W^\perp=\{y:y^tW=0\}$, there is $\kappa\ne0$ with
+$\operatorname{Pl}(W)_{I'}=\pm\kappa\operatorname{Pl}(W^\perp)_{I}$ for all $q$-sets $I'$, $I$ the complement, the
+sign depending only on $I'$.
+\item If $y^tM=0$, then for every $(q-1)$-set $I''$ and $q$-set $J'$,
+$\sum_{i\notin I''}\pm y_i\det M_{I''\cup\{i\},J'}=0$ (the contraction $\iota_y$ of the row factor kills the array).
+Conversely, if $\operatorname{Pl}(W)$ is nonzero and $\iota_y\operatorname{Pl}(W)=0$, then $y^tW=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Write $M=UV^t$ with $U,V$ of size $n\times q$ and rank $q$; by Cauchy--Binet,
+$\det M_{I',J'}=\det U_{I'}\det V_{J'}$. (b) Permuting coordinates (which permutes both sides compatibly up to
+sign), assume $\operatorname{Pl}(W)_{\{1..q\}}\ne0$ and choose the basis matrix $\left(\begin{smallmatrix}I_q\\X
+\end{smallmatrix}\right)$; then $W^\perp$ has basis matrix $\left(\begin{smallmatrix}-X^t\\I_{n-q}\end{smallmatrix}
+\right)$. Expanding along unit rows, the minor of the first matrix on rows $I'$ is $\pm\det X[I'\setminus[q],\
+[q]\setminus I']$, and the minor of the second on the complementary rows $I$ is $\pm\det(-X^t)[[q]\setminus I',\
+I'\setminus[q]]$ (rows of $-X^t$ indexed by $I\cap[q]=[q]\setminus I'$, columns remaining after the unit rows of
+$I\setminus[q]$: $I'\setminus[q]$), which is $\pm$ the same minor of $X$. (c) Replacing one row of $M_{I'',J'}$
+extended by a row by $y^tM$ and expanding by multilinearity gives the identity, and the left side is the
+determinant of a matrix with a zero row. Conversely, with $\operatorname{Pl}(W)=w_1\wedge\dots\wedge w_q$,
+$\iota_y\operatorname{Pl}(W)=\sum_l\pm y^tw_l\,w_1\wedge\cdots\widehat{w_l}\cdots\wedge w_q$, and these
+$(q-1)$-vectors are independent.
+\end{proof}
+
+\begin{lemma}[polynomial bases]\label{lem:polybasis}
+Let $K\subseteq\CC(T)^n$ be a subspace of dimension $\kappa$, and $\mathbf W\in\ZZ_{\ge0}^n$ (shifts). Then
+$K_{\rm pol}=K\cap\CC[T]^n$ is a free $\CC[T]$-module of rank $\kappa$ with a basis $Y_1,\dots,Y_\kappa$ such
+that: (i) $Y_1(T_0),\dots,Y_\kappa(T_0)$ are independent for every $T_0\in\CC$, so the coordinates of
+$\Pi=Y_1\wedge\cdots\wedge Y_\kappa$ have no common zero; (ii) with $c_j=\max_v(\deg Y_{j,v}-\mathbf W_v)$
+(over nonzero entries), some coordinate $\Pi_I$ has degree exactly $\sum_{v\in I}\mathbf W_v+\sum_jc_j$;
+(iii) the space of $Y\in K_{\rm pol}$ with $\deg Y_v\le\mathbf W_v$ for all $v$ has dimension at least
+$\sum_j(1-c_j)_+\ge-\sum_jc_j$.
+\end{lemma}
+
+\begin{proof}
+$K_{\rm pol}$ is a submodule of $\CC[T]^n$, hence free (submodules of free modules over a principal ideal domain
+are free), and it spans $K$ (clear denominators), so its rank is $\kappa$. Among all bases choose one
+minimizing $\sum_jc_j$ (integers bounded below by $-\max\mathbf W$). (i) If $\sum_j\gamma_jY_j(T_0)=0$ with
+constants $\gamma_{j_0}\ne0$, then $Z=\sum_j\gamma_jY_j/(T-T_0)$ is a polynomial vector in $K$, so $Z\in K_{\rm pol}$; but its
+coefficients in the basis $(Y_j)$ are $\gamma_j/(T-T_0)$, not all polynomials, contradicting the basis property. (ii) Let $\ell_j\in\CC^n$ be the
+vector of coefficients of $T^{\mathbf W_v+c_j}$ in $Y_{j,v}$; $\ell_j\ne0$. If $\sum\gamma_j\ell_j=0$ nontrivially,
+pick $j_0$ with $\gamma_{j_0}\ne0$ and $c_{j_0}$ maximal among these, and replace $Y_{j_0}$ by
+$\sum_j\gamma_jT^{c_{j_0}-c_j}Y_j$ (still a basis, of smaller $c_{j_0}$), contradicting minimality. So the
+$\ell_j$ are independent; choose $I$ with $\det(\ell_{j,v})_{v\in I}\ne0$. The coordinate $\Pi_I=
+\det(Y_{j,v})_{j,v\in I}$ has all terms of degree $\le\sum_I\mathbf W_v+\sum_jc_j$, and the coefficient in that
+degree is $\det(\ell_{j,v})_{v\in I}\ne0$. (iii) The vectors $T^eY_j$, $0\le e\le-c_j$, satisfy the degree bounds
+and are independent (basis of a free module).
+\end{proof}
+
+\paragraph{The rank on a pure tensor.} Let $\mathsf X_v$ ($v\in I$) be $\nu\times\nu$ matrices such that
+$\mathsf X_v\mathsf X_{v'}=\mathsf X_{v'}\mathsf X_v$ whenever $v,v'$ lie in different lists. Then the matrix
+$\sum_v(\iota_{e_v}J)\otimes\mathsf X_v$ has rank at most $2\nu$. Indeed with $\mathsf X^{(i)}=
+\sum_{v\in I_i}\mathsf X_v$ it equals $(u\otimes I)^t\mathfrak M(u\otimes I)$ where $\mathfrak M=
+\left(\begin{smallmatrix}0&\mathsf X^{(3)}&-\mathsf X^{(2)}\\-\mathsf X^{(3)}&0&\mathsf X^{(1)}\\\mathsf X^{(2)}&
+-\mathsf X^{(1)}&0\end{smallmatrix}\right)$ (as $J(y,y',y'')=\det(u(y),u(y'),u(y''))$); if $\mathsf X^{(1)}$ is
+invertible, the $3\nu\times\nu$ matrix with blocks $\mathsf X^{(1)},\mathsf X^{(2)},\mathsf X^{(3)}$ has rank $\nu$
+and is killed by $\mathfrak M$ (by the commutations), so $\operatorname{rk}\mathfrak M\le2\nu$; in general replace
+$\mathsf X^{(1)}$ by $\mathsf X^{(1)}+\varepsilon I$ and let $\varepsilon\to0$.
+
+\paragraph{The grid matrix.} Use the grid of \S\ref{sec:grid} and $W_v^*=Qw_v$. Choose generic inputs, all in
+the spaces $W_i$ of \S\ref{sec:grid} (vanishing on $S$): the base input $x=(x_1,x_2,x_3)$ as before, and for
+each pair $j$ two direction inputs $y_{j,1},y_{j,2}\in W_{i(j)}$ on its list (zero on the other lists). For an
+input $y$ let $\mathrm y_v(T)=\sum_{u\in\mathfrak D_v}c_uT^{u-Qb_v}$, a polynomial of degree $\le W_v^*$, and let
+$\mathsf M_y(T)$ be the matrix of the contraction of $\mathcal T(T)$ (Lemma~\ref{lem:kerneleq}) by
+$(\mathrm y_v(T))_v$. Put
+\[
+\mathcal L(T,\delta)=\mathsf M_x(T)\otimes I+\delta\sum_j\bigl(\mathsf M_{y_{j,1}}(T)\otimes P_j+
+\mathsf M_{y_{j,2}}(T)\otimes Q_j\bigr),
+\]
+a matrix of size $s\nu$ with entries in $\CC[T,\delta]$. Its entry in rows of arc $v$ and columns of arc $w$ has
+$T$-degree at most $Q-W^*_v-W^*_w$: the exponents are $Q(b_{v'}+b_v+b_w-K)+\deg\mathrm y_{v'}\le
+Q(e_{v'}+b_v+b_w-K)\le Q-W^*_v-W^*_w$ by \eqref{eq:triple}. Put $q=(2r+b_D)\nu$ and let $\mathcal P(T)$ be the
+array of coefficients of $\delta^{2b_D\nu}$ of the order-$q$ minors of $\mathcal L(T,\delta)$.
+
+\begin{lemma}\label{lem:gridgeneric}
+Over $\CC(T)$: $\mathsf M_x$ has rank $2r$; $\Gamma(T)$ (Lemma~\ref{lem:schur2}(c) for $M_0=\mathsf M_x$,
+$\mathcal M=\{\mathsf M_y\}$) has rank $b_D\nu$; and $\mathcal P(T)$ is the array of order-$q$ minors of a
+matrix $\mathcal L_*(T)$ of rank $q$ as in Lemma~\ref{lem:leadminor}, with left and right kernels equal to
+$\mathcal K(T)=\ker\Gamma(T)\subseteq\mathcal H(T)\otimes\CC^\nu$, $\mathcal H(T)$ the kernel of $\mathsf M_x(T)$.
+\end{lemma}
+
+\begin{proof}
+For $T=e^{t/Q}$, $t$ real, $\mathcal T(T)$ is $\tau(t)$ after the diagonal substitution $\Lambda_t$ (as in the
+proof of Lemma~\ref{lem:kerneleq} with $s=0$), and the contraction by $(\mathrm y_v(T))$ corresponds to the input
+$(\sum_uc_ue^{t(u/Q-b_v)})_v$. At $t=0$ the map from $W_i$ to these values $(\sum_{u\in\mathfrak D_v}c_u)_v\in
+\CC^{I_i}$ is onto: this is Lemma~\ref{lem:gridfacts}(c),(d) at the frequency $0\in\Omega$ (the proof there shows
+that the $\lambda_v$ at a frequency of $\Omega$ are independent modulo the $\operatorname{ev}_{s'}$). So for
+small $t$ these linear maps are still onto. Choose $t\ne0$ small with $(e^t,\cdot)$ generic for the defining
+properties of $2r$ and $b_D$ (outside a proper analytic subset of the $t$-line, by \eqref{eq:expsub}); then for
+generic inputs the ranks $2r$ and $b_D\nu$ (with the sign genericity) are attained at $T=e^{t/Q}$. These ranks
+are also upper bounds over $\CC(T)$: $\mathcal T(T)$ is $\tau_{T^Q}$ after the diagonal substitution
+$x_v\mapsto T^{Qb_v}x_v$, and a generic value of a rank is its maximum (ranks are lower semicontinuous); so they
+are the ranks over $\CC(T)$. Lemma~\ref{lem:schur2} applies over $\CC(T)$ with $\mathcal M=\{\mathsf M_y\}$ because
+$\mathsf M_{x+\varepsilon y}$ has rank $\le2r$ for every specialization. Lemma~\ref{lem:leadminor} gives the rest.
+\end{proof}
+
+\paragraph{Orders at the roots of unity.} Let $\xi=\zeta^n$ and $T=\xi e^{t/Q}$. As in the proof of
+Lemma~\ref{lem:kerneleq}, with $\Delta=\operatorname{diag}(\zeta^{nQb_v})\otimes I$,
+$\mathcal L(\xi e^{t/Q},\delta)=\Delta\widetilde{\mathcal L}(t,\delta)\Delta$, where $\widetilde{\mathcal L}$ is
+built from $\tau(t)$ and the inputs with arc values $\sum_uc_u\zeta^{nu}e^{t(u/Q-b_v)}=v_v(n)+tp_v(n)+O(t^2)$.
+\begin{enumerate}[label=(O\arabic*)]
+\item At every $\xi$, $\widetilde{\mathcal L}(0,\delta)$ is $\sum_v(\iota_{e_v}J)\otimes\mathsf X_v$ with
+$\mathsf X_v=v_v(n)I+\delta\sum_j(\cdot P_j+\cdot Q_j)$, where the pair-$j$ terms occur only for $v$ in list
+$i(j)$; matrices of different lists act on different tensor factors and commute. So its rank is $\le2\nu$ for every
+$\delta$, and every order-$q$ minor of $\mathcal L$, and each of its $\delta$-coefficients, vanishes at $\xi$ to
+order $\ge q-2\nu$.
+\item At $\xi=\zeta^s$, $s\in S$, all inputs have list sums zero, so $\widetilde{\mathcal L}(0,\delta)=0$ and
+$\widetilde{\mathcal L}(t,\delta)=t\widetilde{\mathcal L}_1(\delta)+O(t^2)$, where (by the expansion in the proof of
+Lemma~\ref{lem:kerneleq}) $\widetilde{\mathcal L}_1(\delta)=B(v(s),p(s))\otimes I+\delta\sum_j(B(v_{j,1}(s),
+p_{j,1}(s))\otimes P_j+B(v_{j,2}(s),p_{j,2}(s))\otimes Q_j)$, the data computed from the respective inputs. By
+Lemma~\ref{lem:gridfacts}(d), applied to each input separately, these data are generic (in $E\times D$ and in
+$E_{i(j)}\times D_{i(j)}$), and we impose the finitely many genericity conditions at all $s\in S$. Consider
+$t^{-1}\widetilde{\mathcal L}(t,\delta)$. Its scalar part has rank $\le2r$ for all $t$ and rank $2r$ at $t=0$, hence
+rank $2r$ near $0$; eliminating a fixed nonsingular block analytically in $(t,\delta)$, its quadratic coefficient
+$\Gamma(t)$ is analytic, $\Gamma(0)$ is the matrix \eqref{eq:Gammasigns} of the simultaneous test, of rank $g\nu$,
+and for $t\ne0$ near $0$, $\Gamma(t)$ is $t^{-1}$ times the matrix of Lemma~\ref{lem:gridgeneric} at
+$T=\xi e^{t/Q}$ (up to $\Delta$), of rank $b_D\nu$ for all but finitely many $t$. Hence $\operatorname{rk}\Gamma(t)\le b_D\nu$ for all
+$t$ near $0$ (the hypothesis of Lemma~\ref{lem:leadminor} with $\beta=b_D$), $g\le b_D$, and the order-$b_D\nu$
+minors of $\Gamma(t)$ vanish to order $\ge(b_D-g)\nu$ at $t=0$. By Lemma~\ref{lem:leadminor} (for each fixed $t$),
+the $\delta^{2b_D\nu}$-coefficients of the order-$q$ minors of $t^{-1}\widetilde{\mathcal L}$ vanish to order
+$\ge(b_D-g)\nu$ at $t=0$, so those of $\mathcal L$ vanish at $\xi$ to order $\ge q+(b_D-g)\nu$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:bg}
+$b_D=g$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:polybasis} to $\mathcal K=\mathcal K(T)$ (Lemma~\ref{lem:gridgeneric}) with shifts
+$\mathbf W_{(v,e)}=W^*_v$ on the coordinates of $\CC^s\otimes\CC^\nu$, obtaining $\Pi$ and $c_1,\dots,c_\kappa$,
+$\kappa=s\nu-q$. By Lemmas~\ref{lem:leadminor}, \ref{lem:gridgeneric} and~\ref{lem:plucker}(a),(b), there is
+$\mu\in\CC(T)^\times$ with $\mathcal P_{I',J'}=\pm\mu\,\Pi_I\Pi_J$ for all $q$-sets $I',J'$ with complements $I,J$
+(both kernels are $\mathcal K$, with the same $\Pi$). Since the coordinates of $\Pi$ have no common factor, $\mu$ is
+a polynomial (if a prime $T-T_0$ divided its denominator, it would divide every $\Pi_I\Pi_J$), and
+$\operatorname{ord}_{T_0}\mu=\min_{I',J'}\operatorname{ord}_{T_0}\mathcal P_{I',J'}$ (some $\Pi_I\Pi_J$ is nonzero
+at $T_0$). By (O1) and (O2),
+\[
+\deg\mu\ \ge\ (q-2\nu)Q+(2\nu+(b_D-g)\nu)R .
+\]
+Take $I=J$ with $\deg\Pi_I=\sum_{(v,e)\in I}W^*_v+\sum_jc_j$ (Lemma~\ref{lem:polybasis}(ii)). The minor
+$\mathcal P_{I',I'}$ is nonzero and, by the entry degrees, has degree at most
+$qQ-2\sum_{(v,e)\in I'}W^*_v$. As $\sum_{I}W^*+\sum_{I'}W^*=\nu\sum_vW^*_v=3a\nu Q$,
+\[
+\deg\mu+2\Bigl(\sum_IW^*+\sum_jc_j\Bigr)\le qQ-2\Bigl(3a\nu Q-\sum_IW^*\Bigr),\quad\text{so}\quad
+-2\sum_jc_j\ge6a\nu Q-qQ+\deg\mu .
+\]
+With the bound on $\deg\mu$ and $R=aQ-L$: $-\sum_jc_j\ge(4a-1)\nu Q+\tfrac12(b_D-g)\nu R-O(1)$. By
+Lemma~\ref{lem:polybasis}(iii) the space $\mathcal Y$ of $Y\in\mathcal K_{\rm pol}$ with $\deg Y_{(v,e)}\le W^*_v$
+has dimension $\ge(4a-1)\nu Q+\frac12(b_D-g)\nu R-O(1)$.
+
+\emph{Upper bound.} Let $\mathcal Y_0\subseteq\mathcal Y$ be the subspace where, for $v\in I_3$, the coefficients
+of $T^0$ and $T^{W^*_v}$ in every $Y_{(v,e)}$ vanish; $\operatorname{codim}\le2\nu m_3$. For $Y\in\mathcal Y_0$
+and $e\in\{1..\nu\}$ write $Y_e=(Y_{(v,e)})_v$; it lies in $\mathcal H(T)$, i.e.\ $\mathsf M_x(T)Y_e(T)=0$. Put
+$\mathrm Y_v(T)=Y_{(v,e)}(T)=\sum_uy_uT^{u-Qb_v}$ with $u$ running over the digits of $v$ (closed on lists $1,2$,
+open on list $3$ by the definition of $\mathcal Y_0$), and $y^{(i)}(n)=\sum_{v\in I_i}\sum_uy_u\zeta^{nu}\in V_i$.
+At $T=\zeta^n$, $n\in\Omega$, the kernel equation gives (by the same computation as in Lemma~\ref{lem:kerneleq},
+at $t=0$) $J(\Delta\tilde x,\Delta Y_e,\cdot)=0$, i.e.\ $\det(x(n),y(n),\cdot)=0$ with $x(n)=(x_i(n))_i\ne0$; so
+$y^{(i)}(n)=f_e(n)x_i(n)$ and $f_e\in P$. The map $Y\mapsto(f_e)_e\in P^\nu$ is injective: if $f_e=0$, the
+$y^{(i)}$ vanish on $\Omega$, hence are zero (Lemma~\ref{lem:gridfacts}(a)), so all $y_u=0$. By
+Proposition~\ref{prop:dimupper}, $\dim\mathcal Y\le\nu\dim P+2\nu m_3\le\frac12\nu R+O(1)$.
+
+Comparing, $(4a-1)\nu Q+\frac12(b_D-g)\nu R\le\frac12\nu R+O(1)$. If $b_D-g\ge1$ this gives
+$(4a-1)Q\le O(1)$, false for large $Q$ as $a>1/4$. So $b_D=g$.
+\end{proof}
+
+\begin{proposition}\label{prop:gbE}
+$g=b_E$. Hence $b_D=b_E$ (Theorem~\ref{thm:bDbE}).
+\end{proposition}
+
+\begin{proof}
+Suppose $g>b_E$. By Lemma~\ref{lem:simrestrict}, for the generic data at each root $\xi=\zeta^s$, $s\in S$,
+every sign component of $\Gamma(0)$ in \eqref{eq:Gammasigns} has its radical inside $H_{v(s)}$, so
+$\ker\Gamma(0)\subseteq H_{v(s)}\otimes\CC^\nu\subseteq E\otimes\CC^\nu$. As $b_D=g$, the order of $\mathcal P$ at
+$\xi$ is exactly $q$ in the following sense: $C_\xi=\lim_{T\to\xi}(T-\xi)^{-q}\mathcal P(T)$ exists and equals,
+up to the nonzero factor $(\xi/Q)^{-q}$ and the scalings $\Lambda^q\Delta$ on both sides, the
+$\delta^{2b_D\nu}$-coefficient array of the order-$q$ minors of $\widetilde{\mathcal L}_1(\delta)$, which by
+Lemma~\ref{lem:leadminor} ($\operatorname{rk}\Gamma(0)=g\nu=b_D\nu$) is the array of minors of a matrix of rank $q$ with left kernel $\ker\Gamma(0)$; in
+particular $C_\xi\ne0$ and $C_\xi=\operatorname{Pl}(\mathrm{col})\otimes\operatorname{Pl}(\mathrm{row})$ up to a
+factor (Lemma~\ref{lem:plucker}(a)). Let $Y\in\mathcal Y_0$. Over $\CC(T)$, $Y^t\mathcal L_*=0$, so by
+Lemma~\ref{lem:plucker}(c) the contraction of the row factor of $\mathcal P(T)$ by $Y(T)$ vanishes identically;
+dividing by $(T-\xi)^q$ and letting $T\to\xi$, the contraction of $C_\xi$ by $Y(\xi)$ vanishes, so (converse part of
+Lemma~\ref{lem:plucker}(c)) $\Delta Y(\xi)$ annihilates the column space, i.e.\ lies in $\ker\Gamma(0)\subseteq
+E\otimes\CC^\nu$. So for every $e$, $u(\Delta Y_e(\xi))=0$, i.e.\ $y^{(i)}(s)=0$ for all $i$ and $s\in S$: each
+$y^{(1)}\in W_1$. With the injective map of the previous proof, $\dim\mathcal Y_0\le\nu\dim W_1=O(1)$, while
+$\dim\mathcal Y_0\ge(4a-1)\nu Q-O(1)$ by the previous proof. This is false for large $Q$. So $g\le b_E$, and
+$g\ge b_E$ by Lemma~\ref{lem:simrestrict}.
+\end{proof}
+
+\begin{theorem}[Step~\ref{A:dim}]\label{thm:stepA5}
+For the trio of Proposition~\ref{prop:matched}, every large multiple $Q$ of the common denominator of the
+endpoints, $R=aQ-L$ with a fixed integer $L>3s$, and generic inputs $x_i\in W_i$, the space $P$ of
+\S\ref{sec:grid} satisfies $(4a-1)Q-O(1)\le\dim P$ and $2\dim P\le R+O(1)$; consequently $a\le2/7$.
+Moreover $b_D=b_E$.
+\end{theorem}
+
+\begin{proof}
+Propositions~\ref{prop:dimlower} and~\ref{prop:dimupper}, and Theorem~\ref{thm:bDbE}.
+\end{proof}

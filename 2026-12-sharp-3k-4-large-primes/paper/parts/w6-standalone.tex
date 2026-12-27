@@ -1,0 +1,53 @@
+% Standalone wrapper for Part III.3 (Steps C7--C9 and the assembly of Theorem C).
+% Build from the folder paper-large/ (after building main.tex there, for the cross-references):
+%   pdflatex parts/w6-standalone.tex; bibtex w6-standalone; pdflatex parts/w6-standalone.tex (twice)
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xr}
+\externaldocument{main}
+\usepackage[hidelinks]{hyperref}
+
+\textwidth=15.5cm
+\oddsidemargin=0.3cm
+\evensidemargin=0.3cm
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{step}{Step}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremBp}{Theorem B$'$}
+\newtheorem*{theoremC}{Theorem C}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\Zp}{\ZZ/p\ZZ}
+\newcommand{\und}{\quad\text{and}\quad}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\W}{\mathcal{W}}
+
+\begin{document}
+\title{Proof of Theorem C, Steps C7--C9 and the assembly (draft part)}
+\maketitle
+\setcounter{section}{7}
+\section*{Proof of Theorem C: the quarter at the primes, and the assembly}
+\input{parts/w6}
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

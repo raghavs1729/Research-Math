@@ -1,0 +1,355 @@
+% Part III.3, Section 3: Step C8 (three translates with three components at the quarter).
+\subsection{Three translates with three components}\label{sec:w6-C8}
+
+In this section we assume
+\begin{enumerate}[label=\textup{(T)}]
+\item\label{T:hyp} there are a set $D\subseteq\TT_4$ with exactly three components and $\tau_1,\tau_2,\tau_3\in\TT_4$ with
+$X_i=D+\tau_i$ for $i=1,2,3$,
+\end{enumerate}
+and derive a contradiction (Proposition~\ref{prop:w6-C8}). Here $D$ is a new letter (it has nothing to do with the sets
+$D_i$ of Step~\ref{C:compact}). By~\ref{Q:arcs}, $D$ is the union of three pairwise disjoint nondegenerate closed arcs of
+total length $1$. Operations (a) and (b) of Lemma~\ref{lem:w6-normal} preserve~\ref{T:hyp}.
+
+\subsubsection{The three starts}
+
+\begin{lemma}\label{lem:w6-starts}
+After operations \textup{(a)}, \textup{(b)} of Lemma~\ref{lem:w6-normal} we have $X_1=X_2=X_3=D$, and there is
+$\epsilon\in\{1,-1\}$ such that the components of $D$ are
+\[
+J_k=[k\epsilon,\,k\epsilon+w_k]\qquad(k=0,1,2),\qquad w_0+w_1+w_2=1,
+\]
+with $3w_1\le1$ and $3w_2\le2$ if $\epsilon=1$, and with $w_0=w_2$ and $2w_0+w_1=1$ if $\epsilon=-1$. Moreover
+$0\notin\inter D+\inter D+\inter D$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma_0,\sigma_1,\sigma_2$ be the left endpoints of the components of $D$ (in some order, the \emph{labels}
+$0,1,2$), $\sigma'_0,\sigma'_1,\sigma'_2$ the right endpoints, and $\theta=-(\tau_1+\tau_2+\tau_3)$. A point of $X_1+X_2+X_3$
+is $\theta$ less than a point of $D+D+D$, so~\ref{Q:avoid} says $\theta\notin\inter D+\inter D+\inter D$. A left contact
+uses the left endpoint $\sigma_{k_i}+\tau_i$ of $X_i$ for $i=1,2,3$, and these sum to zero exactly when
+$\sigma_{k_1}+\sigma_{k_2}+\sigma_{k_3}=\theta$; so left contacts correspond to label triples $(k_1,k_2,k_3)$ with this
+property. Put $\lambda=\theta-(\sigma_0+\sigma_1+\sigma_2)$. For right endpoints the corresponding value is
+$\theta-\sum_k\sigma'_k=\lambda-1$. Operation (b) replaces $D$ by $-D$ (with $X_i=-D-\tau_i$), whose left endpoints are the
+$-\sigma'_k$, and $\theta$ by $-\theta$; so it replaces $\lambda$ by $-(\lambda-1)$. As $6\not\equiv0\pmod4$, $6\lambda$ and
+$6(\lambda-1)$ are not both $0$ in $\TT_4$; applying (b) if necessary we assume $6\lambda\ne0$.
+
+For a left contact $\kappa=(k_1,k_2,k_3)$ let $\mu(\kappa)\in\ZZ^3$ count how often each label occurs, and
+$v(\kappa)=\mu(\kappa)-(1,1,1)$. Each $X_i$ has three components, so by~\ref{Q:weights}
+$\sum_\kappa\pi^-(\kappa)\mu_k(\kappa)=\sum_{i=1}^3\pi^-(k_i=k)=1$ for each label $k$, that is
+\begin{equation}\label{eq:w6-balance}
+\sum_\kappa\pi^-(\kappa)\,v(\kappa)=0 .
+\end{equation}
+There are three types of contacts. (i) Three distinct labels: then $\sum_k\sigma_k=\theta$, i.e.\ $\lambda=0$, excluded.
+(ii) A label $k$ twice and another once, the label $k''$ missing: $v=e_k-e_{k''}$, and from $2\sigma_k+\sigma_{k'}=\theta$
+and $\sum\sigma=\theta-\lambda$ we get $\sigma_k-\sigma_{k''}=\lambda$; we draw an \emph{arrow} $k''\to k$. (iii) One
+label $h$ three times: $3\sigma_h=\theta$ and $v=3e_h-(1,1,1)$.
+
+The arrows of contacts of positive mass contain no directed cycle: along a cycle of length $c\in\{2,3\}$ we would get
+$c\lambda=0$, hence $6\lambda=0$. If no contact of type (iii) had positive mass,~\eqref{eq:w6-balance} would say that the
+masses of the arrows form a nonzero circulation (inflow equals outflow at each label); starting from a label with
+positive outflow and following arrows of positive mass, every label reached has positive inflow, hence positive
+outflow, and a label repeats, giving a cycle. So the set $H$ of labels $h$ of type (iii) contacts of positive mass is
+nonempty. If $H=\{0,1,2\}$, then $3\sum\sigma_k=3\theta$, so $3\lambda=0$ and $6\lambda=0$; so $|H|\le2$. Summing the
+coordinates of~\eqref{eq:w6-balance} over $H$: each type (iii) contact contributes $(3-|H|)$ times its mass, which is
+positive in total, and an arrow $k''\to k$ contributes $1_{k\in H}-1_{k''\in H}$ times its mass. So some arrow of positive
+mass goes from some $h\in H$ to some $i\notin H$.
+
+Now replace $D$ by $D-\sigma_h$ and $\tau_l$ by $\tau_l+\sigma_h$ ($l=1,2,3$); the sets $X_l$ do not change, the new
+$\theta$ is $\theta-3\sigma_h=0$, and $\lambda$ is unchanged. Now $\sigma_h=0$, $\sigma_i=\sigma_h+\lambda=\lambda$, and the
+third label $j$ has $\sigma_j=-\lambda-\sigma_h-\sigma_i=-2\lambda$. If $j\in H$ then $3\sigma_j=0$, i.e.\ $6\lambda=0$; so
+$H=\{h\}$. The $j$-th coordinate of~\eqref{eq:w6-balance} receives $-1$ times the positive total mass of the type (iii)
+contacts, and $-1$ times the mass of arrows leaving $j$; so some arrow of positive mass enters $j$. From $h$ it would give
+$\sigma_j-\sigma_h=\lambda$, i.e.\ $3\lambda=0$; so it comes from $i$: $-2\lambda-\lambda=\lambda$, i.e.\ $4\lambda=0$.
+Hence $\lambda\in\{0,1,2,3\}+4\ZZ$, and $6\lambda\ne0$ leaves $\lambda\equiv\epsilon\in\{1,-1\}$. Rename the labels
+$h,i,j$ as $0,1,2$: the left endpoints are $0,\epsilon,-2\epsilon\equiv2\epsilon$, which gives the form of the $J_k$.
+Finally, as $\tau_1+\tau_2+\tau_3=-\theta=0$, operation (a) with $t_l=-\tau_l$ makes $X_1=X_2=X_3=D$, and~\ref{Q:avoid}
+becomes $0\notin\inter D+\inter D+\inter D$.
+
+If $\epsilon=1$, the label triples $(1,1,1)$ and $(2,2,2)$ give open sums $(3,3+3w_1)$ and $(6,6+3w_2)$, which must miss
+$4$ and $8$: $3w_1\le1$, $3w_2\le2$. If $\epsilon=-1$, $J_1=[3,3+w_1]$ and $J_2=[2,2+w_2]$; the triples $(0,0,1)$ and
+$(1,2,2)$ give $(3,3+2w_0+w_1)$ and $(7,7+w_1+2w_2)$, which must miss $4$ and $8$: $2w_0+w_1\le1$ and $w_1+2w_2\le1$. Their
+sum is $2(w_0+w_1+w_2)=2$, so both are equalities and $w_0=w_2$.
+\end{proof}
+
+From now on the normalization of Lemma~\ref{lem:w6-starts} is in force. Put $w^*=\max\{w_0,w_1,w_2\}$.
+
+\begin{lemma}\label{lem:w6-traceD}
+$w^*>\frac12$; $\inter D+\inter D=\TT_4\setminus(-D)$; and $K_i=D$ for $i=1,2,3$.
+\end{lemma}
+
+\begin{proof}
+If $w^*\le\frac12$, then $4J_k=[4k\epsilon,4k\epsilon+4w_k]=[0,4w_k]\subseteq[0,2]$ for each $k$, so $4X_i=4D\subseteq[0,2]$ for all
+$i$, contrary to~\ref{Q:W} with $h=4$.
+
+Let $U=\inter D+\inter D$, the union of the open arcs $\inter J_k+\inter J_{k'}$. As $0\notin\inter D+\inter D+\inter D$, $U$
+misses $-\inter D$, and being open it misses $-D=\cl(-\inter D)$.
+
+$\epsilon=1$: $J_0=[0,w_0]$, $J_1=[1,1+w_1]$, $J_2=[2,2+w_2]$. As $3w_1\le1<3w^*$, $w^*=\max\{w_0,w_2\}$ and
+$2w_1\le1-w_1=w_0+w_2$. Grouping the six pair sums by their left endpoint modulo $4$,
+\[
+U=(0,2w^*)\cup(1,2-w_2)\cup(2,3-w_1)\cup(3,4-w_0),
+\]
+(left endpoint $0$: $(0,2w_0)$ and $(4,4+2w_2)$; $1$: lengths $w_0+w_1$; $2$: lengths $w_0+w_2\ge2w_1$; $3$: $w_1+w_2$).
+Here $-D=[4-w_0,4]\cup[3-w_1,3]\cup[2-w_2,2]$, so $\TT_4\setminus(-D)=(0,2-w_2)\cup(2,3-w_1)\cup(3,4-w_0)$. As $2w^*>1$,
+$(0,2w^*)\cup(1,2-w_2)=(0,\max\{2w^*,2-w_2\})$, and this misses $[2-w_2,2]$, so $\max\{2w^*,2-w_2\}=2-w_2$ and
+$U=\TT_4\setminus(-D)$.
+
+$\epsilon=-1$: $J_0=[0,w_0]$, $J_1=[3,3+w_1]$, $J_2=[2,2+w_0]$, $w_1=1-2w_0$. As $w_1>0$, $w_0=w_2<\frac12$; so
+$w^*=w_1>\frac12$. The pair sums have left endpoints $0$ ($J_0+J_0$, $J_2+J_2$; length $2w_0=1-w_1$), $3$ ($J_0+J_1$; length
+$1-w_0$), $2$ ($J_0+J_2$, length $2w_0$; $J_1+J_1$, length $2w_1$), $1$ ($J_1+J_2$; length $1-w_0$). So
+\[
+U=(0,2w_0)\cup(1,2-w_0)\cup(2,2+2w^*)\cup(3,4-w_0),
+\]
+while $-D=[4-w_0,4]\cup[2w_0,1]\cup[2-w_0,2]$ and $\TT_4\setminus(-D)=(0,2w_0)\cup(1,2-w_0)\cup(2,4-w_0)$. As $2w^*>1$,
+$(2,2+2w^*)\cup(3,4-w_0)=(2,\max\{2+2w^*,4-w_0\})$, which misses $[4-w_0,4]$; so it equals $(2,4-w_0)$ and
+$U=\TT_4\setminus(-D)$.
+
+Traces: let $w\in K_i$ and $\{i,j,k\}=\{1,2,3\}$. By~\ref{Q:traces}, $w+\inter D\subseteq\TT_4\setminus(-D)$, so
+$w+u+u'\ne0$ for all $u\in\inter D$, $u'\in D$. Hence $-w\notin\inter D+\inter D=\TT_4\setminus(-D)$, i.e.\ $w\in D$. So
+$K_i\subseteq D=X_i\subseteq K_i$.
+\end{proof}
+
+\subsubsection{The grids}
+
+By the end of Section~\ref{sec:C5circle} there are units $n_p\in\Zp^\times$ such that, in the coordinate
+$a\mapsto 4n_pa/p\bmod4$ of $\TT_4$, the sides $X_{i,p}$ converge to the cores in measure and to the traces in Hausdorff
+distance. For $a\in\Zp$ put $\psi(a)=4a/p\bmod4\in\TT_4$ (well defined, and additive).
+
+\begin{lemma}[normalized grids]\label{lem:w6-gridnormal}
+There are $\epsilon_0\in\{1,-1\}$ and, for each $p$, integers $t_{1,p},t_{2,p},t_{3,p}$ with $t_{1,p}+t_{2,p}+t_{3,p}=0$, such
+that the sets $Y_{i,p}=\epsilon_0n_pX_{i,p}-t_{i,p}\subseteq\Zp$ satisfy:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $(Y_{1,p},Y_{2,p},Y_{3,p})$ is an admissible trio with $0\notin Y_{1,p}+Y_{2,p}+Y_{3,p}$, excess $r_p$, and
+$|Y_{i,p}|=|X_{i,p}|$; it is saturated (\ref{E:sat});
+\item for each $i$, $\psi(Y_{i,p})\to D$ in Hausdorff distance.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The normalization of Lemma~\ref{lem:w6-starts} is a composition of operations (a), (b) of Lemma~\ref{lem:w6-normal}
+(and a renaming of $D$), so on the cores and traces of the original sequence (in the coordinate above) it acts by
+$x\mapsto\epsilon_0x+c_i$ on side $i$, with $\epsilon_0\in\{\pm1\}$ and $c_1+c_2+c_3=0$ in $\TT_4$; by Lemma~\ref{lem:w6-traceD}
+it maps every trace onto $D$. Fix real representatives $c_i$ with $c_1+c_2+c_3\in4\ZZ$, let $t_{i,p}$ be the integer nearest to
+$-c_ip/4$ for $i=1,2$, and $t_{3,p}=-t_{1,p}-t_{2,p}$. Then $4t_{i,p}/p\to-c_i$ in $\TT_4$ for all $i$ (for $i=3$ because
+$c_1+c_2\equiv-c_3$). Since $\psi(\epsilon_0n_pa-t_{i,p})=\epsilon_0\cdot4n_pa/p-4t_{i,p}/p$, the set $\psi(Y_{i,p})$ is the
+image of $\{4n_pa/p:a\in X_{i,p}\}$ under the isometry $x\mapsto\epsilon_0x+c_i$ up to an $o(1)$ translation, which gives (b).
+For (a): $a\mapsto\epsilon_0n_pa$ is an automorphism of $\Zp$, and translations of the three sides by amounts with zero sum
+preserve the avoidance of zero and saturation; sizes and the excess are unchanged; and an affine image of $X$ is a
+translate of the affine image (with the same unit) of $X'$ if and only if $X$ is a translate of $X'$, so all corrections
+$\delta$ are unchanged and admissibility is preserved.
+\end{proof}
+
+In the rest of this section $p$ runs through the subsequence and is large, and we write $Y_i=Y_{i,p}$. Let
+$I_k=[k\epsilon,k\epsilon+w_k]\subseteq\RR$ (a real interval; for $\epsilon=-1$, $I_1=[-1,-1+w_1]$ and $I_2=[-2,-2+w_2]$).
+
+\begin{lemma}[full interiors]\label{lem:w6-full}
+For each $i$, $k$ and each compact interval $[x,y]$ in the interior of $I_k$, eventually every integer $z$ with
+$4z/p\in[x,y]$ satisfies $z\bmod p\in Y_i$.
+\end{lemma}
+
+\begin{proof}
+Otherwise, along a further subsequence there are $z_p$ with $4z_p/p\in[x,y]$ and $a_p=z_p\bmod p\notin Y_i$. By
+saturation $a_p=-(b_p+c_p)$ with $b_p\in Y_j$, $c_p\in Y_k$ ($\{i,j,k\}=\{1,2,3\}$). Passing to a subsequence,
+$\psi(a_p)\to x_0\in\inter J_k$ (the image of $[x,y]$), and by Lemma~\ref{lem:w6-gridnormal}(b), $\psi(b_p)\to y_0\in D$
+and $\psi(c_p)\to z_0\in D$, with $x_0+y_0+z_0=0$. Choose $y_n,z_n\in\inter D$ with $y_n\to y_0$, $z_n\to z_0$ ($D=\cl\inter D$);
+then $-y_n-z_n\to x_0$ lies in $\inter D$ for large $n$, so $0\in\inter D+\inter D+\inter D$, contrary to
+Lemma~\ref{lem:w6-starts}.
+\end{proof}
+
+\emph{Parts, lifts, cuts.} Let $\delta_p$ be the Hausdorff distance between $\psi(Y_i)$ and $D$, maximized over $i$; so
+$\delta_p\to0$, and we take $p$ so large that $3\delta_p$ is less than the least gap between components of $D$. Each
+$a\in Y_i$ is then within $\delta_p$ of exactly one $J_k$, and has exactly one representative $z\in\ZZ$ with
+$4z/p$ within $\delta_p$ of $I_k$ (the $\delta_p$-neighbourhood of $I_k$ has length less than $4$). Let $L_{ik}\subseteq\ZZ$ be
+the set of these representatives for the $a\in Y_i$ attached to $J_k$. Reduction modulo $p$ maps
+$L_{i0}\cup L_{i1}\cup L_{i2}$ bijectively onto $Y_i$. Every element of $L_{ik}$ lies within $\delta_pp/4$ of the real
+interval $\frac p4I_k$, and, as each endpoint of $J_k$ is within $\delta_p$ of $\psi(Y_i)$,
+\[
+m_{ik}:=\min L_{ik}=\tfrac{k\epsilon p}4+o(p),\qquad M_{ik}:=\max L_{ik}=\tfrac{(k\epsilon+w_k)p}4+o(p).
+\]
+The \emph{cut} is $c_k=\lfloor(k\epsilon+w_k/2)p/4\rfloor$. By Lemma~\ref{lem:w6-full} with $[x,y]=[k\epsilon+w_k/4,
+k\epsilon+3w_k/4]$, $c_k\in L_{ik}$ for large $p$ (its residue lies in $Y_i$, and $4c_k/p\in I_k$), and
+$c_k-m_{ik}$, $M_{ik}-c_k\ge w_kp/16$. Let $h^-_{ik}$ and $h^+_{ik}$ be the numbers of integers in $[m_{ik},c_k]$ and in
+$[c_k,M_{ik}]$ that are not in $L_{ik}$ (the \emph{lower} and \emph{upper holes}). The \emph{effective start} and
+\emph{effective end} are
+\[
+S_{ik}=m_{ik}+h^-_{ik},\qquad E_{ik}=M_{ik}-h^+_{ik}.
+\]
+As $c_k\in L_{ik}$, $|L_{ik}|=E_{ik}-S_{ik}+1$, so $|Y_i|=\sum_k(E_{ik}-S_{ik}+1)$; and $L_{ik}$ is the integer interval
+$[S_{ik},E_{ik}]$ when $h^-_{ik}=h^+_{ik}=0$.
+
+\begin{lemma}[three sets of integers]\label{lem:w6-integers}
+Let $L_1,L_2,L_3\subseteq\ZZ$ be finite and nonempty, $m_q=\min L_q$, $c_q\in L_q$, and $N\in\ZZ$ such that no
+$z_1+z_2+z_3=N$ with $z_q\in L_q$. Let $h=N-m_1-m_2-m_3$ and assume $c_q-m_q\ge h$ for each $q$. Let $\eta_q$ be the number of
+integers in $[m_q,c_q]$ not in $L_q$. Then $\sum_q(m_q+\eta_q)\ge N+1$, with equality only if $\eta_1=\eta_2=\eta_3=0$.
+\end{lemma}
+
+\begin{proof}
+If $h<0$, then $\sum m_q\ge N+1$, and equality forces $\sum\eta_q=0$. Let $h\ge0$ and $O_q=\{u\in[0,h]:m_q+u\in L_q\}$; the
+window $[m_q,m_q+h]$ lies in $[m_q,c_q]$, so $\eta_q\ge h+1-|O_q|$. For $q\ne q'$ and $q''$ the third index, no $u\in O_q$,
+$u'\in O_{q'}$ have $u+u'=h$, since $(m_q+u)+(m_{q'}+u')+m_{q''}=N$ would be a forbidden sum. So $O_q$ and $h-O_{q'}$ are
+disjoint subsets of $[0,h]$, $|O_q|+|O_{q'}|\le h+1$, and $\eta_q+\eta_{q'}\ge h+1$. Adding over the three pairs,
+$\sum\eta_q\ge\frac32(h+1)$, and $\sum(m_q+\eta_q)\ge N-h+\frac32(h+1)>N+1$.
+\end{proof}
+
+\begin{lemma}[contacts on the grids]\label{lem:w6-gridcontacts}
+Let $k_1,k_2,k_3\in\{0,1,2\}$ and $n\in\ZZ$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\epsilon(k_1+k_2+k_3)=4n$ \textup{(}a lower contact\textup{)}, then eventually $\sum_qS_{q,k_q}\ge np+1$, with
+equality only if $h^-_{q,k_q}=0$ for $q=1,2,3$.
+\item If $\sum_q(\epsilon k_q+w_{k_q})=4n$ \textup{(}an upper contact\textup{)}, then eventually $\sum_qE_{q,k_q}\le np-1$,
+with equality only if $h^+_{q,k_q}=0$ for $q=1,2,3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $z_q\in L_{q,k_q}$, $\sum_qz_q$ lies within $o(p)$ of $[np,np+(w_{k_1}+w_{k_2}+w_{k_3})p/4]$, and $w_{k_1}+w_{k_2}+w_{k_3}
+\le3w^*<3$; so eventually $np-p<\sum z_q<np+p$. As $0\notin Y_1+Y_2+Y_3$, $\sum z_q\not\equiv0\pmod p$, so $\sum z_q\ne np$.
+Apply Lemma~\ref{lem:w6-integers} with $L_q=L_{q,k_q}$, $c_q=c_{k_q}$, $N=np$: here $h=np-\sum_qm_{q,k_q}=o(p)$, while
+$c_{k_q}-m_{q,k_q}\ge w_{k_q}p/16$; and $\eta_q=h^-_{q,k_q}$. (b) Apply the same argument to the sets $-L_{q,k_q}$, the points
+$-c_{k_q}$ and $N=-np$: the minimum of $-L_{q,k_q}$ is $-M_{q,k_q}$, the holes between it and $-c_{k_q}$ are the upper holes, and
+$h=-np+\sum_qM_{q,k_q}=o(p)$. The conclusion $\sum_q(-M_{q,k_q}+h^+_{q,k_q})\ge-np+1$ is the claim.
+\end{proof}
+
+\subsubsection{The counts}
+
+Fix the following contacts, where $(i,j,k)$ runs over the cyclic permutations of $(1,2,3)$ and the label of side $q$ is
+written in position $q$.
+\begin{itemize}
+\item Lower, both signs: labels $(0,0,0)$ with $n=0$; side $i$ label $0$ and sides $j,k$ label $2$ ($\epsilon(0+2+2)=4\epsilon$,
+$n=\epsilon$); side $i$ label $2$ and sides $j,k$ label $1$ ($n=\epsilon$).
+\item Upper, $\epsilon=1$: every bijection $\rho$ from the sides to the labels ($w_0+(1+w_1)+(2+w_2)=4$, $n=1$).
+\item Upper, $\epsilon=-1$: side $i$ label $1$, sides $j,k$ label $0$ ($(-1+w_1)+2w_0=0$, $n=0$); side $i$ label $1$, sides
+$j,k$ label $2$ ($(-1+w_1)+2(-2+w_2)=-4$, $n=-1$), using $2w_0+w_1=w_1+2w_2=1$.
+\end{itemize}
+Their \emph{slacks} are, by Lemma~\ref{lem:w6-gridcontacts}, the nonnegative integers
+\begin{align*}
+d_0&=S_{10}+S_{20}+S_{30}-1, & d_i&=S_{i0}+S_{j2}+S_{k2}-\epsilon p-1, & e_i&=S_{i2}+S_{j1}+S_{k1}-\epsilon p-1,
+\end{align*}
+and, for $\epsilon=1$, $\operatorname{sl}(\rho)=p-1-\sum_qE_{q,\rho(q)}$; for $\epsilon=-1$,
+\[
+f_i=-1-E_{i1}-E_{j0}-E_{k0},\qquad g_i=-p-1-E_{i1}-E_{j2}-E_{k2}.
+\]
+Put $D_1=d_1+d_2+d_3$, $E_1=e_1+e_2+e_3$, and
+\[
+y=\tfrac14(3d_0+D_1+2E_1)=\sum_{q,k}S_{qk}-\tfrac94\epsilon p-3,
+\]
+\[
+x=\begin{cases}\frac12\sum_\rho\operatorname{sl}(\rho)=3p-3-\sum_{q,k}E_{qk}&(\epsilon=1),\\[2pt]
+\frac12\sum_i(f_i+g_i)=-\frac32p-3-\sum_{q,k}E_{qk}&(\epsilon=-1).\end{cases}
+\]
+For $y$ note $3d_0=3\sum_qS_{q0}-3$, $D_1=\sum_qS_{q0}+2\sum_qS_{q2}-3\epsilon p-3$ and
+$2E_1=2\sum_qS_{q2}+4\sum_qS_{q1}-6\epsilon p-6$. For $x$: each $E_{qk}$ occurs in exactly two of the six upper contacts; for $\epsilon=1$ these are the $\rho$ with
+$\rho(q)=k$; for $\epsilon=-1$, $E_{q0}$ occurs in $f_j,f_k$, $E_{q1}$ in $f_q,g_q$, $E_{q2}$ in $g_j,g_k$.
+
+\begin{lemma}\label{lem:w6-table}
+Let $M=|Y_1|+|Y_2|+|Y_3|$. Then $x,y\ge0$ and $x+y=\frac34p+3-M\le\frac34$. Moreover exactly one of the following holds:
+\begin{enumerate}[label=\textup{(\Roman*)}]
+\item $\epsilon=1$, $x=0$, $y=\frac14$, $p\equiv3\pmod4$, $M=3R+2$;
+\item $\epsilon=1$, $x=0$, $y=\frac34$, $p\equiv1\pmod4$, $M=3R$;
+\item $\epsilon=-1$, $x=\frac12$, $y=\frac14$, $p\equiv1\pmod4$, $M=3R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$x,y\ge0$ as sums of slacks. $M=\sum_{q,k}(E_{qk}-S_{qk}+1)$, which gives $x+y=\frac34p+3-M$ in both signs. As
+$M=p-r=p+3-R$ and $|Y_q|\ge R$ (admissibility), $M\ge3R=3(p+3-M)$, i.e.\ $4M\ge3p+9$, so $x+y\le\frac34$. Now
+$4(x+y)=3p+12-4M$ is an integer in $[0,3]$ congruent to $3p$ modulo $4$: for $p=4s+1$ it is $3$, $M=3s+3$, $R=s+1$,
+$M=3R$; for $p=4s+3$ it is $1$, $M=3s+5$, $R=s+1$, $M=3R+2$. If $\epsilon=1$, $x$ is an integer in $[0,\frac34]$, so
+$x=0$ and $y=x+y$. If $\epsilon=-1$, $2x=-3p-6-2\sum E_{qk}$ is odd, so $x=\frac12$, $x+y=\frac34$ and $y=\frac14$.
+\end{proof}
+
+\begin{lemma}[no holes]\label{lem:w6-noholes}
+All $h^\pm_{ik}$ vanish: each $L_{ik}$ is the integer interval $[S_{ik},E_{ik}]$.
+\end{lemma}
+
+\begin{proof}
+\emph{Upper holes.} Each $E_{qk}$ occurs in two of the six upper contacts, whose slacks are nonnegative integers totalling
+$2x\le1$. So one of the two has slack zero, which is the equality case of Lemma~\ref{lem:w6-gridcontacts}(b); hence
+$h^+_{qk}=0$. \emph{Lower holes.} We have $3d_0+D_1+2E_1=4y\le3$. $S_{q0}$ occurs in $d_0$; $S_{q1}$ in $e_j,e_k$;
+$S_{q2}$ in $e_q,d_j,d_k$ ($\{q,j,k\}=\{1,2,3\}$). If $d_0=1$ all lower slacks vanish. Otherwise $d_0=0$, which handles
+all $S_{q0}$; $E_1\le1$, so one of $e_j,e_k$ vanishes, which handles $S_{q1}$; and if $e_q\ne0$ then $E_1=1$, $D_1\le1$
+and one of $d_j,d_k$ vanishes, which handles $S_{q2}$. In each case the equality case of
+Lemma~\ref{lem:w6-gridcontacts}(a) gives $h^-_{qk}=0$.
+\end{proof}
+
+\subsubsection{The translate corrections}
+
+For $\epsilon=1$ put $f_i=g_i=0$. Then, for every $i$ and with $(i,j,k)$ a cyclic permutation,
+\begin{align}
+(S_{i0},S_{i1},S_{i2})&=U+S_{i2}(1,1,1)+(d_i,-e_i,0),\label{eq:w6-rowS}\\
+(E_{i0},E_{i1},E_{i2})&=V+E_{i1}(1,1,1)+(f_i,0,g_i),\label{eq:w6-rowE}
+\end{align}
+with vectors $U,V$ independent of $i$. For~\eqref{eq:w6-rowS} take $U=(\epsilon p+1-\sum_qS_{q2},\ \sum_qS_{q1}-\epsilon p-1,\
+0)$ and use the definitions of $d_i,e_i$. For~\eqref{eq:w6-rowE} with $\epsilon=-1$ take $V=(1+\sum_qE_{q0},\ 0,\
+p+1+\sum_qE_{q2})$ and use the definitions of $f_i,g_i$. For $\epsilon=1$, $x=0$, so all six upper slacks vanish; comparing
+the bijection giving labels $0,1,2$ to sides $i,j,k$ with the one giving $1,0,2$, we get $E_{i0}-E_{i1}=E_{j0}-E_{j1}$, and
+similarly $E_{i2}-E_{i1}=E_{j2}-E_{j1}$; so~\eqref{eq:w6-rowE} holds with $V=(E_{i0}-E_{i1},0,E_{i2}-E_{i1})$. Consequently
+\[
+|Y_i|=\sum_k(E_{ik}-S_{ik}+1)=(V-U)\cdot(1,1,1)+3+3(E_{i1}-S_{i2})+(f_i+g_i-d_i+e_i),
+\]
+so $|Y_i|-(f_i+g_i-d_i+e_i)$ has the same residue modulo $3$ for $i=1,2,3$.
+
+\begin{lemma}\label{lem:w6-tworows}
+There are $i\ne i'$ with $(d_i,e_i,f_i,g_i)=(d_{i'},e_{i'},f_{i'},g_{i'})$ and $|Y_i|=|Y_{i'}|$.
+\end{lemma}
+
+\begin{proof}
+In case (I) or (III) of Lemma~\ref{lem:w6-table}, $4y=1$ gives $d_0=0$, $E_1=0$, $D_1=1$: all $e_i=0$ and exactly one $d_i$
+equals $1$. In case (I) ($f=g=0$) the two rows with $d_i=0$ agree. In case (III), $M=3R$ and $|Y_q|\ge R$ make all sizes
+equal, so $f_i+g_i-d_i$ is constant modulo $3$; the six numbers $f_i,g_i$ are nonnegative integers totalling $2x=1$, so
+$f_i+g_i$ equals $1$ on one row and $0$ on the others. If that row were not the row with $d_i=1$, the values of
+$f_i+g_i-d_i$ would be $1,-1,0$, distinct modulo $3$. So they are on the same row, and the other two rows agree. In case
+(II), $M=3R$, the sizes are equal, $f=g=0$, so $d_i-e_i$ is constant modulo $3$, and $3d_0+D_1+2E_1=3$. If $d_0=1$, all
+$d_i,e_i$ vanish. If $d_0=0$ and $E_1=0$, then $D_1=3$ and $d_1\equiv d_2\equiv d_3\pmod3$. The only pairwise distinct nonnegative integers
+with sum $3$ are $0,1,2$, which are not congruent modulo $3$; so two of the $d_i$ are equal, and those two rows agree. If $d_0=0$ and
+$E_1=1$, then $D_1=1$; if the units of $e$ and $d$ were on different rows, $d_i-e_i$ would take the values $1,-1,0$; so they
+are on the same row and the other two rows agree.
+
+The two agreeing rows have sizes congruent modulo $3$ by the remark before the lemma. All sizes are at least $R$ and total
+$M\le3R+2$, so each is at most $R+2$ and two of them differ by at most $2$; hence they are equal.
+\end{proof}
+
+\begin{proposition}[Step~\ref{C:three}]\label{prop:w6-C8}
+Hypothesis~\ref{T:hyp} is impossible.
+\end{proposition}
+
+\begin{proof}
+Take $i\ne i'$ as in Lemma~\ref{lem:w6-tworows}. By~\eqref{eq:w6-rowS} and~\eqref{eq:w6-rowE},
+$S_{ik}-S_{i'k}=S_{i2}-S_{i'2}$ and $E_{ik}-E_{i'k}=E_{i1}-E_{i'1}$ for all $k$, and
+$0=|Y_i|-|Y_{i'}|=3(E_{i1}-E_{i'1})-3(S_{i2}-S_{i'2})$. So one integer $\Delta$ satisfies $[S_{ik},E_{ik}]=[S_{i'k},E_{i'k}]+\Delta$
+for $k=0,1,2$, and by Lemma~\ref{lem:w6-noholes}, $Y_i=Y_{i'}+\Delta$ in $\Zp$. Let $s_0=|Y_i|=|Y_{i'}|$ and $i''$ the third
+index; $|Y_{i''}|\ge R$ and $M=2s_0+|Y_{i''}|\le3R+2$. Since $r\to\infty$, eventually $r\ge2$.
+\begin{itemize}
+\item If $s_0=R$: $Y_i$ is a translate of $Y_{i'}$ and $r\ge0$, so the first clause gives $\delta_{Y_i}=1$, and admissibility
+requires $|Y_i|\ge R+1$. \emph{This is the use of the first correction.}
+\item If $s_0=R+1$: then $|Y_{i''}|\le R$, so $|Y_{i''}|=R$. The other two sets are translates of each other of size
+$r+4$ and $r\ge2$, so the second clause gives $\delta_{Y_{i''}}=1$, and admissibility requires $|Y_{i''}|\ge R+1$.
+\emph{This is the use of the second correction.}
+\item If $s_0\ge R+2$: $M\ge2R+4+R>3R+2$.
+\end{itemize}
+Each case contradicts Lemma~\ref{lem:w6-gridnormal}(a).
+\end{proof}
+
+\begin{remark}[the second correction in Step~\ref{C:three}]\label{rem:w6-C8sharp}
+The case $s_0=R+1$ in the proof of Proposition~\ref{prop:w6-C8} is reached by saturated trios that are not solved. Let
+$p=1019$, so $p=4s+3$ with $s=254$ and $R=s+1=255$ for the trios below, and let (integer intervals reduced modulo $p$)
+\[
+X_1=[0,150]\cup[254,316]\cup[509,549],\qquad X_2=\{0\}\cup(X_1+1),\qquad X_3=X_2+1 .
+\]
+An exact computation (Section~\ref{sec:programs}) shows: $0\notin X_1+X_2+X_3$; the trio is saturated in all three orders;
+$|X_1|,|X_2|,|X_3|=R,R+1,R+1$ with excess $r=p-\sum|X_i|=252$; no $d\ne0$ gives $\ell_d(X_i)\le|X_i|+r+1$ for all three sets;
+$\delta_{X_1}=\delta_{X_2}=\delta_{X_3}=1$, and the margins $|X_i|-R-\delta_{X_i}$ are $-1,0,0$. So the trio violates the
+conditions~\eqref{eq:sym} only through the second correction on $X_1$ ($X_1$ is not a translate of $X_2$ or $X_3$, which are
+larger). As an illustration: in the coordinate $a\mapsto4a/p$ the three sets are within Hausdorff distance $0.007$ of translates of one set of the form
+of Lemma~\ref{lem:w6-starts} with $\epsilon=1$ ($w_1=252/p$, $w_2=164/p$, $w_0=1-w_1-w_2$). The same computation finds trios of this form ($X_1$ the union of three integer
+intervals starting near $0$, $s$, $2s+1$, each with at least $R/8$ points, $X_2=\{0\}\cup(X_1+1)$, $X_3=X_2+1$) with the same
+properties at every prime $p\equiv3\pmod4$ with $43\le p\le199$. These computations do not show that such trios occur among
+extremal failures; they show that the second correction cannot be removed from the last step of the argument.
+\end{remark}
+
+\begin{remark}\label{rem:w6-C8inputs}
+Step~\ref{C:three} uses~\ref{Q:avoid}, \ref{Q:traces}, \ref{Q:W} (only with $h=4$, in Lemma~\ref{lem:w6-traceD}) and the left
+contact distribution of~\ref{Q:weights} for the limits; on the grids it uses only saturation, the avoidance of zero, the
+Hausdorff convergence, the admissibility of the extremal trios and $r\to\infty$. Minimality and the failure of the trios
+are not used on the grids: the contradiction is with the corrections themselves.
+\end{remark}

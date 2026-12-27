@@ -1,0 +1,392 @@
+% Part II, file 4: Step B3, the second variation at one quarter.
+
+\subsection{Step~\ref{B:second}: the second variation at one quarter}\label{sec:w3-second}
+
+We use the definitions of Section~\ref{sec:second}: $b_D$, $b_E$, the simultaneous test with its largest rank $g$, the
+pairs of directions with $\nu=2^{n_0}$ and the matrices $P_j,Q_j$, and Lemmas~\ref{lem:schur2}--\ref{lem:plucker}
+(see (I6)). By Theorem~\ref{thm:w3-rank}, $r=k+1$ and $S(v,H_v,D)=0$; we write $H=H_v$ in this subsection when $v\in E$
+is fixed and generic, and $\omega$ for the nondegenerate form induced by $\iota_vS$ on $V=E/H$.
+
+\begin{theorem}[Step~\ref{B:second}]\label{thm:w3-second}
+Under \textup{(c)} and \textup{(n)}, $b_D=g=b_E$.
+\end{theorem}
+
+The proof occupies the rest of this subsection. Only $b_D\le b_E$ is used later (Section~\ref{sec:w2-A6}).
+
+\subsubsection{The restricted data}
+For generic $v\in E$ put $K=\{l\in D:S(v,l,E)=0\}$.
+
+\begin{lemma}\label{lem:w3-K}
+\textup{(a)} $K\cap E=H$ and $u(K)=\CC^3$; so $\dim K=\dim H+3$ and $D=E+K$, and $V=E/H\cong D/K$.
+\textup{(b)} $S(h,l,E)=0$ for $h\in H$, $l\in K$.
+\textup{(c)} For $l\in K$ there is a unique operator $A_l$ on $V$ with $\omega(A_l\bar p,\bar q)=S(l,p,q)$ for
+$p,q\in E$; it is self-adjoint for $\omega$, and for $h\in H$ the identity $\omega(A_h\bar y,\bar q)=S(h,y,q)$ holds for all
+$y\in D$, $q\in E$ (with $\bar y\in D/K\cong V$).
+\textup{(d)} $[A_h,A_l]=0$ for $h\in H$, $l\in K$.
+\textup{(e)} $\overline{P_il}=A_l\overline{P_iv}$ in $V\cong D/K$ for $l\in K$ and each list $i$.
+\end{lemma}
+
+\begin{proof}
+(a) $K\cap E=\{l\in E:\iota_vS(l,E)=0\}=H$. Given $\sigma\in\CC^3$ pick $c\in D$ with $u(c)=\sigma$; we need $e\in E$ with
+$\iota_vS(e,\cdot)|_E=-S(v,c,\cdot)|_E$, which is solvable because the right side vanishes on the radical $H$ of
+$\iota_vS|_{E\times E}$, by $S(v,H,D)=0$. The rest follows.
+
+(b) On a Zariski open set of $v$ the spaces $H_v$ and $K_v$ have constant dimension and regular bases (Cramer's rule, as in
+\S\ref{sec:generic}); so for $h\in H$, $l\in K$ there are regular local sections $h(v')\in H_{v'}$ and $l(v')\in K_{v'}$ through
+them with $u(l(v'))$ constant. Then $S(v',h(v'),l(v'))=-S(v',l(v'),h(v'))=0$. Differentiate along $z\in E$:
+$S(z,h,l)+S(v,h',l)+S(v,h,l')=0$, where $h'\in E$ (as $h(v')\in E$) and $l'\in E$ (as $u(l')=0$); the second term is
+$-S(v,l,h')=0$ and the third vanishes because $h\in H$ and $l'\in E$. So $S(z,h,l)=0$ for $z\in E$.
+
+(c) Well defined because $S(l,H,E)=S(l,E,H)=0$ by (b); self-adjoint because $S$ is alternating. For $y=e+k$ with $e\in E$,
+$k\in K$: $S(h,k,q)=0$ by (b), so $S(h,y,q)=S(h,e,q)=\omega(A_h\bar e,\bar q)$.
+
+(d) As in Lemma~\ref{lem:commuting}(b), for a section $l(v')$ of $K$ with constant sums and a velocity $w\in E$ of $v'$,
+differentiating $S(v',l(v'),q)=0$ ($q\in E$) gives $\omega(\overline{l'},\bar q)=-S(w,l,q)=\omega(A_l\bar w,\bar q)$, i.e.\
+$\overline{l'}=A_l\bar w$ (here $l'\in E$); likewise $\overline{h'}=A_h\bar w$. Differentiating $S(h,l,q)=0$ ((b)) gives
+$S(h',l,q)+S(h,l',q)=0$, i.e.\ $-\omega(A_lA_h\bar w,\bar q)+\omega(A_hA_l\bar w,\bar q)=0$.
+
+(e) Let $q\in E_j$. If $j=i$, both $S(v,P_il,q)$ and $S(l,P_iv,q)$ vanish (two arguments on list $i$). If $j\ne i$ and $k$ is the
+third list, tripartiteness gives $S(v,P_il,q)=S(P_kv,P_il,q)$, $S(l,P_iv,q)=S(P_kl,P_iv,q)$, and
+$0=S(v,l,q)=S(P_iv,P_kl,q)+S(P_kv,P_il,q)$. Hence $S(v,P_il,q)=S(l,P_iv,q)$ for all $q\in E$. The left side is
+$\omega(\overline{P_il},\bar q)$ ($S(v,K,E)=0$), and the right side is $\omega(A_l\overline{P_iv},\bar q)$ since $P_iv\in E$.
+\end{proof}
+
+For $p,q\in E$ and $l,l'\in K$ put $B_{p,q}(l,l')=\omega(A_l\bar p,A_{l'}\bar q)$. On $H\times H$ these are the forms $B^E_{p,q}$
+defining $b_E$ (Section~\ref{sec:second}). By (c), (d), $B_{p,q}(h,l)=B_{p,q}(l,h)$ for $h\in H$, $l\in K$.
+
+\subsubsection{The simultaneous test}
+
+\begin{lemma}\label{lem:w3-simul}
+Let $M_0=B(v,c)=\iota_vS+\iota_cJ$ with $(v,c)$ generic, so that its radical is $H'=H\oplus\CC l_*$ with $l_*\in K$ and
+$u(l_*)$ a generic vector of $\CC^3$, and let $M_\alpha=B(p_\alpha,w_\alpha)$ with $p_\alpha\in E_i$, $w_\alpha\in D_i$. Then the
+forms of Lemma~\ref{lem:schur2} satisfy $B'_{M_1,M_2}(h,l)=B_{p_1,p_2}(h,l)$ for $h\in H$, $l\in H'$.
+\end{lemma}
+
+\begin{proof}
+The description of $H'$ is the proof of Lemma~\ref{lem:simrestrict} ($H'\supseteq H$, $\dim H'/H=1$); a radical vector $l$
+satisfies $S(v,l,E)=M_0(l,E)=0$ (as $J(c,l,E)=0$), so $H'\subseteq K$, and $u(l_*)$ spans the radical of
+$\iota_{u(c)+g(v)}\det$, which is a generic line. Let $y\in E$ represent $-A_h\bar p_1$. For $z\in E$,
+$M_0(y,z)=S(v,y,z)=-\omega(A_h\bar p_1,\bar z)=-S(h,p_1,z)=M_1(h,z)$ (as $J(w_1,h,z)=0$); for $z\in K$ both sides vanish
+($S(v,z,E)=0$, $J(c,y,z)=0$; and $M_1(h,z)=S(p_1,h,z)=0$ by Lemma~\ref{lem:w3-K}(b)). Since $D=E+K$, $C_{M_1}h=\bar y$.
+Let $y''$ represent $C_{M_2}l$. Then $B'_{M_1,M_2}(h,l)=M_0(y,y'')=-M_0(y'',y)=-M_2(l,y)=-S(p_2,l,y)=S(l,p_2,y)
+=\omega(A_l\bar p_2,\bar y)=\omega(A_h\bar p_1,A_l\bar p_2)$.
+\end{proof}
+
+\begin{lemma}\label{lem:w3-gb}
+$b_E\le g\le b_D$.
+\end{lemma}
+
+\begin{proof}
+$b_E\le g$ is Lemma~\ref{lem:simrestrict}. For $g\le b_D$, fix generic $(v,c)$ and directions $(p_\alpha,w_\alpha)$ as in
+Lemma~\ref{lem:w3-simul}, and for small $t$ put $M_0(t)=t^{-1}\iota_{v+tc}\tau(t)$, $M_\alpha(t)=t^{-1}\iota_{p_\alpha+tw_\alpha}\tau(t)$.
+These are analytic at $t=0$ with values $B(v,c)$, $B(p_\alpha,w_\alpha)$ (proof of Proposition~\ref{prop:localtest}, using $u(v)=u(p_\alpha)=0$).
+Every $M_0(t)+\varepsilon M$ ($M$ in the span of the $M_\alpha(t)$) is $t^{-1}\iota_y\tau(t)$ for some $y$, so has rank at most $2r$, and
+$M_0(t)$ has rank $2r$ for small $t$ (it has rank $2r$ at $t=0$). Fix a complement $V'$ of the radical of $M_0(0)$; then $M_0(t)|_{V'}$
+is invertible for small $t$, the radical of $M_0(t)$ has a basis analytic in $t$ (Lemma~\ref{lem:graph}), and the forms
+$B'_{M_\alpha(t),M_\beta(t)}$ of Lemma~\ref{lem:schur2}, written in that basis, are analytic in $t$ (the formula in the proof of
+Lemma~\ref{lem:schur2}(c)). For $t\ne0$, by~\eqref{eq:expsub} and the first instance after Lemma~\ref{lem:schur2} (scaled by $t^{-1}$,
+which scales the forms by $t^{-1}$), they are the forms $B_{p',q'}$ of the full tensor at the point $(e^t,\Lambda_t(v+tc))$, at which the
+contraction has the maximal rank $2r$, with $p',q'$ in one list. At every point of maximal rank every combination of the $B_{p',q'}$ has
+rank at most $b_D$: the set of points of maximal rank at which some combination has rank $\ge b_D+1$ is Zariski open in the irreducible
+set of points of maximal rank (minors of the forms written by Cramer's rule), and if it were nonempty it would contain generic points.
+So every combination of the forms has rank $\le b_D$ for small $t\neq0$, hence at $t=0$, where they are the forms of the simultaneous
+test.
+\end{proof}
+
+\subsubsection{Consequences of $b_D=b_E+1$}
+Let $\mathsf B=\sum_\alpha B_{p_\alpha,q_\alpha}$ be a combination (pairs from one list each, coefficients absorbed) whose restriction to
+$H\times H$ has the generic rank $b_E$, and let $R=\operatorname{rad}(\mathsf B|_{H\times H})$. ``Generic'' combinations have this
+property, and so do all combinations near one that has it.
+
+\begin{lemma}\label{lem:w3-first}
+Suppose $b_D=b_E+1$. Then for every such $\mathsf B$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\mathsf B(l,r)=0$ for $l\in K$, $r\in R$;
+\item if $l_0\in K$ satisfies $\mathsf B(l_0,H)=0$, then $B_{p,q}(l_0,r)=0$ for every $r\in R$ and every $p,q$ in one $E_i$;
+for every $\sigma\in\CC^3$ such an $l_0$ with $u(l_0)=\sigma$ exists;
+\item $\sum_\alpha\omega(A_r\bar p_\alpha,A_lA_{r'}\bar q_\alpha)=0$ for $r,r'\in R$, $l\in K$;
+\item if $n_\alpha\in D_{i(\alpha)}$, $n'_\alpha\in D_{i(\alpha)}$ are arbitrary (with $i(\alpha)$ the list of the pair $\alpha$), then
+$\sum_\alpha\bigl[\omega(A_r\bar n_\alpha,A_{r'}\bar q_\alpha)+\omega(A_r\bar p_\alpha,A_{r'}\bar n'_\alpha)\bigr]=0$ for $r,r'\in R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Take the simultaneous test of Lemma~\ref{lem:w3-simul} with the directions of the pairs of $\mathsf B$, and let $\mathsf B'$ be the
+corresponding combination of the forms $B'$ on $H'=H\oplus\CC l_*$. By Lemma~\ref{lem:w3-simul}, $\mathsf B'$ agrees with $\mathsf B$ on
+$H\times H'$. If $\mathsf B(l_*,r)\neq0$ for some $r\in R$, choose $N\subseteq H$ on which $\mathsf B$ is nonsingular of size $b_E$; the
+residual of $\mathsf B'$ on $\operatorname{span}(r,l_*)$ after eliminating $N$ has the entries $0$ at $(r,r)$ and $\mathsf B(r,l_*)\ne0$ at
+$(r,l_*)$ (as $\mathsf B(r,N)=0$), so it has rank two and $\operatorname{rk}\mathsf B'\ge b_E+2$. By Lemma~\ref{lem:w3-gb}, this exceeds
+$g\le b_D=b_E+1$, a contradiction (the data are generic). So $\mathsf B(l_*,R)=0$. Since $\mathsf B(H,R)=0$ and $\mathsf B(l,r)$ depends
+only on $u(l)$ modulo this, and $u(l_*)$ ranges over a nonempty open subset of $\CC^3$ as $c$ varies, $\mathsf B(K,R)=0$. This holds for
+generic $v$ and generic combinations; on the open set where the ranks are the generic ones, $R$ and $K$ have regular bases, so the identity
+holds there identically.
+
+(ii) Existence: for $l\in K$ with $u(l)=\sigma$, the linear form $\mathsf B(l,\cdot)|_H$ vanishes on $R$ by (i), so it equals
+$\mathsf B(h_0,\cdot)|_H$ for some $h_0\in H$; take $l_0=l-h_0$. For small $\epsilon$ the combination $\mathsf B+\epsilon B_{p,q}$ still has
+rank $b_E$ on $H$; let $r(\epsilon)$ be a regular curve in its radical with $r(0)=r$. By (i), $(\mathsf B+\epsilon B_{p,q})(l_0,r(\epsilon))=0$.
+Differentiating at $0$: $B_{p,q}(l_0,r)+\mathsf B(l_0,r'(0))=0$, and $r'(0)\in H$, so the second term vanishes.
+
+(iii) Let $l\in H$ first. For small $\epsilon$, $v+\epsilon l$ is again generic and, by Lemma~\ref{lem:w3-K}(b),
+$S(v+\epsilon l,K,E)=0$; so $K$ and $H=K\cap E$ are unchanged. The induced form becomes $\omega((I+\epsilon A_l)\cdot,\cdot)$ and the
+operators become $(I+\epsilon A_l)^{-1}A_a$ (they still satisfy $\omega_\epsilon(A^\epsilon_a\bar p,\bar q)=S(a,p,q)$; the $A$'s commute
+by (d)). So $\mathsf B$ becomes $\mathsf B_\epsilon(a,a')=\sum_\alpha\omega(A_a\bar p_\alpha,(I+\epsilon A_l)^{-1}A_{a'}\bar q_\alpha)$. At every
+point of maximal rank of $\iota_\cdot S|_E$, every combination has rank $\le b_E$ on $H$ (as in the proof of Lemma~\ref{lem:w3-gb}), so the
+Schur complement of $\mathsf B_\epsilon|_H$ with respect to a nonsingular block of size $b_E$ vanishes; its first-order term is the
+restriction of $\frac d{d\epsilon}\mathsf B_\epsilon$ to $R\times R$, which is $-\sum_\alpha\omega(A_r\bar p_\alpha,A_lA_{r'}\bar q_\alpha)$.
+Now let $l=l_0$ with $\mathsf B(l_0,H)=0$ and replace $v$ by $v+\epsilon r$ ($r\in R\subseteq H$); again $H$, $K$ are unchanged and
+$\mathsf B_\epsilon(a,a')=\sum_\alpha\omega(A_a\bar p_\alpha,(I+\epsilon A_r)^{-1}A_{a'}\bar q_\alpha)$. Let $r'(\epsilon)$ be a regular curve in
+the radical of $\mathsf B_\epsilon|_H$ through $r'$. By (i) at $v+\epsilon r$, $\mathsf B_\epsilon(l_0,r'(\epsilon))=0$; differentiating and
+using $\mathsf B(l_0,H)=0$: $\sum_\alpha\omega(A_{l_0}\bar p_\alpha,A_rA_{r'}\bar q_\alpha)=0$. By self-adjointness and (d),
+$\omega(A_{l_0}\bar p,A_rA_{r'}\bar q)=\omega(\bar p,A_rA_{l_0}A_{r'}\bar q)=\omega(A_r\bar p,A_{l_0}A_{r'}\bar q)$. Every $l\in K$ is
+$l_0+h$ with $h\in H$ and $\mathsf B(l_0,H)=0$ (by (ii)), and the identity is linear in $l$.
+
+(iv) Fix $\alpha$, $i=i(\alpha)$, and by (ii) choose $l_0\in K$ with $u(l_0)=u(n_\alpha)$ and $\mathsf B(l_0,H)=0$. Then
+$n_\alpha-P_il_0\in E_i$, and
+$\omega(A_r\bar n_\alpha,A_{r'}\bar q_\alpha)=B_{n_\alpha-P_il_0,q_\alpha}(r,r')+\omega(A_r\overline{P_il_0},A_{r'}\bar q_\alpha)$.
+The first term vanishes: the combination $\mathsf B+\epsilon B_{n_\alpha-P_il_0,q_\alpha}$ has rank $\le b_E$ on $H$ for all $\epsilon$ (as
+in (iii)), so the first-order term of its Schur complement, $B_{n_\alpha-P_il_0,q_\alpha}|_{R\times R}$, vanishes. For the second, by
+Lemma~\ref{lem:w3-K}(e),(d),(e): $A_r\overline{P_il_0}=A_rA_{l_0}\overline{P_iv}=A_{l_0}A_r\overline{P_iv}=A_{l_0}\overline{P_ir}$, and
+$P_ir\in E_i$; so it equals $B_{P_ir,q_\alpha}(l_0,r')=0$ by (ii). The terms with $n'_\alpha$ are treated in the same way after
+writing $\omega(A_r\bar p_\alpha,A_{r'}\bar n'_\alpha)=-\omega(A_{r'}\bar n'_\alpha,A_r\bar p_\alpha)$.
+\end{proof}
+
+\subsubsection{Second forms near $z=1$}
+We now work in the local frame at $z=1$ of Lemma~\ref{lem:w3-expansion}: $F_{\rm loc}=\Lambda(s^4)\circ\mathcal D_s$ with
+$\Lambda(t)=t^{-1}J+S'+O(|t|)$. In these coordinates $E_i=\ker u_i$, and we fix $e_i\in\CC\mathbf w_i$ with $u_i(e_i)=1$,
+$e(\sigma)=\sum\sigma_ie_i$ and $\pi=I-e\circ u$. Since $S'$ agrees with $S$ when two arguments lie in $E$, the data $H$, $K$, $\omega$, $A_l$
+and $B_{p,q}$ defined with $S'$ coincide with those defined with $S$ (each involves at most one argument outside $E$). Fix generic $v\in E$,
+$l\in K$ with generic sums, and for each pair $\alpha$ of directions $p_\alpha,q_\alpha\in E_{i(\alpha)}$ and $n_\alpha,n'_\alpha\in
+\CC e_{i(\alpha)}$. In $\Lambda$-coordinates take the base and the directions
+\[
+x_\Lambda(s)=v+sl,\qquad y_{\alpha,\Lambda}(s)=p_\alpha+sn_\alpha,\quad y'_{\alpha,\Lambda}(s)=q_\alpha+sn'_\alpha ;
+\]
+in $F_{\rm loc}$-coordinates ($\xi=\mathcal D_s^{-1}\xi_\Lambda$) these are
+\[
+x(s)=v+e(u(l))+s\,\pi l,\qquad y_\alpha=p_\alpha+n_\alpha,\quad y'_\alpha=q_\alpha+n'_\alpha ,
+\]
+whose values at $s=0$ are generic in $D$ and in $D_{i(\alpha)}$ (the map $(v,\sigma)\mapsto v+e(\sigma)$ is an isomorphism $E\times\CC^3\to D$).
+
+Choose a complement $W$ of $H$ in $E$ and a plane $U\subseteq K$ complementary to $H\oplus\CC l$; then $D=W\oplus U\oplus H\oplus\CC l$.
+Let $M_0(s)=\iota_{x_\Lambda}\Lambda(s^4)$ and $M_\alpha(s)=\iota_{y_{\alpha,\Lambda}}\Lambda(s^4)$, $M'_\alpha(s)=\iota_{y'_{\alpha,\Lambda}}
+\Lambda(s^4)$, and $J_l=(\iota_lJ)|_{U\times U}$, which is nonsingular ($u$ identifies $K/H$ with $\CC^3$, and $\iota_lJ$ there is
+$\iota_{u(l)}\det$ with radical $\CC u(l)$).
+
+\begin{lemma}\label{lem:w3-pole}
+For small $s\ne0$, $M_0(s)$ has rank $2r$, $Y=W\oplus U$ is a complement of its radical, and its radical has the basis
+\[
+h_s=h+O(|s|^4)\quad(h\text{ in a basis of }H),\qquad y_s=sl+O(|s|^4),
+\]
+analytic in $s$. For the second forms $B'_s=B'_{M_\alpha(s),M'_\alpha(s)}$ of Lemma~\ref{lem:schur2} one has, for $h,h'\in H$,
+\begin{align*}
+B'_s(h_s,h'_s)&=B_{p,q}(h,h')+s\bigl[\omega(A_h\bar n,A_{h'}\bar q)+\omega(A_h\bar p,A_{h'}\bar n')-\omega(A_h\bar p,A_lA_{h'}\bar q)\bigr]+O(|s|^2),\\
+B'_s(y_s,h_s)&=s\,B_{p,q}(l,h)+O(|s|^2),\qquad B'_s(y_s,y_s)=O(|s|^2),
+\end{align*}
+where $(p,q,n,n')=(p_\alpha,q_\alpha,n_\alpha,n'_\alpha)$.
+\end{lemma}
+
+\begin{proof}
+\emph{The matrix of $M_0$ on $Y$.} Since $\iota_vJ=0$, $M_0(s)=s^{-3}\iota_lJ+\iota_vS'+s\,\iota_lS'+O(|s|^4)$. On $W\times W$:
+$\iota_lJ$ vanishes ($J(l,w,\cdot)=0$ for $w\in E$), and $S'(v,w,w')+sS'(l,w,w')=\omega(\bar w,\bar w')+s\,\omega(A_l\bar w,\bar w')$; so
+the block is $\Omega(s)+O(|s|^4)$, $\Omega(s)$ the matrix of $\omega((I+sA_l)\cdot,\cdot)$. On $W\times U$: $S(v,w,U)=0$ ($U\subseteq K$) and
+$J(l,w,\cdot)=0$, so the block is $O(|s|)$. On $U\times U$: $s^{-3}J_l+O(1)$. Block elimination gives that $M_0(s)|_Y$ is invertible for
+small $s\neq0$, with inverse
+\[
+\begin{pmatrix}\Omega(s)^{-1}+O(|s|^4)&O(|s|^4)\\O(|s|^4)&s^3J_l^{-1}+O(|s|^6)\end{pmatrix}
+\]
+(the Schur complement of the $U$-block in the $W$-block is $\Omega(s)+O(|s|^4)+O(|s|)O(|s|^3)O(|s|)$). As $\dim Y=\dim E-\dim H+2=2k+2=2r$
+and the rank is at most $2r$, the rank is $2r$ and the radical is the graph over $H\oplus\CC l$ of the map determined by the inverse.
+
+\emph{The radical.} For $h\in H$ the row $M_0(h,\cdot)|_Y$ is $O(|s|^4)$ on $W$ ($S(v,h,W)=0$, $S(l,h,W)=0$ by Lemma~\ref{lem:w3-K}(b),
+$J(l,h,\cdot)=0$) and $O(|s|)$ on $U$ ($S(v,h,U)=0$ by $S(v,H,D)=0$). Subtracting the vector of $Y$ with the same row gives
+$h_s=h+O(|s|^4)$. The base $x_\Lambda=v+sl$ is in the radical, and $v\in H$ ($\iota_vS(v,\cdot)=0$); so $y_s=x_\Lambda-v_s=sl+O(|s|^4)$ is a
+radical vector, and these vectors form a basis.
+
+\emph{Rows of the directions.} $M_\alpha(s)(a,\cdot)=\Lambda(s^4)(p+sn,a,\cdot)$, with $\iota_pJ=0$. For $a=h_s$: on $W$ it is
+$S'(p,h,\cdot)+sS'(n,h,\cdot)+O(|s|^4)=-\omega(A_h\overline{(p+sn)},\cdot)+O(|s|^4)$ (Lemma~\ref{lem:w3-K}(c); the $J$-terms vanish on
+$W\subseteq E$); on $U$ it is $O(|s|)$ ($S(p,h,U)=0$ by Lemma~\ref{lem:w3-K}(b), and $s^{-4}J(sn,h_s-h,\cdot)=O(|s|)$). For $a=y_s$: on $W$
+it is $sS'(p,l,\cdot)+O(|s|^2)=-s\,\omega(A_l\bar p,\cdot)+O(|s|^2)$; on $U$ it is $s^{-2}J(n,l,\cdot)+O(|s|)$. The same holds for $M'_\alpha$
+with $q,n'$.
+
+\emph{The forms.} With $N=M_0(s)|_Y$ and rows $\rho_a=M_\alpha(a,\cdot)|_Y$, $\rho'_b=M'_\alpha(b,\cdot)|_Y$, the definitions of
+Lemma~\ref{lem:schur2} give $B'_s(a,b)=-\rho_aN^{-1}\rho'^{\,t}_b$ (the vector $c_a\in Y$ with $M_0(c_a,\cdot)|_Y=\rho_a$ is
+$c_a^t=\rho_aN^{-1}$, and $M_0(c_a,c_b)=c_a^tNc_b=-\rho_aN^{-1}\rho'^{\,t}_b$). For covectors $\omega(\bar a,\cdot)$, $\omega(\bar b,\cdot)$ on
+$W\cong V$ and $T=I+sA_l$ one computes $\omega(\bar a,\cdot)\Omega(s)^{-1}\omega(\bar b,\cdot)^t=\omega(\bar b,T^{-1}\bar a)$. Hence, using the
+orders of the blocks of $N^{-1}$:
+\begin{itemize}
+\item $B'_s(h_s,h'_s)=\omega(T^{-1}A_h\overline{(p+sn)},A_{h'}\overline{(q+sn')})+O(|s|^2)$; expanding $T^{-1}=I-sA_l+O(|s|^2)$ and using
+$\omega(A_lA_h\bar p,\cdot)=\omega(A_h\bar p,A_l\,\cdot)$ gives the first formula (the contributions through $U$ are
+$O(|s|)O(|s|^3)O(|s|)$ and $O(1)O(|s|^4)O(|s|)$).
+\item $B'_s(y_s,h'_s)=s\,\omega(A_l\bar p,A_{h'}\bar q)+O(|s|^2)$; the $U$-contributions are $O(|s|^{-2})O(|s|^3)O(|s|)$ and
+$O(|s|^{-2})O(|s|^4)O(1)$.
+\item $B'_s(y_s,y_s)$: the $W$-part is $O(|s|^2)$, the mixed parts are $O(|s|^{3})$, and the $U$-part is
+$s^{-4}J(n,l,\cdot)|_U\,(s^3J_l^{-1}+O(|s|^6))\,J(n',l,\cdot)|_U^t+O(|s|^2)$. Since $n,n'$ lie on the same line $\CC e_{i(\alpha)}$, the two
+covectors $J(n,l,\cdot)|_U$ and $J(n',l,\cdot)|_U$ are proportional, and $\phi J_l^{-1}\phi^t=0$ for the alternating matrix $J_l^{-1}$; so
+the $U$-part is $O(|s|^2)$.
+\end{itemize}
+Finally $B_{p,q}(l,h')=\omega(A_l\bar p,A_{h'}\bar q)$.
+\end{proof}
+
+\subsubsection{The bounded covariant}
+Fix $n_0$ pairs of directions as in Section~\ref{sec:second}, $\nu=2^{n_0}$, and $q=(2r+b_D)\nu$. For a trilinear form $U_0$ on
+$D_1\times D_2\times D_3$ (with alternating extension $\tau_{U_0}$), a base input $x\in D$ and direction inputs $y_j,y'_j\in D_{i(j)}$ let
+\[
+\mathcal L_{U_0}(\delta)=\iota_x\tau_{U_0}\otimes I+\delta\sum_j\bigl(\iota_{y_j}\tau_{U_0}\otimes P_j+\iota_{y'_j}\tau_{U_0}\otimes Q_j\bigr),
+\]
+and let $\mathcal P(U_0)$ be the array of the coefficients of $\delta^{2b_D\nu}$ of the minors of order $q$ of $\mathcal L_{U_0}(\delta)$,
+a polynomial in the inputs. For $g=(g_i)\in\prod_iGL(D_i)$, $\mathcal L_{U_0\circ g}(x,y)=(g\otimes I)^t\mathcal L_{U_0}(gx,gy)(g\otimes I)$,
+so $\mathcal P(U_0\circ g)=\rho(g)\mathcal P(U_0)$ with $(\rho(g)\Phi)(x,y)=\Lambda^q(g\otimes I)^t\,\Phi(gx,gy)\,\Lambda^q(g\otimes I)$, a
+continuous right action in the sense of Proposition~\ref{prop:covariant}. $\mathcal P$ is homogeneous of degree $q$ in $U_0$.
+
+\begin{lemma}[minors of a perturbed symmetric matrix]\label{lem:w3-minors}
+Let $\Gamma(s)=\Gamma_0+s\Gamma_1+O(|s|^2)$ be an analytic family of symmetric matrices with $\operatorname{rk}\Gamma_0\le\rho$. Every minor of
+order $\kappa$ of $\Gamma(s)$ is $O(|s|^{\kappa-\rho})$. If $\operatorname{rk}\Gamma_0=\rho$ and $\Gamma_1$ vanishes on
+$\operatorname{rad}\Gamma_0\times\operatorname{rad}\Gamma_0$, every minor of order $\kappa>\rho$ is $O(|s|^{2(\kappa-\rho)})$.
+\end{lemma}
+
+\begin{proof}
+For the first claim expand the minor by multilinearity in its columns, each column being the column of $\Gamma_0$ plus $O(|s|)$; a term
+taking more than $\rho$ columns from $\Gamma_0$ vanishes. For the second, in a constant basis $N\oplus\operatorname{rad}\Gamma_0$ with
+$\Gamma_0|_N$ invertible write $\Gamma=\left(\begin{smallmatrix}\Gamma_{NN}&\Gamma_{NR}\\\Gamma_{RN}&\Gamma_{RR}\end{smallmatrix}\right)$; then
+$\Gamma_{NR}=O(|s|)$ and $\Gamma_{RR}=O(|s|^2)$, so $\Gamma=\mathcal U^t\operatorname{diag}(\Gamma_{NN},\Sigma)\,\mathcal U$ with
+$\mathcal U=\left(\begin{smallmatrix}I&\Gamma_{NN}^{-1}\Gamma_{NR}\\0&I\end{smallmatrix}\right)$ analytic and
+$\Sigma=\Gamma_{RR}-\Gamma_{RN}\Gamma_{NN}^{-1}\Gamma_{NR}=O(|s|^2)$. By the Cauchy--Binet formula the minors of order $\kappa$ of $\Gamma$ are
+combinations, with analytic coefficients, of those of $\operatorname{diag}(\Gamma_{NN},\Sigma)$, each of which contains a minor of $\Sigma$ of
+order at least $\kappa-\rho$.
+\end{proof}
+
+\begin{proposition}\label{prop:w3-bounded}
+Suppose $b_D>b_E$. Then $\mathcal P(F_{\rm loc})$ is bounded as $s\to0$, i.e.\ every coefficient of this polynomial in the inputs is a
+holomorphic function of $s$ at $s=0$.
+\end{proposition}
+
+\begin{proof}
+$\mathcal P(F_{\rm loc})$ is a polynomial in the inputs whose coefficients are meromorphic in $s$ (Lemma~\ref{lem:w3-expansion}). If some
+coefficient had a pole, let $s^{-e}$, $e>0$, be the highest pole order and $c(x,y)\ne0$ the polynomial of the coefficients of $s^{-e}$; then
+along the inputs $x(s)$, $y_\alpha$, $y'_\alpha$ above, whose values at $s=0$ are generic, the value would be $s^{-e}c(x(0),y)+O(|s|^{1-e})$,
+unbounded. So it suffices to show that $\mathcal P(F_{\rm loc})(x(s),y)$ is bounded.
+
+By equivariance, $\mathcal L_{F_{\rm loc}}(x(s),y)=(\mathcal D_s\otimes I)^t\mathcal L_{\Lambda}(x_\Lambda(s),y_\Lambda(s))(\mathcal D_s\otimes I)$.
+Let $\Theta(s)$ be the matrix whose columns are $\mathcal D_s^{-1}h_s$ ($h$ in a basis of $H$), $\mathcal D_s^{-1}y_s$, a basis of $W$, and
+$\mathcal D_s^{-1}(su)$ for $u$ in a basis of $U$. As $s\to0$ these tend to the basis of $H$, $e(u(l))$, the basis of $W$, and $e(u(u))$ (the
+complementary components of $h_s-h$ and $y_s-sl$ are $O(|s|^4)$, and $\mathcal D_s^{-1}(sl)=s\pi l+e(u(l))$), which together form a basis of
+$D$. So $\Theta$ is analytic with $\Theta(0)$ invertible, and it suffices to bound the minors of
+$\widetilde{\mathcal L}=(\Theta\otimes I)^t\mathcal L_{F_{\rm loc}}(\Theta\otimes I)$. In this basis the scalar part has the block form
+$\operatorname{diag}(0,\mathcal A(s))$, the first block on the radical; $\mathcal A(s)$ is the matrix of $M_0(s)$ on the vectors of $W$ and
+$s$ times those of $U$, so $\det\mathcal A(s)=s^4\det(M_0(s)|_Y)$, and $\det(M_0(s)|_Y)=\det\Omega(0)\cdot s^{-6}\det J_l\cdot(1+O(|s|))$
+by the block computation in Lemma~\ref{lem:w3-pole}; so $\det\mathcal A(s)$ has a pole of order exactly two. By Lemma~\ref{lem:leadminor} (for
+each fixed small $s\ne0$; its hypothesis $\operatorname{rk}\Gamma\le b_D\nu$ is checked below; the change $G$ there is now the identity), the $\delta^{2b_D\nu}$-coefficients of the order-$q$ minors of
+$\widetilde{\mathcal L}$ are the order-$q$ minors of $\operatorname{diag}(\mathcal A(s)\otimes I,\Gamma(s))$, where $\Gamma(s)$ is the
+matrix~\eqref{eq:Gammasigns} on the radical$\otimes\CC^\nu$ in the basis $\{\mathcal D_s^{-1}h_s,\mathcal D_s^{-1}y_s\}$. Every sign component of
+$\Gamma(s)$ is a combination of second forms at a point of maximal rank of the full tensor, so has rank $\le b_D$; hence the nonzero minors of
+order $q$ of that block matrix are $\det(\mathcal A(s))^\nu$ times minors of order $b_D\nu$ of $\Gamma(s)$.
+
+The second forms are natural under the change of coordinates $\mathcal D_s$: $B'$ computed for $F_{\rm loc}$ at $\mathcal D_s^{-1}a$,
+$\mathcal D_s^{-1}b$ equals $B'$ computed for $\Lambda$ at $a,b$. So by Lemma~\ref{lem:w3-pole} and~\eqref{eq:Gammasigns}, each sign component
+$\Gamma_\varepsilon(s)$ is, up to sign, the combination $\sum_\alpha\varepsilon_\alpha B'_s$ of the matrices of Lemma~\ref{lem:w3-pole} in the
+basis $(h_s,y_s)$: its constant term is $\operatorname{diag}(\mathsf B_\varepsilon|_{H\times H},0)$ with
+$\mathsf B_\varepsilon=\sum_\alpha\varepsilon_\alpha B_{p_\alpha,q_\alpha}$, which for generic directions has rank exactly $b_E$ (each sign pattern is a
+generic combination, the signs being absorbed in the $p_\alpha$), with radical $R_\varepsilon\oplus\CC y$, $R_\varepsilon$ the radical of
+$\mathsf B_\varepsilon|_H$. If $b_D\ge b_E+2$, Lemma~\ref{lem:w3-minors} gives order at least $\kappa_\varepsilon-b_E$ for a minor of order
+$\kappa_\varepsilon$ of $\Gamma_\varepsilon$. If $b_D=b_E+1$, the first-order term of $\Gamma_\varepsilon$ vanishes on
+$(R_\varepsilon\oplus\CC y)^2$: on $R_\varepsilon\times R_\varepsilon$ by Lemma~\ref{lem:w3-first}(iii),(iv) (applied to $\mathsf B_\varepsilon$), on
+$y\times R_\varepsilon$ by Lemma~\ref{lem:w3-first}(i), and at $(y,y)$ by Lemma~\ref{lem:w3-pole}; so a minor of order $\kappa_\varepsilon>b_E$
+has order at least $2(\kappa_\varepsilon-b_E)$. A minor of order $b_D\nu$ of the block diagonal $\Gamma=\bigoplus_\varepsilon\Gamma_\varepsilon$
+($\nu$ blocks) is zero or a product of minors of orders $\kappa_\varepsilon$ with $\sum_\varepsilon\kappa_\varepsilon=b_D\nu$. Its order is at least
+$\sum_\varepsilon\max(0,\kappa_\varepsilon-b_E)\ge\sum_\varepsilon(\kappa_\varepsilon-b_E)=(b_D-b_E)\nu\ge2\nu$ when $b_D\ge b_E+2$, and at least
+$2\sum_\varepsilon\max(0,\kappa_\varepsilon-b_E)\ge2(b_D-b_E)\nu=2\nu$ when $b_D=b_E+1$. Together with the pole of order $2\nu$ of $\det(\mathcal A)^\nu$,
+the minors are bounded.
+\end{proof}
+
+\subsubsection{The weights of the constant}
+
+\begin{lemma}\label{lem:w3-constant}
+Suppose $b_D>b_E$. Then $\mathcal P(F_{\rm u}(z))=C$ is one nonzero vector on all branches, and $\rho(g)C=C$ for $g\in G$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:w3-bounded}, $\mathcal P(F_{\rm loc})$ is holomorphic in $s$ at $s=0$; at $0$ and $\infty$, $\mathcal P(F)$ is
+bounded because $F$ is (Lemma~\ref{lem:Fbounds}(a)). The second paragraph of the proof of Proposition~\ref{prop:w3-covariant} and the
+constancy argument there use only these facts; so $\mathcal P(F_{\rm u})=C$ with $\rho(g)C=C$. For generic $z$ and inputs,
+$\mathcal P(T_z)(x,y)\neq0$ by Lemma~\ref{lem:leadminor} (the matrix $\Gamma$ has rank $b_D\nu$ for generic directions), and
+$\mathcal P(F_{\rm u}(z))=(z-1)^{-q}\rho(\Phi(z))\mathcal P(T_z)$ with $\Phi(z)=(\Phi_i(z))_i$ invertible; so $C\neq0$.
+\end{proof}
+
+Put $\kappa=\dim D-2r-b_D$; the left kernel of a matrix of rank $q$ in $D\otimes\CC^\nu$ has dimension $\kappa\nu$.
+
+\begin{lemma}[the complementary kernel]\label{lem:w3-kappa}
+If $b_D>b_E$, then $\kappa\le1$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal C$ be the closed cone of arrays of the form $\operatorname{Pl}(\mathsf A)\otimes\operatorname{Pl}(\mathsf B')$, $\mathsf A,\mathsf B'$
+subspaces of dimension $q$, together with $0$; by Lemma~\ref{lem:plucker}(a) it is the set of minor arrays of order $q$ of matrices of rank at
+most $q$. By Lemma~\ref{lem:leadminor}, $\mathcal P(T_z)(x,y)\in\mathcal C$ for generic $(z,x,y)$, hence for all; so $C(x,y)\in\mathcal C$, and on
+the open set $\mathcal X=\{(x,y):C(x,y)\neq0\}$ the first factor $\mathsf A(x,y)$ (the column space of any matrix with these minors) is well
+defined and depends continuously on $(x,y)$; put $\mathcal K(x,y)=\{Y\in D\otimes\CC^\nu:Y^t\mathsf A(x,y)=0\}$, of dimension $\kappa\nu$; it is the
+left kernel of every matrix of rank $q$ whose minor array is $C(x,y)$.
+
+Let $g\in G$. For $z$ outside a finite set $Z_0$ (independent of $g$) the generic conditions of Lemma~\ref{lem:leadminor} hold at
+$(T_z,x',y')$ for $(x',y')$ in a nonempty Zariski open set, and $(x,y)\mapsto(\Phi(z)gx,\Phi(z)gy)$ is a linear isomorphism; so for
+$(x,y)$ in a dense subset of $\mathcal X$, $C(x,y)=\mathcal P(F_{\rm u}(z)\circ g)(x,y)$ is the minor array of the matrix $\mathcal L_*$ of
+Lemma~\ref{lem:leadminor} for the form $F_{\rm u}(z)\circ g$, whose left kernel ($=\ker\Gamma$) is contained in $\ker\iota_x(F_{\rm u}(z)\circ g)\otimes\CC^\nu$. So
+$\mathcal K(x,y)\subseteq\ker\iota_x(F_{\rm u}(z)\circ g)\otimes\CC^\nu$; this is a closed condition on $(z,g,x,y)$ over $\mathcal X$, so it holds for
+all $(x,y)\in\mathcal X$, all $g\in G$ and all $z$. Multiplying the form by $s$ does not change the kernel, and $sF_{\rm u}\to J\circ G_X$ as
+$s\to0$ (Lemma~\ref{lem:w3-expansion}); so $\mathcal K(x,y)\subseteq\ker\iota_x(J\circ G_X\circ g)\otimes\CC^\nu$ for every $g\in G$.
+
+By Lemma~\ref{lem:w3-pair}, $J\circ G_X\circ g$ is the alternating extension of $\prod_if_i$ with $f_i=c_i\langle g_i\cdot,w_i\rangle$, $c_i\neq0$;
+and $h\in\ker\iota_x(f_1\wedge f_2\wedge f_3)$ iff $f_i(x_i)f_j(h_j)=f_j(x_j)f_i(h_i)$ for $i\neq j$ (expand
+$\iota_x(f_1\wedge f_2\wedge f_3)(h,\cdot)$ in the independent covectors $f_1,f_2,f_3$, which live on different lists). These conditions do not
+change if the $f_i$ are rescaled. For $g$ as in Theorem~\ref{thm:w3-blocks}(a), $f_j\propto\langle T_{ij}^{-1}\cdot,y_{\mathsf B}\rangle$ for
+$j\in\mathsf B$ (base $i$), where $y_{\mathsf B}=h_{\mathsf B}^{-1}w_i$ is an arbitrary unit vector (M5). The conditions are polynomial in the
+conjugates of the $y_{\mathsf B}$ and homogeneous, so they hold with $\langle\cdot,y_{\mathsf B}\rangle$ replaced by an arbitrary covector
+$\varphi_{\mathsf B}$. For $i,j$ in different blocks this gives $x_i\otimes h_j=h_i\otimes x_j$, so $h_i=cx_i$, $h_j=cx_j$. For $i\neq j$ in one
+block it gives $x_i\cdot T_{ij}^{-1}h_j=h_i\cdot T_{ij}^{-1}x_j$ in the symmetric square; for generic $x$ the vectors $x_i$ and $T_{ij}^{-1}x_j$
+are independent, and unique factorization gives $h_i=cx_i$, $h_j=cx_j$. The scalar is the same for all pairs. So the intersection of these
+kernels is $\CC x$, and $\kappa\nu=\dim\mathcal K\le\nu$.
+\end{proof}
+
+\begin{lemma}[weights]\label{lem:w3-weights}
+Suppose $b_D>b_E$. In an orthonormal basis of each $\CC^{m_i}$ consisting of $w_i$ and a basis of $E'_i$, let the \emph{weight} of a
+component of $C$ (an entry of the array, indexed by row and column multi-indices, times an input monomial) be the number of occurrences of
+the vectors $w_i$ among its row indices, column indices and input coordinates. Then every nonzero component of $C$ has weight
+$q\sum_i1/m_i$, and weight at most $8\nu$.
+\end{lemma}
+
+\begin{proof}
+\emph{Slots per list.} For $c=(c_1,c_2,c_3)$ acting by scalars on the lists, $U_0\circ c=c_1c_2c_3U_0$ for tripartite $U_0$, so
+$\rho(c)\mathcal P(U_0)=(c_1c_2c_3)^q\mathcal P(U_0)$; and $\rho(c)$ multiplies a component by $\prod_jc_j^{N_j}$, where $N_j$ counts the row
+indices, column indices and input coordinates belonging to list $j$. So every nonzero component of $C$ has $N_j=q$ for $j=1,2,3$.
+
+\emph{Invariance.} For a block $\mathsf B$ with base $i$ and count $m$, let $Z=m\,w_iw_i^*-I$ (traceless Hermitian) and
+$h_\theta=e^{\mathrm i\theta Z}\in SU(m)$. The element $g_\theta$ of Theorem~\ref{thm:w3-blocks}(a) acts on each list $j\in\mathsf B$ as
+$T_{ij}h_\theta T_{ij}^{-1}=e^{\mathrm i\theta(mw_jw_j^*-I)}$, i.e.\ by $e^{\mathrm i(m-1)\theta}$ on $w_j$ and $e^{-\mathrm i\theta}$ on $E'_j$, and
+trivially on the other lists. Since $\rho(g_\theta)$ is diagonal in our bases, it multiplies a component by
+$\prod_{j\in\mathsf B}e^{-\mathrm i\theta N_j}e^{\mathrm im\theta n_j}$, where $n_j$ is the number of occurrences of $w_j$. Invariance of $C$ gives
+$m\sum_{j\in\mathsf B}n_j=|\mathsf B|q$ for every nonzero component; summing over the blocks, the weight is $q\sum_i1/m_i$.
+
+\emph{The bound.} Let $\mathcal D'_\lambda=G_X^{-1}\mathcal D_\lambda G_X$; it acts as $\lambda$ on $w_i$ and as $1$ on $E'_i$, so $\rho(\mathcal D'_\lambda)$
+multiplies a component of weight $n$ by $\lambda^n$. As $\rho$ reverses products and $C=\rho(G_X)C_{\rm loc}$ with
+$C_{\rm loc}=\mathcal P(F_{\rm loc})$ (constant), $C$ has a nonzero component of weight $n$ iff $C_{\rm loc}$ has a nonzero component of weight $n$
+for $\mathcal D_\lambda$, i.e.\ in a basis adapted to $E_i\oplus\CC\mathbf w_i$ counting the vectors $\mathbf w_i$. Write $F_{\rm loc}=s^{-1}J+F^\flat$
+as in~\eqref{eq:w3-Fexp}, and accordingly $\mathcal L_{F_{\rm loc}}=s^{-1}\mathcal J(\delta)+\mathcal L^\flat(\delta)$. By the paragraph ``the rank on a
+pure tensor'' of Section~\ref{sec:second}, $\mathcal J(\delta)=\sum_v(\iota_{e_v}J)\otimes\mathsf X_v(\delta)$ has rank at most $2\nu$ for every
+$\delta$, because $\mathsf X_v(\delta)=x_vI+\delta\sum_j((y_j)_vP_j+(y'_j)_vQ_j)$ (pairs $j$ of the list of $v$) commute for $v$ in different
+lists. Expand a minor of order $q$ of $\mathcal L_{F_{\rm loc}}$ by multilinearity in its columns, grouping by the set $\Sigma$ of columns
+taken from $s^{-1}\mathcal J$: the terms with $|\Sigma|>2\nu$ vanish. In a term with $|\Sigma|\le2\nu$, a monomial is a product of $|\Sigma|$
+components of $s^{-1}J$, each with three complementary slots and order $-1$, and of components of $F^\flat$, each of order at least its number
+of complementary slots~\eqref{eq:w3-Fexp}. So a contribution of weight $n$ has order at least $(n-3|\Sigma|)-|\Sigma|\ge n-8\nu$. As
+$C_{\rm loc}$ is constant, its components of weight $n>8\nu$ vanish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:w3-second}]
+By Lemma~\ref{lem:w3-gb}, $b_E\le g\le b_D$; suppose $b_D>b_E$. By Lemmas~\ref{lem:w3-constant} and~\ref{lem:w3-weights},
+$q\sum_i1/m_i\le8\nu$, and by Lemma~\ref{lem:w3-kappa}, $q=(M-\kappa)\nu\ge(M-1)\nu$ with $M=m_1+m_2+m_3$. By the Cauchy--Schwarz
+inequality $\sum_i1/m_i\ge9/M$, so $9(M-\kappa)\le8M$, i.e.\ $M\le9\kappa\le9$. As every $m_i\ge3$, $M=9$, $m_1=m_2=m_3=3$, $\kappa=1$, and
+$q=8\nu$. By (n) and Theorem~\ref{thm:w3-blocks}, the three lists do not form one block, so some block is a single list $\{i\}$; by the proof
+of Lemma~\ref{lem:w3-weights} every nonzero component of $C$ has $n_i=q/3=8\nu/3$ occurrences of $w_i$. Since $\nu=2^{n_0}$, this is not an
+integer. So $C=0$, contradicting Lemma~\ref{lem:w3-constant}. Hence $b_D\le b_E$, and $b_D=g=b_E$.
+\end{proof}
+
+\emph{Uses:} (c) and (n) through Theorem~\ref{thm:w3-blocks} and Theorem~\ref{thm:w3-rank}; (n) once more at $M=9$ (a block of one list);
+rationality (through Proposition~\ref{prop:w3-covariant}). The counts $m_i\ge5$ and $M\ge17$ of Theorem~B are not needed: $M\ge10$ suffices
+for the inequality $9(M-1)>8M$, and $M=9$ is handled by the integrality of the weight of a single block.

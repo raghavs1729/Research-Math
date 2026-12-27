@@ -1,0 +1,500 @@
+% Part W8b, Stage 5: the final count.
+%
+% New notation of this file:
+%   \hat q=q+1, \Sigma=\sigma_A+\sigma_B+\sigma_C, a_X=P^+_X, a=a_A+a_B+a_C, T_X=t_X-H_X, u_X(v)   Section \ref{sec:w8-S5}
+%   \Lambda=3\hat q-3+2\Sigma+4a+e                                                         Lemma \ref{lem:w8b-five}
+%   B_X, b_X, l_X (half-integer offsets of high points), r_X, "meets", "clipped"          Section \ref{sec:w8b-half}
+
+\subsection{Stage 5: the final count}\label{sec:w8-S5}
+
+In this subsection we prove Proposition~\ref{prop:w8-S5}. We assume the conclusion of Stage~4: the normalized
+failures satisfy (a)--(c) of Stage~1 and $|X\triangle[0,\lfloor p/4\rfloor]|=o(p)$, there is an exact cut
+(Definition~\ref{def:w8-cut}), $q\ge2$, and $m_X>0$ for every $X$; and we derive a contradiction for large $p$.
+We use the cut notation with the exact cut, the seam notation (Definition~\ref{def:w8b-seamnot}) and the notation of
+the subsection on short and long sets: $S_X$, $J_X$, $\sigma_X$, $\beta_X$, $F_X=H_Y+H_Z$, $\theta_X$. Put
+$\hat q=q+1\ge3$, $\Sigma=\sigma_A+\sigma_B+\sigma_C$, $a_X=P^+_X$ (the holes of $X$ in $(q,N-m_X]$), $a=a_A+a_B+a_C$,
+and for each $X$ the \emph{top offsets} $T_X=t_X-H_X\subseteq[0,t_X]$ and, for an integer $v$,
+$u_X(v)=|T_X\cap[0,v-1]|$ ($=0$ if $v\le0$). Note $0\in T_X$, $t_X\in T_X$, and
+$|H_X\cap(t_X-v,t_X]|=u_X(v)$.
+
+\begin{lemma}[basic facts]\label{lem:w8b-five}
+For every permutation $(X,Y,Z)$:
+\begin{enumerate}[label=(\alph*)]
+\item $P_X=\hat q-s_X+a_X$ and $2P_X=\hat q+\Sigma-2\sigma_X+2a_X$;
+\item $\alpha_X=U-3h_X-\hat q-1+e_X+\Sigma P+P_X+\psi_Y+\psi_Z$, and
+$\sum_V\alpha_V-2\sum_V\psi_V=\Lambda:=3\hat q-3+2\Sigma+4a+e$;
+\item $2h_Y\ge1+\frac12(\hat q+\Sigma)+a+e_Y+d_X+d_Z+\theta_Y$; in particular $2h_Y\ge1+P_V+\theta_Y$ for every set
+$V$, and $h_Y\ge2$;
+\item no two of $\theta_A,\theta_B,\theta_C$ vanish;
+\item if $u\in T_Y+T_Z$ and $u\le\alpha_X-1$, then $u\ne\alpha_X-1$ and $\alpha_X-1-u$ is a hole of $X$ in
+$[1,N-m_X]$; it exceeds $q$ if and only if $u<\alpha_X-\hat q$. Every hole of $X$ in $(q,N-m_X]$ arises in this way.
+Hence $\alpha_X\ne1$; $a_X>0$ if and only if $\alpha_X>\hat q$; for $v\le\alpha_X$, $u_Y(v)\le P_X$, the elements
+of $T_Y\cap[0,v-1]$ and of $T_Z\cap[0,v-1]$ are disjoint after the reflection $u\mapsto\alpha_X-1-u$, so
+$u_Y(v)+u_Z(v)\le v$ for $v=\alpha_X$; and if $\alpha_X\le\hat q$, then for every $u\in T_Y+T_Z$ with
+$u\le\alpha_X-1$ the position $u+\hat q-\alpha_X$ lies in $J_X$ (for $\alpha_X=\hat q$: $u\in J_X$);
+\item at most one set $X$ has $\alpha_X>\hat q$;
+\item if $b$ is an integer with $\max\{0,\alpha_Y,\alpha_Z\}\le b\le t_X$, then $\psi_X\ge b-2u_X(b)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $P_X=(q+1-s_X)+P^+_X$, and $s_X=\frac12(3\hat q-\Sigma)-(\hat q-\sigma_X)$ since $\sum_Vs_V=\frac12(3\hat q-\Sigma)$
+and $s_Y+s_Z=\hat q-\sigma_X$.
+
+(b) By Lemma~\ref{lem:w8-cutid}(b), $m_X=D_X-q=-1+q+h_X+U-P_X-\Sigma P-\beta_X$, $\beta_X=e_X+d_Y+d_Z$. Insert this
+and $t_V=\psi_V+2h_V-2-d_V$ ($V=Y,Z$) in $\alpha_X=t_Y+t_Z+1-m_X$. Summing,
+$\sum\alpha-2\sum\psi=4\Sigma P+e-3q-6$, and by (a) $2\Sigma P=3\hat q+\Sigma+2a$.
+
+(c) $Y$ is long, so by Lemma~\ref{lem:w8b-pos}(b), $h_X+h_Z-1+\theta_Y=|F_Y|\le m_Y+|J_Y|+a_Y=D_Y+1-s_Y+a_Y$, and by
+Lemma~\ref{lem:w8b-pos}(a) this is $U+h_Y-2-\beta_Y-a-(\sigma_X+\sigma_Z+s_Y)$, with
+$\sigma_X+\sigma_Z+s_Y=2\hat q-\sum s_V=\frac12(\hat q+\Sigma)$. By (a), $P_V\le\frac12(\hat q+\Sigma)+a$ for every $V$.
+Finally $2h_Y\ge1+\hat q/2\ge5/2$.
+
+(d) If $\theta_X=\theta_Y=0$ for $X\ne Y$, then (all $h\ge2$) Lemma~\ref{lem:w8-apeq} makes $H_Y,H_Z$ and $H_X,H_Z$
+arithmetic progressions with common differences, hence all three with the difference of $H_Z$, each with first
+term $0$; this contradicts Lemma~\ref{lem:w8b-tips}.
+
+(e) Let $u=(t_Y-v)+(t_Z-w)$ with $v\in H_Y$, $w\in H_Z$, so $s:=v+w=t_Y+t_Z-u$, and $s-m_X=\alpha_X-1-u$. If
+$u\le\alpha_X-1$ then $s\ge m_X$, and Lemma~\ref{lem:w8b-pos}(b) shows $s-m_X\notin X$, $s-m_X\in[0,N-m_X]$; as
+$0\in X$, $s\ne m_X$. Conversely, let $w'\in(q,N-m_X]$ be a hole of $X$. By \ref{I:sat} there are $y\in Y$,
+$z\in Z$ with $y+z\equiv q-w'$; as $0\le y+z\le p+D_X$ and $q-N\le q-w'<0$, $y+z=p+q-w'\ge p-N$. By (X1) and (X3)
+core points are at most $p/4+N/4$ and high points at most $L_V$, so a sum involving a core point is at most
+$p/4+N/4+p/2+o(p)<p-N$; hence $y,z$ are high points, $y=L_Y-v$, $z=L_Z-w$ with $v\in H_Y$, $w\in H_Z$, and
+$v+w=L_Y+L_Z-p-q+w'=m_X+w'$. The consequences: $u=0$ gives $\alpha_X\ne1$; the largest hole forced in this way is
+$\alpha_X-1$ (from $u=0$), and it exceeds $q$ iff $\alpha_X>\hat q$; for $v\le\alpha_X$ each $u\in T_Y\cap[0,v-1]$
+(with $0\in T_Z$) gives the hole $\alpha_X-1-u\ge1$, distinct for distinct $u$; if $u\in T_Y$ and
+$\alpha_X-1-u\in T_Z$ then $\alpha_X-1\in T_Y+T_Z$, which is impossible; and if $\alpha_X\le\hat q$ the holes
+$\alpha_X-1-u$ lie in $[1,q]$, so $q-(\alpha_X-1-u)=u+\hat q-\alpha_X\in J_X$.
+
+(f) Suppose $\alpha_X,\alpha_Y>\hat q$. Let $z^*=L_Z-t_Z$ (the least high point of $Z$), $w_X=\alpha_X-1$ and
+$w_Y=\alpha_Y-1$; by (e) these are holes of $X$, $Y$ in $(q,N-m_X]$, $(q,N-m_Y]$. By (e) and its proof, the only
+pair $(y,z)\in Y\times Z$ with $y+z\equiv q-w_X$ has $y+z=p+q-w_X$ with deficits adding up to $m_X+w_X=t_Y+t_Z$,
+i.e.\ $(y,z)=(L_Y-t_Y,z^*)$; likewise the only pair $(x,z)$ with $x+z\equiv q-w_Y$ is $(L_X-t_X,z^*)$. Put
+$S=Z\setminus\{z^*\}$, $X'=X\cup\{w_X\}$, $Y'=Y\cup\{w_Y\}$. Then $\bar q\notin S+X'+Y'$: a forbidden sum would use
+$w_X$ or $w_Y$; with $w_X$ and $y\in Y$, $z\in S$ it would need $(y,z)=(L_Y-t_Y,z^*)$; with $w_Y$ and $x\in X$
+likewise; with both, $w_X+w_Y+z\equiv q$ would need $z\equiv q-w_X-w_Y$, but $0<w_X+w_Y-q\le2N$ and
+$z\in[0,L_Z]$ with $L_Z<p-2N$, so $z=p+q-w_X-w_Y>L_Z$, impossible. Now \ref{I:exch} (with the roles of $X,Y,Z$
+there played by $Z,X,Y$, $m=z-1$, $t=1$) gives $2\le t-1+\max\{1,R-m\}=\max\{1,R-z+1\}=1$, as $z\ge R$: a
+contradiction.
+
+(g) By Lemma~\ref{lem:w8b-contact} and the definition of $\alpha$, $\mathcal K_X\ge\min\{t_X+1-\alpha_Y,t_X+1-\alpha_Z\}\ge
+t_X+1-b\ge1$. Take $v=t_X-b$ in~\eqref{eq:w8b-om}: $\omega_X\le t_X-b+2u_X(b)$, i.e.\ $\psi_X\ge b-2u_X(b)$.
+\end{proof}
+
+\begin{lemma}[three contacts]\label{lem:w8b-contact3}
+Assume an exact cut. If $X$ has maximal size, then $M_Y+M_Z\ge\min\{L_Y-t_Y,L_Z-t_Z\}+2$, so that
+$\mathcal K_X\ge\min\{m_Y-t_Z,m_Z-t_Y\}+2$.
+\end{lemma}
+
+\begin{proof}
+Let $\phi$ be as in the proof of Lemma~\ref{lem:w8b-contact}. As $\phi(v)\equiv2v$, the sets $\phi(Y),\phi(Z)$
+are a lift of $(2Y,2Z)$ in the sense of Definition~\ref{def:loss}, and $e(2Y,2Z)=e(Y,Z)\ge3$ by the invariance under
+dilations and \ref{I:loss} ($Y,Z$ are the two smaller sets). Two elements of $\phi(Y)+\phi(Z)$ are congruent modulo
+$p$ exactly when the corresponding sums are congruent; by the type analysis in the proof of
+Lemma~\ref{lem:w8b-contact}, distinct integers in one residue class arise only from a core-core sum $s$ and a mixed
+sum equal to $s$, giving $2s$ and $2s-p$ (a sum of two high points congruent to $s$ is $s+p$ and gives $2s$). So the
+projection loss of this lift is the number of distinct integers $s$ which are both a core-core sum and a mixed sum;
+there are at least three, $s_1<s_2<s_3$. Each mixed sum is at least $\min\{L_Y-t_Y,L_Z-t_Z\}$, and $s_3\le M_Y+M_Z$,
+so $M_Y+M_Z\ge s_1+2\ge\min\{L_Y-t_Y,L_Z-t_Z\}+2$. The last assertion follows as in Lemma~\ref{lem:w8b-contact}.
+\end{proof}
+
+\subsubsection{The price of a tail}
+
+Label the sets so that $\alpha_A\ge\alpha_B\ge\alpha_C$. By Lemma~\ref{lem:w8b-five}(e),(f), $a_B=a_C=0$ and $a=a_A$,
+and $\alpha_B\le\hat q$. For $V\in\{B,C\}$ put $\epsilon_V=1$ if $\alpha_V<\hat q$ and $\epsilon_V=0$ otherwise. If
+$\epsilon_V=1$ then $q$ is a hole of $V$ (as $0+0+q$ is forbidden) not of the form $\alpha_V-1-u$ with $u\ge0$, so in
+Lemma~\ref{lem:w8b-five}(e) one may replace $P_V$ by $P_V-\epsilon_V$: $u_X(v)\le P_V-\epsilon_V$ for $v\le\alpha_V$,
+$X\ne V$.
+
+\begin{lemma}[primary bound]\label{lem:w8b-primary}
+$\chi:=2P_A-\alpha_A+2(\psi_B+\psi_C)\ge0$.
+\end{lemma}
+
+\begin{proof}
+Write $x=\alpha_A$, $m=m_A$, $P=P_A$. If $x\le0$, all $\alpha\le0$ and Lemma~\ref{lem:w8b-five}(g) with $b=0$ gives
+$\psi_V\ge0$; so $\chi\ge0$. Let $x>0$. Since $\psi_B+\psi_C=t_B+t_C-\omega_B-\omega_C=x+m-1-\omega_B-\omega_C$, the claim
+is $2\Omega\le x+2P$ with $\Omega=\omega_B+\omega_C-m+1$.
+
+\emph{Case $t_B,t_C<m$.} Then $x\le t_B$ and $x\le t_C$, and $\max\{0,\alpha_A,\alpha_C\}=x=\max\{0,\alpha_A,\alpha_B\}$;
+by Lemma~\ref{lem:w8b-five}(g), $\psi_B\ge x-2u_B(x)$ and $\psi_C\ge x-2u_C(x)$, and by (e), $u_B(x),u_C(x)\le P$
+and $u_B(x)+u_C(x)\le x$. So $\psi_B+\psi_C\ge2x-2\min\{x,2P\}$ and $\chi\ge2P-x+4(x-\min\{x,2P\})\ge0$.
+
+In the other cases $t_B\ne m\ne t_C$ (as $m\notin F_A$), and exchanging $B,C$ (the claim is symmetric in them) we
+may assume $t_C>m$. Let $R=H_C\cap(m,\infty)$, $r_0=|R|$, $k=t_C-m+1$, $h=h_B$, $t=t_B$; $R\subseteq[m+1,m+k-1]$. The
+sums $H_B+R$ exceed $m$, so by Lemma~\ref{lem:w8b-pos}(b) $h+r_0-1\le|H_B+R|\le P$, and $P\le2h-1$ by
+Lemma~\ref{lem:w8b-five}(c); so $r_0\le h$. We claim:
+\begin{equation}\label{eq:w8b-tp5}
+2r_0>k\ \Longrightarrow\ P\ge\min\{t+r_0,\ h+2r_0-2\}.
+\end{equation}
+Indeed $R$ then contains two consecutive integers (a subset of $[m+1,m+k-1]$ without two consecutive integers has
+at most $k/2$ elements), so $\gcd^*(H_B+R)=1$ ($0\in H_B$). If $|H_B+R|\le h+2r_0-3$ and $H_B,R$ are not
+translates, Lemma~\ref{lem:integer} (with $\min\{h,r_0\}=r_0$) gives, whichever of the two has the larger diameter,
+$t=\operatorname{diam}H_B\le|H_B+R|-r_0$, so $P\ge t+r_0$. If they are translates, $r_0=h$, $|H_B+R|=2h-1$, and by
+Lemma~\ref{lem:w8-apeq} (or trivially if $h=1$) both are progressions of difference $1$; then $t=h-1$ and $P\ge2h-1=t+r_0$.
+
+\emph{Case $t_B<m<t_C$.} Let $d=t-2h+2$ and $l=|H_C\cap[m-t,m-1]|$. Reflection about $m$ gives $l\le t+1-h$
+($m-(H_C\cap[m-t,m-1])\subseteq[1,t]\setminus H_B$); the sums $t+(H_C\cap[m-t,t_C])$ exceed $m$, so $l+r_0\le P$. As
+$x=t+k\le t_C$ and $x=\max\{0,\alpha_A,\alpha_B\}$, Lemma~\ref{lem:w8b-five}(g) gives $\omega_C\le t_C-x+2u_C(x)=
+m-t-1+2(l+r_0)$; with $\omega_B\le2h-2$ we get $\Omega\le2h-2-t+2l+2r_0$, hence $\Omega\le t+2r_0$ (by $l\le t+1-h$),
+$\Omega\le2P+d$ (by $l\le t+1-h$ and $r_0\le P-h+1$) and $\Omega\le2P-d$ (by $l+r_0\le P$). If $\chi<0$, i.e.\
+$2\Omega>x+2P=t+k+2P$, then $t+k+2|d|<2P<t+4r_0-k$. So $2r_0>k+|d|$, and as $r_0\le k-1$, $k\ge|d|+3$; then
+$2P<t+4r_0-k\le(|d|+2h-2)+4r_0-|d|-3$, i.e.\ $P\le h+2r_0-3$, and~\eqref{eq:w8b-tp5} gives $P\ge t+r_0$. Then
+$2t+2r_0<t+4r_0-k$, i.e.\ $t<2r_0-k\le r_0-1\le h-1$, contradicting $t\ge h-1$.
+
+\emph{Case $t_B,t_C>m$.} Put $k_V=t_V-m+1$, $r_V=|H_V\cap(m,\infty)|$, $l_V=h_V-r_V$ ($V=B,C$). Reflection gives
+$l_B+l_C\le m+1$, and $r_V\le k_V-1$. By Lemma~\ref{lem:w8b-five}(c), $2h_B,2h_C\ge1+P+\theta$ (with the respective
+$\theta$), so $P\le h_B+h_C-1-\frac12(\theta_B+\theta_C)$; and $h_B+h_C-1\le m+r_B+r_C\le t_B+r_C$. We claim
+$P\ge h_B+3r_C-k_C-1$. If $2r_C\le k_C$, this follows from $P\ge|H_B+(H_C\cap(m,\infty))|\ge h_B+r_C-1$. If
+$2r_C>k_C$, \eqref{eq:w8b-tp5} (for the pair $H_B$, $H_C\cap(m,\infty)$) gives $P\ge\min\{t_B+r_C,h_B+2r_C-2\}$; the
+first value is impossible, since $P\ge t_B+r_C$ would force equality in $P\le h_B+h_C-1\le t_B+r_C$ and hence
+$\theta_B=\theta_C=0$, contradicting Lemma~\ref{lem:w8b-five}(d); and $h_B+2r_C-2\ge h_B+3r_C-k_C-1$. Likewise
+$P\ge h_C+3r_B-k_B-1$. With $\Delta=m+1-l_B-l_C\ge0$ and $\omega_V\le2h_V-2$, a direct computation gives
+$2\Omega-x\le h_B+h_C+3(r_B+r_C)-k_B-k_C-2-3\Delta\le2P$.
+\end{proof}
+
+\begin{proposition}[the price of a tail]\label{prop:w8b-tail}
+$\alpha_B=\hat q$ and $e=0$; and either $\alpha_A>\hat q=\alpha_C$ and $a=a_A=1$, or $\alpha_A=\hat q>\alpha_C$ and
+$a=0$. In particular all sets have size $R$.
+\end{proposition}
+
+\begin{proof}
+Write $x,y,z$ for $\alpha_A,\alpha_B,\alpha_C$. By Lemma~\ref{lem:w8b-five}(a),(b),
+\begin{equation}\label{eq:w8b-tpL}
+\Lambda=x+y+z-2(\psi_A+\psi_B+\psi_C)=(2P_A-\chi)+(y+z-2\psi_A),\qquad 2P_A+2P_B+2P_C=3\hat q+\Sigma+2a .
+\end{equation}
+If $y\le0$, then $z\le0$, $\psi_A\ge0$ (Lemma~\ref{lem:w8b-five}(g), $b=0$) and $\Lambda\le2P_A\le\hat q+\Sigma+2a$;
+but $\Lambda-(\hat q+\Sigma+2a)=2\hat q-3+\Sigma+2a+e>0$. So $y\ge1$, hence $y\ge2$ (as $y\ne1$).
+
+\emph{Case $y\le t_A$.} Lemma~\ref{lem:w8b-five}(g) with $b=y$ gives $y+z-2\psi_A\le4u_A(y)-(y-z)$. By (e),
+$u_A(y)\le P_B-\epsilon_B$, $u_A(z)\le P_C-\epsilon_C$ (also if $z\le0$, as then $u_A(z)=0$ and $P_C\ge\epsilon_C$), and
+$u_A(y)\le u_A(z)+(y-z)-\mathbf 1_{y>z}$ (if $y>z$, the window $[\max(z,0),y-1]$ has at most $y-z$ integers and
+$y-1\notin T_A$ by (e)). Hence $y+z-2\psi_A\le3P_B+P_C-3\epsilon_B-\epsilon_C-\mathbf 1_{y>z}$. With
+$2P_V=\hat q+\Sigma-2\sigma_V+2a_V$ and~\eqref{eq:w8b-tpL}:
+\begin{equation}\label{eq:w8b-tp7}
+\sigma_A+2\sigma_B+2a+e+\chi+3\epsilon_B+\epsilon_C+\mathbf 1_{y>z}\le3 .
+\end{equation}
+
+\emph{Case $y>t_A$.} Put $k=y-t_A$; $k=t_C+1-m_B\ge2$, since $t_C\ne m_B$. We claim
+\begin{equation}\label{eq:w8b-tp8}
+y-\psi_A\le2P_B+\sigma_B-2\epsilon_B-d_A .
+\end{equation}
+By (e) (with $X=B$ and $0\in T_C$), the $h_A$ offsets $u\in T_A\subseteq[0,t_A]$ give distinct holes $y-1-u$ of $B$
+in $[k-1,y-1]$. Since $y\le\hat q$, $k-1\le q$. Let $n=|S_B\cap[0,k-2]|$, and let $w$ be the least integer of
+$[k-1,q]$ not in $J_C$ (it exists as $q\notin J_C$). Then $J_C\cap[0,w-1]\supseteq(S_B\cap[0,k-2])\cup[k-1,w-1]$ has at
+least $n+w-k+1$ elements, and $S_A\subseteq J_C$ with $|J_C\setminus S_A|=\sigma_B$; so $|S_A\cap[0,w-1]|\ge
+n+w-k+1-\sigma_B$. As $w\notin J_C\supseteq(S_A+S_B)\cap[0,q]$, $S_A\cap[0,w]$ misses the $n$ integers
+$w-(S_B\cap[0,k-2])$; so $n+w-k+1-\sigma_B\le w+1-n$, i.e.\ $n\le(k+\sigma_B)/2$. Hence $B$ has at least
+$(k-1)-n\ge(k-2-\sigma_B)/2$ holes in $[0,k-2]$, and also the hole $q\ge y$ if $\epsilon_B=1$; so
+$P_B\ge h_A+(k-2-\sigma_B)/2+\epsilon_B$. Since $y-\psi_A=k+2h_A-2-d_A$, this is~\eqref{eq:w8b-tp8}. If $k':=z-t_A>0$,
+the same argument (with $B,C$ exchanged) gives $z-\psi_A\le2P_C+\sigma_C-2\epsilon_C-d_A$, and~\eqref{eq:w8b-tpL} gives
+\begin{equation}\label{eq:w8b-tp9}
+\sigma_A+2a+e+\chi+2\epsilon_B+2\epsilon_C+2d_A\le3 .
+\end{equation}
+If $k'\le0$, the offsets of $A$ below $z$ number at most $P_C-\epsilon_C$ and the others lie in $[\max(z,0),t_A]$, so
+$h_A\le P_C-\epsilon_C+1-k'$, and $z-\psi_A=k'+2h_A-2-d_A\le2P_C-2\epsilon_C-k'-d_A$. Bounding $y+z-2\psi_A$ by the sum of
+this and~\eqref{eq:w8b-tp8}, and by $2(y-\psi_A)-(k-k')$ with~\eqref{eq:w8b-tp8}, and averaging,
+$y+z-2\psi_A\le3P_B+P_C+\frac32\sigma_B-3\epsilon_B-\epsilon_C-2d_A-\frac k2$, and~\eqref{eq:w8b-tpL} gives
+\begin{equation}\label{eq:w8b-tp10}
+\sigma_A+\tfrac12\sigma_B+2a+e+\chi+3\epsilon_B+\epsilon_C+\tfrac k2+2d_A\le3 .
+\end{equation}
+
+\emph{Conclusion.} If $y<\hat q$, then $\epsilon_B=\epsilon_C=1$, and each of~\eqref{eq:w8b-tp7},~\eqref{eq:w8b-tp9},
+\eqref{eq:w8b-tp10} fails ($k\ge2$). So $y=\hat q$. By~\eqref{eq:w8b-tpL}, $x+y+z\equiv\Lambda\equiv\hat q-1\pmod2$ ($e$ is
+even), so $x=y=z=\hat q$ is impossible. If $z<\hat q$, then $\epsilon_C=1$, $y>z$, and each of the three inequalities
+gives $2a+e\le1$: $a=e=0$, hence $x\le\hat q$ (Lemma~\ref{lem:w8b-five}(e)) and $x=\hat q$. If $z=\hat q$, then
+$x>\hat q$, so $a=a_A\ge1$, and the inequalities give $a=1$, $e=0$.
+\end{proof}
+
+\subsubsection{Contained tails}
+
+\begin{proposition}[tails within the tips]\label{prop:w8b-contained}
+It is impossible that $\alpha_A\le\min\{t_B,t_C\}$ and $\alpha_B\le t_A$.
+\end{proposition}
+
+\begin{proof}
+Suppose both hold, and write $x,y,z$ for $\alpha_A,\alpha_B,\alpha_C$. For each $V$ put $b_V=\max\{0,\alpha_{V'},\alpha_{V''}\}$
+($V',V''$ the other two sets); then $b_V\le t_V$ by hypothesis, and Lemma~\ref{lem:w8b-five}(g) gives
+$\psi_V=b_V-2u_V(b_V)+w_V$ with $w_V\ge0$; put $w=w_A+w_B+w_C$.
+
+If $x\le0$, all $b_V=0$, $\psi_V\ge0$ and $\Lambda\le x+y+z\le0<\Lambda$. If $x>0\ge y$, then $\psi_A\ge0$,
+$\psi_B+\psi_C\ge2x-2\min\{x,2P_A\}$ (as in Lemma~\ref{lem:w8b-primary}), so $\Lambda\le x-4(x-2P_A)_+\le2P_A$, which
+is impossible as in the proof of Proposition~\ref{prop:w8b-tail}. So $x\ge y\ge2$, $b_B=b_C=x$ and $b_A=y$. Put
+$\mathsf b=u_B(x)$, $\mathsf c=u_C(x)$, $\mathsf u=u_A(y)$ and
+\[
+\chi'=2P_A-x+4(x-\mathsf b-\mathsf c),\qquad \psi'=3(P_B-\mathsf u)+(P_C+y-z-\mathsf u).
+\]
+By Lemma~\ref{lem:w8b-five}(e), $\mathsf b+\mathsf c\le\min\{x,2P_A\}$, so $\chi'\ge|2P_A-x|\ge0$; and $\mathsf u\le
+P_B$, $\mathsf u\le u_A(z)+y-z\le P_C+y-z$ (also if $z\le0$), so both parts of $\psi'$ are nonnegative. Substituting
+$\psi_A=y-2\mathsf u+w_A$, $\psi_B=x-2\mathsf b+w_B$, $\psi_C=x-2\mathsf c+w_C$ in $\Lambda=x+y+z-2\sum\psi$ gives
+$\Lambda=2P_A+3P_B+P_C-\chi'-\psi'-2w$, and with Lemma~\ref{lem:w8b-five}(a),(b):
+\begin{equation}\label{eq:w8b-c6}
+\sigma_A+2\sigma_B+2a_A+a_B+3a_C+e+\chi'+\psi'+2w=3 .
+\end{equation}
+\emph{$y=\hat q$.} If $y\le q$, then $\mathsf u\le P_B-1$ and $u_A(z)\le P_C-1$ (the hole $q$ is not used), so
+$\psi'\ge3+1$, contradicting~\eqref{eq:w8b-c6}. If $y>\hat q$, then $x>\hat q$, contradicting
+Lemma~\ref{lem:w8b-five}(f).
+
+\emph{A longer first tail.} Suppose $x>\hat q$, so $a_A\ge1$. If $z<\hat q$, then $u_A(z)\le P_C-1$ and $\mathsf u\le
+u_A(z)+\hat q-z-1$ ($y-1=q\notin T_A$), so $\psi'\ge P_C-u_A(z)+1\ge2$, and~\eqref{eq:w8b-c6} fails. So $z=\hat q$,
+and~\eqref{eq:w8b-c6} gives $a_A=1$, $\sigma_B=a_C=e=w=0$, $\sigma_A+a_B+\chi'+\psi'\le1$, hence $\mathsf u=P_B\le P_C$. As
+$2(P_C-P_B)=-2\sigma_C-2a_B$, $\sigma_C=a_B=0$ and $\psi'=0$; so $\chi'=1-\sigma_A$, $\Sigma=\sigma_A$ and
+$2P_A=\hat q+2-\sigma_A$. By~\eqref{eq:w8b-tpL}, $x+2\hat q\equiv\hat q-1\pmod2$, so $x-\hat q$ is odd. If $x>2P_A$, then
+$\chi'\ge3(x-2P_A)\ge3$; so $\hat q<x\le2P_A\le\hat q+2$ and $x=\hat q+1$. By Lemma~\ref{lem:w8b-five}(e) for $\alpha_A=x$,
+$x-1=\hat q\notin T_B\cup T_C$, and $T_B\cap[0,q]$ and $\hat q-(T_C\cap[0,q])$ are disjoint subsets of $[0,\hat q]$; also
+$\mathsf b=|T_B\cap[0,q]|$, $\mathsf c=|T_C\cap[0,q]|$. By Lemma~\ref{lem:w8b-five}(e) for $\alpha_C=\hat q$ (resp.\
+$\alpha_B=\hat q$), $T_B\cap[0,q]\subseteq J_C$ and $\mathsf b\le P_C$ (resp.\ $T_C\cap[0,q]\subseteq J_B$, $\mathsf c\le P_B$,
+and $T_A\cap[0,q]\subseteq J_B$); here $P_B=P_C=\frac12(\hat q+\sigma_A)$.
+
+If $\sigma_A=0$, then $\chi'=1$ gives $\mathsf b+\mathsf c=x=\hat q+1$, while $\mathsf b+\mathsf c\le P_B+P_C=\hat q$: impossible.
+So $\sigma_A=1$, $\chi'=0$, $\mathsf b+\mathsf c=\hat q+1$, and as $\mathsf b,\mathsf c\le\frac12(\hat q+1)$,
+$\mathsf b=\mathsf c=\mathsf u=P_A=P_B=P_C=\frac12(\hat q+1)$. Since $\sigma_B=\sigma_C=0$, $S_A=J_C$ and $S_A=J_B$, and
+$s_A=\frac12(\hat q-\Sigma)+\sigma_A=\frac12(\hat q+1)$. Hence $T_B\cap[0,q]=S_A$ and $T_A\cap[0,q]=S_A$ (inclusions
+between sets of the same size $\frac12(\hat q+1)$; for $T_A$ use $\mathsf u=P_B$ and $T_A\cap[0,q]\subseteq J_B$, with
+$|T_A\cap[0,q]|=u_A(\hat q)=\mathsf u$). The two disjoint sets $T_B\cap[0,q]$ and $\hat q-(T_C\cap[0,q])$ have
+$\mathsf b+\mathsf c=\hat q+1$ elements in $[0,\hat q]$, so they partition it. As $q\notin S_A=T_B\cap[0,q]$, $q\in
+\hat q-T_C$, i.e.\ $1\in T_C$. Finally, for $u\in T_A$ with $u\le q-1$, $u+1\in T_A+T_C$ and $u+1\le q=\alpha_B-1$, so by
+Lemma~\ref{lem:w8b-five}(e) (case $\alpha_B=\hat q$) $u+1\in J_B=S_A=T_A\cap[0,q]$. Starting from $0\in T_A$ we get
+$q\in S_A$, which is impossible ($0+0+q$ is forbidden).
+
+\emph{The last lengths.} So $x=y=\hat q$, and by parity $z\ne\hat q$; thus $z<\hat q$, and as above
+$\psi'\ge P_C+\hat q-z-\mathsf u\ge P_C-u_A(z)+1\ge2$. Then~\eqref{eq:w8b-c6} gives $a_A=a_C=\sigma_B=e=0$ and
+$\mathsf u=P_B$; also $a_B=0$, since the $\mathsf u$ offsets of $T_A\cap[0,q]$ give holes of $B$ in $[0,q]$ (case
+$\alpha_B=\hat q$), so $\mathsf u\le P_B-a_B$. Hence $\psi'=P_C-P_B+\hat q-z=\hat q-z-\sigma_C$ and $2P_A-\hat q=\sigma_C-\sigma_A$,
+and~\eqref{eq:w8b-c6} reads $3=\hat q-z+4(\hat q-\mathsf b-\mathsf c)+2w$. Since $\hat q-z=\psi'+\sigma_C\ge2$ and $\mathsf b+\mathsf c\le
+x=\hat q$: $z=\hat q-3$, $\mathsf b+\mathsf c=\hat q$, $w=0$, and $\psi'=3-\sigma_C\ge2$, $\mathsf b+\mathsf c\le2P_A$ give
+$0\le\sigma_A\le\sigma_C\le1$.
+
+As $w=0$ and $b_A=b_B=b_C=\hat q$: $\psi_A=\hat q-2P_B=-\Sigma$ (as $2P_B=\hat q+\Sigma$), $\psi_B=\hat q-2\mathsf b$,
+$\psi_C=\hat q-2\mathsf c=-\psi_B$, and $|\psi_B|\le2P_A-\hat q=\sigma_C-\sigma_A$ (as $\mathsf b,\mathsf c\le P_A$). By
+Lemma~\ref{lem:w8b-five}(b) (with $\alpha_A=\alpha_B=\hat q$, $e=a=0$, $2\Sigma P=3\hat q+\Sigma$):
+$U-3h_A=1-\sigma_C$ and $U-3h_B=1+\psi_B$. So $\psi_B\equiv-\sigma_C\pmod3$, and with $|\psi_B|\le\sigma_C-\sigma_A\le1$ this
+forces $\psi_B=-\sigma_C$ and $\sigma_A=0$. Hence $h_A=h_B$ and $\mathsf u=P_B=\frac12(\hat q+\sigma_C)=\mathsf b$. As
+$\sigma_A=\sigma_B=0$: $S_B=J_C=S_A$ and $S_C=J_A=J_B$, of size $s_C=\frac12(\hat q+\sigma_C)$. By
+Lemma~\ref{lem:w8b-five}(e) (cases $\alpha_B=\hat q$ and $\alpha_A=\hat q$), $T_A\cap[0,q]\subseteq J_B=S_C$ with
+$\mathsf u=|S_C|$ elements, and $T_B\cap[0,q]\subseteq J_A=S_C$ with $\mathsf b=|S_C|$ elements; so
+$T_A\cap[0,q]=T_B\cap[0,q]=S_C$.
+
+\emph{Identifying $A$ and $B$.} For $V\in\{A,B\}$ put $v_V=t_V-\hat q$ and $H'_V=H_V\cap[0,v_V]$; then
+$H_V\cap(v_V,t_V]=t_V-S_C$, so $n:=|H'_A|=h_A-|S_C|=|H'_B|$. Equality $w_V=0$ means
+$t_V-2h_V+2+d_V=\psi_V=\hat q-2u_V(\hat q)$, i.e.\ $d_V=2n-2-v_V$. As $e=0$ all sets have maximal size, so by
+Lemma~\ref{lem:w8b-contact3}, $\mathcal K_V\ge t_V+1-\hat q+2=v_V+3$. If $n=1$, then $d_V=-v_V\ge0$ gives
+$v_V=d_V=0$ for both $V$. Let $n\ge2$. Then $\max H'_V=v_V$: otherwise Lemma~\ref{lem:w8b-seampath} with
+$v=\max H'_V<v_V\le\mathcal K_V-1$ would give $d_V\ge2(n-1)-\max H'_V>d_V$. The colouring of
+Lemma~\ref{lem:w8b-seampath} for $V$ satisfies the rule~\eqref{eq:w8b-rule} also for $H'_V\subseteq H_V$; by
+Lemma~\ref{lem:w8b-colour} (for $H'_V$, $v=v_V$) it has at least $2(n-1)-v_V=d_V$ blanks in $(0,\mathcal K_V)$, hence exactly
+$d_V$, and these are all the elements of the set~\eqref{eq:w8b-dX}. With $g'=|[1,v_V]\setminus H'_V|$ we have
+$d_V=v_V-2g'$, and $\mathcal K_V\ge v_V+3$; so Lemma~\ref{lem:w8b-tight} applies to $H'_V$, in case (b) or (d). Exactly as
+in Step~2 of the proof of Proposition~\ref{prop:w8b-seam}, the profile $\pi_C$ (common to the seams of $A$ and of $B$)
+has largest missing offset $\mathcal K_A$ and $\mathcal K_B$, so $\mathcal K_A=\mathcal K_B=:k$ and $\mu_A=\mu_B$; and
+$\pi_C\cap[0,k]$ is an initial interval in case (b) and the set of even numbers of $[0,k]$ in case (d), so both seams are
+in the same case. In case (b), $H'_V=[0,v_V]$ and $n=v_V+1$; in case (d), $H'_V$ is the set of even numbers of
+$[0,v_V]$ and $n=v_V/2+1$. In both cases $v_A=v_B$ and $H'_A=H'_B$. Hence (also if $n=1$) $t_A=t_B$ and
+$H_A=H'_A\cup(t_A-S_C)=H_B$.
+
+Then $x=y$ gives $m_A=m_B$, so $L_A=L_B$. The interiors: if $d_A=d_B=0$ (case (d), or $n=1$), both are the complement
+of the same reflection of $C\cap I_C$. In case (b), colour the seams of $A$ (pair $B,C$) and of $B$ (pair $A,C$) with
+$C$ blue (Lemma~\ref{lem:w8b-seampath} with the roles of the two other sets chosen so); the blue set is
+$\pi_C\cap[0,k]=[0,\beta]$ in both, the blanks are $(\beta,\beta+v]$ with the common $v=v_A=v_B$, and the red sets
+$(\beta+v,k]$ agree; so $\pi_A\cap[0,k]=\pi_B\cap[0,k]$, and both profiles contain all offsets above $k$ in $J$ (no
+blanks outside the overlap) and start at $\mu_A=\mu_B$. So $V_A\cap J=V_B\cap J$. Finally $S_A=S_B$, $a_A=a_B=0$
+(both full on $(q,N-m_A]$), and $H_A=H_B$. So $A=B$, of size $R$, contradicting \ref{I:adm}.
+\end{proof}
+
+\subsubsection{The half turn}\label{sec:w8b-half}
+
+For each set $X$ let $B_X=\{x-p/2:\ x\text{ a high point of }X\}$, a set of half-integers (elements of
+$\frac12+\ZZ$), $b_X=\min B_X$ and $l_X=\max B_X=L_X-p/2$. Then $H_X=l_X-B_X$, $t_X=l_X-b_X$, $D_X=l_Y+l_Z$,
+$m_X=l_Y+l_Z-q$ and $\alpha_X=\hat q-b_Y-b_Z$; the sum of two half-integers is an integer. The labels
+$\alpha_A\ge\alpha_B\ge\alpha_C$ mean $b_A\ge b_B\ge b_C$. Put $r_X=\min\{b_Y,b_Z\}$. For distinct $X,Y$ we say that
+\emph{$X$ meets $Y$} if $l_X+b_Y<q$, and $X$ is \emph{clipped} if it meets one of the other two sets, i.e.\
+$l_X+r_X<q$.
+
+\begin{lemma}\label{lem:w8b-meet}
+Let $(X,Y,Z)$ be a permutation.
+\begin{enumerate}[label=(\alph*)]
+\item $l_X+b_Y\ne q$; $X$ meets $Y$ if and only if $t_Y>m_Z$; and $t_X-\max\{\alpha_Y,\alpha_Z\}=l_X+r_X-\hat q$, so $X$ is
+not clipped if and only if $t_X\ge\max\{\alpha_Y,\alpha_Z\}$.
+\item If $\beta\in B_X$, $\beta'\in B_Y$, then $\beta+\beta'\ne q$. If $\beta+\beta'<q$, then $q-\beta-\beta'$ is a hole of $Z$ in
+$[1,N-m_Z]$, distinct holes for distinct $\beta$ (fixed $\beta'$). Hence if $X$ meets $Y$, then $h_X\le P_Z$, and
+$h_X\le P_Z-1$ if moreover $b_X+b_Y>0$.
+\item If $X$ is not clipped, then with $N_X=B_X\cap(-\infty,q-r_X]$ and $n_X=|N_X|$,
+$\psi_X+b_X\ge\hat q-r_X-2n_X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $t_Y-m_Z=q-l_X-b_Y$, and $t_Y\ne m_Z$ since $m_Z\notin F_Z$ and $0\in H_X$. Also
+$t_X+1-\alpha_Y=l_X+b_Z-q$ and $t_X+1-\alpha_Z=l_X+b_Y-q$.
+(b) The high points $p/2+\beta$, $p/2+\beta'$ and an element $z$ of $Z$ with $z=q-\beta-\beta'$ would give a
+forbidden sum; with $0\in Z$ this gives $\beta+\beta'\ne q$. In deficits, $\beta=l_X-v$, $\beta'=l_Y-v'$ and
+$q-\beta-\beta'=v+v'-m_Z$, so this is Lemma~\ref{lem:w8b-pos}(b). If $X$ meets $Y$, all $\beta\in B_X$ have
+$\beta+b_Y\le l_X+b_Y<q$. If moreover $b_X+b_Y>0$, these holes are at most $q-1$, and $q$ is a further hole of $Z$.
+(c) By Lemma~\ref{lem:w8b-contact}, $\mathcal K_X\ge l_X+r_X-q\ge1$. Put $v=\min\{t_X,l_X+r_X-\hat q\}\ge0$; then
+$v\le\mathcal K_X-1$ and~\eqref{eq:w8b-om} gives $\psi_X\ge t_X-v-2|H_X\cap(v,t_X]|$. If $v=t_X$, then $\psi_X+b_X\ge
+b_X\ge\hat q-r_X$. Otherwise $v=l_X+r_X-\hat q$, $t_X-v+b_X=\hat q-r_X$, and $v'\in H_X$ exceeds $v$ if and only if
+$l_X-v'\le q-r_X$, i.e.\ $|H_X\cap(v,t_X]|=n_X$.
+\end{proof}
+
+\begin{lemma}[one pair]\label{lem:w8b-pair}
+Let $(X,Y,Z)$ be a permutation, and let $\rho_Y=|H_Y\cap(m_X,\infty)|$, $\rho_Z=|H_Z\cap(m_X,\infty)|$ (so $\rho_Z>0$
+if and only if $Y$ meets $Z$). Then $|H_Y\cap[0,m_X]|+|H_Z\cap[0,m_X]|\le m_X+1$, and if $Y$ meets $Z$, then
+$\rho_Z+h_Y-1\le P_X$. Consequently:
+\begin{enumerate}[label=(\alph*)]
+\item if neither of $Y,Z$ meets the other, $2h_X\ge\hat q+1+\sigma_Y+\sigma_Z+a_X+a+e_X+d_Y+d_Z$;
+\item if $Y$ meets $Z$ but $Z$ does not meet $Y$, $2h_X-h_Y\ge P_X+\sigma_X-a_X+a+e_X+d_Y+d_Z$; in particular $2(h_X-
+h_Y)\ge(a-a_X)+[b_Y+b_Z>0]$, so $h_X\ge h_Y$ if $a\ge a_X$, and $h_X>h_Y$ if moreover $a>a_X$ or $b_Y+b_Z>0$;
+\item if $Y,Z$ meet each other, then the three numbers $P_X-\rho_Y-h_Z+1$, $P_X-\rho_Z-h_Y+1$ and
+$m_X+1-h_Y-h_Z+\rho_Y+\rho_Z$ are nonnegative, and their sum is
+$g_X:=3h_X-U+1-\sigma_X-(a-a_X)-e_X-d_Y-d_Z$. If $g_X=0$ and $h_Y\ne h_Z$, then $H_Y,H_Z$ are arithmetic progressions
+with a common difference.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$H_Y\cap[0,m_X]$ and $m_X-(H_Z\cap[0,m_X])$ are disjoint subsets of $[0,m_X]$ ($m_X\notin F_X$). The sums
+$H_Y+(H_Z\cap(m_X,\infty))$ exceed $m_X$ and give distinct holes of $X$ (Lemma~\ref{lem:w8b-pos}(b)). By
+Lemma~\ref{lem:w8b-pos}(a), $m_X=D_X-q=U+h_X-3-e_X-d_Y-d_Z-\sigma_Y-\sigma_Z-a_X-a-q$, and by
+Lemma~\ref{lem:w8b-five}(a), $\hat q+\sigma_Y+\sigma_Z=2P_X+\sigma_X-2a_X$.
+(a) Here $\rho_Y=\rho_Z=0$ and $h_Y+h_Z\le m_X+1$; insert $m_X$.
+(b) Here $\rho_Y=0$; adding $\rho_Z+h_Y-1\le P_X$ and $h_Y+h_Z-\rho_Z\le m_X+1$ and inserting $m_X$ gives
+$h_Y-2h_X\le P_X-\hat q-\sigma_Y-\sigma_Z-a_X-a-e_X-d_Y-d_Z$, which is the claim. With $h_Y\le P_X$ (resp.\ $h_Y\le P_X-1$
+if $b_Y+b_Z>0$), Lemma~\ref{lem:w8b-meet}(b), we get the last assertion.
+(c) Nonnegativity as above. The sum is $2P_X+m_X+3-2(h_Y+h_Z)$; insert $m_X$ and $2P_X$. If $g_X=0$, all three
+vanish; then $\rho_Y-\rho_Z=h_Y-h_Z\ne0$, and say $\rho_Y\ge2$ (both are positive). The $|H_Z+R_Y|\ge\rho_Y+h_Z-1=P_X$ sums
+$H_Z+R_Y$, $R_Y=H_Y\cap(m_X,\infty)$, give $P_X$ distinct holes of $X$ in $[1,N-m_X]$, i.e.\ all of them:
+$H_Z+R_Y=m_X+\Phi$ with $\Phi$ the set of holes of $X$ in $[0,N-m_X]$, and $|H_Z+R_Y|=|H_Z|+|R_Y|-1$; likewise
+$H_Y+R_Z=m_X+\Phi$ and $|H_Y+R_Z|=|H_Y|+|R_Z|-1$. By Lemma~\ref{lem:w8-apeq} ($h_Z\ge2$, $\rho_Y\ge2$), $H_Z$ and $R_Y$ are
+progressions with a common difference $g$, and $m_X+\Phi$ is a progression of difference $g$. If $\rho_Z\ge2$,
+Lemma~\ref{lem:w8-apeq} makes $H_Y$ a progression whose difference is that of $m_X+\Phi$, i.e.\ $g$; if $\rho_Z=1$,
+$H_Y$ is a translate of $m_X+\Phi$. (All $h\ge2$ by Lemma~\ref{lem:w8b-five}(c).)
+\end{proof}
+
+\begin{lemma}\label{lem:w8b-oneclip}
+It is impossible that exactly one set is clipped.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be the only clipped set, $Y,Z$ the others; so $l_Y+r_Y\ge\hat q$ and $l_Z+r_Z\ge\hat q$. As $l_X<q-r_X$, $N_X=B_X$ and
+$n_X=h_X$. We claim
+\begin{equation}\label{eq:w8b-h3}
+n_A+n_B+n_C\le\hat q-r_Y-r_Z+P_X .
+\end{equation}
+By Lemma~\ref{lem:w8b-meet}(b), $N_V$ and $q-N_W$ are disjoint for $V\ne W$. If $X=A$: $r_A=r_B=b_C$, $r_C=b_B$;
+$N_A\subseteq[b_B,q-b_C]$ ($b_A\ge b_B$) and $q-N_C\subseteq[b_B,q-b_C]$, an interval containing $\hat q-b_B-b_C$ half-integers
+(note $b_B+b_C\le l_A+b_C<q$); so $n_A+n_C\le\hat q-b_B-b_C$; and each $\beta\in N_B$ has $\beta\le q-r_B=q-b_C$, so $\beta+b_C<q$ (equality is excluded by
+Lemma~\ref{lem:w8b-meet}(b)) and Lemma~\ref{lem:w8b-meet}(b) gives $n_B\le P_A$. If $X=B$: likewise
+$n_B+n_C\le\hat q-b_B-b_C$ ($b_B+b_C\le l_B+b_C<q$) and $n_A\le P_B$ (each $\beta\in N_A$ has $\beta\le q-b_C$). If $X=C$:
+$n_B+n_C\le\hat q-b_B-b_C$ ($b_B+b_C\le l_C+b_B<q$), and the elements of $N_A=B_A\cap(-\infty,q-b_C]$ that are at most
+$q-b_B$ give holes of $C$ (with $b_B$), while the others lie in $(q-b_B,q-b_C]$; so $n_A\le P_C+b_B-b_C$. In each case the
+bound is~\eqref{eq:w8b-h3}.
+
+By Lemma~\ref{lem:w8b-meet}(c) for $Y$ and $Z$, with $\psi_V+b_V=l_V-2h_V+2+d_V$ and~\eqref{eq:w8b-h3}:
+\begin{multline*}
+l_Y+l_Z+4-2h_Y-2h_Z+d_Y+d_Z\ge2\hat q-r_Y-r_Z-2(n_Y+n_Z)\\ \ge r_Y+r_Z+2h_X-2P_X\ge2\hat q-l_Y-l_Z+2h_X-2P_X .
+\end{multline*}
+Insert $l_Y+l_Z=D_X=U+h_X-3-e_X-d_Y-d_Z-\sigma_Y-\sigma_Z-a_X-a$ (Lemma~\ref{lem:w8b-pos}(a)):
+$2h_X+2P_X\ge2\hat q+2+2\sigma_Y+2\sigma_Z+2a_X+2a+2e_X+d_Y+d_Z$. Let $V$ be a partner of $X$ with $b_V=r_X$ and $W$ the
+other; $X$ meets $V$, so $h_X\le P_W$ (Lemma~\ref{lem:w8b-meet}(b)), and $2P_W+2P_X=2\hat q+2\sigma_V+2a_W+2a_X$ by
+Lemma~\ref{lem:w8b-five}(a). Hence $2a_W\ge2+2\sigma_W+2a$, which is impossible as $a\ge a_W$.
+\end{proof}
+
+\begin{lemma}\label{lem:w8b-six}
+It is impossible that every set meets both others.
+\end{lemma}
+
+\begin{proof}
+Then for every $X$ both partners meet each other, so Lemma~\ref{lem:w8b-pair}(c) applies to every $X$: $g_X\ge0$, hence
+$3h_X\ge U-1$, and the counts are $h,h,h$ or $h,h,h+1$, with $h\ge2$.
+
+\emph{Counts $h,h,h+1$.} Let $X$ be a set with $h_X=h$. Then $g_X=-\sigma_X-(a-a_X)-e_X-d_Y-d_Z\ge0$, so $g_X=0$, and as
+$h_Y\ne h_Z$, Lemma~\ref{lem:w8b-pair}(c) makes $H_Y,H_Z$ progressions with a common difference. Applying this to the two
+sets with count $h$, all three $H$ are progressions, with the common difference of the $H$ of count $h+1\ge3$; this
+contradicts Lemma~\ref{lem:w8b-tips}.
+
+\emph{Counts $h,h,h$.} Fix $X$ (partners $Y,Z$), so $g_X\le1$ and the first two numbers of
+Lemma~\ref{lem:w8b-pair}(c), $P_X-\rho_Y-h+1$ and $P_X-\rho_Z-h+1$, differ by $\rho_Z-\rho_Y$ and add up to at most $1$. If
+$\rho_Z=\rho_Y+1$, then $P_X-\rho_Z-h+1=0$ and the third number vanishes: $m_X+1=2h-2\rho_Y-1$, so $m_X=2(h-\rho_Y-1)$, and
+$m_X\ge1$ gives $h-\rho_Y\ge2$. As in the proof of Lemma~\ref{lem:w8b-pair}(c), $|H_Y+R_Z|=h+\rho_Z-1$ with $\rho_Z\ge2$, so
+$H_Y$ is a progression with first term $0$; its $h-\rho_Y\ge2$ terms in $[0,m_X)$ ($m_X\notin H_Y$) force its difference to
+be at most $(m_X-1)/(h-\rho_Y-1)<2$, i.e.\ $1$; as $t_Y>m_X$, $m_X\in H_Y$, a contradiction. The case $\rho_Y=\rho_Z+1$ is
+symmetric. So $\rho_Y=\rho_Z=:\rho$, and both first numbers vanish: $H_Z+R_Y=H_Y+R_Z=m_X+\Phi_X$ ($\Phi_X$ the holes of $X$
+in $[0,N-m_X]$), with $|H_Z+R_Y|=h+\rho-1$. If $\rho\ge2$, $H_Y$ and $H_Z$ are progressions with the difference of
+$m_X+\Phi_X$ (Lemma~\ref{lem:w8-apeq}). If $\rho=1$, $R_Y=\{t_Y\}$, $R_Z=\{t_Z\}$ and $t_Y+H_Z=t_Z+H_Y$; as both $H$ have
+least element $0$, $t_Y=t_Z$ and $H_Y=H_Z$.
+
+If for some $X$ the first alternative holds, then for each other set $X'$ either alternative makes the third $H$ a
+progression with the same difference (the shared $H$ has at least two elements), and Lemma~\ref{lem:w8b-tips} gives a
+contradiction. So $H_A=H_B=H_C=:H$, all $\rho=1$, $P_X=h$ for all $X$, and $\Phi_X=t+H-m_X$ with $t=\max H$. By
+Lemma~\ref{lem:w8b-five}(a), $P_A=P_B=P_C$ gives $\sigma_X-a_X=\kappa$ for all $X$, with one integer $\kappa$; so
+$g_X=1-(\kappa+a)-e_X-d_Y-d_Z\in\{0,1\}$, and $g_X=2P_X+m_X+3-4h=m_X+3-2h$. If $\kappa+a=1$, all $e,d$ vanish; take any two
+sets. If $\kappa+a=0$, then $e_X+d_Y+d_Z\le1$ for all $X$; summing, $e+2(d_A+d_B+d_C)\le3$; so either all $d=0$ and
+($e=0$, or $e=2$ with $e$-values $1,1,0$), or exactly one $d_V=1$ and $e=0$. In all cases there are two sets $Y,Z$ (with
+third set $X$) with $d_Y=d_Z=0$, $e_Y=e_Z$, and $e_Y=0$ or ($e_Y=1$, $e_X=0$). Then $g_Y=g_Z$, so $m_Y=m_Z$ and $L_Y=L_Z$;
+the holes of $Y$ and of $Z$ in $[0,N-m_Y]$ are both $t+H-m_Y$; $H_Y=H_Z$; and the interiors are the complement of the same
+reflection of $X\cap I_X$ (as $d_Y=d_Z=0$). So $Y=Z$, contradicting \ref{I:adm} (first correction if $e_Y=0$, second
+correction if $e_Y=e_Z=1$, $e_X=0$).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:w8-S5}]
+By Proposition~\ref{prop:w8b-tail}, $e=0$, $\alpha_B=\hat q$, i.e.\ $b_A+b_C=0$, and exactly one of $\alpha_A,\alpha_C$ equals
+$\hat q$. If $\alpha_C=\hat q$, then $b_B=-b_A=b_C$; if $\alpha_A=\hat q$, then $b_B=-b_C=b_A$. Put $b=b_A$; as $b_A\ge b_C=-b_A$
+and not all $b$ vanish, $b>0$. By Lemma~\ref{lem:w8b-meet}(a), if no set were clipped, then $t_B,t_C\ge\alpha_A$ and
+$t_A\ge\alpha_B$, contradicting Proposition~\ref{prop:w8b-contained}. By Lemma~\ref{lem:w8b-oneclip}, at least two sets are
+clipped, i.e.\ at least two sets meet another set; by Lemma~\ref{lem:w8b-six}, not every set meets both others.
+
+\emph{Shape I: $b_A=b_B=b$, $b_C=-b$} ($\alpha_A=\alpha_B=\hat q$, $a=0$). $C$ meets $A$ if and only if it meets $B$;
+if $A$ meets $B$ it meets $C$ (as $b_C<b_B$), and likewise for $B$. Also $b_A+b_B=2b>0$.
+If $C$ meets neither, then $A$ and $B$ both meet $C$ and neither is met by $C$. Lemma~\ref{lem:w8b-pair}(b) for $X=A$
+($B$ meets $C$, not conversely) and $X=B$ ($A$ meets $C$, not conversely) gives
+$2h_A-h_B\ge P_A+\sigma_A+d_B+d_C$ and $2h_B-h_A\ge P_B+\sigma_B+d_A+d_C$; and $h_B\le P_A$, $h_A\le P_B$
+(Lemma~\ref{lem:w8b-meet}(b)). Adding, all these are equalities: $\sigma_A=\sigma_B=0$, $d_A=d_B=d_C=0$, $h_A=P_B$, $h_B=P_A$.
+Then $S_A=J_C=S_B$ and $J_A=S_C=J_B$; and $b_C+B_A$ consists of $h_A=P_B=|J_B|$ elements of $J_B$
+(Lemma~\ref{lem:w8b-meet}(b): the holes $q-\beta-b_C$ of $B$ lie in $[1,q]$ as $a_B=0$), so $b_C+B_A=J_B$, and likewise
+$b_C+B_B=J_A$. So $B_A=B_B$, hence $L_A=L_B$ and $H_A=H_B$; the interiors are the complement of the same reflection of
+$C\cap I_C$; and $A,B$ are full on $(q,N-m_A]$. So $A=B$, of size $R$: a contradiction.
+If $C$ meets both $A$ and $B$, and $A$ does not meet $C$, then $A$ meets nobody, so $B$ meets $C$ (two sets meet another),
+and $h_B+h_C\le\hat q$ since $B_B$ and $q-B_C$ are disjoint subsets of $[b,q+b]$ ($l_B<q+b$, $l_C<q-b$). By
+Lemma~\ref{lem:w8b-pair}(b) for $X=B$ ($C$ meets $A$, not conversely), $h_B\ge h_C$. If $B$ meets $A$, the same lemma for
+$X=C$ ($B$ meets $A$, not conversely, $b_A+b_B>0$) gives $h_C>h_B$; if not, Lemma~\ref{lem:w8b-pair}(a) for $X=C$ gives
+$2h_C\ge\hat q+1>h_B+h_C$, i.e.\ $h_C>h_B$; both contradict $h_B\ge h_C$. The case where $B$ does not meet $C$ is the same
+with $A,B$ exchanged.
+Finally let $C$ meet both, and $A$ and $B$ both meet $C$. Then Lemma~\ref{lem:w8b-pair}(c) applies to $X=A$ and $X=B$:
+$2h_A\ge h_B+h_C-1$ and $2h_B\ge h_A+h_C-1$ ($g\ge0$); and $h_A+h_C\le\hat q$, $h_B+h_C\le\hat q$ as above. If neither of $A,B$
+meets the other, Lemma~\ref{lem:w8b-pair}(a) for $X=C$ gives $\hat q+1\le2h_C\le h_A+h_B+2\le2\hat q-2h_C+2$, so equality holds
+throughout: $h_A=h_B=h_C-1$ and $g_A=g_B=0$. If exactly one of them, say $A$, meets the other, Lemma~\ref{lem:w8b-pair}(b)
+for $X=C$ gives $h_C>h_A$, and then the two inequalities give $h_A=h_B=h_C-1$ and $g_A=g_B=0$. (If both meet each other,
+every set meets both others.) Then Lemma~\ref{lem:w8b-pair}(c) for $X=A$ and $X=B$ ($h\ge2$) makes all three $H$
+progressions with a common difference, contradicting Lemma~\ref{lem:w8b-tips}.
+
+\emph{Shape II: $b_A=b$, $b_B=b_C=-b$} ($\alpha_A=\hat q+2b>\hat q=\alpha_B=\alpha_C$, $a=a_A=1$). By
+Lemma~\ref{lem:w8b-pair}(b), whenever exactly one of the partners of $X$ meets the other, $h_X\ge h_{\text{meeting
+partner}}$, strictly if $X\ne A$ (then $a-a_X=1$). $A$ meets both $B,C$ or neither; if $B$ meets $A$ it meets $C$, and if
+$C$ meets $A$ it meets $B$.
+Suppose $A$ meets both. Some other set meets a set, so (say) $B$ meets $C$. If $C$ does not meet $B$, then $C$ meets
+nobody, and Lemma~\ref{lem:w8b-pair}(b) gives $h_A\ge h_B$ ($X=A$) and $h_B>h_A$ ($X=B$, $A$ meets $C$, not conversely): a
+contradiction. So $B,C$ meet each other. If $B$ does not meet $A$, then $h_C>h_A$ ($X=C$), while $g_A\ge0$ gives
+$2h_A\ge h_B+h_C-1\ge h_B+h_A$, so $h_B\le h_A$; and $C$ must meet $A$ (else $h_B>h_A$ by Lemma~\ref{lem:w8b-pair}(b) for
+$X=B$); then $g_B\ge0$ gives $3h_B\ge U-1+a_A$, i.e.\ $2h_B\ge h_A+h_C$, while $h_A+h_C\ge2h_A+1\ge2h_B+1$: a contradiction.
+If $B$ meets $A$, then either $C$ meets $A$ too (every set meets both others, excluded) or the previous argument applies
+with $B,C$ exchanged. 
+Suppose $A$ meets neither. Then $B,C$ meet each other (each meets some set, hence the other). As $l_B,l_C<q+b$, $B_B$ and
+$q-B_C$ are disjoint subsets of $[-b,q+b]$, so $h_B+h_C\le\hat q+2b$. As $A$ does not meet $B$, $l_A-b\ge\hat q$, and by
+Lemma~\ref{lem:w8b-pos}(a), $2l_A=D_B+D_C-D_A=2(h_B+h_C)-3-2d_A-2\sigma_A$ (using $e=0$, $a_B=a_C=0$); so
+$h_B+h_C\ge\hat q+b+\frac32+d_A+\sigma_A$, and $b\ge\frac32$. By Lemma~\ref{lem:w8b-five}(b) (with $e=0$),
+$\alpha_B+\alpha_C-\alpha_A=2\psi_A+(6h_A-2U-\hat q-1)+2(P_B+P_C)$, i.e.\
+$\psi_A=\frac12(\alpha_B+\alpha_C-\alpha_A)-\frac12\bigl(6h_A-2U-\hat q-1+2P_B+2P_C\bigr)$, and $2P_B+2P_C=2\hat q+2\sigma_A$; with
+$\alpha_B+\alpha_C-\alpha_A=\hat q-2b$ this gives $w_A:=\psi_A+b=U-3h_A+\frac12-\sigma_A$. As $B,C$ meet each other, $g_A\ge0$,
+i.e.\ $3h_A-U\ge-1+\sigma_A+d_B+d_C$, so $w_A\le\frac32-2\sigma_A-d_B-d_C$. On the other hand $A$ is not clipped and
+$r_A=-b$, so Lemma~\ref{lem:w8b-meet}(c) gives $w_A\ge\hat q+b-2n_A$. Each $\beta\in N_A$ has $b\le\beta\le q+b$, and the high
+points $p/2+\beta$, $p/2-b$ show $q-(\beta-b)\notin S_B$ and $\notin S_C$: $N_A-b\subseteq J_B\cap J_C$. As
+$|J_V|=\frac12(\hat q+\Sigma)-\sigma_V$ (Lemma~\ref{lem:w8b-five}(a)), $2n_A\le\hat q+\sigma_A-|\sigma_B-\sigma_C|$, and
+$w_A\ge b-\sigma_A+|\sigma_B-\sigma_C|$. Comparing, $b+\sigma_A+|\sigma_B-\sigma_C|+d_B+d_C\le\frac32$: so $b=\frac32$, $\sigma_A=0$,
+$\sigma_B=\sigma_C$, $d_B=d_C=0$, $g_A=0$, $2n_A=\hat q$ and $N_A-b=J_B=J_C$ (of size $\hat q/2$), and $h_B+h_C=\hat q+3$. For
+$\beta\in B_B$ with $0\le\beta+b\le q$, the high points $p/2+\beta$, $p/2+b$ show $\beta+b\in J_C$; likewise $(B_C+b)\cap[0,q]
+\subseteq J_B$. As $B,C$ meet each other, $B_B+b$ and $B_C+b$ lie in $[0,q+2]$ (e.g.\ $l_B+b<q+2b=q+3$). So each of
+$h_B,h_C$ is at most $\hat q/2+2$; as they add up to $\hat q+3$, they are $\hat q/2+1$ and $\hat q/2+2$. By
+Lemma~\ref{lem:w8b-pair}(c) ($g_A=0$, $h_B\ne h_C$), $H_B$ and $H_C$ are progressions with a common difference; the one with
+$\hat q/2+2$ terms lies in an interval of $\hat q+2$ consecutive integers (its translate $B_V+b\subseteq[0,\hat q+1]$), so its
+difference is $1$: it is $[0,t_V]$ with $t_V>m_A$ ($V$ is met by the other set, Lemma~\ref{lem:w8b-meet}(a)). Then
+$m_A\in H_V\subseteq F_A$, which is impossible.
+\end{proof}

@@ -1,0 +1,473 @@
+% Part W8: proof of Stage 1(c), the forbidden lift approaches an endpoint.
+
+\subsection{Proof of Stage 1(c): the forbidden lift approaches an end}\label{sec:w8-S1c}
+
+Throughout this subsection the normalized failures satisfy (a),(b) of Proposition~\ref{prop:w8-S1}, and
+\emph{$W$ denotes $W_E=\max_XE_X$} (the quantity $1+|q|+\max|E_X|$ of the other subsections plays no role
+here). We use the consequences of Lemma~\ref{lem:w8-collide} and Lemma~\ref{lem:w8-ids}: for large $p$,
+\begin{equation}\label{eq:w8-Tbounds}
+W\ge3,\quad \max_X|E_X|\le W,\quad 0\le D_X\le2W,\quad 0\le e_X\le2W,\quad T_E\ge W+3,\quad T_E\ge7 .
+\end{equation}
+The bounds $|E_X|\le W$, $D_X\le2W$, $e_X\le2W$ are proved as in Lemma~\ref{lem:w8-scales}. For $T_E\ge7$:
+by Lemma~\ref{lem:w8-ids}(d), $2T_E=9+e+\sum D_X$; some $D_X\ge2$ (Lemma~\ref{lem:w8-collide}); if $e\ge2$
+this gives $2T_E\ge13$; if $e=0$ all sizes equal $R$, every set has maximal size, so every $D_X\ge2$ and
+$2T_E\ge15$.
+
+Let $q$ be the least nonnegative lift; $q\ne0,P$ by Lemma~\ref{lem:w8-ids}(e), and $P<p$ by Stage~1(a).
+Put $q'=P-q$. Stage~1(c) follows from:
+
+\begin{proposition}\label{prop:w8-endpoint}
+There is no infinite subsequence along which either $0<q<P$ and $\min\{q,q'\}/W\to\infty$, or $P<q<p$ and
+$\min\{q-P,\,p-q\}/W\to\infty$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:w8-S1}(c) from Proposition~\ref{prop:w8-endpoint}]
+Let $\mu(p)=\min\{q,q'\}$ if $q<P$ and $\mu(p)=\min\{q-P,p-q\}$ if $q>P$. By the proposition $\mu(p)/W$ is
+bounded for large $p$: otherwise a subsequence with $\mu/W\to\infty$ exists, and a further one lies in one of
+the two cases. Let $K$ be a bound (a constant of the sequence). If $q<P$ and $q\le q'$, take the lift $q$; if
+$q<P$ and $q'<q$, take the reversal, whose lift $P-q=q'$ (Lemma~\ref{lem:w8-ids}(f)) is positive and at most
+$KW$. If $q>P$ and $p-q\le q-P$, take the lift $q-p\in[-KW,0)$; if $q>P$ and $q-P<p-q$, take the reversal
+and its lift $P-q\in[-KW,0)$. In all cases $0<|q|\le KW$.
+\end{proof}
+
+The two cases of Proposition~\ref{prop:w8-endpoint} are treated in Sections~\ref{sec:w8-interior}
+and~\ref{sec:w8-exterior}. In both we argue along a subsequence on which the assumption holds and derive a
+contradiction (after passing to further subsequences).
+
+\subsubsection{The interior case}\label{sec:w8-interior}
+
+Assume $0<q<P$ and $q/W,q'/W\to\infty$. We use two \emph{ends}. At end $0$ the coordinates are the
+original ones and the length is $Q_0=q$; at end $1$ the coordinates are the high coordinates and the length is
+$Q_1=q'$. For a set $V$ put $V^{(0)}=V\cap[0,q]$ and $V^{(1)}=V_V\cap[0,q']$ (the end coordinates of the
+points within the length). At both ends the triple condition reads: \emph{no $x\in X^{(i)}$, $y\in Y^{(i)}$,
+$z\in Z^{(i)}$ have $x+y+z=Q_i$} (at end $0$ this is $q$ forbidden; at end $1$, $(L_X-x)+(L_Y-y)+(L_Z-z)=q'$
+means $x+y+z=p+q$). For a pair $(Y,Z)$ let $\sigma_i(Y,Z)=Q_i+1-|Y^{(i)}|-|Z^{(i)}|$ be the number of
+\emph{uncovered} positions $w\in[0,Q_i]$, i.e.\ with $w\notin Y^{(i)}$ and $Q_i-w\notin Z^{(i)}$; since
+$0\in X^{(i)}$, $Y^{(i)}$ and $Q_i-Z^{(i)}$ are disjoint. By Lemma~\ref{lem:w8-strip},
+\begin{equation}\label{eq:w8-sigmabound}
+\sigma_0(Y,Z)+\sigma_1(Y,Z)=h_Y+h_Z-E_X\le D_Y+D_Z+2+W\le5W+2 .
+\end{equation}
+Since $Q_i/W\to\infty$ we assume $Q_i>100W$ for all $p$. Then $q<L_Y$ for each $Y$ (as $q'=L_Y+D_Y-q>D_Y$).
+
+\begin{lemma}[two-sided charges]\label{lem:w8-twosided}
+For every permutation $(X,Y,Z)$ let
+\[
+S^X_Y=\{s\in[0,D_Y]:\ s\in Z,\ D_Y-s\in V_Z\},\qquad S^X_Z=\{s\in[0,D_Z]:\ s\in Y,\ D_Z-s\in V_Y\}
+\]
+(the \emph{candidates}), and let $\xi_0$ (resp.\ $\xi_1$) be the number of uncovered positions of the pair
+$(Y,Z)$ at end $0$ (resp.\ $1$) outside $[Q_i-D_Y,Q_i]\cup[0,D_Z]$. Then
+\[
+E_X\le|S^X_Y|+|S^X_Z|-\xi_0-\xi_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $q-s$ ($0\le s\le D_Y$) be an integer of the strip of $Y$ not in $Y$; it lies in $[0,L_Y]$ since $q\ge D_Y$
+and $q<L_Y$. If $s\notin Z$, the position $q-s$ is uncovered at end $0$. If $s\in Z$ but $D_Y-s\notin V_Z$, the
+position $w=L_Y-q+s\in[q'-D_Y,q']$ is uncovered at end $1$: $w\notin V_Y$ since $q-s\notin Y$, and
+$q'-w=D_Y-s\notin V_Z$. Otherwise $s\in S^X_Y$. Symmetrically, for a strip hole $q-s'$ of $Z$
+($0\le s'\le D_Z$): if $s'\notin Y$ the position $s'\in[0,D_Z]$ is uncovered at end $0$; if $s'\in Y$ and
+$D_Z-s'\notin V_Y$, the position $D_Z-s'\in[0,D_Z]$ is uncovered at end $1$ (its reflection
+$q'-D_Z+s'=L_Z-q+s'$ is not in $V_Z$); otherwise $s'\in S^X_Z$. As $Q_i>D_Y+D_Z$, the intervals
+$[Q_i-D_Y,Q_i]$ and $[0,D_Z]$ are disjoint, so all these positions are distinct, and distinct from the
+$\xi_0+\xi_1$ positions outside them. Hence $\sigma_0+\sigma_1\ge(h_Y-|S^X_Y|)+(h_Z-|S^X_Z|)+\xi_0+\xi_1$, and
+Lemma~\ref{lem:w8-strip} gives the claim.
+\end{proof}
+
+\paragraph{A common step.}
+\begin{lemma}\label{lem:w8-int-step}
+For large $p$ there is $g\in[1,10]$ with $v_V(jg)\le1642(j+W)$ for every set $V$ and every $j\ge1$.
+\end{lemma}
+
+\begin{proof}
+Choose $X$ with $E_X=W$. By Lemma~\ref{lem:w8-twosided} one of the candidate sets, say $S=S^X_Y\subseteq Z$
+after renaming $Y,Z$, has $|S|\ge W/2$; so $|S|\ge2$ and $|S|-1\ge W/5$ (if $W\ge4$ from $|S|\ge W/2$; if
+$W=3$ since $|S|\ge2$), and $S\subseteq[0,D_Y]\subseteq[0,2W]$. Let $u\in S$ and $V\in\{X,Y\}$, and let $V'$ be
+the other one of $X,Y$. At end $0$, $u\in Z^{(0)}$, so $V^{(0)}+u$ is disjoint from $q-V'^{(0)}$; its elements
+outside $V^{(0)}$ exceed $q$ (at most $u$) or are uncovered positions of $(V,V')$ at end $0$. At end $1$,
+$u'=D_Y-u\in V_Z\cap[0,q']$ and the same argument gives $|(V^{(1)}+u')\setminus V^{(1)}|\le
+u'+\sigma_1(V,V')$. Since $V=V^{(0)}\cup(L_V-V^{(1)})$, for $d=u_1-u_2$ ($u_1,u_2\in S$) every exit of $V$
+under $d$ is an exit of $V^{(0)}$ under $d$ or (in high coordinates) of $V^{(1)}$ under
+$-d=(D_Y-u_1)-(D_Y-u_2)$ (there is no wrap-around since $|d|\le2W<p-L_V$). By~\eqref{eq:w8-vsub} and
+\eqref{eq:w8-sigmabound},
+$v_V(d)\le2(2W+\sigma_0(V,V'))+2(2W+\sigma_1(V,V'))\le8W+2(5W+2)\le20W$. Lemma~\ref{lem:w8-path} with
+$\kappa=10$ gives $g=\gcd(S-S)\le10$, $N\ge|S|-1\ge W/5$, and
+$v_V(jg)\le(41+5j/W)20W=820W+100j$ for $V\in\{X,Y\}$. For $Z$: if $v_X(jg)<x$, (I10) gives
+$v_Z(jg)\le2v_X(jg)$; otherwise $v_Z(jg)\le z\le x+2W\le v_X(jg)+2W$. So $v_V(jg)\le1642W+200j\le1642(j+W)$
+for all three sets.
+\end{proof}
+
+\paragraph{Profiles at the two ends.}
+Fix $g$ and the residues of $q,q',L_A,L_B,L_C$ modulo $g$ along a subsequence. For an end $i$, a set $V$
+and a residue $\rho\in\ZZ/g\ZZ$, apply Lemma~\ref{lem:w8-blocks} to $f(k)=1_{V^{(i)}}(\rho_0+gk)$,
+$0\le k\le(Q_i-\rho_0)/g$, with $\Lambda=W$ and $c_0=4000$: the hypothesis holds by
+Lemma~\ref{lem:w8-int-step} exactly as in the proof of Proposition~\ref{prop:w8-S2}(b) (an exit inside the
+window is an exit of $V$, as $jg\le20W<p-L_V$). Passing to subsequences (finitely many) and arguing as there,
+with $p$ replaced by $Q_i$:
+
+\begin{lemma}[end profiles]\label{lem:w8-endprofiles}
+After passing to a subsequence, for each end $i$ and residue $\rho$ there is a finite union $U^i_\rho$ of
+nondegenerate closed intervals in $[0,1]$ such that for every set $V$ and interval $I$,
+$(g/Q_i)\#\{v\in V^{(i)}:\ v\equiv\rho,\ v\in Q_iI\}\to|U^i_\rho\cap I|$. Moreover:
+\begin{enumerate}[label=(\alph*)]
+\item $U^i_\rho\cup(1-U^i_{Q_i-\rho})=[0,1]$, with null intersection;
+\item if $U^i_\rho$ contains an open interval $I$ and $U^i_\sigma$ an open interval $J$, then
+$U^i_{\rho+\sigma}\supseteq(I+J)\cap(0,1)$;
+\item each $U^i_\rho$ either contains $[0,\delta]$ for some $\delta>0$ (\emph{full near zero}) or meets
+$[0,\delta]$ in a null set for some $\delta>0$ (\emph{empty near zero}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The existence of the limits, their independence of $V$ and (a) are proved as in Proposition~\ref{prop:w8-S2}(b),
+using~\eqref{eq:w8-sigmabound} ($\sigma_i\le5W+2=o(Q_i)$) and the reflection $v\mapsto Q_i-v$ of the window
+$[0,Q_i]$. (c) holds for every finite union of nondegenerate closed intervals. For (b), let
+$[\alpha,\beta]\subseteq(I+J)\cap(0,1)$ be compact, and choose $\eta>0$ such that for every
+$\theta\in[\alpha,\beta]$ the set $\{\phi\in I:\theta-\phi\in J\}$ contains an interval of length $\eta$. For
+$w\in Q_i[\alpha,\beta]$ with $w\equiv\rho+\sigma$, the integers $y\equiv\rho$ with $y\in Q_iI$ and $w-y\in Q_iJ$
+number at least $\eta Q_i/g-1$. Since $U^i_\rho\supseteq I$, all but $o(Q_i)$ of the integers $\equiv\rho$ in
+$Q_iI$ lie in $Y^{(i)}$, and similarly for $Z$; so for large $p$ every such $w$ is $y+z$ with $y\in Y^{(i)}$,
+$z\in Z^{(i)}$, and then $Q_i-w\notin X^{(i)}$. Hence $X^{(i)}$ has no element $\equiv Q_i-\rho-\sigma$ in
+$Q_i(1-[\alpha,\beta])$, so $U^i_{Q_i-\rho-\sigma}\cap(1-[\alpha,\beta])$ is null, and by (a)
+$U^i_{\rho+\sigma}\supseteq[\alpha,\beta]$ up to a null set, hence entirely (it is closed and the closure of
+its interior).
+\end{proof}
+
+\begin{lemma}[dense ends]\label{lem:w8-dense}
+Let $H_i$ be the set of residues full near zero at end $i$. If $H_i\ne\emptyset$, then $H_i$ is a subgroup
+$h_i\ZZ/g\ZZ$ with $h_i\mid g$, $h_i\ge2$, $h_i\nmid Q_i$, $U^i_\rho=[0,1]$ for $\rho\in H_i$, and: for every
+sequence of elements $v_p\in V^{(i)}$ (any set $V$) with $v_p/Q_i\to0$, $h_i\mid v_p$ for all large $p$.
+\end{lemma}
+
+\begin{proof}
+If $\rho,\sigma\in H_i$ with $[0,\delta]$ in both profiles, (b) gives $(0,2\delta)\cap(0,1)\subseteq
+U^i_{\rho+\sigma}$, so $\rho+\sigma\in H_i$; a nonempty subset of a finite group closed under addition is a
+subgroup. Then $0\in H_i$, and repeated use of (b) with residue $0$ gives $U^i_\rho\supseteq(0,k\delta)\cap(0,1)$
+for all $k$, so $U^i_\rho=[0,1]$ for $\rho\in H_i$. If $Q_i-\rho\in H_i$ for some $\rho\in H_i$, then
+$U^i_\rho=U^i_{Q_i-\rho}=[0,1]$ contradicts (a); so $Q_i\notin H_i$ (taking $\rho=0$), i.e.\ $h_i\nmid Q_i$,
+and $h_i\ge2$. Finally suppose $v_p\in V^{(i)}$, $v_p/Q_i\to0$ and, along a subsequence, $v_p\equiv\tau\notin
+H_i$. Let $Z\ne V$ and $X$ the third set. For every compact $[\alpha,\beta]\subseteq(0,1)$, all but $o(Q_i)$
+positions $\equiv0$ of $Q_i[\alpha,\beta]$ are in $Z^{(i)}$; adding $v_p$ shows that all but $o(Q_i)$ positions
+$w\equiv\tau$ of $Q_i[\alpha,\beta]+v_p$ are sums $v_p+z$, so $Q_i-w\notin X^{(i)}$. Hence
+$U^i_{Q_i-\tau}\cap(1-[\alpha,\beta])$ is null for every such interval, $U^i_{Q_i-\tau}$ is null, and by (a)
+$U^i_\tau=[0,1]$, so $\tau\in H_i$: a contradiction.
+\end{proof}
+
+An end is \emph{sparse} if $H_i=\emptyset$ and \emph{dense of index $h_i$} otherwise.
+
+\begin{lemma}[a cut at a sparse end]\label{lem:w8-sparsecut}
+If end $i$ is sparse, then after passing to a subsequence there are even integers $N_i$ with $N_i/W\to\infty$,
+$N_i/Q_i\to0$, such that the number $\eta_i$ of elements of $A^{(i)}\cup B^{(i)}\cup C^{(i)}$ (counted with
+the set) in $(N_i/2,N_i]$ satisfies $\eta_i/W\to0$; in particular, if $W$ is bounded, $\eta_i=0$ for large $p$.
+\end{lemma}
+
+\begin{proof}
+Consider the block functions $\bar f$ of all sets and residues at end $i$ (Lemma~\ref{lem:w8-blocks}), their
+breakpoints $\beta Q_i$ and the limits $\beta^\infty$ (proof of Proposition~\ref{prop:w8-S2}(b)). Let
+$\delta_1>0$ be smaller than every positive $\beta^\infty$ and than a $\delta$ for which every $U^i_\rho$ meets
+$[0,\delta]$ in a null set. Let $P_p$ be the largest breakpoint (over all sets and residues) whose limit is $0$,
+or $0$ if there is none; $P_p=o(Q_i)$. For large $p$ no breakpoint lies in $(P_p,\delta_1Q_i)$, so each $\bar f$ is
+constant there, and the constant is $0$: otherwise the corresponding profile would contain $[0,\delta_1]$. So
+every element of a set $V^{(i)}$ in $(P_p,\delta_1Q_i)$ is a minority point, and there are at most
+$3g(10c_0+1)W\le2\cdot10^6W$ of them. Choose $\omega_p\to\infty$ with $A_p=\max\{P_p,\omega_pW\}=o(Q_i)$, and
+$k_p\to\infty$ with $2^{k_p}A_p\le\min\{\delta_1Q_i/2,\sqrt{A_pQ_i}\}$. Among the $k_p$ disjoint intervals
+$(2^{j-1}A_p,2^jA_p]$, $1\le j\le k_p$, one contains at most $2\cdot10^6W/k_p$ such elements; let $N_i=2^jA_p$
+for it. Then $N_i\ge2\omega_pW$, $N_i\le\sqrt{A_pQ_i}=o(Q_i)$, and $\eta_i\le2\cdot10^6W/k_p=o(W)$.
+\end{proof}
+
+\paragraph{Both ends sparse.} Let $N_0,N_1$ be the cuts of Lemma~\ref{lem:w8-sparsecut}, $l_V=|V^{(0)}\cap
+[0,N_0]|$, $u_V=|V^{(1)}\cap[0,N_1]|$, $n_V=l_V+u_V$, and $l'_V,u'_V$ the same counts through $N_0/2$,
+$N_1/2$, so $l_V-l'_V\le\eta_0$, $u_V-u'_V\le\eta_1$. Fix a permutation $(X,Y,Z)$. Let $H_Y$ be the number of
+integers $s\in[D_Y-N_1,N_0]$ with $q-s\notin Y$.
+\begin{itemize}
+\item \emph{Lower bound for $H_Y$.} If $s=x+z$ with $x\in X^{(0)}\cap[0,N_0/2]$, $z\in Z^{(0)}\cap[0,N_0/2]$,
+then $q-s\notin Y$ (triple condition at end $0$). If $s=D_Y-(a+c)$ with $a\in X^{(1)}\cap[0,N_1/2]$,
+$c\in Z^{(1)}\cap[0,N_1/2]$, then the element of $Y$ that would be $q-s$ has deficit $L_Y-q+s=q'-a-c$, a
+forbidden sum at end $1$; so $q-s\notin Y$. By the integer Cauchy--Davenport inequality
+($|U+U'|\ge|U|+|U'|-1$),
+$H_Y\ge\max\{l'_X+l'_Z,u'_X+u'_Z\}-1\ge(n_X+n_Z)/2-1-\eta_0-\eta_1$.
+\item \emph{Charges.} For $s\in[0,N_0]$ with $q-s\notin Y$ and $s\notin Z$, the position $q-s$ is uncovered at
+end $0$; at most $l_Z$ of these $s$ lie in $Z$. For $s\in[D_Y-N_1,D_Y]$ with $q-s\notin Y$, the position
+$L_Y-q+s\in[0,q']$ (as $N_1\le q'$) is uncovered at end $1$ unless $D_Y-s\in V_Z$, which happens for at most
+$u_Z$ values. The strip $s\in[0,D_Y]$ is charged at both ends. The same holds for $Z$ with the strip of $Z$; the
+positions charged for $Y$ lie in $[q-N_0,q]$ and $[q'-N_1,q']$, those for $Z$ in $[0,N_0]$ and $[0,N_1]$,
+disjoint since $Q_i>2N_i$. Hence $\sigma_0+\sigma_1\ge H_Y+h_Y-n_Z+H_Z+h_Z-n_Y$.
+\end{itemize}
+With Lemma~\ref{lem:w8-strip}, $E_X\le n_Y+n_Z-H_Y-H_Z\le(n_Y+n_Z)/2-n_X+2+2(\eta_0+\eta_1)$. Summing over the
+three permutations, $T_E\le6+6(\eta_0+\eta_1)$. If $W\to\infty$ along a subsequence this contradicts
+$T_E\ge W+3$; if $W$ is bounded, $\eta_0=\eta_1=0$ eventually and $T_E\le6$ contradicts $T_E\ge7$.
+
+\paragraph{One end dense, one sparse.} Replacing the normalized failure by its reversal (which exchanges the
+two ends and keeps the interior case) we may assume that end $0$ is dense of index $h$ and end $1$ sparse,
+with cut $N_1$ and $\eta=\eta_1$. Put $u_V=|V^{(1)}\cap[0,N_1]|$, $U=u_A+u_B+u_C$.
+
+\emph{(i) Two bounds.} Fix $(X,Y,Z)$. High sums $a+c$ ($a\in X^{(1)}\cap[0,N_1/2]$, $c\in Z^{(1)}\cap
+[0,N_1/2]$) give at least $u_X+u_Z-1-2\eta$ integers $s=D_Y-a-c\in[D_Y-N_1,D_Y]$ with $q-s\notin Y$, each
+uncovered at end $1$ unless $D_Y-s\in V_Z$ (at most $u_Z$ exceptions): at least $u_X-1-2\eta$ positions of
+$\sigma_1$ in $[q'-N_1,q']$. Symmetrically $Z$ gives at least $u_X-1-2\eta$ positions of $\sigma_1$ in
+$[0,N_1]$. At end $0$ count only the strip holes $q-s$ of $Y$ ($0\le s\le D_Y$): uncovered unless $s\in Z$; the
+elements of $Z$ in $[0,D_Y]$ are multiples of $h$ (Lemma~\ref{lem:w8-dense}, since $D_Y=O(W)=o(q)$), at most
+$\lfloor D_Y/h\rfloor+1$ of them; likewise for $Z$. By Lemma~\ref{lem:w8-strip},
+\begin{equation}\label{eq:w8-onedense}
+E_X\le4-2u_X+\lfloor D_Y/h\rfloor+\lfloor D_Z/h\rfloor+4\eta,\qquad E_X\le u_Y+u_Z,
+\end{equation}
+the second by Lemma~\ref{lem:w8-twosided}, since $D_Y-S^X_Y\subseteq V_Z\cap[0,D_Y]$ and $D_Y\le N_1$.
+Let $M=\sum_X(D_X\bmod h)$ (least nonnegative residues). Summing~\eqref{eq:w8-onedense} over the three
+permutations and using $\sum_X\lfloor D_X/h\rfloor=(\sum D_X-M)/h=(2T_E-9-e-M)/h$,
+\begin{equation}\label{eq:w8-onedense-sum}
+0\le2U-T_E\le12-2T_E+\frac{2(2T_E-9-e-M)}h+12\eta .
+\end{equation}
+
+\emph{(ii) $W\to\infty$ along a subsequence.} If $h\ge3$ the right side is at most $12-2T_E/3+12\eta<0$
+eventually ($T_E\ge W$, $\eta=o(W)$). So $h=2$ and $0\le2U-T_E\le3-e-M+12\eta$; hence $e,M,2U-T_E$ are
+$o(W)$, and every inequality in~\eqref{eq:w8-onedense} holds with equality up to $o(W)$. Since
+$D_Y+D_Z=T_E+E_X-6-e_Y-e_Z$ (Lemma~\ref{lem:w8-ids}(c)), the first gives $E_X=(T_E+E_X)/2-2u_X+o(W)$, the
+second $E_X=U-u_X+o(W)$; so $3u_X=T_E/2+o(W)$ for each $X$, in particular $u_X\ge W/7$ eventually. Equality in
+the second inequality up to $o(W)$ means that all but $o(W)$ elements $c\in V_Z\cap[0,N_1]$ satisfy $c\le D_Y$ and
+$D_Y-c\in Z\cap[0,D_Y]$, hence $D_Y-c$ is even. Applying this to the two choices of the set playing the role of
+$X$ for the set $Z$, all but $o(W)$ of the $u_Z\ge W/7$ elements are $\equiv D_Y\equiv D_X\pmod2$; so
+$D_X\equiv D_Y$, i.e.\ $L_X\equiv L_Y\pmod2$, for all pairs, and every $D_X\equiv2L-p$ is odd. Then all but $o(W)$
+elements of $V_X\cap[0,N_1/2]$ and $V_Z\cap[0,N_1/2]$ are odd, and the high sums contain at least
+$u_X+u_Z-1-o(W)$ even sums of two odd elements and at least $u_X-o(W)$ odd sums $a+0$. This improves the count
+of the first paragraph of (i) by $u_X-o(W)\ge W/8$, contradicting the equality up to $o(W)$ in the first
+inequality of~\eqref{eq:w8-onedense}.
+
+\emph{(iii) $W$ bounded.} Then $\eta=0$ eventually. If $h\ge3$,~\eqref{eq:w8-onedense-sum} gives
+(as $2T_E-9-e-M=h\sum\lfloor D_X/h\rfloor\ge0$) $0\le12-2T_E+2(2T_E-9-e-M)/3$, i.e.\ $T_E\le9-e-M$. If
+$e=0$ then all $D_X\ge2$ and $T_E\ge8$; $T_E=8$ gives $\sum D_X=7$, so $\{D_X\}=\{3,2,2\}$ and $M\ge4$, a
+contradiction; $T_E=9$ needs $e=M=0$ and equality, so $h=3$ and $2U=T_E=9$, impossible. If $e\ge2$ then
+$7\le T_E\le9-e-M$ forces $T_E=7$, $e=2$, $M=0$ and $0\le2U-7\le-2+6/h<1$, so $2U=7$, impossible. So $h=2$,
+and $M$, the number of odd $D_X$, is odd (as $\sum D_X=2P-p$ is odd), so $M\ge1$. For an odd $D_Y$ the candidate
+$c=0\in V_Z$ (deficit of $L_Z$) of $S^X_Y$ fails, because $D_Y-0$ is odd and the elements of $Z$ in $[0,D_Y]$ are
+even; $D_Y$ occurs in the second inequality of~\eqref{eq:w8-onedense} for $X$ and for $Z$ (with the roles of
+$X,Z$ exchanged), so these two inequalities improve by one each, and summing, $2M\le2U-T_E\le3-e-M$. Hence
+$M=1$, $e=0$, and $2U-T_E=2$: no other candidate fails. Let $D_Y$ be the odd one. Every $c\in V_Z\cap[0,N_1]$,
+$c\ne0$, is then a valid candidate for $D_Y$ (so $c$ is odd) and for $D_X$ (so $c\equiv D_X$ is even): hence
+$V_Z\cap[0,N_1]=\{0\}$, and likewise $V_X\cap[0,N_1]=\{0\}$. By \ref{I:iso} the lift $X,Z\subseteq[0,L_X],
+[0,L_Z]$ has a collision (Lemma~\ref{lem:w8-collide}): $s,s+p\in X+Z$ with $0\le s\le D_Y$. Writing
+$s+p=x+z$, the deficits satisfy $(L_X-x)+(L_Z-z)=D_Y-s\le D_Y\le N_1$, so both are $0$ and $s=D_Y$; but
+$s=x'+z'$ with $x',z'\le D_Y$ even. This contradicts the parity of $D_Y$.
+
+\paragraph{Both ends dense.} Let the indices be $h=h_0$ and $k=h_1$, and $J=\operatorname{lcm}(h,k)$. For
+each pair $(X,Y)$ the lift $X,Y\subseteq[0,L_X],[0,L_Y]$ has a collision $s,s+p$ with $0\le s\le D_Z$
+(\ref{I:iso}, Lemma~\ref{lem:w8-collide}); $s=x'+y'$ with $x',y'\le D_Z$, so $h\mid s$, and the deficits of the
+summands of $s+p$ add to $D_Z-s$, so $k\mid D_Z-s$. Hence $\gcd(h,k)$ divides every $D_X$, and is odd since
+$\sum D_X$ is odd. The candidates of Lemma~\ref{lem:w8-twosided} satisfy the same congruences, so they lie in
+one residue class modulo $J$ in $[0,D_Y]$, resp.\ $[0,D_Z]$: $|S^X_Y|\le\lfloor D_Y/J\rfloor+1$. Summing,
+$T_E\le6+2(2T_E-9-e)/J$. The pair of the two smaller sets has at least three collisions (\ref{I:loss},
+Lemma~\ref{lem:w8-collide}), all in one class modulo $J$ in $[0,D]$; so some $D\ge2J$ and $2T_E\ge2J+9+e$. If
+$J\ge6$: $T_E(J-4)\le6J-18-2e$ gives $T_E\le6+6/(J-4)\le9<J+5\le T_E$. If $J=5$: $T_E\le12-2e$ and
+$T_E\ge10+e/2$ exclude $e\ge2$; for $e=0$ every pair needs three collisions, so every $D\ge10$ and $T_E\ge20$,
+again impossible. If $J\le4$, then either $h=k=3$, or $h,k\in\{2,4\}$ and $\gcd(h,k)$ is even, which is excluded. Hence $h=k=3$.
+
+So $3\mid g$, the residues full near zero at both ends are the multiples of $3$, and every $D_X$ is divisible
+by $3$. Put $\lambda\equiv-p\pmod3$, $\lambda\in\{1,2\}$. As $L_Y+L_Z\equiv p$ for all pairs, every
+$L_X\equiv\lambda$. As $3\nmid q$, $3\nmid q'$ (Lemma~\ref{lem:w8-dense}) and $q+q'=P\equiv3\lambda-p\equiv\lambda$,
+$q\equiv q'\equiv-\lambda$. An \emph{outlier} is an element $\equiv-\lambda\pmod 3$ of any set; since
+$L_X-(-\lambda)\equiv-\lambda$, this notion is the same in high coordinates. Every element lies in $[0,q]$ or in
+$[q-D_X,L_X]$, i.e.\ in a window of one of the ends.
+
+\emph{Outliers lie near $Q_i$.} An outlier of $Y^{(0)}$ is $q-3s$ with $0\le s\le q/3$. For every sequence of
+such outliers, $s/q\to0$: otherwise, along a subsequence $3s\ge cq$, and $3s=x+z$ with $x\in X^{(0)}$,
+$z\in Z^{(0)}$ multiples of $3$ has at least $cq/3-o(q)>0$ solutions (the residue $0$ is full on $[0,1]$ at end
+$0$), giving the forbidden sum $x+z+(q-3s)=q$. The same holds at end $1$. Write $F_V=\{s:\ q-3s\in V\}$ (the
+\emph{indices} of the low outliers of $V$) and $f_V=|F_V|$.
+
+\emph{Notation.} For a permutation $(X,Y,Z)$ let $m=D_Y/3$, $n=D_Z/3$, $l=D_X/3$ (so $m$ is the width of the
+pair $(X,Z)$). The candidates of Lemma~\ref{lem:w8-twosided} are multiples of $3$: the list $S^X_Y$ consists of
+indices $i\in[0,m]$ (\emph{present} if $3i\in Z$ and $D_Y-3i\in V_Z$), the list $S^X_Z$ of indices in $[0,n]$
+(present if $3i\in Y$ and $D_Z-3i\in V_Y$). Put $B_X=m+n+2-E_X$; by Lemma~\ref{lem:w8-twosided},
+\begin{equation}\label{eq:w8-BX}
+B_X\ge(\text{number of absent candidates in the two lists of }X)+\xi_0+\xi_1\ge0 .
+\end{equation}
+By Lemma~\ref{lem:w8-ids}(c) ($E_X+E_Z=3m+3+e_Y$ etc.),
+\begin{equation}\label{eq:w8-Bsums}
+B_X+B_Z=n+l-m+1-e_Y,\quad B_X+B_Y=m+l-n+1-e_Z,\quad B_Y+B_Z=m+n-l+1-e_X,
+\end{equation}
+\begin{equation}\label{eq:w8-B6}
+B_X+B_Z+2B_Y=2m+2-e_X-e_Z .
+\end{equation}
+
+\emph{No outlier in a strip.} Suppose $Y$ has an outlier $q-3s$ with $0\le s\le m$ (in the strip of $Y$), and
+order $X,Z$ so that $n\ge l$. Then $0<s<m$: $s=0$ gives $0+0+q=q$, and $s=m$ gives
+$L_X+L_Z+(q-D_Y)=p+q$. In the lists of $X$ (indices of $Z$ in $[0,m]$) and of $Z$ (its list $S^Z_Y$ with the
+same width $m$: indices $j$ present if $3j\in X$ and $D_Y-3j\in V_X$), pair the index $i$ of $Z$ with $s-i$
+of $X$ for $0\le i\le s$, and with $m+s-i$ for $s<i<m$. In the first kind both present would give
+$3(s-i)+3i+(q-3s)=q$; in the second, the deficits $D_Y-3i\in V_Z$, $D_Y-3(m+s-i)\in V_X$ and the deficit
+$L_Y-q+3s$ of the outlier add to $q'$. These $m$ pairs are disjoint, so $B_X+B_Z\ge m$, whence by
+\eqref{eq:w8-Bsums} $n+l\ge2m-1+e_Y$ and $n\ge m$. In the two lists of $Y$ (indices $i\in[0,n]$ of $X$:
+present if $3i\in X$, $D_Z-3i\in V_X$; indices $j\in[0,l]$ of $Z$: present if $3j\in Z$, $D_X-3j\in V_Z$), the
+\emph{low matching} pairs $i$ with $j=s-i$ (both present would give the low sum $3s$) and has $\min\{l,s\}+1$
+edges ($i\in[\max(0,s-l),s]$, as $n\ge s$); the \emph{high matching} pairs $i$ with $j=l+n-m+s-i$ (both present
+would give deficits adding with $L_Y-q+3s$ to $q'$) and has $\min\{l,m-s\}+1$ edges ($i\in[n-m+s,\min(n,n+l-m+s)]$).
+Each edge has an absent endpoint, so $B_Y\ge\max\{\min(l,s),\min(l,m-s)\}+1$. If $l<\max\{s,m-s\}$, then
+$B_Y\ge l+1$, while $n\ge2m-1-l>2m-1-\max\{s,m-s\}\ge m$ gives $B_Y\le B_X+B_Y=m+l-n+1-e_Z\le l$: a
+contradiction. Otherwise $B_Y\ge\max\{s,m-s\}+1$ and \eqref{eq:w8-B6} with $B_X+B_Z\ge m$ gives
+$2\max\{s,m-s\}\le m-e_X-e_Z$, so $m=2s$, $e_X=e_Z=0$, $B_Y=s+1$, $B_X+B_Z=m$. Each matching has $s+1$ edges
+and $B_Y=s+1$ absent candidates, so every absent candidate of $Y$ is an endpoint of exactly one low and one high
+edge; the absent indices of $X$ lie in $[0,s]\cap[n-s,n]$. The index $s$ of $X$ is absent ($3s+0+(q-3s)=q$, with
+$0\in Z$), so $n\le2s=m$, hence $n=m$, the indices $0,\dots,s-1$ of $X$ are present (in particular $3i\in X$ for
+$i<s$), and $l\ge m-1+e_Y$ from $n+l\ge2m-1+e_Y$. Also $m+n+l=(\sum D_X)/3$ is odd and $l\le n=m$ even, so
+$l=m-1$. For $1\le j\le s$, $3j\in Z$ would give $3(s-j)+3j+(q-3s)=q$ with $3(s-j)\in X$; so the indices
+$1,\dots,s$ of $Z$ in the list of $X$ are absent and $B_X\ge s$. But $B_X+B_Y=m+l-n+1-e_Z=m=2s$, so $B_Y\le s$:
+a contradiction.
+
+\emph{No outlier at all.} Suppose there is an outlier; replacing the normalized failure by its reversal if
+necessary, there is a low outlier. Choose $Y$ with $f_Y$ maximal, so $f_Y>0$, and let $(X,Z)$, $m,n,l$ be as
+above with $n\ge l$. Every $s\in F_Y$ exceeds $m$. Let $K_0$ be an integer with $K_0\ge m+1$, $K_0\ge\max(F_A\cup
+F_B\cup F_C)$, $K_0\ge\max\{m,n,l\}$, and $K_0=o(q)$ (possible by the previous paragraph). For a set $V$ let
+$h_V(d)=\#\{0\le t\le d:\ 3t\notin V\}$ and $a_V=h_V(K_0)$. Then
+\begin{equation}\label{eq:w8-B7}
+B_X\ge a_Z-f_Y,\qquad B_Z\ge a_X-f_Y,\qquad B_Y\ge a_X+a_Z-f_X-f_Z .
+\end{equation}
+Indeed, for $t\le K_0$ with $3t\notin Z$ and $t\notin F_Y$, the position $q-3t$ is uncovered for the pair
+$(Y,Z)$ at end $0$; if $t\le m$ the index $t$ of the list $S^X_Y$ is absent, and if $t>m$ the position lies
+outside $[q-D_Y,q]\cup[0,D_Z]$ (as $3K_0<q-D_Z$), so it is counted in $\xi_0$. This gives the first bound via
+\eqref{eq:w8-BX}; the second is the same with $X$ for $Z$ (for $E_Z$, the pair $(X,Y)$, its list of width $m$ of
+indices of $X$). For the third, at end $0$ for the pair $(X,Z)$: a missing $3t$ on $X$ with $t\notin F_Z$ gives
+the uncovered position $3t$ (absent index of the list of $Y$ of width $n$ if $t\le n$, a position in
+$(D_Z,3K_0]$ counted by $\xi_0$ if $t>n$), and a missing $3t$ on $Z$ with $t\notin F_X$ gives the uncovered
+position $q-3t$ (absent index of the list of width $l$ if $t\le l$, otherwise counted by $\xi_0$); these
+positions are distinct.
+
+For $0\le d\le m+1$, the set $F_Y-\{i\le d:\ 3i\in X\}\subseteq[0,K_0]$ consists of indices $t$ with $3t\notin
+Z$ ($3i+3t+(q-3(i+t))=q$), and has at least $f_Y+(d+1-h_X(d))-1$ elements; so $a_Z\ge f_Y+d-h_X(d)$, and likewise
+$a_X\ge f_Y+d-h_Z(d)$. At $d=m$, \eqref{eq:w8-B7} gives $B_X+B_Z\ge2m-h_X(m)-h_Z(m)$; also $B_X\ge h_Z(m)$ and
+$B_Z\ge h_X(m)$ (absent candidates); so $B_X+B_Z\ge m$. At $d=m+1$, with $f_X,f_Z\le f_Y$,
+$B_Y\ge2(m+1)-h_X(m+1)-h_Z(m+1)$; also $B_Y\ge h_X(n)+h_Z(l)$ (absent candidates of $Y$). Since $h_V$ increases
+by at most one per step,
+\begin{equation}\label{eq:w8-B8}
+2B_Y\ge\min\{m+1,n\}+\min\{m+1,l\}.
+\end{equation}
+If $n\ge m+1>l$, \eqref{eq:w8-B8} gives $B_Y>l$, while $B_X+B_Y=m+l-n+1-e_Z\le l$. If $l\ge m+1$, then
+$B_Y\ge m+1$ and \eqref{eq:w8-B6} with $B_X+B_Z\ge m$ gives $m+2m+2\le2m+2-e_X-e_Z$, so $m=0$ and
+$e_X=e_Z=0$; then $X,Z$ have the least size, $Y$ has maximal size, and the pair $(X,Z)$ needs three collisions,
+all multiples of $3$ in $[0,D_Y]=\{0\}$: impossible. So $l\le n\le m$. By~\eqref{eq:w8-Bsums} and
+$B_X+B_Z\ge m$, $n+l\ge2m-1$, so~\eqref{eq:w8-B8} gives $B_Y\ge m$, and~\eqref{eq:w8-B6} gives $3m\le2m+2$,
+$m\le2$. Since the two smaller sets need three collisions in one class modulo $3$, the largest width is at least
+$2$; as $l\le n\le m$, $m=2$, and equality holds in~\eqref{eq:w8-B6}: $e_X=e_Z=0$, $B_X+B_Z=2$, so
+$n+l=3+e_Y$ by~\eqref{eq:w8-Bsums}. As $m+n+l$ is odd and $n+l\le4$, $n+l=3$ and $e_Y=0$; so $(n,l)=(2,1)$. Then
+all sizes equal $R$, every pair needs three collisions, and every width is at least $2$, contradicting $l=1$.
+
+\emph{The final height.} So no set has an outlier: every element is $\equiv0$ or $\equiv\lambda\pmod3$. Define
+$\phi(v)=2v-p\cdot1[v\equiv\lambda\ (3)]$ on each set. If $x+y=x'+y'$ as integers, the residue modulo $3$ of the
+sum is $j\lambda$ with $j$ the number of summands $\equiv\lambda$, and $0,\lambda,2\lambda$ are distinct, so the
+two sums have the same $j$ and equal $\phi$-sums. If $x+y=x'+y'+p$, then $x'+y'\le D$ (the width of the pair),
+so $x',y'$ are multiples of $3$ (Lemma~\ref{lem:w8-dense} at end $0$), and the deficits of $x,y$ add to at most
+$D$, so they are multiples of $3$ and $x\equiv y\equiv\lambda$; then $\phi(x)+\phi(y)=2(x+y)-2p=\phi(x')+\phi(y')$.
+Conversely equal $\phi$-sums give congruent sums modulo $p$ ($\phi(v)\equiv2v$). So $\phi$ gives a sumset of
+integers isomorphic to $X+Y$, contradicting~\ref{I:iso}. This completes the interior case.
+
+\subsubsection{The exterior case}\label{sec:w8-exterior}
+
+Assume $P<q<p$ and $a/W,b/W\to\infty$, where $a=q-P$ and $b=p-q$; so $a+b=p-P$. For each permutation
+$(X,Y,Z)$ put $c^0_X=q-L_X=a+D_X$ and $c^1_X=p+D_X-q=b+D_X$. By the proof of Lemma~\ref{lem:w8-exterior}, the
+sets $Y_X^0=Y\cap[0,c^0_X]$ and $c^0_X-(Z\cap[0,c^0_X])$ are disjoint, and so are the deficit sets
+$Y_X^1=V_Y\cap[0,c^1_X]$ and $c^1_X-(V_Z\cap[0,c^1_X])$; let $\sigma^0_X,\sigma^1_X\ge0$ be the numbers of
+positions in $[0,c^i_X]$ in neither. Since $c^0_X+c^1_X=L_Y+L_Z-L_X$, the two windows of $Y$ cover $[0,L_Y]$
+when $L_X\le L_Z+1$ (and those of $Z$ cover $[0,L_Z]$ when $L_X\le L_Y+1$), and in any case they miss at most
+$(L_X-L_Z-1)_+\le2W$ positions of $[0,L_Y]$. The count in the proof of Lemma~\ref{lem:w8-exterior} gives
+$y+z\le(c^0_X+1-\sigma^0_X)+(c^1_X+1-\sigma^1_X)+4W$, and with $y+z=p-L_X+E_X$,
+\begin{equation}\label{eq:w8-extslack}
+\sigma^0_X+\sigma^1_X\le D_X+2+4W-E_X\le8W .
+\end{equation}
+\emph{Translation rule.} If $u\in V_X$ (i.e.\ $L_X-u\in X$) and $y\in Y$, $z\in Z$ with $y-u+z=c^0_X$, then
+$y+z+(L_X-u)=q$; so $(Y^0_X-u)\cap[0,c^0_X]$ is disjoint from $c^0_X-Z^0_X$. Likewise, if $u\in X$, the deficits
+$V_Y-u$ avoid $c^1_X-V_Z$ in $[0,c^1_X]$ (deficits adding to $c^1_X$ with a shift $-u$ mean $y+z+u=q$). The same
+holds with $Y,Z$ exchanged.
+
+\begin{lemma}[half density at the ends]\label{lem:w8-halfdens}
+For every set $X$ and integer $n$ with $1\le n\le a/2$, $|X\cap[0,n]|\ge(n-2W+1)/2$; and for $1\le n\le
+b/2$, $|V_X\cap[0,n]|\ge(n-2W+1)/2$.
+\end{lemma}
+
+\begin{proof}
+Let $t=|X\cap[0,n]|\ge1$ (as $0\in X$), $S=X\setminus[0,n]$ (so $m=|S|=x-t>0$, as $L_X>a/2$), and let $Z$
+be another set, $Y$ the third. If $n\le D_Z$ the claim holds as $t\ge1$; let $n>D_Z$. Add to $Z$ the residues
+$q-j$, $D_Z<j\le n$; as $q-n>q-a=P=L_Z+D_Z\ge L_Z$, they are not in $Z$.
+For $x\in S$, $y\in Y$: $x+y+(q-j)\equiv q$ means $x+y\equiv j$, but $n<x+y\le L_X+L_Y=p+D_Z<p+j$. So
+\ref{I:exch} applies with $g=n-D_Z$: $n-D_Z\le t-1+\max\{1,R-m\}=t-1+\max\{1,t-e_X\}\le2t-1$. Hence
+$t\ge(n-D_Z+1)/2\ge(n-2W+1)/2$. The second assertion is the first for the reversal, which is again in the
+exterior case with $a,b$ exchanged ($\bar q^*\equiv P-q\equiv P+b$ and $P<P+b=p-a<p$).
+\end{proof}
+
+\begin{lemma}\label{lem:w8-ext-step}
+For large $p$, $v_V(2j)\le2000W$ for every set $V$ and $1\le j\le2W$.
+\end{lemma}
+
+\begin{proof}
+Fix $V$, and choose the partner $V'$ and third set $V''$ so that the two windows of $V$ for the pair $(V,V')$
+(third set $V''$) cover $[0,L_V]$. Low window: $S=V_{V''}\cap[0,10W]$ has at least $(10W-2W+1)/2\ge4W$
+elements (Lemma~\ref{lem:w8-halfdens}, $10W\le b/2$). For $u\in S$, the elements of
+$V^0:=V\cap[0,c^0_{V''}]$ shifted by $-u$ are negative (at most $u$ of them), in $V^0$, or uncovered (translation
+rule); so $|(V^0-u)\setminus V^0|\le u+\sigma^0_{V''}\le18W$. Lemma~\ref{lem:w8-path} with
+$\kappa=10W/(4W-1)<3$: $g_0=\gcd(S-S)\le2$, $k_0\le5$, $N\ge4W-1$, so for $j\le2W$ the shift $2j$ (a multiple of
+$g_0$) is a sum of at most $11+1$ elements of $S-S$, and by~\eqref{eq:w8-vsub}
+$|(V^0+2j)\setminus V^0|\le12\cdot36W$ (each element of $S-S$ costs at most $2\cdot18W$). The high window is the same with $S=V''\cap[0,10W]$ (elements of $V''$)
+and the deficits of $V$. Every exit of $V$ under $2j$ (no wrap-around, $2j<p-L_V$) is an exit of $V^0$ or, in
+deficits, of the high window under $-2j$. So $v_V(2j)\le2\cdot432W<2000W$.
+\end{proof}
+
+\paragraph{Profiles near the ends.} Let $\mu=\min\{a,b\}$; so $\mu/W\to\infty$. Fix the residues of
+$q,L_A,L_B,L_C$ modulo $2$. For a set $V$, apply Lemma~\ref{lem:w8-blocks} (with $g=2$, $\Lambda=W$,
+$c_0=4000$, by Lemma~\ref{lem:w8-ext-step}) to the residues of $V\cap[0,\mu]$ and of $V_V\cap[0,\mu]$. As in the
+proof of Proposition~\ref{prop:w8-S2}(b), after passing to a subsequence there are finite unions $U^{V,0}_\rho$,
+$U^{V,1}_\rho$ ($\rho\in\ZZ/2\ZZ$) of nondegenerate closed intervals of $[0,1]$ describing the limits of these
+sets scaled by $\mu$; each is full or empty near zero (as in Lemma~\ref{lem:w8-endprofiles}(c)). Let $H_V$,
+resp.\ $J_V$, be the set of residues full near zero at the low, resp.\ high, end of $V$. By
+Lemma~\ref{lem:w8-halfdens}, for small fixed $\delta>0$ the set $V\cap[0,\delta\mu]$ has at least
+$(\delta\mu-2W)/2$ elements, so not both residues are empty near zero: $H_V\ne\emptyset$; likewise
+$J_V\ne\emptyset$. If $\sigma\in H_V$, then for every fixed $\epsilon>0$, $V$ has elements $\equiv\sigma$ in
+$[0,\epsilon\mu]$ for large $p$; hence there are elements $u_p\in V$, $u_p\equiv\sigma$, with $u_p/\mu\to0$. The
+same holds for $J_V$ and deficits.
+
+\emph{Translation in the limit.} Let $X\ne Y$ and $Z$ the third set, $\rho\in J_Y$ with
+$[0,\delta]\subseteq U^{Y,1}_\rho$, and let $u_p\in X$ with $u_p/\mu\to0$. By the translation rule for the pair
+$(Y,Z)$, the elements of $(V_Y\cap[u_p,\delta\mu])-u_p$ lie in $V_Y$ or are among the at most $8W=o(\mu)$
+uncovered positions of $[0,c^1_X]$ (note $\delta\mu\le c^1_X$); so the residue $\rho-u_p$ of $V_Y$ has density
+$1-o(1)$ on $[0,\delta\mu/2]$, and $\rho-u_p\in J_Y$. With the previous paragraph, $J_Y-H_X\subseteq J_Y$, and
+symmetrically (the rule at the low end, with deficits $u_p\in V_Y$) $H_X-J_Y\subseteq H_X$. In $\ZZ/2\ZZ$ these
+two inclusions with $H_X,J_Y\ne\emptyset$ leave only $H_X=J_Y=\{0\}$ or $H_X=J_Y=\{0,1\}$ (if $H_X=\{1\}$, the
+second inclusion forces $J_Y=\{0\}$, and the first then gives $1\in J_Y$). Since this holds for all $X\ne Y$, all
+six sets $H_V,J_V$ are equal.
+
+\emph{All residues are full.} Suppose all equal $\{0\}$. If $u_p\in X$ and $u_p/\mu\to0$, then $J_Y-u_p\subseteq
+J_Y=\{0\}$ gives $u_p$ even for large $p$; likewise for deficits. So for large $p$ all elements of all sets in
+$[0,2W]$, and all deficits in $[0,2W]$, are even. Each pair $(X,Y)$ has a collision $s,s+p$ with
+$0\le s\le D_Z\le2W$ (\ref{I:iso}, Lemma~\ref{lem:w8-collide}): $s=x'+y'$ with $x',y'\le2W$ even, and the deficits
+of the summands of $s+p$ add to $D_Z-s\le2W$ and are even. So every $D_Z$ is even, contradicting $\sum D_X=2P-p$
+odd. Hence $H_V=J_V=\{0,1\}$ for every $V$.
+
+\emph{A cut.} Let $P_p$ be the largest breakpoint (over all sets, ends and residues) whose normalized limit is
+$0$, or $0$ if there is none; as all profiles are full near zero, for a fixed $\delta_1>0$ all block functions
+equal $1$ on the complete blocks between $P_p$ and $\delta_1\mu$. Choose $\omega_p\to\infty$ such that
+$N_p=\omega_p\max\{P_p,\omega_pW\}$ satisfies $N_p/\mu\to0$. Then for every set $V$ the number of integers of
+$[0,N_p]$ missing from $V$, or from $V_V$, is at most $P_p+2(10c_0+1)W\le P_p+10^5W=o(N_p)$.
+
+\emph{The low parts are initial intervals.} Fix $Y$ and its partner $Z$ and third set $X$ such that the windows of
+$Y$ for $(Y,Z)$ cover $[0,L_Y]$. Let $V^0=Y\cap[0,c^0_X]$ and $S=V_X\cap[0,N_p]$, so $|S|\ge N_p+1-\eta$ with
+$\eta=o(N_p)$. By the translation rule $(V^0-S)\cap[0,c^0_X]$ avoids $c^0_X-Z^0_X$, so it has at most
+$c^0_X+1-|Z^0_X|=|V^0|+\sigma^0_X$ elements, and $V^0-S\subseteq[-N_p,c^0_X]$. Hence
+$|V^0-S|\le|V^0|+N_p+8W\le|V^0|+|S|-1+\eta+8W$. Apply Lemma~\ref{lem:integer} to $U=V^0$ and $V=-S$: $S$
+contains two consecutive integers, so $\gcd^*(V^0-S)=1$; $|V^0|\ge a/4-W>N_p\ge\operatorname{diam}S$ (by
+Lemma~\ref{lem:w8-halfdens} with $n=\lfloor a/2\rfloor$), so $\operatorname{diam}(-S)\le\operatorname{diam}V^0$ and
+the minimum of the sizes is $|S|$; and $|V^0-S|\le|V^0|+2|S|-3$ as $\eta+8W+2\le|S|$; the two sets are not translates (their sizes
+differ), so $\delta=0$ in Lemma~\ref{lem:integer}. The lemma gives
+$\operatorname{diam}V^0\le|V^0-S|-|S|\le|V^0|-1+\eta+8W$. Since $0\in V^0$, $V^0\subseteq[0,|V^0|+o(N_p)]$. The
+pair counts at the low end give $|Y\cap[0,c^0_X]|+|Z\cap[0,c^0_X]|=c^0_X+1-\sigma^0_X=a+O(W)$ for every pair,
+and the windows of one set for different pairs differ by $O(W)$ positions; solving the three equations,
+$|V^0|=a/2+O(W)$. So $V^0\subseteq[0,a/2+o(N_p)]$, and by the same argument at the high end the deficits of the
+elements of $Y$ in its high window lie in $[0,b/2+o(N_p)]$. As the two windows cover $Y$,
+\[
+Y\subseteq[0,\,a/2+o(N_p)]\ \cup\ [L_Y-b/2-o(N_p),\,L_Y],
+\]
+and the same for every set. Call the elements of the second interval \emph{high}.
+
+\emph{The final height.} Recall $L_X=a+b+D_Y+D_Z$ and $2(a+b)=p-\sum D_X$. Sums of two low elements lie in
+$[0,a+o(N_p)]$, of a low and a high one in $[a+b/2-o(N_p),\,3a/2+b+o(N_p)]$, of two high ones in
+$[2a+b-o(N_p),\,p+2W]$. Since $a,b\gg N_p\gg W$, these three integer ranges are disjoint, and two sums
+congruent modulo $p$ but different differ by exactly $p$ and are a sum of two high elements and a sum of two low
+elements (the other differences of ranges are less than $p$: e.g.\ $3a/2+b<p-a/2$). Then
+$\phi(v)=2v-p\cdot1[v\ \text{high}]$ satisfies $\phi(x)+\phi(y)=\phi(x')+\phi(y')$ if and only if
+$x+y\equiv x'+y'\pmod p$, for every pair of sets, contradicting~\ref{I:iso}. This completes the exterior case and
+the proof of Proposition~\ref{prop:w8-endpoint}.

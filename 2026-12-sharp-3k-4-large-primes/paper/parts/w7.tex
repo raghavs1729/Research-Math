@@ -1,0 +1,991 @@
+% Section "Consequences" (replaces the section of the same name in main.tex).
+% New notation in this part: none beyond Sections 2--3; "strict trio", "good", "body", "loose",
+% "liftable" are as in Section 2 and below.  Labels kept from main.tex for the statements the
+% introduction refers to (cor:AAintro, cor:equal, cor:compact, cor:JM, prop:sharp, cor:unequal).
+\section{Consequences}\label{sec:consequences}
+
+In this section Theorems~A, B$'$ and~C are used only through their statements in
+Section~\ref{sec:results}. Each result below names the theorems it uses; Table~\ref{tab:w7-uses} at
+the end of the section collects them, and Table~\ref{tab:w7-status} says which statements in the literature are
+settled, and in what range. The other inputs are the integer $3k-4$ theorem
+\cite[Theorem~1.1, p.~2]{Gry25}, of which we use only the two conclusions recalled in
+Section~\ref{sec:intro} (the larger set lies in a progression with difference $\gcd(A-A+B-B)$ and at
+most $|A|+r+1$ terms, and $A+B$ contains such a progression with at least $|A|+|B|-1$ terms), the
+Cauchy--Davenport theorem \cite[Theorem~2.2, p.~10]{Gry25}, and Kneser's theorem in the form
+\cite[Theorem~2.3, p.~10]{Gry25}: \emph{if $X,Y$ are finite nonempty subsets of an abelian group and
+$H$ is the stabilizer of $X+Y$, then $|X+Y|\ge|X+H|+|Y+H|-|H|$.} We also use Kneser's inequality on the circle \cite{Kne56},
+$\mu(X+Y)\ge\min\{N,\mu(X)+\mu(Y)\}$ for nonempty compact $X,Y\subseteq\TT_N$. On the circle we work on $\TT$ and
+scale to $\TT_N$ at the end; scaling commutes with sums and with multiplication by integers.
+
+The results fall into three groups. At large primes (Sections~\ref{sec:w7-freiman}
+and~\ref{sec:w7-primes}) everything is a reformulation or a direct consequence of Theorem~C, with the
+same ineffective $p_0$. On the circle (Sections~\ref{sec:w7-circle} and~\ref{sec:w7-quarter}) the
+statements are qualitative and have no $p_0$; strict inequalities are handled by Theorem~A (for equal
+masses) or by Theorem~C through sampling (for all masses), and the equality case at density exactly
+one quarter by Theorem~B$'$. Section~\ref{sec:w7-not} lists what is not obtained.
+
+\subsection{Tools}\label{sec:w7-tools}
+
+\begin{lemma}\label{lem:interiors}
+Let $X,Y,Z\subseteq\TT$ be bodies.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $X+Y$ is a finite union of nondegenerate closed arcs (or $\TT$), $X+Y=\cl(\inter X+\inter Y)$, and
+the two sets differ by finitely many points. If $X+Y\ne\TT$, then
+$\inter\bigl(-\cl(\TT\setminus(X+Y))\bigr)=-(\TT\setminus(X+Y))$.
+\item If $0\notin\inter X+\inter Y+\inter Z$, then $(X+Y)\cap(-\inter Z)=\emptyset$; hence
+$\mu(X+Y)\le1-\mu(Z)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $X+Y$ is the union of the finitely many cells $I+J$ ($I,J$ components), each a nondegenerate closed
+arc or $\TT$. Since $X=\cl\inter X$ and $Y=\cl\inter Y$, we have $X+Y\subseteq\cl(\inter X+\inter Y)
+\subseteq X+Y$; $\inter X+\inter Y$ is the union of the open cells, which differ from the closed cells
+by their endpoints. The complement $U=\TT\setminus(X+Y)$ is a finite union of open arcs whose closures
+are pairwise disjoint (a common endpoint would be an isolated point of $X+Y$, and $X+Y$ has none), so
+$\inter\cl U=U$.
+(b) Let $x+y+z=0$ with $x\in X$, $y\in Y$, $z\in\inter Z$. Choose $x_k\in\inter X\to x$ and
+$y_k\in\inter Y\to y$. Then $z_k=-x_k-y_k\to z$, so $z_k\in\inter Z$ for large $k$ and
+$0\in\inter X+\inter Y+\inter Z$. For the measures, $X+Y$ and $-\inter Z$ are disjoint and
+$\mu(\inter Z)=\mu(Z)$.
+\end{proof}
+
+\begin{lemma}\label{lem:CD}
+For bodies $X,Y\subseteq\TT$, $\mu(X+Y)\ge\min\{1,\mu(X)+\mu(Y)\}$.
+\end{lemma}
+
+\begin{proof}
+For a prime $p$ put $X_p=\{i\in\Zp:i/p\in X\}$, and similarly $Y_p$. A closed arc of length $w$
+contains at least $pw-1$ points of $\frac1p\ZZ$, so $|X_p|\ge p\mu(X)-c_X$, with $c_X$ the number of
+components; and $X_p+Y_p\subseteq\{k:k/p\in X+Y\}$, a set of at most $p\mu(X+Y)+c$ elements, $c$ the
+number of components of $X+Y$. By the Cauchy--Davenport theorem,
+$p\mu(X+Y)+c\ge\min\{p,\ p\mu(X)+p\mu(Y)-c_X-c_Y-1\}$. Divide by $p$ and let $p\to\infty$.
+\end{proof}
+
+By Lemmas~\ref{lem:interiors}(b) and~\ref{lem:CD}, the deficit of a strict trio is nonnegative.
+
+\subsubsection*{Sampling}
+Fix bodies $X,Y$, an integer $h\ge1$ and closed arcs $hX\subseteq[a,a+u]$, $hY\subseteq[b,b+v]$ with
+$u+v<1$. Translating $X$ by $-a/h$ and $Y$ by $-b/h$ (and, in a trio, the third set by $(a+b)/h$) we
+may assume $hX\subseteq[0,u]$ and $hY\subseteq[0,v]$. For a prime $p>h$ let $X_p$ be as above and
+$\widetilde X=\{\langle hi\rangle:i\in X_p\}\subseteq\ZZ$, where $\langle k\rangle\in[0,p)$ is the least
+nonnegative residue; similarly $\widetilde Y$.
+\begin{enumerate}[label=(S\arabic*)]
+\item $\widetilde X\subseteq[0,pu]$, since $hi/p\in[0,u]$ modulo one and $\langle hi\rangle=p\{hi/p\}$.
+\item $|\widetilde X|=|X_p|=p\mu(X)+O(1)$, since $i\mapsto hi$ is a bijection of $\Zp$.
+\item $\widetilde X+\widetilde Y\subseteq[0,p(u+v)]\subseteq[0,p)$, so reduction modulo $p$ is
+injective on $\widetilde X+\widetilde Y$ and $|\widetilde X+\widetilde Y|=|X_p+Y_p|$.
+\item $|X_p+Y_p|\le\#\{k:k/p\in X+Y\}\le p\mu(X+Y)+O(1)$.
+\item If $p(1-u)>h$, then $h\in\widetilde X-\widetilde X$: for $i,i+1\in X_p$ in one component,
+$\langle h(i+1)\rangle-\langle hi\rangle\equiv h\pmod p$ and lies in $[-pu,pu]$, so it equals $h$.
+The same holds for $Y$.
+\item The arcs $\Sigma_k=[k/h,(k+u)/h]$, $k=0,\dots,h-1$, are pairwise disjoint with union
+$h^{-1}([0,u])\supseteq X$; each component of $X$ lies in one of them, its \emph{sheet}. For
+$i\in X_p$ with $i/p\in\Sigma_k$ we have $\langle hi\rangle\equiv-pk\pmod h$.
+\item Let $g=\gcd(\widetilde X-\widetilde X+\widetilde Y-\widetilde Y)$. By (S5), $g\mid h$, and by
+(S6), for $i,i'\in X_p$ in sheets $k,k'$, $g\mid p(k-k')$, so $g\mid k-k'$. For large $p$ every
+component contains a sample, so the sheets used by $X$ lie in one class modulo $g$, and so do those of
+$Y$. Hence, if $g\ge2$: $\mu(X)\le u/g$, $\mu(Y)\le v/g$, and $h/g$ puts $X$ and $Y$ in arcs of lengths
+$u/g$ and $v/g$.
+\item (i) If $\widetilde X\subseteq[\alpha_p,\alpha_p+L_p]$ and along a subsequence
+$\alpha_p/p\to\alpha'$, $L_p/p\to\ell'$, then $hX\subseteq[\alpha',\alpha'+\ell']$ modulo one.
+(ii) If $[a_p,b_p]\cap\ZZ\subseteq\widetilde X+\widetilde Y$ with $a_p/p\to\alpha'<\beta'\leftarrow
+b_p/p$, then every $w\in\TT$ with $hw\in(\alpha',\beta')$ modulo one lies in $X+Y$. (For (ii) take
+$k_p/p\to w$; for large $p$, $\langle hk_p\rangle=\langle hi\rangle+\langle hi'\rangle$ with
+$i\in X_p$, $i'\in Y_p$, so $k_p\equiv i+i'$, and $X+Y$ is closed.)
+\end{enumerate}
+
+\begin{lemma}[rectification]\label{lem:rect}
+Let $(X,Y,Z)$ be a strict trio with deficit $\rho$ and suppose some $h\ge1$ puts $X$ and $Y$ into closed
+arcs of total length less than one. Let $h_0$ be the least such $h$. Then $h_0$ puts $X,Y,Z$ into closed
+arcs of lengths $x+\rho$, $y+\rho$, $z+\rho$; in particular the trio is good.
+\end{lemma}
+
+\begin{proof}
+Sample $X,Y$ with $h_0$. By (S7) and the minimality of $h_0$, $g=1$. By (S2)--(S4) and
+Lemma~\ref{lem:interiors}(b), $|\widetilde X|=px+O(1)$, $|\widetilde Y|=py+O(1)$ and
+$|\widetilde X+\widetilde Y|\le p(1-z)+O(1)$, so
+$r_p:=|\widetilde X+\widetilde Y|-|\widetilde X|-|\widetilde Y|\le p\rho+O(1)$. Since
+$\rho<\min\{x,y\}$, for large $p$ we have $r_p\le\min\{|\widetilde X|,|\widetilde Y|\}-4$, which is the
+hypothesis of the integer theorem whatever $\delta$ is. Its conclusions, with difference $1$: the
+larger of the two sets lies in an interval of at most its size plus $r_p+1$ integers, and
+$\widetilde X+\widetilde Y$ contains an interval of $|\widetilde X|+|\widetilde Y|-1$ integers. On a
+subsequence on which the larger set is always $\widetilde X$ (the other case is symmetric) and all
+normalized endpoints converge, (S8)(i) puts $h_0X$ in an arc of length $\le x+\rho$, and (S8)(ii)
+gives an arc $Q$ with $|Q|\ge x+y$ and $h_0^{-1}(\inter Q)\subseteq X+Y$. Since $X+Y$ misses
+$-\inter Z$, $h_0Z=\cl(h_0\inter Z)$ lies in the closed arc $\TT\setminus(-\inter Q)$ of length
+$\le1-x-y=z+\rho$.
+
+Next sample $X$ and $Z$ with $h_0$: their windows have total length $x+z+2\rho=1-y+\rho<1$. If their
+common difference $g$ were at least two, (S7) would give $x\le(x+\rho)/2<x$. So $g=1$, and the
+argument above with $Y$ as the third set (using $(X+Z)\cap(-\inter Y)=\emptyset$) puts $h_0Y$ in an
+arc of length $\le y+\rho$.
+\end{proof}
+
+\begin{lemma}[isolated points]\label{lem:points}
+Let $(X,Y,Z)$ be a strict trio, good with multiplier $h$, and let $P\subseteq\TT$ be finite with
+$(-P)\cap(\inter Y+\inter Z)=\emptyset$. Then $h(X\cup P)$ lies in a closed arc of length $x+\rho$.
+\end{lemma}
+
+\begin{proof}
+For small $\varepsilon>0$ let $Y_\varepsilon\subseteq\inter Y$, $Z_\varepsilon\subseteq\inter Z$ be the
+bodies obtained by removing the open $\varepsilon$-neighbourhoods of the endpoints. The multiplier $h$
+puts them in arcs of total length $\le y+z+2\rho=1-x+\rho<1$. Sample them with $h$. If the common
+difference were $\ge2$, (S7) would give $\mu(Y_\varepsilon)\le(y+\rho)/2$, false for small
+$\varepsilon$ since $\rho<y$. The sizes are $p\mu(Y_\varepsilon)+O(1)$ and $p\mu(Z_\varepsilon)+O(1)$
+and the sum has at most $p(1-x)+O(1)$ elements, so $r_p\le p(\rho+2\varepsilon(c_Y+c_Z))+O(1)$, which
+is less than $\min\{|\widetilde Y|,|\widetilde Z|\}-4$ for small $\varepsilon$ and large $p$. The integer
+theorem and (S8)(ii) give an arc $Q_\varepsilon$ with $|Q_\varepsilon|\ge y+z-2\varepsilon(c_Y+c_Z)$
+and $h^{-1}(\inter Q_\varepsilon)\subseteq Y_\varepsilon+Z_\varepsilon\subseteq\inter Y+\inter Z$. Both
+$-\inter X$ and $-P$ miss $\inter Y+\inter Z$, so $h(\inter X\cup P)$ lies in the closed arc
+$\TT\setminus(-\inter Q_\varepsilon)$ of length $\le x+\rho+2\varepsilon(c_Y+c_Z)$. Let
+$\varepsilon\to0$ along a sequence on which these arcs converge.
+\end{proof}
+
+
+%-----------------------------------------------------------------------------------------------
+\subsection{Freiman's case \texorpdfstring{$A=B$}{A=B} at large primes}\label{sec:w7-freiman}
+
+For $A=B$ the two corrections of Conjecture~\ref{conj} take a simple form.
+
+\begin{lemma}\label{lem:w7-deltaAA}
+Let $p$ be prime and let $A\subseteq\Zp$ be nonempty with $2A\ne\Zp$. Put $k=|A|$, $r=|2A|-2k$ and
+$C=-(\Zp\setminus2A)$, and compute $\delta_B,\delta_C$ as in Conjecture~\ref{conj} for the pair
+$(A,B)=(A,A)$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\delta_B=1$ if $r\ge0$, and $\delta_B=0$ if $r=-1$;
+\item $\delta_C=1$ if and only if either $r\ge2$ and $k=r+4$, or $r\ge0$ and $C$ is a translate of $A$;
+\item if $r\ge0$ and $|2A|\le3k-4$, then $|C|\ge r+3+\delta_C$ holds if and only if $|C|\ge r+3+\varepsilon$,
+where $\varepsilon=1$ if $r\ge2$ and $k=r+4$, and $\varepsilon=0$ otherwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $X=B$ the other two sets are $Y=A$ and $Z=C$. The first clause of the definition of $\delta_B$
+holds exactly when $r\ge0$, since $B=A$ is a translate of $A$. The second clause requires $r\ge2$. So
+$\delta_B=1$ for $r\ge0$ and $\delta_B=0$ for $r=-1$.
+(b) For $X=C$ the other two sets are $A$ and $B=A$. The first clause reads: $r\ge0$ and $C$ is a translate
+of $A$. The second clause reads: $r\ge2$, $A$ and $B$ are translates (always true) and $|A|=|B|=r+4$.
+(c) If $\varepsilon=1$ then $\delta_C=1$ by (b), and the two conditions coincide. If $\varepsilon=0$ and
+$\delta_C=0$ they coincide. If $\varepsilon=0$ and $\delta_C=1$, then by (b) $C$ is a translate of $A$, so
+$|C|=k$; and $|2A|\le3k-4$ means $r\le k-4$, so $|C|=k\ge r+4$ and both conditions hold.
+\end{proof}
+
+\begin{corollary}[Freiman's $3k-4$ theorem modulo $p$; uses Theorem~C]\label{cor:w7-freiman}
+Let $p\ge p_0$ be prime, where $p_0$ is the constant of Theorem~C. Let $A\subseteq\Zp$ be nonempty with
+$2A\ne\Zp$, and put $k=|A|$, $r=|2A|-2k$ and $C=-(\Zp\setminus2A)$. Suppose
+\begin{enumerate}[label=\textup{(F\arabic*)}]
+\item\label{w7F1} $|2A|\le3k-4$, or $|2A|=2k-1$ and $k\ge2$;
+\item\label{w7F2} $|C|\ge r+3+\varepsilon$, that is $|2A|\le p-r-3-\varepsilon$, where $\varepsilon=1$ if
+$r\ge2$ and $k=r+4$ (equivalently: $|2A|=3k-4$ and $k\ge6$), and $\varepsilon=0$ otherwise.
+\end{enumerate}
+Then there is a nonzero $d\in\Zp$ such that, with progressions of difference $d$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $A$ lies in a progression with at most $|2A|-|A|+1$ terms;
+\item $2A$ contains a progression with at least $2|A|-1$ terms;
+\item $2A$ lies in a progression with at most $|2A|+r+1\le p-2$ terms;
+\item $C$ lies in a progression with at most $|C|+r+1$ terms.
+\end{enumerate}
+Conditions \ref{w7F1} and~\ref{w7F2} are exactly the hypotheses of Conjecture~\ref{conj} for the pair
+$(A,A)$.
+\end{corollary}
+
+\begin{proof}
+First, \ref{w7F1}--\ref{w7F2} are the hypotheses of Conjecture~\ref{conj} with $B=A$. The sets are nonempty,
+$A+B=2A\ne\Zp$ and $|A|\ge|B|$. By the Cauchy--Davenport theorem $|2A|\ge2k-1$, so $r\ge-1$. The first
+inequality in~\eqref{eq:hyp} reads $2k+r\le3k-3-\delta_B$. By Lemma~\ref{lem:w7-deltaAA}(a) it is
+$|2A|\le3k-4$ when $r\ge0$, and $2k-1\le3k-3$, that is $k\ge2$, when $r=-1$. This is~\ref{w7F1}: if
+$|2A|\le3k-4$ and $r=-1$ then $k\ge3$. The second inequality in~\eqref{eq:hyp} reads
+$|C|=p-|2A|\ge r+3+\delta_C$. When $r\ge0$ it is equivalent to~\ref{w7F2} by
+Lemma~\ref{lem:w7-deltaAA}(c), since \ref{w7F1} gives $|2A|\le3k-4$ when $r\ge0$. When $r=-1$, both
+$\delta_C=0$ (by Lemma~\ref{lem:w7-deltaAA}(b)) and $\varepsilon=0$.
+
+Theorem~C gives $d\ne0$ and progressions $P_A,P_C$ of difference $d$ with $A\subseteq P_A$,
+$|P_A|\le k+r+1=|2A|-k+1$, $C\subseteq P_C$ and $|P_C|\le|C|+r+1$. This is (i) and (iv). For (ii): since
+$-C=\Zp\setminus2A$ is contained in $-P_C$, the set $Q=\Zp\setminus(-P_C)$ is contained in $2A$; it is a
+progression of difference $d$ with $p-|P_C|\ge p-|C|-r-1=|2A|-r-1=2k-1$ terms. For (iii): $P_A+P_A$ is the
+set of the first $2|P_A|-1$ terms of a progression of difference $d$, and
+$2|P_A|-1\le2k+2r+1=|2A|+r+1=p-|C|+r+1\le p-2$ by~\ref{w7F2}; it contains $2A$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:AAintro}]
+Assume $|2A|\le3|A|-4$ and $|A|\le p/4+1$. If $2A=\Zp$ then $p\le3|A|-4\le3p/4-1$, which is false; so
+$2A\ne\Zp$, and \ref{w7F1} holds. With $k=|A|$ we have $r\le k-4$, hence
+$r+3+\varepsilon+|2A|\le 2k+2r+4\le4k-4\le p$, which is~\ref{w7F2}. Corollary~\ref{cor:w7-freiman}(i)--(ii)
+gives the statement.
+\end{proof}
+
+\begin{remark}[the exact range]\label{rem:w7-range}
+Given~\ref{w7F1}, condition~\ref{w7F2} reads $2|2A|\le p+2|A|-3-\varepsilon$. At the sharp doubling
+$|2A|=3|A|-4$ it reads $4|A|\le p+5-\varepsilon$. For $|A|\ge6$ we have $\varepsilon=1$ and the condition
+is $|A|\le p/4+1$; for $|A|\le5$ and $p\ge17$ it holds automatically. So, for $p\ge\max\{p_0,17\}$ and
+$|2A|=3|A|-4$, the hypothesis $|A|\le p/4+1$ of Corollary~\ref{cor:AAintro} is exactly the range of the
+conjecture, not only within one of it. For $|2A|<3|A|-4$ the range of Corollary~\ref{cor:w7-freiman} is
+larger than that of Corollary~\ref{cor:AAintro}: for instance, for $|2A|=2|A|$ it is $|A|\le(p-3)/2$.
+\end{remark}
+
+\begin{remark}[the two corrections when $A=B$]\label{rem:w7-corrAA}
+\emph{The correction $\delta_B$} lowers the doubling bound from $3|A|-3$ to $3|A|-4$ when $r\ge0$
+(Lemma~\ref{lem:w7-deltaAA}(a)). It cannot be omitted: in \cite[Example~5, p.~4]{Gry25}, $B$ is a union of
+two intervals of $\ZZ$ with $|B|=r+3$, far apart, and $|B+B|=3|B|-3$; read modulo a large prime $p$, it
+``still can be covered no more effectively by an arithmetic progression'' than by the progression
+$[0,\max P_2]$, and the conclusion ``fails by an arbitrarily large margin for $B$''. So the conclusion of
+Corollary~\ref{cor:w7-freiman} fails for $A=B$ with $|2A|=3|A|-3$.
+\emph{The first clause of $\delta_C$} never restricts the case $A=B$ (Lemma~\ref{lem:w7-deltaAA}(c)).
+\emph{The second clause of $\delta_C$} restricts exactly the sets with $|2A|=3|A|-4$, $|A|\ge6$ and
+$|C|=r+3$, that is $p=4|A|-5=4r+11$. Example~\ref{ex:G6} is such a set, and it fails the conclusion
+\cite[Proposition~2.14, p.~19]{Gry25}. Hence both corrections are needed in
+Corollary~\ref{cor:w7-freiman}, and, at primes $p\ge p_0$, nothing else is needed.
+
+We checked the statement of Corollary~\ref{cor:w7-freiman} by exhaustive computation at every prime
+$5\le p\le31$ (Section~\ref{sec:programs}): every $A$ satisfying \ref{w7F1}--\ref{w7F2} satisfies (i) and
+(iv) with one $d$ (there are $156{,}255$ such sets containing $0$ at $p=31$). Theorem~C says nothing
+about these primes, so this is a test of the statement, not of the theorem. The same computation shows
+that the conclusion fails for some $A$ with $|2A|=3|A|-3$ and $|C|\ge r+4$ at every prime $13\le p\le31$,
+and that at $p=19,23,31$ (the primes $p\equiv3\pmod4$ in the range with $p=4r+11$, $r\ge2$) every $A$
+with $0\le r\le|A|-4$ that violates~\ref{w7F2} by one has the shape $|A|=r+4$, $|C|=r+3$, and some of them
+fail ($108$, $462$ and $2{,}970$ sets containing $0$). At these primes no $A$ with $0\le r\le|A|-4$ had
+$|C|=r+2$.
+\end{remark}
+
+The earlier version of this corollary, obtained from the circle theorem above four and a limit
+argument, needed $|A|\le p/(4+\delta)+1$ with a threshold $p_0(\delta)$ depending on $\delta>0$. The
+remaining range $p/(4+\delta)+1<|A|\le p/4+1$ at the sharp doubling is the range in which the excess
+ratio $p/(r+3)$ tends to four, where Example~\ref{ex:G6} shows that bounded corrections decide; it is
+covered by Theorem~C.
+
+%-----------------------------------------------------------------------------------------------
+\subsection{All pairs and all trios at large primes}\label{sec:w7-primes}
+
+Theorem~C is stated for a pair $(A,B)$ and the set $C=-(\Zp\setminus(A+B))$. It implies the same
+statement for every additive trio, with the symmetric hypotheses~\eqref{eq:sym}.
+
+\begin{corollary}[trios; uses Theorem~C]\label{cor:w7-trio}
+Let $p\ge p_0$ be prime and let $(A,B,C)$ be an additive trio in $\Zp$ with $r=r(A,B,C)=p-|A|-|B|-|C|$,
+such that $r\ge-1$ and $|X|\ge r+3+\delta_X$ for every $X\in\{A,B,C\}$, the $\delta_X$ being defined as
+in Conjecture~\ref{conj} from the trio $(A,B,C)$ and this $r$. Then there is $d\ne0$ with
+$\ell_d(X)\le|X|+r+1$ for every $X\in\{A,B,C\}$.
+\end{corollary}
+
+\begin{proof}
+Choose $z\notin A+B+C$ and replace $C$ by $C-z$. This changes neither the sizes, nor $r$, nor which sets
+are translates of which, nor any $\ell_d$; so we may assume $0\notin A+B+C$. Then $C\subseteq
+C':=-(\Zp\setminus(A+B))$: if $c\in C$ and $-c\in A+B$ then $0\in A+B+C$. Exchanging the names of $A$
+and $B$ if necessary (the hypotheses are symmetric), assume $|A|\ge|B|$. Put $\Delta=|C'|-|C|\ge0$ and
+$r'=r-\Delta$, so that $|A+B|=p-|C'|=|A|+|B|+r'$, and $r'\ge-1$ by the Cauchy--Davenport theorem, as
+$A+B\ne\Zp$ ($C'\supseteq C\ne\emptyset$). We check the hypotheses of Conjecture~\ref{conj} for
+$(A,B)$, whose third set is $C'$ and whose excess is $r'$; the corrections are now those of the trio
+$(A,B,C')$ with $r'$, which we write $\delta'_X$. If $\Delta=0$ then $C'=C$, $r'=r$, $\delta'=\delta$, and
+the inequalities $|B|\ge r+3+\delta_B$ and $|C|\ge r+3+\delta_C$ are the two inequalities
+of~\eqref{eq:hyp}. If $\Delta\ge1$, then $|B|\ge r+3=r'+3+\Delta\ge r'+4\ge r'+3+\delta'_B$ and
+$|C'|=|C|+\Delta\ge r+3+\Delta=r'+3+2\Delta\ge r'+3+\delta'_C$. Theorem~C gives $d\ne0$ with
+$\ell_d(A)\le|A|+r'+1\le|A|+r+1$, likewise for $B$, and $\ell_d(C)\le\ell_d(C')\le|C'|+r'+1=|C|+r+1$.
+\end{proof}
+
+Conversely, Theorem~C is the case $C=-(\Zp\setminus(A+B))$ of Corollary~\ref{cor:w7-trio}, by the
+computation in the proof (with $\Delta=0$). The next statement is the inverse theorem for a pair
+$(A,B)$ with $|A+B|=|A|+|B|+r$ in the whole range of Conjecture~\ref{conj}: at large primes, such a
+sumset is a copy of a sumset of integers placed in a short progression.
+
+\begin{corollary}[structure of the sumset; uses Theorem~C]\label{cor:w7-structure}
+Let $p\ge p_0$ be prime and let $A,B\subseteq\Zp$ satisfy the hypotheses of Conjecture~\ref{conj}, with
+$|A+B|=|A|+|B|+r$ and $C=-(\Zp\setminus(A+B))$. Then there are a nonzero $d\in\Zp$, elements
+$a_0,b_0\in\Zp$ and sets of integers $A'\subseteq[0,|A|+r]$ and $B'\subseteq[0,|B|+r]$ with
+$0\in A'\cap B'$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $A=\{a_0+jd:j\in A'\}$ and $B=\{b_0+jd:j\in B'\}$;
+\item $A'+B'\subseteq[0,|A|+|B|+2r]$, the map $j\mapsto a_0+b_0+jd$ is injective on
+$[0,|A|+|B|+2r]$ and maps $A'+B'$ onto $A+B$; in particular $|A'+B'|=|A+B|=|A'|+|B'|+r$, and the sumset
+$A+B$ is Freiman isomorphic to the integer sumset $A'+B'$ in the sense of \cite[p.~11]{Gry25};
+\item $A+B$ lies in the progression $a_0+b_0+d\cdot[0,|A|+|B|+2r]$, which has $|A+B|+r+1\le p-2$ terms,
+and contains a progression of difference $d$ with at least $|A|+|B|-1$ terms;
+\item $C$ lies in a progression of difference $d$ with at most $|C|+r+1$ terms.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Theorem~C there are $d\ne0$ and progressions of difference $d$ containing $A$, $B$, $C$ with at most
+$|A|+r+1$, $|B|+r+1$, $|C|+r+1$ terms. Among the progressions of difference $d$ containing $A$ take one
+of least length, $a_0+d\cdot[0,L_A-1]$; then $L_A\le|A|+r+1$ and $a_0\in A$ (otherwise the progression
+starting at $a_0+d$ would be shorter). Define $b_0$, $L_B$ in the same way and put
+$A'=\{j\in[0,L_A-1]:a_0+jd\in A\}$, $B'=\{j\in[0,L_B-1]:b_0+jd\in B\}$. Then $0\in A'\cap B'$, (i) holds,
+and $A'+B'\subseteq[0,L_A+L_B-2]\subseteq[0,|A|+|B|+2r]$. Since $|C|\ge r+3$ by~\eqref{eq:hyp},
+\[
+|A|+|B|+2r+1=|A+B|+r+1=p-|C|+r+1\le p-2,
+\]
+so $j\mapsto a_0+b_0+jd$ is injective on $[0,|A|+|B|+2r]$ ($d$ has order $p$). It maps $A'+B'$ onto
+$A+B$ by (i). This gives (ii) and the first part of (iii); with the coordinate maps $j\mapsto a_0+jd$ and
+$j\mapsto b_0+jd$ it is a Freiman isomorphism in the sense of \cite[p.~11]{Gry25}. The progression in
+$A+B$ is $\Zp\setminus(-P_C)$, where $P_C\supseteq C$ is the progression given by Theorem~C, exactly
+as in the proof of Corollary~\ref{cor:w7-freiman}(ii); and (iv) is part of Theorem~C.
+\end{proof}
+
+\begin{remark}[the integers]\label{rem:w7-integers}
+Corollary~\ref{cor:w7-structure} moves every pair in the range of the conjecture, at $p\ge p_0$, to a
+pair of sets of integers. It gives nothing new about sets of integers: the statement there is the integer
+$3k-4$ theorem \cite[Theorem~1.1, p.~2]{Gry25}, which is proved and which is the model of the
+conjecture. Nor does it say that the difference $d$ is unique up to sign; we do not prove such a
+statement.
+\end{remark}
+
+\begin{remark}[what the earlier route gave]\label{rem:w7-earlier}
+Under the hypotheses of Conjecture~\ref{conj}, $|A|\ge|B|\ge r+3$ and $|C|\ge r+3$, so
+$p=|A|+|B|+|C|+r\ge4(r+3)-3$: the excess ratio $p/(r+3)$ is at least $4-3/(r+3)$. Before Theorems~B$'$
+and~C, the circle theorem above four (Theorem~A) and a limit argument gave the conjecture only for pairs
+with $p\ge(4+\delta)(r+3)$, at primes $p\ge p_0(\delta)$ with $p_0(\delta)$ depending on $\delta>0$.
+Theorem~C, and hence Corollaries~\ref{cor:w7-freiman}--\ref{cor:w7-structure}, cover every excess ratio
+with one constant $p_0$; the range $4(r+3)-3\le p<(4+\delta)(r+3)$, in which Example~\ref{ex:G6} lives
+and in which a limit cannot see the corrections, is included.
+\end{remark}
+
+\paragraph{Other formulations in the literature.} Four earlier conjectures on $\Zp$ are, at large primes, consequences of Theorem~C. We quote
+them from \cite{CdR} and \cite{CGG}, whose references to \cite[Conjectures~19.2 and~19.5]{GryBook} and to \cite{SerZem} we repeat without having
+opened those two sources.
+
+\begin{corollary}[earlier formulations; uses Theorem~C]\label{cor:w7-nearby}
+Let $p\ge p_0$ be prime, with $p_0$ the constant of Theorem~C. At $p$ the following conjectures hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The $3k-4$ conjecture for $A=B$ in the form \cite[Conjecture~1.2]{CGG}: if $A\subseteq\Zp$ is nonempty, $2A\ne\Zp$ and
+$|2A|=2|A|+r\le\min\{3|A|-4,\ p-r-4\}$, then there are progressions $P_A\supseteq A$ and $P_{2A}\subseteq2A$ with one difference,
+$|P_A|\le|A|+r+1$ and $|P_{2A}|\ge2|A|-1$.
+\item The conjecture of Serra and Z\'emor \cite[Conjecture~1.1]{CdR}: if $r\ge0$ and $|2A|=2|A|+r-1\le\frac p2+|A|-2$ with $r\le|A|-3$, then
+$A$ lies in a progression with at most $|A|+r$ terms.
+\item The $r$-critical pair conjecture \cite[Conjecture~1.2]{CdR}: if $r\ge0$, $|A|\ge|B|\ge1$,
+$|A+B|=|A|+|B|+r-1\le\frac12(p+|A|+|B|)-2$ and $r\le|B|-3$, then, with one difference, $A$ and $B$ lie in progressions with at most $|A|+r$ and
+$|B|+r$ terms, and $A+B$ contains one with at least $|A|+|B|-1$ terms.
+\item Its symmetric form \cite[Conjecture~1.3]{CdR}: if $r\ge0$, $|A_i|>r+2$ for $i=1,2,3$, $|A_1|+|A_2|+|A_3|>p-r$ and $A_1+A_2+A_3\ne\Zp$, then,
+with one difference, each $A_i$ lies in a progression with at most $|A_i|+r$ terms.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Here $|C|=p-|2A|\ge r+4\ge r+3+\varepsilon$, so Corollary~\ref{cor:w7-freiman} applies.
+(b) Put $r'=r-1$, so $|2A|=2|A|+r'$. Then $r\le|A|-3$ is $|2A|\le3|A|-4$, and doubling the density hypothesis gives $|2A|+r'\le p-4$. So (a)
+applies with $r'$ (and $2A\ne\Zp$), and $|A|+r'+1=|A|+r$.
+(c) Put $r'=r-1$, so $|A+B|=|A|+|B|+r'$. Doubling the density hypothesis gives $|A+B|+r'\le p-4$, i.e.\ $|C|\ge r'+4$, and $r\le|B|-3$ is
+$|B|\ge r'+4$. Hence both inequalities of~\eqref{eq:hyp} hold for $r'$ whatever $\delta_B,\delta_C$ are. Theorem~C gives the progressions
+containing $A$ and $B$, and the one contained in $A+B$ is $\Zp\setminus(-P_C)$, as in the proof of Corollary~\ref{cor:w7-freiman}(ii).
+(d) Let $r_T=p-|A_1|-|A_2|-|A_3|\le r-1$. By the Cauchy--Davenport theorem $|A_1|+|A_2|+|A_3|-2\le p-1$, so $r_T\ge-1$; and
+$|A_i|\ge r+3\ge r_T+4\ge r_T+3+\delta_{A_i}$. Corollary~\ref{cor:w7-trio} gives $d\ne0$ with $\ell_d(A_i)\le|A_i|+r_T+1\le|A_i|+r$.
+\end{proof}
+
+Corollary~\ref{cor:w7-freiman} is slightly stronger than (a) and (b): when $\varepsilon=0$ it allows $|2A|=p-r-3$. At primes $p<p_0$ nothing is
+proved here about (a)--(d).
+
+We checked Corollaries~\ref{cor:w7-trio} and~\ref{cor:w7-structure} exhaustively at small primes
+(Section~\ref{sec:programs}): every pair $A,B\ni0$ satisfying the hypotheses of Conjecture~\ref{conj} at
+$p\le13$ ($10{,}908$ pairs at $p=13$), and every additive trio with $0\in A\cap B$ and
+$0\notin A+B+C$ satisfying~\eqref{eq:sym} at $p\le11$ ($5{,}210$ trios at $p=11$), satisfies the
+conclusions, including (ii)--(iii) of Corollary~\ref{cor:w7-structure}. Again this tests the statements
+at primes about which Theorem~C says nothing.
+
+%-----------------------------------------------------------------------------------------------
+\subsection{The circle: strict inequalities}\label{sec:w7-circle}
+
+\subsubsection*{Equal masses, from Theorem~A}
+A pair $(U,V)$ of bodies of $\TT$ is \emph{loose} if $\mu(U)=\mu(V)=t$ and
+$s:=\mu(U+V)<\min\{3t,3/4\}$, and \emph{liftable} if some $h\ge1$ puts $U$ and $V$ into closed arcs of
+total length less than one.
+
+\begin{lemma}\label{lem:loose}
+If $(U,V)$ is loose, then with $Z=-\cl(\TT\setminus(U+V))$ the triple $(U,V,Z)$ is a strict trio with
+deficit $\rho=s-2t$. If moreover $(U,V)$ is liftable, then some $h\ge1$ puts $U$ and $V$ into closed arcs
+of length $s-t$ and $Z$ into one of length $1-2t$. For every loose pair, $2(s-t)<1$.
+\end{lemma}
+
+\begin{proof}
+$U+V\ne\TT$ as $s<3/4$. By Lemma~\ref{lem:interiors}(a), $\inter Z=-(\TT\setminus(U+V))$, so
+$0\notin\inter U+\inter V+\inter Z$. Then $z=1-s$ and $\rho=1-2t-z=s-2t\ge0$ (Lemma~\ref{lem:CD}).
+$\rho<t$ is $s<3t$. $\rho<z$ is $2s<1+2t$: if $t\le1/4$ it follows from $s<3t$, and if $t>1/4$ from
+$s<3/4$. The same case split gives $2(s-t)<1$. Lemma~\ref{lem:rect} gives the windows $t+\rho=s-t$ and
+$z+\rho=1-2t$.
+\end{proof}
+
+\begin{corollary}[uses Theorem~A]\label{cor:equal}
+Let $N>0$ and let $U,V\subseteq\TT_N$ be bodies with $\mu(U)=\mu(V)=t$ and
+\[
+\mu(U+V)<\min\{3t,\ 3N/4\}.
+\]
+Then there is an integer $h\ge1$ such that $hU$ and $hV$ lie in closed arcs of length $\mu(U+V)-t$.
+\end{corollary}
+
+\begin{proof}
+Scale to $N=1$. By Lemma~\ref{lem:loose} it suffices to show that every loose pair is liftable. Suppose
+not, and among non-liftable loose pairs choose $(U,V)$ with the least total number $b=m+n$ of
+components.
+
+\emph{The descending path.} Write the components of $U$ as $[a_i,a_i+w_i]$ ($i\le m$) and those of $V$
+as $[c_j,c_j+w'_j]$ ($j\le n$). For $\tau$ near $t$ put
+$U(\tau)=\bigcup_i[a_i,a_i+w_i+(\tau-t)/m]$ and $V(\tau)=\bigcup_j[c_j,c_j+w'_j+(\tau-t)/n]$, of mass
+$\tau$. As $\tau$ decreases, widths shrink and gaps grow, so these remain bodies with $m$ and $n$
+components until the first $\tau$ at which a width vanishes. Put $\kappa=1/m+1/n$,
+$S(\tau)=U(\tau)+V(\tau)$, $s(\tau)=\mu(S(\tau))$, and $\ell(\tau)$ the number of components of
+$S(\tau)$.
+
+(P1) $S(\tau)$ is the union of the cells $[a_i+c_j,\ a_i+c_j+w_i+w'_j+(\tau-t)\kappa]$, with fixed
+left ends and right ends moving at the common rate $\kappa$. The component structure changes only when
+the right end of a cell meets the left end of another, which happens at finitely many $\tau$. Hence
+$s$ is continuous, nondecreasing and piecewise linear with derivative $\ell(\tau)\kappa$ off these
+points; as $\tau$ decreases components can only split, so $\ell$ is nonincreasing in $\tau$; and at a
+breakpoint $\tau^*$, $\ell(\tau^*)=\ell(\tau)$ for $\tau$ slightly above $\tau^*$.
+
+(P2) On an interval of $\tau$ on which the pairs are loose bodies, liftability is open (a multiplier
+for one pair works for nearby pairs) and closed (multipliers $h_k$ for $\tau_k\to\tau^*$ satisfy
+$h_k\le1/w$ for any component width $w$ bounded below near $\tau^*$, since a nondegenerate arc of
+length $w$ is mapped onto an arc of length $\min\{1,hw\}$; a constant subsequence and convergent
+windows give a multiplier at $\tau^*$ with windows of total length $2(s(\tau^*)-\tau^*)<1$). So it is
+constant.
+
+\emph{Step 1 (a vanishing width).} Let $(U(\tau),V(\tau))$ be loose, non-liftable bodies for $\tau$ in
+$(\tau_d,\tau_1]$, where some widths vanish at $\tau_d>0$, and $s(\tau_d)<\min\{3\tau_d,3/4\}$. This is
+impossible. Let $P_U,P_V$ be the collapsed points and $U',V'$ the remaining nondegenerate parts at
+$\tau_d$; $\mu(U')=\mu(V')=\tau_d$. The pair $(U',V')$ is loose with fewer than $b$ components, hence
+liftable. Put $Z=-\cl(\TT\setminus\inter S(\tau_d))$. Then $\mu(Z)=1-s(\tau_d)$ and
+$\inter U'+\inter V'\subseteq\inter S(\tau_d)$, so $(U',V',Z)$ is a strict trio (as in
+Lemma~\ref{lem:loose}), good with some $h$ by Lemma~\ref{lem:rect}. For $q\in P_U$, $-q\notin\inter
+V'+\inter Z$: otherwise $q+v=-z$ with $v\in\inter V'$, $z\in\inter Z$, but $q+\inter V'$ is an open
+subset of $S(\tau_d)$, hence of $\inter S(\tau_d)$, which misses $-\inter Z$. Lemma~\ref{lem:points}
+puts $hU(\tau_d)$ in a closed arc of length $\tau_d+\rho$, and similarly $hV(\tau_d)$. For $\tau$
+slightly above $\tau_d$, $U(\tau)\subseteq U(\tau_d)+[0,(\tau-\tau_d)/m]$ and similarly for $V$, so $h$
+puts $U(\tau),V(\tau)$ in arcs of total length $2(s(\tau_d)-\tau_d)+O(\tau-\tau_d)<1$, a contradiction.
+
+\emph{Step 2 (no vanishing width).} A path of loose non-liftable bodies cannot exist for all
+$\tau\in(0,\tau_1]$. If no width vanishes for $\tau>0$, all widths of $U$ at $\tau_1$ equal $\tau_1/m$,
+and similarly for $V$; so $U(\tau)=X+[0,\tau/m]$ and $V(\tau)=Y+[0,\tau/n]$ with $|X|=m$, $|Y|=n$.
+For small $\tau$, $S(\tau)=(X+Y)+[0,\tau\kappa]$ has $|X+Y|$ components, and looseness gives
+$|X+Y|<3/\kappa=3mn/(m+n)$. By Kneser's theorem in $\TT$, with $H$ the stabilizer of $X+Y$, of order
+$h$, and $u,v$ the numbers of $H$-cosets met by $X,Y$: $(u+v-1)h\le|X+Y|<3mn/(m+n)\le3uvh/(u+v)$,
+using $m\le uh$, $n\le vh$ and the monotonicity of $mn/(m+n)$. Hence $(u-v)^2+(u-1)(v-1)<1$, so
+$u=v=1$, and $hU(\tau),hV(\tau)$ lie in arcs of total length $h\tau\kappa<1$ for small $\tau$: a
+contradiction.
+
+\emph{Step 3 (the count condition).} Every non-liftable loose pair $(U_1,V_1)$ with $m+n=b$ satisfies
+$\ell(1/m+1/n)<3$. Otherwise run the descending path: $\ell$ can only grow, so $s(\tau)-3\tau$ has
+slope $\ell\kappa-3\ge0$ and stays $\le s(\tau_1)-3\tau_1<0$, and $s(\tau)\le s(\tau_1)<3/4$. The pairs
+stay loose bodies, hence non-liftable by (P2), and Steps~1 and~2 exclude both ways the path can end.
+
+\emph{Step 4 (Theorem~A).} Run the descending path from $(U,V)$. While the pairs are loose bodies they
+are non-liftable and $\ell(\tau)\kappa<3$ (Step~3), so $s(\tau)-3\tau$ increases as $\tau$ decreases,
+and $s(\tau)\le s(t)<3/4$. By Steps~1 and~2 the path reaches some $\tau_0\in(0,t)$ with
+$s(\tau_0)=3\tau_0$, the pairs being loose bodies on $(\tau_0,t]$. At $\tau_0$, $U_0=U(\tau_0)$ and
+$V_0=V(\tau_0)$ consist of $m$ and $n$ pairwise disjoint closed arcs, some possibly degenerate, of mass
+$\tau_0$, with $\mu(U_0+V_0)=3\tau_0<3/4$, so $\tau_0<1/4$; and $U_0+V_0$ has $\ell(\tau_0)$ components
+with $\ell(\tau_0)\kappa<3$ by (P1) and Step~3. Scaling by $1/\tau_0$ gives a pair on $\TT_N$ with
+$N=1/\tau_0>4$ satisfying the hypotheses of Theorem~A. So some $h\ge1$ puts $U_0,V_0$ in closed arcs of
+length $2\tau_0$, and for $\tau$ slightly above $\tau_0$ the pair $(U(\tau),V(\tau))$ in arcs of total
+length $4\tau_0+O(\tau-\tau_0)<1$. This contradicts (P2). Lemma~\ref{lem:loose} gives the windows.
+\end{proof}
+
+\begin{remark}
+The condition $\ell/m+\ell/n<3$ of Theorem~A is not assumed in Corollary~\ref{cor:equal}: Step~3
+produces it at a minimal counterexample. Theorem~A is used only at the landing point, where
+$N=1/\tau_0>4$; neither Theorem~B$'$ nor Theorem~C is used. Degenerate arcs may occur at the landing
+point, which is why Theorem~A is stated with them.
+\end{remark}
+
+\begin{corollary}[uses Theorem~A]\label{cor:compact}
+Let $N>0$ and let $U,V\subseteq\TT_N$ be compact with $\mu(U)=\mu(V)=t>0$ and
+$\mu(U+V)<\min\{3t,3N/4\}$. Then some $h\ge1$ puts $U$ and $V$ into closed arcs of length
+$\mu(U+V)-t$.
+\end{corollary}
+
+\begin{proof}
+Scale to $N=1$ and put $s=\mu(U+V)$. For compact $K\subsetneq\TT$ and $e>0$ let $K^e=K+[-e,e]$ and
+$f_K(e)=\mu(K^e)$. (i) $K^e$ is a body or $\TT$: each of its points lies in an arc of length $2e$
+inside $K^e$, so it has finitely many components. (ii) $f_K$ is continuous on $(0,\infty)$: right
+continuity from $\bigcap_{e'>e}K^{e'}=K^e$; left continuity since $\bigcup_{e'<e}K^{e'}$ differs from
+$K^e$ by the countable set $\{\operatorname{dist}(\cdot,K)=e\}$ (each of its points is an endpoint of a
+component of the open set $\{\operatorname{dist}<e\}$). (iii) $f_K(e)\downarrow\mu(K)$ as $e\downarrow0$,
+and $f_K(e)>\mu(K)$ for $e>0$. Given small $\varepsilon>0$, say $f_U(\varepsilon)\le f_V(\varepsilon)$
+(otherwise exchange the roles); choose $\varepsilon'\ge\varepsilon$ with
+$f_U(\varepsilon')=f_V(\varepsilon)=:t_\varepsilon$. Then $\varepsilon'\to0$ as $\varepsilon\to0$.
+The bodies $U^{\varepsilon'}$, $V^{\varepsilon}$ have equal mass $t_\varepsilon\to t$, and their sum
+$(U+V)^{\varepsilon+\varepsilon'}$ has measure $s_\varepsilon\to s$. For small $\varepsilon$ the strict
+inequalities persist and Corollary~\ref{cor:equal} gives $h_\varepsilon$ and closed arcs of length
+$s_\varepsilon-t_\varepsilon\to s-t<1/2$ containing $h_\varepsilon U$ and $h_\varepsilon V$. If $hU$ lies
+in an arc of length $\lambda<1/2$ with centre $\theta$, then $\operatorname{Re}e^{2\pi i(hx-\theta)}\ge
+\cos\pi\lambda$ on $U$, so $|\int_Ue^{2\pi ihx}\,dx|\ge t\cos\pi\lambda$; by the Riemann--Lebesgue lemma
+this holds for finitely many $h$ only. Take a constant subsequence $h_\varepsilon=h$ and convergent
+arcs.
+\end{proof}
+
+\begin{remark}
+For Lebesgue measurable $U,V$ with $\mu(U)=\mu(V)=t$ and $\mu_*(U+V)<\min\{3t,3N/4\}$ ($\mu_*$ inner
+measure), the same conclusion holds for $U$ and $V$ outside a null set: apply
+Corollary~\ref{cor:compact} to increasing compact $K_j\subseteq U$, $K'_j\subseteq V$ of equal mass
+$t_j\uparrow t$, with multipliers bounded by the Fourier argument above. We do not claim more. The null set
+is not arbitrary: adding a point $q$ to $U$ adds $q+V$ to $U+V$. For instance, for $U=[0,t]\cup\{q\}$ and
+$V=[0,t]$ in $\TT$ with $t<q<2t<\frac12$, $\mu(U+V)=t+q<3t$ and the whole set $U$ lies in the arc $[0,q]$ of length
+$\mu(U+V)-t$, whereas for $2t\le q\le1-2t$ the measure of $U+V$ is $3t$ and the hypothesis fails.
+\end{remark}
+
+\subsubsection*{The expectation of Jing and Meng}
+
+\begin{corollary}[uses Theorem~A]\label{cor:JM}
+Let $A\subseteq\TT$ be compact with $\mu(A)\le1/4$ and $\mu(A+A)<3\mu(A)$. Then there are an integer
+$h\ge1$ and a closed arc $I\subseteq\TT$ with $A\subseteq\chi^{-1}(I)$ for $\chi(x)=hx$, and
+$\mu(I)\le\mu(A+A)-\mu(A)$.
+\end{corollary}
+
+\begin{proof}
+$\mu(A)>0$, since otherwise $\mu(A+A)<0$. With $t=\mu(A)\le1/4$ we have $\mu(2A)<3t\le3/4$, so
+Corollary~\ref{cor:compact} applies with $U=V=A$.
+\end{proof}
+
+Since every continuous surjective homomorphism $\TT\to\TT$ is $x\mapsto\pm hx$ with $h\ge1$,
+Corollary~\ref{cor:JM} is the expectation quoted in Section~\ref{sec:circle-history} for $G=\TT$,
+including the endpoint $\mu(A)=1/4$. For other compact connected abelian groups the expectation is not
+proved here. That the value $1/4$ cannot be raised is known; the example to which \cite{JM} refer is the following.
+
+\begin{example}[{\cite[Example~2.17, pp.~13--14]{CdR}}]\label{ex:CdR}
+Let $0<\delta<\frac18$ and $A=[\frac14-\delta,\frac12]\cup[1-\delta,1]\subseteq\TT$ (in \cite{CdR} the arcs are half open, which
+changes no measure below). Then $t=\mu(A)=\frac14+2\delta$ takes every value in $(\frac14,\frac12)$, and $A+A=[\frac14-2\delta,1]$, so
+\[
+\mu(A+A)=\tfrac34+2\delta=\tfrac12(1+2t)<3t,\qquad \mu(A+A)-\mu(A)=\tfrac12 .
+\]
+No $h\ge1$ puts $hA$ into an arc of length $\frac12$: for $h=1$ the longest gap of $A$ has length $\frac12-\delta$, and for $h\ge2$ already
+$h[\frac14-\delta,\frac12]$ contains an arc of length $\min\{1,2(\frac14+\delta)\}>\frac12$. So for every $t\in(\frac14,\frac12)$ there is a
+compact set of measure $t$ for which the conclusion of Corollary~\ref{cor:JM} fails, although $\mu(A+A)<3\mu(A)$.
+\end{example}
+
+The next family is narrower: it covers only the densities in $(1/4,23/80)$. We record it because its members have three components and
+because it continues the exceptional trio of Example~\ref{ex:three}, which is its case $\varepsilon=0$.
+
+\begin{proposition}[an exceptional family with three components; unconditional]\label{prop:sharp}
+For every $\varepsilon\in(0,1/20)$ the set
+$A_\varepsilon=[0,\frac35+\varepsilon]\cup[1,\frac54+\varepsilon]\cup[2,\frac{43}{20}+\varepsilon]
+\subseteq\TT_4$ has density $\mu(A_\varepsilon)/4=(1+3\varepsilon)/4>1/4$, satisfies
+$\mu(2A_\varepsilon)=3+6\varepsilon<3\mu(A_\varepsilon)$, and no $h\ge1$ puts $A_\varepsilon$ in an arc of
+length $\mu(2A_\varepsilon)-\mu(A_\varepsilon)=2+3\varepsilon$. So every density in $(1/4,23/80)$ carries an
+exception with three components.
+\end{proposition}
+
+\begin{proof}
+$2A_0=[0,\frac{37}{20}]\cup[2,\frac{11}4]\cup[3,\frac{17}5]$, with gaps $\frac3{20},\frac14,\frac35$.
+For $\varepsilon<3/40$ each component of $2A_\varepsilon$ grows by $2\varepsilon$ at its right end and
+no gap closes, so $\mu(2A_\varepsilon)=3+6\varepsilon$. For $h\ge7$, $hA_\varepsilon$ contains an arc of
+length $7\cdot\frac35>4$, so $hA_\varepsilon=\TT_4$. For $1\le h\le6$ the shortest arc containing
+$hA_\varepsilon$ is at least as long as the one containing $hA_0$, which is at least $\frac{43}{20}$
+(Example~\ref{ex:three}); and $\frac{43}{20}>2+3\varepsilon$ for $\varepsilon<1/20$.
+\end{proof}
+
+\subsubsection*{Unequal masses, from Theorem~C}
+
+\begin{corollary}[uses Theorem~C]\label{cor:unequal}
+Let $N>0$ and let $U,V\subseteq\TT_N$ be bodies, or compact sets, of masses $\alpha,\beta>0$ with $\alpha+\beta<N$, and put
+$\rho=\mu(U+V)-\alpha-\beta$. Suppose
+\[
+\rho<\min\{\alpha,\beta\}\und \alpha+\beta+2\rho<N .
+\]
+Then some $h\ge1$ puts $U$ into a closed arc of length $\alpha+\rho$ and $V$ into one of length
+$\beta+\rho$.
+\end{corollary}
+
+Under the two displayed hypotheses, $\alpha+\beta<N$ holds if and only if $U+V\ne\TT_N$. Indeed, if $\alpha+\beta<N$, then
+$\mu(U+V)=\alpha+\beta+\rho\le\max\{\alpha+\beta,\ \alpha+\beta+2\rho\}<N$. Conversely, if $U+V\ne\TT_N$, then the nonempty open set
+$\TT_N\setminus(U+V)$ has positive measure, so $\mu(U+V)<N$, and Kneser's inequality $\mu(U+V)\ge\min\{N,\alpha+\beta\}$
+\cite{Kne56} gives $\alpha+\beta<N$ and $\rho\ge0$. The condition cannot be omitted: for $U=V=[0,\frac9{10}]\subseteq\TT$ we have
+$U+V=\TT$, $\rho=-\frac45$ and $\alpha+\beta+2\rho=\frac15<1$, but no $h$ puts $hU$ into an arc of length $\alpha+\rho=\frac1{10}$.
+For bodies, the hypotheses say exactly that $U+V\ne\TT_N$ and the trio $(U,V,-\cl(\TT_N\setminus(U+V)))$ is strict; adding the two
+displayed ones gives $\rho<N/4$.
+
+\begin{proof}
+Scale to $N=1$. For bodies, $U+V\ne\TT$ as shown above, so the third set is a body, and it suffices to show that a strict trio $(X,Y,Z)$
+is good. For compact sets
+approximate by $U^{\varepsilon'}$, $V^\varepsilon$ with $\varepsilon,\varepsilon'\to0$, as in the proof of Corollary~\ref{cor:compact} (the masses
+need not be matched here); the
+strict inequalities persist, and the multipliers are bounded by the Fourier argument applied to the
+input whose window is shorter than $1/2$ (one is, since the windows have total length
+$\alpha+\beta+2\rho<1$).
+
+For a prime $p$ let $A,B$ be the samples $X_p,Y_p$, ordered so that $|A|\ge|B|$, and
+$r_p=|A+B|-|A|-|B|$, $R_p=r_p+3$, $C_p=-(\Zp\setminus(A+B))$. By Lemma~\ref{lem:interiors}(b) and
+(S4), $|A+B|\le p(1-z)+O(1)$, so $R_p\le p\rho+O(1)$, $A+B\ne\Zp$, and, since
+$\rho<\min\{x,y,z\}$, $|B|\ge R_p+1$ and $|C_p|\ge R_p+1$ for large $p$. Hence the hypotheses of
+Conjecture~\ref{conj} hold whatever $\delta_B,\delta_C$ are, and by Theorem~C, for $p\ge p_0$ there are
+$q\ne0$ and progressions with difference $q$ containing $X_p$ and $Y_p$ with at most
+$|X_p|+r_p+1\le p(x+\rho)+O(1)$ and $|Y_p|+r_p+1\le p(y+\rho)+O(1)$ terms. As
+$(x+\rho)+(y+\rho)=1-z+\rho<1$, one of them, say $X$, has $x+\rho<1/2$. Let $\sigma\equiv q^{-1}\pmod p$
+with $0<|\sigma|<p/2$; then $\sigma(X_p-c)\subseteq[0,L)$ modulo $p$ for some $c$, with
+$L\le p(x+\rho)+O(1)<p/2$. A component of $X$ of length $w$ contains $M\ge pw-2$ consecutive samples;
+their images differ successively by $\sigma$ modulo $p$, hence by exactly $\sigma$ as integers (they lie
+in an interval shorter than $p/2$), so $(M-1)|\sigma|<L$ and $|\sigma|<(x+\rho)/w+o(1)$ is bounded. On a
+subsequence $\sigma=\sigma_0$ is constant; then $\sigma_0X$ lies in a closed arc of length $x+\rho$ and,
+with the same $q$, $\sigma_0Y$ in one of length $y+\rho$. With $h=|\sigma_0|$, the sets $X,Y$ lie in arcs
+of total length less than one under $h$, and Lemma~\ref{lem:rect} makes the trio good.
+\end{proof}
+
+The corner $\rho=\min\{\alpha,\beta\}$ is excluded: the example on $\TT_{10}$ in
+Section~\ref{sec:sharpness} has $\alpha=\beta=\rho=1$ and $\alpha+\beta+2\rho=4<10$, and fails the
+conclusion. Theorem~A is the statement at this corner with the count condition added.
+
+\begin{remark}[which part of Theorem~C is used]\label{rem:w7-partC}
+In the proof of Corollary~\ref{cor:unequal} (scaled to $N=1$), Theorem~C is applied only to sampled
+pairs with $r_p+3\le p\rho+O(1)$, where $\rho<1/4$ (add the two hypotheses). So only pairs whose excess
+ratio $p/(r+3)$ is at least $4+\delta$ occur, for some $\delta>0$ depending on the trio, and $p$ is
+taken large depending on the trio. An extremal failure (Step~\ref{C:ext}) has smaller excess, hence
+larger ratio; so in the architecture of Section~\ref{sec:archC} only limits $L\ge4+\delta>4$ arise, and
+only the case above four of the proof of Theorem~C (Steps~\ref{C:ext}--\ref{C:above}, with
+Theorem~A) is involved. Theorem~B$'$ is not.
+\end{remark}
+
+\begin{corollary}[the arc inside the sumset; uses Theorem~C]\label{cor:w7-inner}
+Let $U,V\subseteq\TT_N$ satisfy the hypotheses of Corollary~\ref{cor:unequal}. Then the integer $h$ there can be chosen such
+that, moreover, there is an open arc $K\subseteq\TT_N$ of length at least $\alpha+\beta$ with $\{x:hx\in K\}\subseteq U+V$; in particular
+$K\subseteq h(U+V)$.
+\end{corollary}
+
+\begin{proof}
+Scale to $N=1$. For bodies put $Z=-\cl(\TT\setminus(U+V))$. By the proof of Corollary~\ref{cor:unequal} the trio $(U,V,Z)$ is good, so
+one $h$ gives the two arcs there and a closed arc $J'\supseteq hZ$ of length at most $\mu(Z)+\rho=1-\alpha-\beta$. Put
+$K=\TT\setminus(-J')$, an open arc of length at least $\alpha+\beta$. If $hx\in K$ and $x\notin U+V$, then $-x\in Z$ and
+$-hx\in hZ\subseteq J'$, so $hx\in-J'$, a contradiction. For compact sets take the bodies $U^{\varepsilon'},V^\varepsilon$ of the proof
+of Corollary~\ref{cor:unequal}, along a sequence on which $h$ is constant and the closed arcs $J'_\varepsilon$ converge, to $J'$ say, and put
+$K=\TT\setminus(-J')$, of length at least $\alpha+\beta$. If $hx\in K$, then $hx\notin-J'_\varepsilon$ for all small $\varepsilon$ of the sequence, so
+$x\in U^{\varepsilon'}+V^\varepsilon=(U+V)^{\varepsilon+\varepsilon'}$ for all of them, and $x\in U+V$, which is closed. The inclusion
+$K\subseteq h(U+V)$ follows, as $x\mapsto hx$ is onto.
+\end{proof}
+
+\subsubsection*{The statements of Candela and de Roton, and of Bilu}
+In \cite[Theorem~1.5]{CdR} it is assumed that $0<\rho<3.1\cdot10^{-1549}$ (which implies $\alpha+\beta<1$), $\rho<\mu(B)\le\mu(A)$ and
+$\mu(A+B)<\frac12(1+\mu(A)+\mu(B))$, that is, $\alpha+\beta+2\rho<1$. For compact sets, Corollaries~\ref{cor:unequal} and~\ref{cor:w7-inner} give
+the same conclusions for every $\rho$ satisfying the last two conditions, as long as $\alpha+\beta<1$. The sets of \cite{CdR} are arbitrary, and their measure is the inner Haar measure; for
+arbitrary sets we prove nothing. (\cite[\S2.3]{CdR} reduces arbitrary sets to closed ones; we have not checked that reduction for every $\rho$.)
+Candela and de Roton record as a conjecture that their Theorem~1.4 on three sets holds for every $\rho\in(0,1)$ \cite[p.~3]{CdR}, and propose the
+same for their Theorem~1.5 as a plausible version of a conjecture of Bilu \cite[Remark~2.18]{CdR}. For compact sets the first follows as well:
+
+\begin{corollary}[three sets; uses Theorem~C]\label{cor:w7-CdRtrio}
+Let $\rho\in(0,1)$ and let $A_1,A_2,A_3\subseteq\TT$ be compact with $\mu(A_i)>\rho$ for $i=1,2,3$, $\mu(A_1)+\mu(A_2)+\mu(A_3)>1-\rho$ and
+$\mu(A_1+A_2+A_3)<1$. Then some $h\ge1$ puts each $A_i$ into a closed arc of length at most $\mu(A_i)+\rho$.
+\end{corollary}
+
+\begin{proof}
+Translating $A_3$ we may assume $0\notin A_1+A_2+A_3$, so $-A_3$ is disjoint from $A_1+A_2$ and $\mu(A_1+A_2)\le1-\mu(A_3)<1$; hence
+$\mu(A_1)+\mu(A_2)<1$ by Kneser's inequality. Put
+$\sigma=\sum_i\mu(A_i)$ and $\rho'=\mu(A_1+A_2)-\mu(A_1)-\mu(A_2)\le1-\sigma<\rho$. Then $\rho'<\min\{\mu(A_1),\mu(A_2)\}$, and
+\[
+\mu(A_1)+\mu(A_2)+2\rho'\le2-\sigma-\mu(A_3)<1,
+\]
+as $\sigma+\mu(A_3)>(1-\rho)+\rho$. By Corollaries~\ref{cor:unequal} and~\ref{cor:w7-inner} (applied to $A_1,A_2$) some $h\ge1$ puts $A_1,A_2$ into closed
+arcs of lengths $\mu(A_1)+\rho'$, $\mu(A_2)+\rho'$, and there is an open arc $K$ of length at least $\mu(A_1)+\mu(A_2)$ such that $hx\in K$ implies
+$x\in A_1+A_2$. For $a\in A_3$, $-a\notin A_1+A_2$, so $-ha\notin K$. Hence $hA_3$ lies in the closed arc $\TT\setminus(-K)$, of length at most
+$1-\mu(A_1)-\mu(A_2)=\mu(A_3)+1-\sigma<\mu(A_3)+\rho$.
+\end{proof}
+
+Bilu's conjecture, as quoted in \cite[Remark~2.18]{CdR} for $\TT$, says that if $\alpha=\mu(A)\ge\beta=\mu(B)$ and
+$\mu(A+B)<\min\{\alpha+2\beta,1\}$, then some $h\ge1$ puts $A$ and $B$ into closed arcs of lengths at most $\mu(A+B)-\beta$ and $\mu(A+B)-\alpha$.
+It is false for $\alpha=\beta=t$ with $t\in(\frac14,\frac12)$, by Example~\ref{ex:CdR}, as is said there.
+
+\begin{corollary}[Bilu's conjecture on the circle up to one quarter, for compact sets; uses Theorem~C]\label{cor:w7-Bilu}
+Let $A,B\subseteq\TT$ be compact with $\alpha=\mu(A)\ge\beta=\mu(B)>0$ and $\alpha+3\beta\le1$; this holds in particular if $\alpha\le\frac14$. If
+$\mu(A+B)<\min\{\alpha+2\beta,1\}$, then some $h\ge1$ puts $A$ into a closed arc of length $\mu(A+B)-\beta$ and $B$ into one of length
+$\mu(A+B)-\alpha$.
+\end{corollary}
+
+\begin{proof}
+Put $\rho=\mu(A+B)-\alpha-\beta$. Then $\rho<\beta=\min\{\alpha,\beta\}$ and $\alpha+\beta+2\rho<\alpha+3\beta\le1$, so
+Corollary~\ref{cor:unequal} applies ($\alpha+\beta<\alpha+3\beta\le1$), and $\alpha+\rho=\mu(A+B)-\beta$, $\beta+\rho=\mu(A+B)-\alpha$.
+\end{proof}
+
+Candela and de Roton ask for the largest upper bound on $\mu(A)$ under which Bilu's conjecture holds, and note that it is at most $1/4$
+\cite[Remark~2.18]{CdR}. By Corollary~\ref{cor:w7-Bilu} and Example~\ref{ex:CdR}, for compact sets on $\TT$ it is exactly $1/4$. (Bilu's own
+conjecture is about tori of every dimension; only the circle is treated here.)
+
+\begin{remark}[the range of Corollary~\ref{cor:w7-Bilu} is exact]\label{rem:w7-Biluexact}
+Let $\alpha\ge\beta>0$ with $\alpha+3\beta>1$. If $\alpha+\beta\ge1$, then $\mu(A+B)=1$ for all compact $A,B$ of these measures, and the
+hypothesis $\mu(A+B)<1$ never holds. If $\alpha+\beta<1$, the statement fails for some $A,B$ of these measures. Indeed, put
+$\rho=(1-\alpha-\beta)/2$, so that $0<\rho<\beta\le\alpha$. Let $A$ consist of two closed arcs of lengths $a_1,a_2$ with $a_1+a_2=\alpha$ and
+$0<a_2<(\alpha-\rho)/2$, separated by gaps $g_1,g_2>\rho$ (possible, as $g_1+g_2=1-\alpha=\beta+2\rho$), and put
+$B=-\cl(\TT\setminus(A+[0,\rho]))$, two arcs of lengths $g_i-\rho$, so $\mu(B)=\beta$. If $a\in A$ and $0<s<\rho$, then $a+s$ is an interior point of
+$A+[0,\rho]$, so $-(a+s)\notin B$; hence $A+B$ misses the interior of $-[0,\rho]$, and
+$\mu(A+B)\le1-\rho=\alpha+\beta+\rho<\min\{\alpha+2\beta,1\}$. But no $h\ge1$ puts $hA$ into an arc of length $\alpha+\rho\ge\mu(A+B)-\beta$: for
+$h=1$, each gap of $A$ is shorter than $\beta+\rho=1-(\alpha+\rho)$; for $h\ge2$, $hA$ contains an arc of length
+$\min\{1,2a_1\}>\alpha+\rho$, as $2a_1=2\alpha-2a_2$. For $\alpha=\beta$ this is the phenomenon of Example~\ref{ex:CdR}.
+\end{remark}
+
+Corollary~\ref{cor:unequal} contains Corollary~\ref{cor:equal} and extends it above density one
+quarter.
+
+\begin{corollary}[equal masses, the whole strict range; uses Theorem~C]\label{cor:w7-equalext}
+Let $N>0$ and let $U,V\subseteq\TT_N$ be bodies, or compact sets, with $\mu(U)=\mu(V)=t$, $0<t<N/2$, and
+\[
+\mu(U+V)<\min\{3t,\ (N+2t)/2\}.
+\]
+Then some $h\ge1$ puts $U$ and $V$ into closed arcs of length $\mu(U+V)-t$.
+\end{corollary}
+
+\begin{proof}
+Put $s=\mu(U+V)$ and apply Corollary~\ref{cor:unequal} with $\alpha=\beta=t$ and $\rho=s-2t$: the
+hypothesis $\alpha+\beta<N$ is $t<N/2$, the hypothesis $\rho<\min\{\alpha,\beta\}$ is $s<3t$, the hypothesis $\alpha+\beta+2\rho<N$ is $s<(N+2t)/2$,
+and the windows $\alpha+\rho$, $\beta+\rho$ are both $s-t$.
+\end{proof}
+
+If $t\le N/4$ then $3t\le(N+2t)/2$, and both $\min\{3t,3N/4\}$ and $\min\{3t,(N+2t)/2\}$ equal $3t$: in
+this range Corollaries~\ref{cor:equal} and~\ref{cor:w7-equalext} are the same statement, proved twice,
+once from Theorem~A by a descending path on the circle and once from Theorem~C through the primes. If
+$N/4<t<N/2$ then $\min\{3t,(N+2t)/2\}>3N/4$, and Corollary~\ref{cor:w7-equalext} is new in the range
+$3N/4\le\mu(U+V)<\min\{3t,(N+2t)/2\}$. (For $t>N/2$ always $U+V=\TT_N$, and the conclusion is false.) The bound $(N+2t)/2$ is where the trio
+$(U,V,-\cl(\TT_N\setminus(U+V)))$ stops being strict: the two windows $\mu(U+V)-t$ then have total
+length at least $N$. It is the condition $\mu(A+B)<\frac12(1+\mu(A)+\mu(B))$ which \cite[Remark~2.18]{CdR} propose to add to Bilu's
+conjecture, and for $N/4<t<N/2$ it cannot be weakened to $\le$: see Example~\ref{ex:CdR}, scaled to $\TT_N$.
+
+\begin{corollary}[above density one quarter; uses Theorem~C]\label{cor:w7-JMabove}
+Let $A\subseteq\TT$ be compact with $\mu(A)=t$, $0<t<\frac12$, and $\mu(A+A)<\min\{3t,(1+2t)/2\}$. Then there are an
+integer $h\ge1$ and a closed arc $I\subseteq\TT$ with $hA\subseteq I$ and $\mu(I)\le\mu(A+A)-\mu(A)$.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:w7-equalext} with $N=1$ and $U=V=A$.
+\end{proof}
+
+For $t\le1/4$ this is Corollary~\ref{cor:JM}. For compact sets it is \cite[Theorem~1.6]{CdR}, which assumes
+$\mu(A+A)=(2+\epsilon)\mu(A)<\frac12+\mu(A)$ with $0\le\epsilon\le10^{-4}$ (so that $\mu(A)<\frac12$), for every $\epsilon<1$; the further conclusion there, that $h(A+A)$ contains an
+open arc of length at least $2\mu(A)$, is Corollary~\ref{cor:w7-inner} with $U=V=A$. For $1/4<t<1/2$ the corollary is sharp: by
+Example~\ref{ex:CdR} there is a compact $A$ of measure $t$ with $\mu(A+A)$ equal to $(1+2t)/2<3t$ for which the conclusion fails. So, for every
+$t\in(1/4,1/2)$, the largest $s$ such that the conclusion holds for all compact $A$ of measure $t$ with $\mu(A+A)<s$ is exactly $(1+2t)/2$, and
+``$<$'' cannot be replaced by ``$\le$''. The upper bound is due to \cite{CdR}. (The sets $A_\varepsilon$ of Proposition~\ref{prop:sharp}, scaled to
+$\TT$, exceed $(1+2t)/2$ by $t-1/4$.) We checked Corollary~\ref{cor:w7-equalext} on random bodies with
+endpoints on the grids $\frac1M\ZZ$ in $\TT_M$, $M\in\{24,36,48\}$, $t>M/4$ (about $1{,}700$ pairs for each
+$M$, half of them with $\mu(U+V)\ge3M/4$): no failure (Section~\ref{sec:programs}).
+
+\begin{remark}[two applications in the literature that we do not derive]\label{rem:w7-notderived}
+(a) \emph{$k$-sum-free sets.} For $k\ge3$ let $d_k(\TT)$ be the supremum of the measures of the measurable $A\subseteq\TT$ without solutions of
+$x+y=kz$ in $A$. By \cite[Theorem~3.1]{CdR}, $d_k(\TT)\le\max\bigl\{\frac1{3+\epsilon},\frac{1+k\epsilon}{k+2}\bigr\}$ for every
+$\epsilon>0$ for which \cite[Theorem~1.6]{CdR} holds. Corollaries~\ref{cor:w7-JMabove} and~\ref{cor:w7-inner} give that theorem for compact
+sets and every $\epsilon<1$. One therefore expects the bound with the best $\epsilon$, the positive root of $k\epsilon^2+(3k+1)\epsilon+1-k=0$; for
+$k=4$ this would be $d_4(\TT)\le0.3110$. We have not written out this deduction (the passage to compact sets, and the range of $\epsilon$ in
+\cite[Lemma~3.2]{CdR}), and we do not claim the bound.
+
+(b) \emph{Sets of reals of doubling less than four.} By \cite[Remarks~4.2 and~4.7]{CdR}, if Bilu's conjecture holds for $A=B\subseteq\TT$ with
+$\mu(A)\le\frac14$, then \cite[Theorem~4.1]{CdR} holds for $\lambda(A)<\frac14$ and every $\epsilon<1$, and \cite[Corollary~4.6]{CdR} for
+$\lambda(A)\le\frac14\operatorname{diam}(A)$. For compact $A$ this case of Bilu's conjecture is Corollary~\ref{cor:JM}. We have not checked the
+deductions of \cite{CdR} from it, and state nothing as proved.
+\end{remark}
+
+%-----------------------------------------------------------------------------------------------
+\subsection{The circle at density one quarter: what Theorem~\texorpdfstring{B$'$}{B'} adds}\label{sec:w7-quarter}
+
+The results of Section~\ref{sec:w7-circle} assume strict inequalities, and their strict-trio
+hypotheses cannot be relaxed to equality in general. Theorem~A is itself the equality case
+$\mu(A+B)=3\mu(A)=3\mu(B)$ below density one quarter, under the count condition: scaled to $\TT_N$ with
+$N>4$ it says that bodies (degenerate arcs allowed) of mass one with $\mu(A+B)=3$ and
+$\ell/m+\ell/n<3$ lie, after one multiplier, in arcs of length two. The count condition cannot be
+dropped there (the example on $\TT_{10}$ in Section~\ref{sec:sharpness}, and
+Proposition~\ref{prop:w7-eqfail} below). At density exactly one quarter, Theorem~A does not apply and the
+count condition is not enough (Example~\ref{ex:three} has $\ell/m+\ell/n=2$). Theorem~B$'$ gives the
+equality case there, under hypotheses of another kind.
+
+\begin{lemma}\label{lem:w7-compbody}
+Let $S\subseteq\TT_N$ be a finite union of nondegenerate closed arcs with $S\ne\TT_N$, and put
+$C=-\cl(\TT_N\setminus S)$. Then $C$ is a finite union of pairwise disjoint nondegenerate closed arcs,
+$\mu(C)=N-\mu(S)$, $\inter C=-(\TT_N\setminus S)$, $C$ and $S$ have the same number of components, and,
+for $t\in\TT_N$, $C+t=C$ if and only if $S-t=S$.
+\end{lemma}
+
+\begin{proof}
+$S$ has finitely many components, each a nondegenerate closed arc, so $S=\cl\inter S$ and $S$ has no
+isolated points. Its complement $U=\TT_N\setminus S$ is a finite union of open arcs; two of them cannot
+have a common endpoint, since that point would be an isolated point of $S$. So $\cl U$ is the disjoint
+union of the closures of these open arcs, which are nondegenerate closed arcs, $\inter\cl U=U$, and
+$\mu(\cl U)=\mu(U)=N-\mu(S)$. On a circle the components of $S$ and of $U$ alternate, so their numbers
+are equal (if $S$ has $c\ge1$ components, $U$ has $c$ components). Finally $C+t=C$ iff
+$\cl U-t=\cl U$ iff $U-t=U$ (as $U=\inter\cl U$ and $\cl U$ is determined by $U$) iff $S-t=S$.
+\end{proof}
+
+\begin{corollary}[the equality case at density one quarter; uses Theorem~B$'$]\label{cor:w7-quarter}
+Let $N>0$ and let $U,V\subseteq\TT_N$ be finite unions of nondegenerate closed arcs with
+\[
+\mu(U)=\mu(V)=N/4\und\mu(U+V)=3N/4 .
+\]
+Put $C=-\cl(\TT_N\setminus(U+V))$. Suppose:
+\begin{enumerate}[label=\textup{(Q\arabic*)}]
+\item\label{w7Q1} $U+V$ has no translation period;
+\item\label{w7Q2} each of $U$, $V$ and $U+V$ has at least three components;
+\item\label{w7Q3} it is not the case that $U$, $V$ and $U+V$ have exactly three components each and
+$U$, $V$, $C$ are translates of one another.
+\end{enumerate}
+Then there is an integer $h\ge1$ such that $hU$, $hV$ and $hC$ lie in closed arcs of length $N/2$; in
+particular $hU$ and $hV$ lie in closed arcs of length $\mu(U+V)-N/4$.
+\end{corollary}
+
+\begin{proof}
+Scale by $4/N$ to $N=4$; scaling commutes with sums, closures, translations and multiplication by
+integers. Then $U$, $V$ have measure one, and $S=U+V$ is a finite union of nondegenerate closed arcs of
+measure three (Lemma~\ref{lem:interiors}(a), scaled), so $S\ne\TT_4$. By Lemma~\ref{lem:w7-compbody}, $C$
+is a finite union of nondegenerate closed arcs of measure one with $\inter C=-(\TT_4\setminus S)$; since
+$\inter U+\inter V\subseteq S$, we get $0\notin\inter U+\inter V+\inter C$. By~\ref{w7Q1} and
+Lemma~\ref{lem:w7-compbody}, $C$ has no translation period; if $U+t=U$ with $t\ne0$ then $S+t=S$,
+contrary to~\ref{w7Q1}, so $U$ has none, and likewise $V$. By~\ref{w7Q2} and Lemma~\ref{lem:w7-compbody}, each
+of $U,V,C$ has at least three components, and~\ref{w7Q3} says that they are not three translates with
+three components each. Theorem~B$'$ applies to $(U,V,C)$ and gives $d\ge1$ with $dU$, $dV$, $dC$ in
+closed arcs of length at most two. Take $h=d$ and scale back.
+\end{proof}
+
+No rationality of the endpoints of $U$, $V$ is assumed, because Theorem~B$'$ is stated and proved for real endpoints
+(Proposition~\ref{prop:w3-approx}). The reduction to rational endpoints is made there for the trio $(U,V,C)$; it could not be made for the pair
+$(U,V)$, since a small change of $U,V$ destroys $\mu(U+V)=3N/4$.
+
+\begin{corollary}[the endpoint of the expectation of Jing and Meng; uses Theorem~B$'$]\label{cor:w7-quarterAA}
+Let $A\subseteq\TT$ be a finite union of nondegenerate closed arcs with $\mu(A)=1/4$ and
+$\mu(A+A)=3/4$. Suppose that $A+A$ has no translation period, that $A$ and $A+A$ have at least three
+components each, and that it is not the case that both have exactly three components and
+$-\cl(\TT\setminus(A+A))$ is a translate of $A$. Then some $h\ge1$ puts $A$ into a closed arc of length
+$1/2=\mu(A+A)-\mu(A)$.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:w7-quarter} with $N=1$ and $U=V=A$.
+\end{proof}
+
+Corollaries~\ref{cor:JM} and~\ref{cor:w7-quarterAA} together give, for finite unions of arcs of measure
+exactly $1/4$: the conclusion of Jing and Meng's expectation holds when $\mu(A+A)<3/4$ (Theorem~A only),
+and also when $\mu(A+A)=3/4$ under the three hypotheses (Theorem~B$'$). The expectation itself
+\cite[p.~3]{JM} concerns $\mu_G(A)<1/4$ and the strict inequality $\mu_G(A+A)<3\mu_G(A)$.
+
+\emph{The exceptional families.} None of~\ref{w7Q1}--\ref{w7Q3} can be omitted, and in each case the
+exception already occurs with $U=V$:
+\begin{itemize}
+\item \ref{w7Q3}: $U=V=D$ of Example~\ref{ex:three}. Here $C=D$, all counts are three, and no $h$ puts even
+$hD$ alone in an arc of length two (Example~\ref{ex:three}). This is also the case $\varepsilon=0$ of
+Proposition~\ref{prop:sharp}.
+\item \ref{w7Q1}: $U=V=\tfrac12D\cup(\tfrac12D+2)$ of Example~\ref{ex:periodic}, with period $2$ and
+counts six; again no $h$ puts $hU$ alone in an arc of length two.
+\item \ref{w7Q2}: Example~\ref{ex:two} ($U\ne V$, counts $(2,3,2)$). With $U=V$: on $\TT_4$ let
+$U=[0,\tfrac57]\cup[\tfrac{11}7,\tfrac{13}7]$. Then $\mu(U)=1$,
+$U+U=[0,\tfrac{10}7]\cup[\tfrac{11}7,\tfrac{18}7]\cup[\tfrac{22}7,\tfrac{26}7]$ has measure three and no
+period, and $C=[0,\tfrac27]\cup[\tfrac67,\tfrac{10}7]\cup[\tfrac{17}7,\tfrac{18}7]$. For $h=1$, $U$ lies in
+$[0,\tfrac{13}7]$, but the shortest arc containing $C$ has length $4-\tfrac{10}7=\tfrac{18}7>2$; for $h=2$
+the shortest arc containing $2U$ has length $\tfrac{16}7>2$; for $h\ge3$, $hU$ contains an arc of length
+$\tfrac{15}7>2$. So the conclusion fails for the trio, although not for $U$ alone.
+\end{itemize}
+All are verified in exact arithmetic (Section~\ref{sec:programs}, entry~(C10)). As an illustration, not used in any proof, we also enumerated all finite
+unions of arcs with endpoints in $\frac1g\ZZ$ on $\TT_4$, $3\le g\le7$, of measure one with
+$\mu(U+U)=3$, and all pairs $U,V$ of such sets for $g\le4$ ($20{,}256$ pairs at $g=4$): under
+\ref{w7Q1}--\ref{w7Q3} the conclusion of Corollary~\ref{cor:w7-quarter} always holds ($826$ sets at $g=7$), and
+when it fails the set is of the shape of~\ref{w7Q3} ($g=5,6,7$) or has two components ($g=7$). In the
+search with $U=V$, every failure of the conclusion for $U$ alone had the shape of~\ref{w7Q3}.
+
+\emph{Below the quarter.} At density below $1/4$ the equality case fails without the count condition
+of Theorem~A, already for two components:
+
+\begin{proposition}[unconditional]\label{prop:w7-eqfail}
+For every $t\in(0,1/5)$ there is a union $A\subseteq\TT$ of two nondegenerate closed arcs with
+$\mu(A)=t$ and $\mu(A+A)=3t$ such that no $h\ge1$ puts $hA$ into an arc of length $2t$.
+\end{proposition}
+
+\begin{proof}
+Choose $b$ with $\max\{0,2t-\frac13\}<b<\frac t3$ (possible as $t<\frac15$) and put $a=t-b$, so $a>2b>0$
+and $2a+b<\frac13$. Let $A=[0,a]\cup[\frac13,\frac13+b]$. Then
+$A+A=[0,2a]\cup[\frac13,\frac13+a+b]\cup[\frac23,\frac23+2b]$, and these three arcs are pairwise disjoint
+because $2a<\frac13$, $\frac13+a+b<\frac23$ and $\frac23+2b<1$. So $\mu(A+A)=3a+3b=3t$. For $h=1$ the
+shortest arc containing $A$ is $[0,\frac13+b]$ or $[\frac13,1+a]$, of length at least
+$\frac13+b>2a+2b$. For $h=2$, $2A=[0,2a]\cup[\frac23,\frac23+2b]$, and the shortest arc containing it has
+length $\min\{\frac23+2b,\frac13+2a\}>2a+2b$, as $2a<\frac23$ and $2b<\frac13$. For $h\ge3$, $h[0,a]$ is an arc of length $\min\{1,ha\}\ge\min\{1,3a\}>2a+2b$, since $a>2b$
+and $2a+2b<1$.
+\end{proof}
+
+This is a version with arcs of \cite[Example~2.5, p.~6]{JM}, where $A=[0,\delta]\cup\{1/3\}$. For such
+$A$, $m=2$ and $\ell=3$, so $\ell/m+\ell/n=3$ and Theorem~A does not apply. We searched all finite unions
+of arcs with endpoints in $\frac1M\ZZ$ on $\TT_M$, $12\le M\le28$, with $\mu(A)=t<M/4$ and
+$\mu(A+A)=3t$: every failure of the conclusion violates the count condition (as Theorem~A requires),
+and none has $A$ and $A+A$ aperiodic with at least three components each. Whether
+Corollary~\ref{cor:w7-quarter} holds below the quarter with~\ref{w7Q1}--\ref{w7Q3} in place of the count
+condition is not decided here.
+
+%-----------------------------------------------------------------------------------------------
+\subsection{What is not obtained}\label{sec:w7-not}
+
+\begin{enumerate}[label=\textup{(N\arabic*)}]
+\item \emph{An explicit $p_0$.} Theorem~C is proved by contradiction along a sequence of primes, with
+compactness; every result of Sections~\ref{sec:w7-freiman} and~\ref{sec:w7-primes} inherits its
+ineffective $p_0$.
+\item \emph{Any given prime below $p_0$.} Theorem~C says nothing about a particular prime. At a prime
+$p<p_0$, Conjecture~\ref{conj}, and with it Corollaries~\ref{cor:w7-freiman}--\ref{cor:w7-structure},
+remain open in the range $4(r+3)-3\le p<\frac{63}4(r+3)$ with $r\ge4$, which is not covered by
+\cite{EP63,P2}. The exhaustive computations at $p\le31$ reported above are tests, not proofs, for those
+primes.
+\item \emph{Compact sets at equality.} Corollaries~\ref{cor:w7-quarter} and~\ref{cor:w7-quarterAA} are
+for finite unions of nondegenerate arcs only, because Theorem~B$'$ is. The approximation used for
+compact sets (Corollary~\ref{cor:compact}) does not preserve the equality $\mu(U+V)=3\mu(U)$, nor the
+hypotheses~\ref{w7Q1}--\ref{w7Q3}.
+\item \emph{The boundary of the strict range for unequal masses.} At the boundary of the hypotheses of
+Corollary~\ref{cor:unequal} ($\alpha+\beta<N$ and $\rho=\min\{\alpha,\beta\}$ or $\alpha+\beta+2\rho=N$) we have only the two
+configurations of Theorem~A ($\rho=\alpha=\beta<N-\alpha-\beta-\rho$, with the count condition) and of
+Theorem~B$'$ ($\rho=\alpha=\beta=N-\alpha-\beta-\rho$, with~\ref{w7Q1}--\ref{w7Q3}). The sampling argument of
+Corollary~\ref{cor:unequal} does not reach the boundary: there the sampled sets have sizes $r+3+O(1)$
+with an error of unknown sign, so the corrections in~\eqref{eq:hyp} cannot be verified.
+\item \emph{The equality case below the quarter without the count condition}, for instance with
+\ref{w7Q1}--\ref{w7Q3} in its place. Proposition~\ref{prop:w7-eqfail} shows that some hypothesis is needed;
+the exact search reported after it found no failure under~\ref{w7Q1}--\ref{w7Q3}, but no argument is given.
+\item \emph{Arbitrary sets.} The statements of \cite{CdR} are for arbitrary subsets of $\TT$ with inner Haar measure;
+Corollaries~\ref{cor:compact}--\ref{cor:w7-JMabove} are for compact sets (or bodies) only.
+\item \emph{Compact connected groups other than the circle.} The expectation of Jing and Meng
+\cite[p.~3]{JM} is obtained for $G=\TT$ only, and Bilu's conjecture for $\TT$ only, not for tori of higher dimension. Theorems~A, B$'$ and~C concern one circle or one cyclic
+group, and no passage from a general compact connected group to the circle at densities up to $1/4$ is
+proved here.
+\item \emph{Unequal masses on the circle without the primes.} Corollaries~\ref{cor:unequal},
+\ref{cor:w7-equalext} (for $t>N/4$) and~\ref{cor:w7-JMabove} (for $t>1/4$) are proved through
+Theorem~C. The trio analogue of the descending path in Corollary~\ref{cor:equal} reaches a corner trio,
+but we cannot show that the corner pair keeps $\mu(A+B)=3\mu(A)$ and the count condition, because
+components of the sum can split along the path.
+\item \emph{Uniqueness, stability, counting.} Nothing is proved on the uniqueness of the difference $d$,
+on sets that satisfy the hypotheses only approximately, or on the number of representations in $A+B$.
+\item \emph{Sets of integers.} No new statement (Remark~\ref{rem:w7-integers}).
+\end{enumerate}
+
+\emph{Statements of the earlier text that are superseded.} The earlier version of this section, written
+before Theorems~B$'$ and~C were available, used a limit transfer from primes to the circle that was not
+proved there. Its statements survive as follows. (a) The conjecture for $p\ge(4+\delta)(r+3)$ at primes
+$p\ge p_0(\delta)$, and Freiman's case for $|A|\le p/(4+\delta)+1$: superseded by Theorem~C and
+Corollary~\ref{cor:w7-freiman}, with one $p_0$ and no $\delta$. (b) Its observation that no limit argument
+from the circle theorem above four reaches excess ratios near four: still true of Theorem~A alone
+(Example~\ref{ex:three} at $N=4$, and Example~\ref{ex:G6}, whose ratio tends to four and which only the
+corrections exclude), but no longer a gap, since Theorem~C covers those ratios. (c) Unequal masses on the
+circle, and equal masses with $N/4<t<N/2$ and $3N/4\le\mu(U+V)<(N+2t)/2$, which were conditional on the
+transfer: now Corollaries~\ref{cor:unequal} and~\ref{cor:w7-equalext}, from Theorem~C. (d) The question
+whether the circle theorem allows degenerate arcs: settled by the statement of Theorem~A. (e) Nothing on
+the circle at $N=4$ and nothing involving $\delta_B,\delta_C$: now Theorem~B$'$, Corollary~\ref{cor:w7-quarter}
+and Section~\ref{sec:w7-freiman}.
+
+\begin{table}[ht]
+\caption{Statements in the literature, what is proved of them here, and what is not. ``Large primes'' means $p\ge p_0$, with the ineffective
+constant $p_0$ of Theorem~C.}\label{tab:w7-status}
+\begin{tabular}{>{\raggedright}p{4.4cm}>{\raggedright}p{5.2cm}>{\raggedright\arraybackslash}p{4.5cm}}
+\hline
+Statement & Proved here & Not proved here \\
+\hline
+Conjecture~\ref{conj} \cite[Conj.~1.2]{Gry25}; symmetric form \cite[(8), p.~13]{Gry25} & large primes, with both corrections (Theorem~C,
+Corollary~\ref{cor:w7-trio}) & any given prime; a value of $p_0$ \\
+$A=B$: \cite[Conj.~1.2]{CGG}; Serra--Z\'emor \cite[Conj.~1.1]{CdR} & large primes (Corollaries~\ref{cor:w7-freiman}, \ref{cor:w7-nearby}(a),(b)) &
+any given prime \\
+$r$-critical pairs and trios \cite[Conj.~1.2, 1.3]{CdR} & large primes (Corollary~\ref{cor:w7-nearby}(c),(d)) & any given prime \\
+Expectation of Jing and Meng \cite[p.~3]{JM} & $G=\TT$, compact $A$, also $\mu(A)=\frac14$ (Corollary~\ref{cor:JM}) & every other compact
+connected abelian group \\
+Bilu's conjecture on $\TT$ \cite[Rem.~2.18]{CdR} & compact $A,B$ with $\mu(B)\le\mu(A)$ and $\mu(A)+3\mu(B)\le1$, in particular $\mu(A)\le\frac14$
+(Corollary~\ref{cor:w7-Bilu}) & sets that are not compact; tori of higher dimension; for $\mu(A)+3\mu(B)>1$ the statement is false in general
+(Example~\ref{ex:CdR}) \\
+\cite[Thm.~1.4]{CdR} for every $\rho\in(0,1)$ & compact sets (Corollary~\ref{cor:w7-CdRtrio}) & arbitrary sets, inner measure \\
+\cite[Thm.~1.5]{CdR} for every $\rho$ & compact $A,B$ with $\mu(A)+\mu(B)<1$ (in \cite{CdR} this follows from $\rho>0$) (Corollaries~\ref{cor:unequal}, \ref{cor:w7-inner}) & arbitrary sets, inner measure \\
+\cite[Thm.~1.6]{CdR} for every $\epsilon<1$ & compact $A$ with $\mu(A)<\frac12$ (which follows from the hypotheses of \cite{CdR}) (Corollaries~\ref{cor:w7-JMabove}, \ref{cor:w7-inner}) & arbitrary sets, inner measure \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{The results of Section~\ref{sec:consequences} and the theorems they use. All also use the
+outside inputs listed at the start of the section where marked.}\label{tab:w7-uses}
+\begin{tabular}{>{\raggedright}p{6.2cm}>{\raggedright}p{1.5cm}>{\raggedright\arraybackslash}p{6.4cm}}
+\hline
+Result & Uses & Outside inputs \\
+\hline
+Lemmas~\ref{lem:interiors}, \ref{lem:CD}, \ref{lem:rect}, \ref{lem:points}, \ref{lem:loose},
+\ref{lem:w7-compbody} & none & Cauchy--Davenport; integer $3k-4$ theorem (Lemmas~\ref{lem:rect},
+\ref{lem:points}, \ref{lem:loose}) \\
+Corollaries~\ref{cor:w7-freiman}, \ref{cor:AAintro}, \ref{cor:w7-trio}, \ref{cor:w7-structure}, \ref{cor:w7-nearby} & C & Cauchy--Davenport \\
+Corollaries~\ref{cor:equal}, \ref{cor:compact}, \ref{cor:JM} & A & integer $3k-4$ theorem; Kneser \\
+Corollaries~\ref{cor:unequal}, \ref{cor:w7-inner}, \ref{cor:w7-CdRtrio}, \ref{cor:w7-Bilu}, \ref{cor:w7-equalext}, \ref{cor:w7-JMabove} & C (ratios $>4$ only) & integer $3k-4$ theorem; Kneser's inequality on the circle \\
+Corollaries~\ref{cor:w7-quarter}, \ref{cor:w7-quarterAA} & B$'$ & none \\
+Propositions~\ref{prop:sharp}, \ref{prop:w7-eqfail} & none & none \\
+\hline
+\end{tabular}
+\end{table}

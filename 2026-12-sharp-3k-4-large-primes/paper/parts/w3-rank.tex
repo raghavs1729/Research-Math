@@ -1,0 +1,128 @@
+% Part II, file 3: Step B2, the ranks at one quarter.
+
+\subsection{Step~\ref{B:rank}: the ranks at one quarter}\label{sec:w3-rank}
+
+We keep the notation of the unitary test (Section~\ref{sec:rank}): for each list the system~\eqref{eq:ode}, its local
+solution $\Phi^{(1)}_i=W_i(t)t^{B_{X_i}}$ at $z=1$ with $t=z-1$, $W_i(0)=I$, and the transformed form
+\[
+F(z)=(z-1)^{-1}T_z\bigl(\Phi_1(z)\cdot,\Phi_2(z)\cdot,\Phi_3(z)\cdot\bigr)
+\]
+for fundamental solutions $\Phi_i$. We write $F_{\rm loc}$ when $\Phi_i=\Phi_i^{(1)}$ and $F_{\rm u}$ when
+$\Phi_i=\Phi_i^{(1)}G_{X_i}$ is the unitary frame of Section~\ref{sec:w3-mono}; thus $F_{\rm u}=F_{\rm loc}\circ
+(G_{X_1},G_{X_2},G_{X_3})$. On $\CC^{m_i}=E_i\oplus\CC\mathbf w_i$ (the coordinates of $\Phi^{(1)}_i$) let $\mathcal D_\lambda$
+act as the identity on $E_i$ and as $\lambda$ on $\CC\mathbf w_i$, and call $\CC\mathbf w_i$ the \emph{complementary line}
+of list $i$. A component of a trilinear form in a basis adapted to $E_i\oplus\CC\mathbf w_i$ has a number $n\in\{0,1,2,3\}$ of
+\emph{complementary slots}.
+
+\begin{lemma}[the expansion at the quarter]\label{lem:w3-expansion}
+Let $a=1/4$, and on a slit disc around $z=1$ put $s=t^{1/4}$ (any branch). Then
+\[
+\Lambda(t):=F_{\rm loc}\circ\mathcal D_s^{-1}=t^{-1}T_{1+t}\bigl(W_1(t)\cdot,W_2(t)\cdot,W_3(t)\cdot\bigr)
+\]
+is a meromorphic function of $t$ near $0$ with at most a simple pole, and
+\[
+\Lambda(t)=t^{-1}J+S'+O(|t|),\qquad F_{\rm loc}=\Lambda(s^4)\circ\mathcal D_s .
+\]
+Here $J(\xi_1,\xi_2,\xi_3)=\prod_iu_i(\xi_i)$ and $S'$ is a trilinear form which agrees with $S$ whenever two arguments lie in
+$E$. Consequently $F_{\rm loc}$ is a single-valued meromorphic function of $s$ near $0$, and a component of $F_{\rm loc}$
+with $n$ complementary slots equals $s^n$ times the corresponding component of $\Lambda(s^4)$; in particular
+\begin{equation}\label{eq:w3-Fexp}
+F_{\rm loc}=s^{-1}J+F^\flat,\qquad\text{every component of $F^\flat$ with $n$ complementary slots is }O(|s|^n),
+\end{equation}
+and $F^\flat=S_E+sB+O(|s|^2)$, where $S_E$ is as in Lemma~\ref{lem:Fbounds} and $B$ is a trilinear form vanishing unless exactly
+one argument lies on a complementary line.
+\end{lemma}
+
+\begin{proof}
+The column $\eta\in E_i$ of $\Phi^{(1)}_i$ is $W_i(t)\eta$ and the column $\mathbf w_i$ is $t^aW_i(t)\mathbf w_i=sW_i(t)\mathbf w_i$
+(Section~\ref{sec:rank}, local solutions at $1$). So $\Phi^{(1)}_i\mathcal D_s^{-1}=W_i(t)$ and the formula for $\Lambda$ follows;
+$T_{1+t}$ is a Laurent polynomial in $1+t$ and $W_i$ is holomorphic at $0$ with $W_i(0)=I$. Write
+$T_{1+t}=J-t\kappa_T+O(t^2)$ (as in the proof of Lemma~\ref{lem:Fbounds}) and $W_i(t)=I+tW_i^1+O(t^2)$; then
+$\Lambda(t)=t^{-1}J+S'+O(t)$ with $S'=-\kappa_T+\sum_iJ(\dots,W^1_i\cdot,\dots)$ (the substitution in the $i$th slot). If two
+arguments lie in $E$, every term $J(\dots)$ vanishes (each contains two factors $u_i$ evaluated on vectors of $E$, possibly after
+the substitution in the third slot only), and $-\kappa_T=S$ by~\eqref{eq:SE}. A component with $n$ complementary slots is
+multiplied by $s^n$ under $\circ\mathcal D_s$. The components of $J$ have three complementary slots, so
+$s^3\cdot s^{-4}J=s^{-1}J$, and $F^\flat=(\Lambda-t^{-1}J)\circ\mathcal D_s$ has components $s^n\cdot O(1)$. Finally
+$F^\flat=S'\circ\mathcal D_s+O(|s|^4)$; the components of $S'$ with no complementary slot are those of $S_E$, those with one
+complementary slot give $sB$, and the others are $O(|s|^2)$.
+\end{proof}
+
+\begin{proposition}[bounded covariants at the quarter]\label{prop:w3-covariant}
+Let $\rho$, $P$ be as in Proposition~\ref{prop:covariant}, with $P(J+S_E)=0$ and $\deg_\lambda P(U+\lambda R)\le1$ for every
+trilinear $U$ and decomposable $R$, and write $P(U+\lambda J)=c_0(U)+\lambda c_1(U)$. Then there is a vector $C$ with
+$P(F_{\rm u}(z))=C$ on every branch, $\rho(g)C=C$ for all $g\in G$, and
+\[
+C=\rho(G_{X_1},G_{X_2},G_{X_3})\,C_{\rm loc},\qquad C_{\rm loc}=\frac{d}{d\varepsilon}\Big|_{\varepsilon=0}c_1(S_E+\varepsilon B).
+\]
+If $C_{\rm loc}=0$, then $P(T_z)=0$ for all $z\in\CC^\times$.
+\end{proposition}
+
+\begin{proof}
+As in Step~1 of the proof of Proposition~\ref{prop:covariant}, $P(cJ+S_E)=0$ for all $c$, so $c_0(S_E)=c_1(S_E)=0$. By
+Lemma~\ref{lem:w3-expansion}, $P(F_{\rm loc})=c_0(S_E+O(|s|))+s^{-1}c_1(S_E+sB+O(|s|^2))=C_{\rm loc}+O(|s|)$, and
+$P(F_{\rm loc})$ is a single-valued meromorphic function of $s$ near $0$; being bounded, it is holomorphic at $s=0$ with value
+$C_{\rm loc}$.
+
+Near $z=0$: by~\eqref{eq:order} and rationality, the exponents $x_\alpha=b_{v_\alpha}$ lie in $q_0^{-1}\ZZ$, so the local
+solution $\Phi^{(0)}_i=U_i(z)z^{\operatorname{diag}(x)}$ of Section~\ref{sec:rank} is a holomorphic function of $\sigma=z^{1/q_0}$ on
+a punctured disc, and so is $F$ computed with $\Phi^{(0)}$; by Lemma~\ref{lem:Fbounds}(a) it is bounded, so $P$ of it is holomorphic
+at $\sigma=0$. The same holds at $\infty$ with $\sigma=z^{-1/q_0}$ and $\Phi^{(\infty)}$. Each branch of $F_{\rm u}$ near one of the
+three points is $F$ computed with the local solution, composed with a constant invertible change, so $P(F_{\rm u})=\rho(\cdot)P(\dots)$
+has the same property.
+
+Let $|\cdot|$ be a norm on the space of $\rho$ invariant under $U(m_1)\times U(m_2)\times U(m_3)$ (Step~2 of the proof of
+Proposition~\ref{prop:covariant}), and $\phi(z)=|P(F_{\rm u}(z))|^2$. Continuation along a loop $\gamma$ replaces $F_{\rm u}$ by
+$F_{\rm u}\circ M_\gamma$ with $M_\gamma$ unitary, hence $P(F_{\rm u})$ by $\rho(M_\gamma)P(F_{\rm u})$; so $\phi$ is a single-valued
+continuous function on $\CC\setminus\{0,1\}$. By the previous paragraphs, near $p\in\{0,1,\infty\}$ we have
+$\phi=\sum_\iota|f_\iota(\sigma)|^2$ with $f_\iota$ holomorphic in a uniformizing parameter $\sigma$ at $p$ ($\sigma^{e}$ a local
+coordinate at $p$ for some $e\ge1$). Hence $\phi$ extends continuously to the Riemann sphere, and it has the sub-mean-value property
+on all small circles about every point: away from $0,1,\infty$ because $|f(z)|^2\le\frac1{2\pi}\int|f(z+re^{\mathrm i\theta})|^2d\theta$
+for holomorphic $f$; at $p$ because the map $\sigma\mapsto$ (local coordinate $\sigma^e$) carries each circle about $\sigma=0$ onto a
+circle about $p$, uniformly $e$ to one, so the averages agree. A continuous function on the sphere with this property attains its
+maximum on an open and closed set, which is everything; so $\phi$ is constant. Locally $\phi=\sum|f_\iota|^2$ with $f_\iota$
+holomorphic (coordinates of $P(F_{\rm u})$ in an orthonormal basis), and $\Delta\phi=4\sum|f'_\iota|^2=0$; so $P(F_{\rm u})$ is
+locally constant, hence equal to one vector $C$ on the universal cover. Then $\rho(M_\gamma)C=C$ for all $\gamma$, and by
+continuity of $\rho$, $\rho(g)C=C$ for $g\in G$. Comparing at $z\to1$ on the branch $F_{\rm u}=F_{\rm loc}\circ(G_{X_i})$ gives
+$C=\rho(G_{X_i})C_{\rm loc}$. If $C_{\rm loc}=0$ then $P(F_{\rm u})\equiv0$, and Step~3 of the proof of
+Proposition~\ref{prop:covariant} gives $P(T_z)=0$.
+\end{proof}
+
+\emph{Uses:} rationality of the endpoints (for the extension at $0$ and $\infty$; it is available after Step~\ref{B:approx}),
+and $a=1/4$ exactly (Lemma~\ref{lem:w3-expansion}). Compare Proposition~\ref{prop:covariant}, where $4a-1>0$ made $C_{\rm loc}$
+irrelevant.
+
+\begin{theorem}[Step~\ref{B:rank}]\label{thm:w3-rank}
+Under \textup{(c)} and \textup{(n)}, $r\le k+1$. Consequently $r=k+1$, $j=0$, $S(v,H_v,D)=0$ for $v\in E^\circ$, and the
+generic kernel $H$ of $\omega$ has dimension $\dim D-2r=1+\dim H_v\ge2$.
+\end{theorem}
+
+\begin{proof}
+Let $P(U)(v)=(\iota_v\tau_U)^{\wedge(k+2)}$ be the covariant of the proof of Proposition~\ref{prop:unitary}; its hypotheses were
+verified there without using $a$. Expanding $(\iota_vU+\lambda\iota_vJ)^{\wedge(k+2)}$, with $(\iota_vJ)^{\wedge2}=0$ and two-forms
+commuting, $c_1(U)(v)=(k+2)\,\iota_vJ\wedge(\iota_vU)^{\wedge(k+1)}$, so
+\[
+C_{\rm loc}(v)=(k+2)(k+1)\,\iota_vJ\wedge\iota_vB\wedge(\iota_vS_E)^{\wedge k}.
+\]
+In particular $C_{\rm loc}(v)=0$ whenever $\iota_vJ=0$, i.e.\ whenever $u_i(v_i)=0$ for $i=1,2,3$ (if exactly the $u_i(v_i)$ with
+$i\ne i_0$ vanish, $\iota_vJ=\pm u_{i_0}(v_{i_0})u_j\wedge u_l\neq0$). By Proposition~\ref{prop:w3-covariant} and the formula for
+$\rho$ in the proof of Proposition~\ref{prop:unitary}, $C(v)=G_X^*\bigl(C_{\rm loc}(G_Xv)\bigr)$ with $G_X=(G_{X_i})_i$, so $C(v)=0$
+whenever $u_i(G_{X_i}v_i)=0$ for all $i$, i.e.\ (Lemma~\ref{lem:w3-pair}) whenever $\langle v_i,w_i\rangle=0$ for all $i$. Moreover
+$\rho(g)C=C$ means $C(v)=g^*(C(gv))$, so $C(v)=0$ as soon as $C(gv)=0$. Given $v$, Corollary~\ref{cor:w3-rotate} provides
+$g\in G$ with $\langle(gv)_i,w_i\rangle=0$ for all $i$; hence $C(v)=0$ for every $v$. So $C=0$, hence $C_{\rm loc}=0$, and
+Proposition~\ref{prop:w3-covariant} gives $(\iota_v\tau_z)^{\wedge(k+2)}=0$ for all $z,v$; as in the proof of
+Proposition~\ref{prop:unitary}, $r\le k+1$. The remaining assertions follow from Proposition~\ref{prop:localtest} by the argument after
+the statement of Theorem~\ref{thm:rk}, and $\dim H=\dim D-2k-2=(\dim E-2k)+1=\dim H_v+1$, with $\dim H_v\ge1$ because $v\in H_v$
+($S(v,v,\cdot)=0$).
+\end{proof}
+
+\emph{Uses:} (c) and (n) through Corollary~\ref{cor:w3-rotate} (via Theorems~\ref{thm:w3-onelist} and~\ref{thm:w3-blocks}). On
+Example~\ref{ex:three} the three lists form one block of count three, and the choice of Corollary~\ref{cor:w3-rotate} needs a vector
+orthogonal to three generic vectors of $\CC^3$; on the pullback by two of that example (Example~\ref{ex:periodic}) Step~1 of
+Theorem~\ref{thm:w3-onelist} fails ($r=2$ components); on Example~\ref{ex:two} Theorem~\ref{thm:w3-onelist} is not available for the
+lists with two components. In all three cases the conclusion $r=k+1$ is false (Step~\ref{A:rank} records $r=k+2$ on
+Example~\ref{ex:three}), so the proof must stop at these places.
+
+The following is an illustration and is not used in any proof. A computation gives $r=k+2$ and $j=1$ on all three examples, with
+$p_H=\dim H=1$ on Examples~\ref{ex:three} and~\ref{ex:two} and $p_H=2$ on Example~\ref{ex:periodic}; the same program finds $r=k+2$, $j=1$, $p_H=1$ on
+every exceptional trio of three translates with endpoints in $\frac15\ZZ$ on $\TT_4$, and $r=k+1$, $j=0$, $p_H\ge2$ on every trio with $\mu(A+B)=3$
+satisfying the hypotheses at that denominator (Section~\ref{sec:programs}, entry~(B1), where it is said in which sense the ranks are exact).

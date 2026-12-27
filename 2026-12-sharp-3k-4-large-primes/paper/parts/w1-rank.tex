@@ -1,0 +1,812 @@
+% Part I: Steps A4--A5 (the contraction and the rank comparisons).
+%
+% New notation (beyond Sections 2--3, 5.1, 5.2):
+%   \tau_z, \omega(z,x)=\iota_x\tau_z, \tau(t), S=\tau'(0), H (generic kernel of \omega)
+%   2r, 2k, H_v, j  as in Step A4
+%   B(v,p)=\iota_vS+\iota_pJ   (the local test form)
+%   for one list: widths column \mathbf w, the matrices B_X=\mathbf w u, H_0, H_\infty, fundamental
+%   solutions \Phi_X; the transformed form F(z); \epsilon=1-3a
+%
+\subsection{The contraction and the rank comparisons}\label{sec:rank}
+
+Throughout this subsection $(X_1,X_2,X_3)$ is the trio of Proposition~\ref{prop:matched}, with common mass
+$a$, $1/4<a\le1/3$, counts $m_i\ge2$, $s=m_1+m_2+m_3$, and lifts $[b_v,e_v]$ ($v\in I_i$) satisfying
+\eqref{eq:order} strictly and \eqref{eq:triple}; by Lemma~\ref{lem:floor}, $K_{ijk}=\lfloor b_i+b_j+b_k\rfloor$. Write $w_v=e_v-b_v>0$; $\sum_{v\in I_i}w_v=a$.
+
+\subsubsection{The tensors}
+Let $D_i=\CC^{I_i}$ with coordinates $x_v$, $D=D_1\oplus D_2\oplus D_3$, $u_i\in D^*$ the sum of the
+coordinates of list $i$, $E_i=\ker u_i|_{D_i}$, $E=E_1\oplus E_2\oplus E_3=\bigcap_i\ker u_i$ and
+$J=u_1\wedge u_2\wedge u_3$, as in Section~\ref{sec:notation}. For $z\in\CC^\times$ let $T_z$ be the trilinear
+form on $D_1\times D_2\times D_3$ with entries $(T_z)_{ijk}=z^{-K_{ijk}}$, and $\tau_z\in\Lambda^3D^*$ its
+alternating extension (\S\ref{sec:alg}, ``Three lists''). Put $\omega(z,x)=\iota_x\tau_z$. Its Gram entries
+are Laurent polynomials in $z$ and linear in $x$; let $2r$ be its generic rank on $\CC^\times\times D$ and
+$H$ its generic kernel (\S\ref{sec:generic}).
+
+For $t\in\CC$ let $\tau(t)$ be the alternating extension of the trilinear form with entries
+$\exp\bigl(t(b_i+b_j+b_k-K_{ijk})\bigr)$, and $\Lambda_t$ the diagonal map $x_v\mapsto e^{tb_v}x_v$. Since
+$\exp(t(b_i+b_j+b_k-K_{ijk}))=e^{tb_i}e^{tb_j}e^{tb_k}z^{-K_{ijk}}$ with $z=e^t$,
+\begin{equation}\label{eq:expsub}
+\tau(t)(y,y',y'')=\tau_{e^t}(\Lambda_ty,\Lambda_ty',\Lambda_ty''),\qquad\text{so}\qquad
+\operatorname{rk}\iota_x\tau(t)=\operatorname{rk}\omega(e^t,\Lambda_tx).
+\end{equation}
+As $(t,x)$ ranges over $\CC\times D$, $(e^t,\Lambda_tx)$ ranges over $\CC^\times\times D$; hence the
+maximum of $\operatorname{rk}\iota_x\tau(t)$ is $2r$. We have $\tau(0)=J$ (all entries one) and
+$S:=\tau'(0)$ has entries $b_i+b_j+b_k-K_{ijk}$. Write $S=S^{\flat}-\kappa$ where $\kappa$ is the alternating
+extension of the trilinear form $(K_{ijk})$ and $S^\flat$ that of $(b_i+b_j+b_k)$. By \eqref{eq:tau3},
+$S^\flat(y,y',y'')=\sum_\sigma\operatorname{sgn}\sigma\,\bigl(\beta(y_1^\sigma)u(y^\sigma_2)u(y^\sigma_3)+
+\cdots\bigr)$ is a sum of terms each containing two factors $u_i(\cdot)$ of arguments; it vanishes as soon as
+two arguments lie in $E$. In particular
+\begin{equation}\label{eq:SE}
+S(y,y',y'')=-\kappa(y,y',y'')\quad\text{if two of }y,y',y''\text{ lie in }E .
+\end{equation}
+
+\paragraph{The ranks.} Let $2k$ be the generic rank of $v\mapsto\iota_vS|_{E\times E}$ on $E$. For $v$ in the
+nonempty Zariski open set $E^\circ\subseteq E$ where this rank is $2k$, let $H_v=\operatorname{rad}
+(\iota_vS|_{E\times E})\subseteq E$. For $h\in H_v$ the form $S(v,h,\cdot)$ vanishes on $E$, so it is a linear
+form on the three-dimensional space $D/E$; let $j(v)$ be the rank of the linear map $H_v\to(D/E)^*$,
+$h\mapsto S(v,h,\cdot)$, and $j$ its maximum over $E^\circ$. By \S\ref{sec:generic} (applied to the graph
+basis of $H_v$ over $E^\circ$), $j(v)=j$ on a nonempty Zariski open subset $E^{\circ\circ}\subseteq E^\circ$.
+
+\begin{theorem}[Step~\ref{A:rank}]\label{thm:rk}
+$r=k+1$ and $j=0$. Consequently $S(v,H_v,D)=0$ for $v\in E^\circ$.
+\end{theorem}
+
+The theorem follows from Propositions~\ref{prop:localtest} and~\ref{prop:unitary} below: the first gives
+$2k+2j+2\lfloor(3-j)/2\rfloor\le2r$ and the second $r\le k+1$. For $j\in\{1,2,3\}$ the left side is
+$2k+4$, $2k+4$, $2k+6$, all larger than $2k+2$; so $j=0$, and then $2k+2\le2r\le2k+2$. Finally, for
+$v\in E^\circ$ and $h\in H_v$, $S(v,h,E)=0$ by definition of $H_v$ and $S(v,h,\cdot)$ vanishes on $D/E$ when
+$j(v)=0$; since $j(v)\le j=0$ on $E^\circ$, $S(v,H_v,D)=0$.
+
+\subsubsection{The local test}
+
+\begin{proposition}[local test]\label{prop:localtest}
+For $v\in E$ and $p\in D$ put $B(v,p)=\iota_vS+\iota_pJ$. Then $\operatorname{rk}B(v,p)\le2r$ for all
+$v,p$; and for $v\in E^{\circ\circ}$ and generic $p$,
+\[
+\operatorname{rk}B(v,p)=2k+2j+2\lfloor(3-j)/2\rfloor .
+\]
+\end{proposition}
+
+\begin{proof}
+For $v\in E$, $\iota_vJ=u_1(v)u_2\wedge u_3-u_2(v)u_1\wedge u_3+u_3(v)u_1\wedge u_2=0$. Hence
+$\iota_{v+tp}\tau(t)=\iota_vJ+t(\iota_vS+\iota_pJ)+O(t^2)=tB(v,p)+O(t^2)$, and $B(v,p)$ is the limit as
+$t\to0$ of $t^{-1}\iota_{v+tp}\tau(t)$, forms of rank at most $2r$. The principal Pfaffians of size $>2r$ vanish
+on these forms (Lemma~\ref{lem:principal}) and are continuous, so they vanish on $B(v,p)$: its rank is at most
+$2r$.
+
+Fix $v\in E^{\circ\circ}$. Choose $c_1,c_2,c_3\in D$ with $u_i(c_l)=\delta_{il}$ and put $C=\langle c_1,c_2,
+c_3\rangle$, so $D=E\oplus C$; choose a complement $E'$ of $H_v$ in $E$, so $\dim E'=2k$ and
+$\Sigma=\iota_vS|_{E'\times E'}$ is nondegenerate. The form $\iota_pJ$ vanishes whenever one argument is in
+$E$, and on $C\times C$ it is $(c,c')\mapsto\det(u(p),u(c),u(c'))$; as $p$ ranges over $D$, $u(p)$ ranges over
+$\CC^3$ and these forms range over all alternating forms on $C$ (every alternating form on $\CC^3$ is a
+contraction of the determinant). Write $B=B(v,p)$. In the decomposition $D=E'\oplus H_v\oplus C$:
+$B|_{E'\times E'}=\Sigma$; $B(H_v,E')=B(H_v,H_v)=0$ (as $H_v$ is the radical of $\iota_vS$ on $E$ and
+$\iota_pJ$ vanishes on $E$); $B(h,c)=S(v,h,c)$ for $h\in H_v$, $c\in C$. Eliminating $E'$ (adding to each
+vector $y\in H_v\oplus C$ the vector $y'\in E'$ with $B(y+y',E')=0$, which exists uniquely since $\Sigma$ is
+nondegenerate; for $y\in H_v$ one has $y'=0$), $\operatorname{rk}B=2k+\operatorname{rk}B'$, where $B'$ is the
+form on $H_v\oplus C$ given by $B'(y,\tilde y)=B(y+y',\tilde y+\tilde y')$. Then $B'(H_v,H_v)=0$,
+$B'(h,c)=S(v,h,c)$, and $B'|_{C\times C}=M_0+\iota_pJ|_{C\times C}$ for a form $M_0$ independent of the
+$J$-part of $p$ (the correction terms and $S(v,\cdot,\cdot)|_{C\times C}$ do not involve $\iota_pJ$, because
+$\iota_pJ(C,E')=0$). So $M:=B'|_{C\times C}$ ranges over all alternating forms on $C$ as $u(p)$ varies, with
+$v$ fixed. Let $H^1\subseteq H_v$ be a complement of $H^0=\{h:S(v,h,C)=0\}$, $\dim H^1=j$, and
+$C_0=\{c\in C:S(v,H_v,c)=0\}$, of dimension $3-j$; choose a complement $C_1$ of $C_0$ in $C$. The pairing
+$H^1\times C_1\to\CC$, $(h,c)\mapsto S(v,h,c)$, is nondegenerate. Then $\operatorname{rk}B'=2j+\operatorname{rk}(M|_{C_0\times C_0})$. In detail: for $c\in C_0$ let $h(c)\in H^1$
+be the unique vector with $S(v,h(c),c_1)=-M(c,c_1)$ for all $c_1\in C_1$; then the subspaces $H^0$,
+$H^1\oplus C_1$ and $\{c+h(c):c\in C_0\}$ are pairwise $B'$-orthogonal and span $H_v\oplus C$; $B'$ vanishes
+on $H^0$, has rank $2j$ on $H^1\oplus C_1$ (block $\left(\begin{smallmatrix}0&X\\-X^t&*\end{smallmatrix}\right)$
+with $X$ invertible), and on the third space equals $M|_{C_0\times C_0}$ (as $B'(c+h(c),c'+h(c'))=M(c,c')+
+S(v,h(c),c')-S(v,h(c'),c)=M(c,c')$, since $S(v,H_v,C_0)=0$). As $M$ ranges over all alternating forms on $C$,
+$M|_{C_0\times C_0}$ ranges over all alternating forms on $C_0$, of generic rank $2\lfloor(3-j)/2\rfloor$.
+\end{proof}
+
+\subsubsection{The unitary test}
+Fix one list $X=X_i$, with $m=m_i$ components in cyclic order and lifts $x_\alpha=b_{v_\alpha}$,
+$y_\alpha=e_{v_\alpha}$ ($\alpha=1,\dots,m$), so that
+\begin{equation}\label{eq:interlace}
+x_1<y_1<x_2<y_2<\cdots<x_m<y_m<x_1+1 .
+\end{equation}
+Let $\mathbf w=(y_\alpha-x_\alpha)_\alpha$ (a column), $u=(1,\dots,1)$ (a row), $B_X=\mathbf wu$, and let
+$B^+$, $B^-$ be the strictly upper and strictly lower triangular parts of $B_X$. Put
+\[
+H_0=\operatorname{diag}(x_\alpha)-B^+,\qquad H_\infty=\operatorname{diag}(y_\alpha)+B^-=H_0+B_X .
+\]
+($H_0+B_X=\operatorname{diag}(x_\alpha+w_\alpha)+B^-$.) Consider the linear system on
+$\CC\setminus\{0,1\}$
+\begin{equation}\label{eq:ode}
+\Phi'(z)=\Bigl(\frac{H_0}z+\frac{B_X}{z-1}\Bigr)\Phi(z).
+\end{equation}
+$B_X$ has rank one, $B_X\mathbf w=a\mathbf w$ and $\ker B_X=\ker u=E_X$; so $B_X$ is diagonalizable with
+eigenvalue $0$ on $E_X$ and $a$ on $\CC\mathbf w$. $H_0$ is upper triangular with the distinct diagonal
+entries $x_\alpha$; $H_\infty$ is lower triangular with the distinct diagonal entries $y_\alpha$.
+
+\paragraph{Classical facts used.} We use the following facts on linear differential equations with
+holomorphic coefficients and on the fundamental group of $\CC\setminus\{0,1\}$.
+\begin{enumerate}[label=(F\arabic*)]
+\item Solutions of \eqref{eq:ode} continue analytically along every path in $\CC\setminus\{0,1\}$; a matrix
+solution invertible at one point stays invertible; continuation along homotopic paths with fixed endpoints
+gives the same result; and $\gamma\mapsto M(\gamma)$ is an (anti)homomorphism from the fundamental group.
+For scalar equations this is stated in \cite[\S2.1, p.~4]{Ven19}. For the system \eqref{eq:ode} we give the argument in
+Lemma~\ref{lem:continuation} below.
+\item The fundamental group of $U=\CC\setminus\{0,1\}$ ``is the free group $F_2$ on two generators $h_0,h_1$,
+given by small loops going counterclockwise once around $0$ and $1$ respectively'', and it ``can also be thought of
+as the free group on the small loops $h_\infty,h_0,h_1$ going around $\infty,0,1$ modulo the relation
+$h_\infty h_1h_0=1$'' \cite[\S3.4, p.~12]{Ven19}. We use only that the local monodromies at $0$, $1$, $\infty$ (each
+conjugate to the monodromy of a small loop) multiply, in a suitable order and with suitable orientations, to the
+identity, and that those at $0$ and $1$ generate the monodromy group.
+\end{enumerate}
+
+\begin{lemma}[local solutions]\label{lem:frob}
+Let $C(\xi)=\sum_{n\ge0}C_n\xi^n$ be a matrix power series converging for $|\xi|<\rho_0$, and let $C_0$ be
+diagonalizable with eigenvalues no two of which differ by a nonzero integer. For every eigenvector $c$ of
+$C_0$ with eigenvalue $e$ there is a solution of $\xi\psi'(\xi)=C(\xi)\psi(\xi)$ of the form
+$\psi(\xi)=\xi^e\sum_{n\ge0}c_n\xi^n$ with $c_0=c$, the series converging on a disc $|\xi|<\rho_1$.
+\end{lemma}
+
+\begin{proof}
+Substituting, the equation is equivalent to $(e+n)c_n=\sum_{l=0}^nC_lc_{n-l}$, i.e.\ to
+$((e+n)I-C_0)c_n=\sum_{l=1}^nC_lc_{n-l}$ for $n\ge1$. Since $e+n$ is not an eigenvalue of $C_0$ for $n\ge1$,
+this defines the $c_n$ recursively. As $C_0$ is diagonalizable, $\|((e+n)I-C_0)^{-1}\|\le c/n$ for all $n\ge1$
+and some $c$. Choose $\rho\in(0,\rho_0)$ and $M$ with $\|C_l\|\le M\rho^{-l}$ for all $l$, and put
+$R_1=(cM+1)/\rho+1/\rho$. If $\|c_l\|\le\|c\|R_1^l$ for $l<n$, then
+$\|c_n\|\le\frac cn\sum_{l=1}^nM\rho^{-l}\|c\|R_1^{n-l}=\frac{cM\|c\|R_1^n}n\sum_{l=1}^n(\rho R_1)^{-l}\le
+\frac{cM\|c\|R_1^n}{n(\rho R_1-1)}\le\|c\|R_1^n$, since $\rho R_1-1\ge cM$. So the series converges for
+$|\xi|<1/R_1$.
+\end{proof}
+
+\begin{lemma}[continuation]\label{lem:continuation}
+Let $U\subseteq\CC$ be open and $A(z)$ a holomorphic $m\times m$ matrix function on $U$. \textup{(a)} For every
+closed disc $\bar\Delta(z_1,\rho)\subseteq U$ and $c\in\CC^m$ there is a unique holomorphic solution of
+$\Phi'=A\Phi$ on $\Delta(z_1,\rho)$ with $\Phi(z_1)=c$. \textup{(b)} Consequently statement (F1) holds for
+$\Phi'=A\Phi$ on $U$ (in particular for \eqref{eq:ode} on $U=\CC\setminus\{0,1\}$).
+\end{lemma}
+
+\begin{proof}
+(a) Uniqueness: two solutions with the same value have the same Taylor coefficients at $z_1$ (the equation
+determines $\Phi^{(n+1)}(z_1)$ from the lower derivatives), so they agree near $z_1$ and, by the identity
+theorem, on the disc. Existence on the whole disc: the Picard iteration $\Phi_{n+1}(z)=c+\int_{z_1}^zA\Phi_n$
+along radial segments gives $\|\Phi_{n+1}-\Phi_n\|\le\|c\|(M|z-z_1|)^{n+1}/(n+1)!$ with $M=\max_{\bar\Delta}\|A\|$,
+so it converges uniformly on $\bar\Delta(z_1,\rho)$ to a function which is holomorphic (uniform limit of
+holomorphic functions) and solves the integral equation, hence the differential equation. (b) Let
+$\gamma:[0,1]\to U$ be a path. By compactness there is $\rho>0$ with $\bar\Delta(\gamma(\theta),2\rho)\subseteq U$
+for all $\theta$; choose $0=\theta_0<\dots<\theta_K=1$ with $|\gamma(\theta)-\gamma(\theta_l)|<\rho$ for
+$\theta\in[\theta_l,\theta_{l+1}]$, and continue a solution from disc to disc by (a) (on overlaps the solutions
+agree by uniqueness, so the result does not depend on the subdivision). A matrix solution $\Phi$ with
+$\Phi(z_*)$ singular has $\Phi(z_*)c=0$ for some $c\ne0$, so $\Phi c\equiv0$ by uniqueness; so invertibility at
+one point gives invertibility everywhere. For a homotopy $\Gamma:[0,1]^2\to U$ with fixed endpoints, uniform
+continuity gives $\epsilon>0$ such that paths $\Gamma(\cdot,\sigma)$, $\Gamma(\cdot,\sigma')$ with
+$|\sigma-\sigma'|<\epsilon$ stay within $\rho$ of each other; continuing both along the same chain of discs of
+radius $2\rho$ centred on the first path shows that they give the same result. Hence the result of continuation
+depends only on the homotopy class, and composition of paths composes the matrices (in reverse order with our
+right-action convention).
+\end{proof}
+
+Applying Lemma~\ref{lem:frob} at the three singular points (local parameters $z$, $1/z$, $z-1$):
+\begin{itemize}
+\item At $0$: $z\Phi'=(H_0+\frac z{z-1}B_X)\Phi$ has $C_0=H_0$, eigenvalues $x_\alpha$ with
+$|x_\alpha-x_\beta|<1$. The eigenvectors may be taken as the columns of an upper triangular matrix with unit
+diagonal. So there is a solution $\Phi^{(0)}(z)=U(z)z^{\operatorname{diag}(x)}$ on a slit disc, $U$ holomorphic
+at $0$, $U(0)$ upper triangular invertible.
+\item At $\infty$, $\xi=1/z$: $\xi\frac{d\Phi}{d\xi}=-\bigl(H_0+\frac{1}{1-\xi}B_X\bigr)\Phi$ has
+$C_0=-H_\infty$, eigenvalues $-y_\alpha$. So there is $\Phi^{(\infty)}(z)=V(1/z)z^{\operatorname{diag}(y)}$
+with $V$ holomorphic at $0$ and $V(0)$ lower triangular invertible.
+\item At $1$, $t=z-1$: $t\Phi'=(B_X+\frac t{1+t}H_0)\Phi$ has $C_0=B_X$, eigenvalues $0,a$, $0<a<1$. So there is
+$\Phi^{(1)}=W(t)t^{B_X}$ with $W$ holomorphic at $0$ and $W(0)=I$: the columns $W(t)\eta$ for $\eta\in E_X$ and
+$t^aW(t)\mathbf w$ are the solutions of the lemma (with $W(t)P^{-1}$ in place of the matrix of solutions, $P$
+the eigenvector matrix, as $Pt^{\operatorname{diag}}P^{-1}=t^{B_X}$).
+\end{itemize}
+In each case the matrix is invertible near the point (its leading coefficient is invertible), so by (F1) it
+continues to a fundamental solution.
+
+\begin{lemma}[unitary monodromy]\label{lem:unitarymono}
+Let $\Phi$ be a fundamental solution near $z_0$ and $M_\gamma$ the monodromy matrices,
+$\Phi\mapsto\Phi M_\gamma$ under continuation along $\gamma$. There is a positive definite Hermitian form on
+$\CC^m$ invariant under all $M_\gamma$.
+\end{lemma}
+
+\begin{proof}
+Write $M_0,M_1,M_\infty$ for the matrices of $\gamma_0,\gamma_1,\gamma_\infty$ of (F2). Continuation along
+$\gamma\delta$ ($\gamma$ first) gives $\Phi M_\gamma$ continued along $\delta$, i.e.\ $\Phi M_\delta M_\gamma$;
+so $M_\infty M_1M_0=I$. Continuing $\Phi^{(0)}$ once positively around $0$ multiplies $z^{x_\alpha}$ by
+$e^{2\pi\mathrm ix_\alpha}$; so $M_0$ is conjugate to $\operatorname{diag}(\alpha_1,\dots,\alpha_m)$ with
+$\alpha_l=e^{2\pi\mathrm ix_l}$, pairwise distinct since the $x_l$ are distinct modulo one by
+\eqref{eq:interlace}. Likewise $M_1$ is conjugate to $e^{2\pi\mathrm iB_X}$ (identity on $E_X$,
+$e^{2\pi\mathrm ia}$ on $\mathbf w$); and along a negatively oriented large circle $z^{y_\alpha}$ is multiplied by
+$e^{-2\pi\mathrm iy_\alpha}$, so $M_\infty^{-1}=M_1M_0$ has the eigenvalues $\beta_l=e^{2\pi\mathrm iy_l}$.
+Choose the basis of $\CC^m$ in which $M_0=\operatorname{diag}(\alpha)$, and write $M_1=I+pq^t$ (rank one,
+$q^tp=\operatorname{tr}(M_1-I)=e^{2\pi\mathrm ia}-1$). By the rank-one determinant formula,
+$\det(zI-M_1M_0)=\det(zI-M_0M_1)$ equals
+\[
+\det(zI-M_0)\bigl(1-q^t(zI-M_0)^{-1}M_0p\bigr)=\prod_l(z-\alpha_l)\Bigl(1-\sum_l\frac{\alpha_lp_lq_l}{z-\alpha_l}
+\Bigr),
+\]
+and it equals $\prod_l(z-\beta_l)$. Comparing residues at $z=\alpha_l$,
+$-\alpha_lp_lq_l=\prod_n(\alpha_l-\beta_n)/\prod_{n\ne l}(\alpha_l-\alpha_n)$. With
+$e^{2\pi\mathrm i\theta}-e^{2\pi\mathrm i\phi}=2\mathrm ie^{\pi\mathrm i(\theta+\phi)}\sin\pi(\theta-\phi)$ and
+$\sum_ny_n-\sum_nx_n=a$, this gives
+\[
+\lambda_l:=\frac{p_lq_l}{e^{2\pi\mathrm ia}-1}=-\frac{\prod_n\sin\pi(x_l-y_n)}{\sin(\pi a)\prod_{n\ne l}
+\sin\pi(x_l-x_n)} .
+\]
+By \eqref{eq:interlace} all differences lie in $(-1,1)$; $\sin\pi(x_l-y_n)<0$ exactly for the $m-l+1$
+indices $n\ge l$, and $\sin\pi(x_l-x_n)<0$ exactly for the $m-l$ indices $n>l$; and $\sin\pi a>0$. Hence
+$\lambda_l>0$. Also $\sum_l\lambda_l=q^tp/(e^{2\pi\mathrm ia}-1)=1$. In particular $p_l,q_l\ne0$; replacing
+the basis vectors by suitable multiples (which keeps $M_0$ diagonal) we get $p_l=\sqrt{\lambda_l}$ and
+$q_l=(e^{2\pi\mathrm ia}-1)\sqrt{\lambda_l}$. Then $p$ is a real unit vector and
+$M_1=I+(e^{2\pi\mathrm ia}-1)pp^*$ acts as $e^{2\pi\mathrm ia}$ on $p$ and as the identity on $p^\perp$: it is
+unitary for the standard Hermitian form, and so is $M_0$. By (F2) every $M_\gamma$ is a product of
+$M_0^{\pm1},M_1^{\pm1}$.
+\end{proof}
+
+\paragraph{The transformed form.} For each list choose $\Phi_i$ as in Lemma~\ref{lem:unitarymono} with
+unitary monodromy (a fundamental solution near $z_0$, continued along paths). Define the trilinear form on
+$\CC^{m_1}\times\CC^{m_2}\times\CC^{m_3}$
+\[
+F(z)=(z-1)^{-1}\,T_z\bigl(\Phi_1(z)\cdot,\Phi_2(z)\cdot,\Phi_3(z)\cdot\bigr),
+\]
+a multivalued holomorphic function on $\CC\setminus\{0,1\}$; continuation along $\gamma$ replaces $F$ by
+$F\circ(M^{(1)}_\gamma,M^{(2)}_\gamma,M^{(3)}_\gamma)$. Let $\epsilon=1-3a\in[0,1/4)$.
+
+\begin{lemma}\label{lem:Fbounds}
+\textup{(a)} $F$ is bounded near $0$ and near $\infty$ (on every branch, in the sense that every branch of
+$\|F\|$ restricted to a slit punctured neighbourhood is bounded). \textup{(b)} Near $z=1$, with $t=z-1$
+and in the coordinates on $\CC^{m_i}=E_i\oplus\CC\mathbf w_i$ given by $\Phi^{(1)}_i$ (with $W_i(0)=I$),
+\[
+F(z)=t^{-\epsilon}J+S_E+R(t),\qquad \|R(t)\|=O(|t|^a),
+\]
+where $S_E$ is the form $S$ restricted to $E_1\times E_2\times E_3$ and extended by zero when an argument lies
+on a line $\CC\mathbf w_i$, and $J(\xi_1,\xi_2,\xi_3)=\prod_iu_i(\xi_i)$.
+\end{lemma}
+
+\begin{proof}
+Constant invertible changes of basis do not affect boundedness, so we may use $\Phi^{(0)}_i$ near $0$ (on a
+slit disc, every branch is $\Phi^{(0)}_iG$ with $G$ constant). (a) At $0$: the entry of $\Phi^{(0)}_i$ in row
+$l$ and column $\alpha$ is $U_{l\alpha}(z)z^{x_\alpha}$ with $U_{l\alpha}(0)=0$ for $l>\alpha$, so for
+$|z|\le1/2$ its modulus is $\le c|z|^{x_\alpha+\mathbf1_{l>\alpha}}\le c|z|^{x_l}$, because
+$x_\alpha\ge x_l$ when $l\le\alpha$ and $x_\alpha+1>x_l$ always, by \eqref{eq:interlace}. Hence every entry of
+$F$ is bounded by $c\sum_{(v_1,v_2,v_3)}|z|^{b_{v_1}+b_{v_2}+b_{v_3}-K}$, and the exponents are $\ge0$ by
+\eqref{eq:triple}. At $\infty$: the entry of $\Phi^{(\infty)}_i$ is $V_{l\alpha}(1/z)z^{y_\alpha}$ with
+$V_{l\alpha}(0)=0$ for $l<\alpha$, so for $|z|\ge2$ its modulus is $\le c|z|^{y_\alpha-\mathbf1_{l<\alpha}}\le
+c|z|^{y_l}$ (since $y_\alpha\le y_l$ for $\alpha\le l$ and $y_\alpha-1<y_l$ always). Every entry of $F$ is
+bounded by $c|z|^{-1}\sum|z|^{e_{v_1}+e_{v_2}+e_{v_3}-K}\le c'$ by \eqref{eq:triple}.
+
+(b) Write $T_{1+t}=J-t\kappa_T+t^2Q(t)$ with $\kappa_T$ the trilinear form $(K_{ijk})$ and $Q$ bounded near
+$0$; $T_1=J$ in the trilinear sense $J(y_1,y_2,y_3)=\prod u_i(y_i)$. Put $W_i(t)=I+tW_i^1(t)$. For
+$\eta\in E_i$, $u_i(W_i(t)\eta)=tu_i(W^1_i(t)\eta)=O(t)$; and $u_i(W_i(t)\mathbf w_i)=a+O(t)$. Evaluate $F$ on
+arguments each of which is either $\eta_i\in E_i$ (column $W_i\eta_i$) or $\mathbf w_i$ (column
+$t^aW_i\mathbf w_i$), and let $n$ be the number of arguments of the second kind.
+$n=0$: $t^{-1}[J(\cdot)+(-t)\kappa_T(W\eta)+O(t^2)]$ with $J(\cdot)=O(t^3)$, and
+$\kappa_T(W_1\eta_1,W_2\eta_2,W_3\eta_3)=\kappa_T(\eta_1,\eta_2,\eta_3)+O(t)$; so the value is
+$-\kappa_T(\eta)+O(t)=S(\eta_1,\eta_2,\eta_3)+O(t)$ by \eqref{eq:SE} (for arguments in distinct lists the
+trilinear and the alternating forms agree).
+$n=1,2$: the factor $t^{na}$ appears; $J(\cdot)=O(t^{3-n})$ and the other terms are $O(t)$, so the value is
+$t^{na-1}O(t)=O(|t|^{na})$.
+$n=3$: $t^{3a-1}[a^3+O(t)]=t^{-\epsilon}J(\mathbf w_1,\mathbf w_2,\mathbf w_3)+O(|t|^{3a})$.
+Since $a\le1$, all error terms are $O(|t|^a)$ for $|t|\le1/2$. (Different branches differ by constant unitary
+changes on the right, which do not affect the bound.)
+\end{proof}
+
+\begin{proposition}[covariant test]\label{prop:covariant}
+Let $\rho$ be a finite-dimensional continuous right action of $G=GL(D_1)\times GL(D_2)\times GL(D_3)$, i.e.\ a continuous map to
+the invertible linear maps of a finite-dimensional space with $\rho(1)=1$ and $\rho(g)\rho(h)=\rho(hg)$, and
+$P$ a homogeneous polynomial map from trilinear forms on $D_1\times D_2\times D_3$ to its space, with
+$P(T\circ g)=\rho(g)P(T)$ ($T\circ g=T(g_1\cdot,g_2\cdot,g_3\cdot)$). Suppose
+\[
+P(J+S_E)=0\und\deg_\lambda P(U+\lambda R)\le1
+\]
+for every trilinear $U$ and every decomposable $R$ ($R=\phi_1\otimes\phi_2\otimes\phi_3$). Then $P(T_z)=0$ for
+all $z\in\CC^\times$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: $P(F(z))\to0$ as $z\to1$.} Scaling the line $\CC\mathbf w_1$ by $c\ne0$ (identity on $E_1$)
+maps $J+S_E$ to $cJ+S_E$ (as $S_E$ vanishes with an argument on $\CC\mathbf w_1$), so $P(cJ+S_E)=0$ for
+$c\ne0$, and by continuity for all $c$. Write $P(U+\lambda J)=c_0(U)+\lambda c_1(U)$ with polynomial
+$c_0,c_1$ (degree condition; $J$ is decomposable). Then $c_0(S_E)=c_1(S_E)=0$, so on bounded sets
+$|c_\iota(S_E+R)|\le c\|R\|$. By Lemma~\ref{lem:Fbounds}(b), $P(F)=c_0(S_E+R)+t^{-\epsilon}c_1(S_E+R)=
+O(|t|^a+|t|^{a-\epsilon})=O(|t|^{4a-1})$, in the local coordinates at $1$; in any other basis $P(F)$ changes
+by a fixed invertible $\rho(g)$ on each branch, and the branches near $1$ differ by unitary changes.
+
+\emph{Step 2: $P(F)\equiv0$.} Average a Hermitian inner product on the space of $\rho$ over the compact group
+$U(m_1)\times U(m_2)\times U(m_3)$ to get an invariant norm $|\cdot|$ (the average of a continuous positive
+function over Haar measure). Work in the bases of Lemma~\ref{lem:unitarymono}. Since continuation changes
+$P(F)$ to $\rho(M_\gamma)P(F)$ with $M_\gamma$ unitary, $\phi(z)=|P(F(z))|^2$ is a single-valued continuous
+function on $\CC\setminus\{0,1\}$. Locally $P(F)$ is holomorphic, so $\phi=\sum_\iota|f_\iota|^2$ with
+holomorphic $f_\iota$ (coordinates in an orthonormal basis), and $\phi$ has the sub-mean-value property on
+small circles: $|f_\iota(z)|^2=|\frac1{2\pi}\int f_\iota(z+re^{\mathrm i\theta})d\theta|^2\le\frac1{2\pi}\int
+|f_\iota(z+re^{\mathrm i\theta})|^2d\theta$. By Lemma~\ref{lem:Fbounds}(a) and Step~1, $\phi\le M$ near $0$
+and $\infty$, and $\phi(z)\to0$ as $z\to1$. For $\varepsilon_1>0$ and $0<\varrho<1/2$ let
+$\psi=\phi+\varepsilon_1(\log|z|-2\log|z-1|)$ on $G_\varrho=\{z\ne0:|z-1|>\varrho\}$. The added function is
+harmonic (it has the mean-value property on small circles), so $\psi$ has the sub-mean-value property, and
+$\psi(z)\to-\infty$ as $z\to0$ and as $z\to\infty$. Let $\mu=\max_{|z-1|=\varrho}\psi$. If $\psi>\mu$ somewhere
+in $G_\varrho$, then $\psi$ attains its supremum $\sigma>\mu$ over $G_\varrho\cup\{|z-1|=\varrho\}$ on a nonempty
+set $Z\subseteq G_\varrho$ which is closed in $G_\varrho$ (continuity) and open (if $\psi(z)=\sigma$, the
+sub-mean-value property on all small circles about $z$ forces $\psi=\sigma$ on a disc about $z$), and bounded
+away from $0,\infty$; so $Z$ is a nonempty open and closed subset of the connected set $G_\varrho$, i.e.\
+$Z=G_\varrho$, contradicting $\psi\to-\infty$ at $0$. Hence $\psi\le\mu$ on $G_\varrho$. Let
+$\varepsilon_1\to0$: $\phi\le\max_{|z-1|=\varrho}\phi$ on $G_\varrho$. Let $\varrho\to0$: $\phi\le0$, so
+$P(F)\equiv0$.
+
+\emph{Step 3.} By equivariance and homogeneity of degree $\deg P$,
+$P(F(z))=(z-1)^{-\deg P}\rho(\Phi_1(z),\Phi_2(z),\Phi_3(z))P(T_z)$, and $\Phi_i(z)$ is invertible for
+$z\ne0,1$ by (F1). So $P(T_z)=0$ for $z\ne0,1$; the entries of $P(T_z)$ are Laurent polynomials in $z$, so also
+$P(T_1)=0$.
+\end{proof}
+
+\begin{proposition}[Step~\ref{A:rank}, upper bound]\label{prop:unitary}
+$r\le k+1$.
+\end{proposition}
+
+\begin{proof}
+For a trilinear form $U$ on $D_1\times D_2\times D_3$ let $\tau_U\in\Lambda^3D^*$ be its alternating extension
+and let $P(U)$ be the polynomial map $D\to\Lambda^{2k+4}D^*$, $v\mapsto(\iota_v\tau_U)^{\wedge(k+2)}$, an
+element of the finite-dimensional space $\mathcal V$ of polynomial maps of degree $k+2$ from $D$ to
+$\Lambda^{2k+4}D^*$. $P$ is homogeneous of degree $k+2$ in $U$. For $g\in G$, acting block-diagonally on $D$,
+$\tau_{U\circ g}=g^*\tau_U$ and $\iota_v(g^*\tau_U)=g^*(\iota_{gv}\tau_U)$, so $P(U\circ g)(v)=g^*(P(U)(gv))$,
+i.e.\ $P(U\circ g)=\rho(g)P(U)$ for the invertible linear maps $\rho(g)$, $(\rho(g)\Phi)(v)=g^*(\Phi(gv))$, of $\mathcal V$, which
+depend continuously on $g$ and satisfy $\rho(g)\rho(h)=\rho(hg)$.
+
+\emph{Degree condition.} If $R$ is decomposable, $\tau_R=\phi_1\wedge\phi_2\wedge\phi_3$ (with $\phi_i$
+extended by zero off $D_i$), so $\operatorname{rk}\iota_v\tau_R\le2$ (Lemma~\ref{lem:dec}) and
+$(\iota_v\tau_R)^{\wedge2}=0$ (a form of rank $2$ is $f^*\wedge g^*$ by Lemma~\ref{lem:darboux}). Since
+two-forms commute in the exterior algebra, $(\iota_v\tau_U+\lambda\iota_v\tau_R)^{\wedge(k+2)}$ has degree at
+most one in $\lambda$.
+
+\emph{$P(J+S_E)=0$.} Let $\pi:D\to E$ be the projection along the lines $\CC\mathbf w_i$. Then
+$\tau_{S_E}=\pi^*(S|_E)$, so $\iota_v\tau_{S_E}=\pi^*(\iota_{\pi v}S|_{E\times E})$ has rank at most $2k$, the
+generic rank (\S\ref{sec:generic}: no point exceeds it). And $\operatorname{rk}\iota_vJ\le2$. So
+$\operatorname{rk}\iota_v(J+S_E)\le2k+2$, and $(\iota_v(J+S_E))^{\wedge(k+2)}=0$ (in the normal form of
+Lemma~\ref{lem:darboux} a form of rank $2d$ is a sum of $d$ products $f_l^*\wedge g_l^*$, whose $(d+1)$-st
+power vanishes).
+
+By Proposition~\ref{prop:covariant}, $(\iota_v\tau_z)^{\wedge(k+2)}=0$ for all $z\ne0$ and $v\in D$. A form
+$\omega$ of rank $2d$ has $\omega^{\wedge d}\ne0$ (normal form). So $\operatorname{rk}\omega(z,v)\le2k+2$ for
+all $(z,v)$, i.e.\ $r\le k+1$.
+\end{proof}
+
+
+\begin{remark}
+The hypothesis $a>1/4$ enters only in Step~1 of Proposition~\ref{prop:covariant}, through $4a-1>0$; $a\le1/3$
+is not needed there ($\epsilon\le0$ would only help). (Step~\ref{A:rank} records that the conclusion fails at $a=1/4$.)
+\end{remark}
+
+\subsubsection{The grid}\label{sec:grid}
+From here on the endpoints $b_v,e_v$ are rational (Proposition~\ref{prop:matched}(iv)). Let $Q$ be a
+large multiple of their common denominator, so that all $Qb_v,Qe_v$ are integers, and let $L$ be a fixed
+integer with $L>3s$. Put
+\[
+R=aQ-L,\qquad S=\{1,\dots,R\}\subseteq\ZZ/Q,\qquad\Omega=(\ZZ/Q)\setminus S,\qquad\zeta=e^{2\pi\mathrm i/Q}.
+\]
+($aQ$ is an integer for $Q$ a multiple of the denominators, as $a$ is a sum of widths.) The \emph{digits} of an
+arc $v$ are the integers $u$ with $Qb_v\le u\le Qe_v$ for $v\in I_1\cup I_2$ (closed digits) and with
+$Qb_v<u<Qe_v$ for $v\in I_3$ (open digits); $\mathfrak D_v$ is this set, of $Qw_v\pm1\ge2$ elements, and
+$\mathfrak D_i\subseteq\ZZ/Q$ the set of residues of the digits of list $i$ (distinct arcs have disjoint
+digit residues by \eqref{eq:order}). Then $|\mathfrak D_i|=aQ+O(1)$ and
+\begin{equation}\label{eq:digitavoid}
+0\notin\mathfrak D_1+\mathfrak D_2+\mathfrak D_3\pmod Q,
+\end{equation}
+since $u_1/Q+u_2/Q+u_3/Q$ with $u_3/Q$ interior to an arc of $X_3$ would give $0\in X_1+X_2+\inter X_3$,
+excluded by Lemma~\ref{lem:interiors}(b). For $\mathfrak D\subseteq\ZZ/Q$ let
+$V_{\mathfrak D}=\{n\mapsto\sum_{u\in\mathfrak D}c_u\zeta^{nu}\}\subseteq\CC^{\ZZ/Q}$ (functions of the
+frequency $n$), $V_i=V_{\mathfrak D_i}$, and $W_i=\{y\in V_i:y|_S=0\}$. The map $c\mapsto y$ is injective on
+$\CC^{\mathfrak D}$ (discrete Fourier transform), so we identify $y\in V_{\mathfrak D}$ with its digit
+coefficients $c_u$. For $y_i\in V_i$, $y_j\in V_j$ the product $y_iy_j$ lies in $V_{\mathfrak D_i+
+\mathfrak D_j}$.
+
+\begin{lemma}[grid facts]\label{lem:gridfacts}
+Let $Q$ be large.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $|\ZZ/Q\setminus\mathfrak D|\ge R$, restriction to $\Omega$ is injective on $V_{\mathfrak D}$. This
+applies to $\mathfrak D=\mathfrak D_i$ and to $\mathfrak D=\mathfrak D_i+\mathfrak D_j$ ($i\ne j$).
+\item $\dim W_i=|\mathfrak D_i|-R=O(1)$.
+\item For each $n\in\Omega$ the evaluation $y\mapsto y(n)$ is not identically zero on $W_i$. Hence for generic
+$x_i\in W_i$ no value $x_i(n)$, $n\in\Omega$, vanishes.
+\item For $s\in S$ and $c\in\CC^{\mathfrak D_i}$ put $v_v(s)=\sum_{u\in\mathfrak D_v}c_u\zeta^{su}$ and
+$p_v(s)=\sum_{u\in\mathfrak D_v}(u/Q-b_v)c_u\zeta^{su}$ for $v\in I_i$. The linear map
+$W_i\to\CC^{I_i}\times\CC^{I_i}$, $c\mapsto((v_v(s))_v,(p_v(s))_v)$, has image exactly
+$E_i\times\CC^{I_i}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $y=\sum_{u\in\mathfrak D}c_u\zeta^{nu}$ vanishes on $\Omega$, Fourier inversion gives
+$c_u=Q^{-1}\sum_{s\in S}y(s)\zeta^{-su}$ for all $u\in\ZZ/Q$ (with $c_u=0$ for $u\notin\mathfrak D$). The
+polynomial $\sum_{s\in S}y(s)Z^{s-1}$ of degree $<R$ vanishes at the $\ge R$ distinct points $\zeta^{-u}$,
+$u\notin\mathfrak D$; so $y|_S=0$ and $y=0$. For $\mathfrak D_i$: $|\ZZ/Q\setminus\mathfrak D_i|=(1-a)Q+O(1)\ge
+R$ as $a\le1/3$. For $\mathfrak D_i+\mathfrak D_j$: by \eqref{eq:digitavoid} it misses $-\mathfrak D_k$, of
+size $aQ-O(1)$; the $O(1)$ is at most $s$, and $L>s$.
+(b) The $R$ evaluations at $S$ are independent on $V_i$ (a Vandermonde matrix in the distinct $\zeta^u$,
+$|\mathfrak D_i|\ge R$), and $|\mathfrak D_i|-R\le L+s$.
+(c) and (d). We determine the linear relations among the functionals $\lambda_v(c)=\sum_{u\in\mathfrak D_v}
+c_u\zeta^{s_0u}$, $\mu_v(c)=\sum_{u\in\mathfrak D_v}uc_u\zeta^{s_0u}$ ($v\in I_i$) and $\operatorname{ev}_{s'}
+(c)=\sum_{u\in\mathfrak D_i}c_u\zeta^{s'u}$ ($s'\in S$), for a fixed $s_0\in\ZZ/Q$. Suppose
+$\sum_v(\alpha_v\lambda_v+\beta_v\mu_v)+\sum_{s'\in S}\gamma_{s'}\operatorname{ev}_{s'}=0$. With
+$P_0(Z)=\sum_{s'}\gamma_{s'}Z^{s'}$ this says $P_0(\zeta^u)=-(\alpha_v+\beta_vu)\zeta^{s_0u}$ for every digit
+$u$ of every arc $v$. The second difference along consecutive digits, $g\mapsto g(u+2)-2\zeta^{s_0}g(u+1)+
+\zeta^{2s_0}g(u)$, kills the right side; applied to the left side it gives $G(\zeta^u)$ with
+$G(Z)=\sum_{s'}\gamma_{s'}(\zeta^{s'}-\zeta^{s_0})^2Z^{s'}$, for every $u$ such that $u,u+1,u+2$ are digits of one
+arc: at least $|\mathfrak D_i|-2m_i\ge aQ-3s\ge R$ distinct residues. As $G(Z)/Z$ has degree $<R$, $G=0$:
+$\gamma_{s'}=0$ for $s'\ne s_0$. If $s_0\in\Omega$, then all $\gamma_{s'}$ vanish, so $\alpha_v+\beta_vu=0$ for all digits $u$ of $v$, and
+as each arc has at least two digits, $\alpha=\beta=0$. A relation $\operatorname{ev}_{s_0}=\sum_v\lambda_v=
+\sum_{s'}\gamma'_{s'}\operatorname{ev}_{s'}$ would be a relation with all $\alpha_v=1$; so
+$\operatorname{ev}_{s_0}$ is not in the span of the $\operatorname{ev}_{s'}$, $s'\in S$, i.e.\ it does not
+vanish on $W_i$, and generic $x_i\in W_i$ avoids the finitely many hyperplanes $\{x_i(n)=0\}$, $n\in\Omega$.
+If $s_0\in S$, then $\gamma_{s_0}\zeta^{s_0u}=-(\alpha_v+\beta_vu)\zeta^{s_0u}$, so
+$\beta_v=0$ and $\alpha_v=-\gamma_{s_0}$ for all $v$. So the only relation among the restrictions of
+$\lambda_v,\mu_v$ to $W_i=\bigcap_{s'}\ker\operatorname{ev}_{s'}$ is $\sum_v\lambda_v=0$, and since
+$p_v=\mu_v/Q-b_v\lambda_v$, the image in (d) has dimension $2m_i-1$ and lies in $E_i\times\CC^{I_i}$.
+\end{proof}
+
+\paragraph{Inputs and multipliers.} Fix generic $x=(x_1,x_2,x_3)\in W_1\times W_2\times W_3$; ``generic''
+allows us to impose finitely many nonempty Zariski open conditions, listed as they arise. By
+Lemma~\ref{lem:gridfacts}(c) we assume $x_i(n)\ne0$ for $n\in\Omega$. Put
+\[
+P=\{f\in\CC^\Omega:\ f\,x_i|_\Omega\in V_i|_\Omega\ \text{for } i=1,2,3\}.
+\]
+For $f\in P$ let $Y^f_i\in V_i$ be the unique element (Lemma~\ref{lem:gridfacts}(a)) with $Y^f_i|_\Omega=
+fx_i|_\Omega$. The constant function $1$ lies in $P$ with $Y^1_i=x_i$.
+
+\begin{proposition}[Step~\ref{A:dim}, lower bound]\label{prop:dimlower}
+$\dim P\ge(4a-1)Q-O(1)$, the constant depending on the trio and on $L$ only.
+\end{proposition}
+
+\begin{proof}
+On $\mathcal E=(\CC^3)^\Omega$ consider $\beta(y,y')=\sum_{n\in\Omega}\det(x(n),y_n,y'_n)$, where
+$x(n)=(x_1(n),x_2(n),x_3(n))\ne0$. Each summand $\iota_{x(n)}\det$ has rank $2$ with radical $\CC x(n)$, so
+$\beta$ has rank $2|\Omega|$ and radical $\{(\phi(n)x(n))_n:\phi\in\CC^\Omega\}$. Let
+$\mathcal L=\{(y_1(n),y_2(n),y_3(n))_{n\in\Omega}:y_i\in V_i\}$; by Lemma~\ref{lem:gridfacts}(a),
+$\dim\mathcal L=\sum_i|\mathfrak D_i|=3aQ+O(1)$. $\mathcal L$ is isotropic: expanding the determinant,
+$\beta(y,y')$ is a signed sum of terms $\sum_{n\in\Omega}g_1(n)g_2(n)g_3(n)$ with $g_i\in V_i$ and one of the
+$g_i$ equal to $x_i$; such a term vanishes on $S$ (as $x_i|_S=0$), and
+$\sum_{n\in\ZZ/Q}g_1g_2g_3=Q\sum_{u_1+u_2+u_3\equiv0}c^{(1)}_{u_1}c^{(2)}_{u_2}c^{(3)}_{u_3}=0$ by
+\eqref{eq:digitavoid}. A radical vector $(\phi(n)x(n))_n$ lies in $\mathcal L$ iff $\phi\in P$, so
+$\mathcal L\cap\operatorname{rad}\beta\cong P$. The image of $\mathcal L$ in $\mathcal E/\operatorname{rad}
+\beta$ is isotropic for a nondegenerate form on a space of dimension $2|\Omega|$, so it has dimension at most
+$|\Omega|$ (an isotropic $\mathcal M$ satisfies $\mathcal M\subseteq\mathcal M^\perp$ and $\dim\mathcal
+M^\perp=2|\Omega|-\dim\mathcal M$). Hence $\dim P\ge\dim\mathcal L-|\Omega|=3aQ-(Q-R)+O(1)=(4a-1)Q-O(1)$.
+\end{proof}
+
+\subsubsection{Scalar responses}
+\begin{lemma}[the kernel equation]\label{lem:kerneleq}
+Let $f\in P$ and $s\in S$, and let $v(s)\in D$, $p(s)\in D$ have coordinates $v_v(s)$, $p_v(s)$ as in
+Lemma~\ref{lem:gridfacts}(d) computed from the input $x$, and $\mathbf Y(s)\in D$ the coordinates
+$Y_v(s)=\sum_{u\in\mathfrak D_v}c_u\zeta^{su}$ computed from $Y^f$. Then $v(s)\in E$ and
+$B(v(s),p(s))(\mathbf Y(s),\cdot)=0$. In particular $(Y^f_1(s),Y^f_2(s),Y^f_3(s))=u(\mathbf Y(s))$ lies
+in $u(\operatorname{rad}B(v(s),p(s)))$.
+\end{lemma}
+
+\begin{proof}
+$u_i(v(s))=x_i(s)=0$. For an indeterminate $T$ and each arc $v$ put
+$\mathrm x_v(T)=\sum_{u\in\mathfrak D_v}c_uT^{u-Qb_v}$ and $\mathrm y_v(T)$ likewise from $Y^f$; these are
+polynomials. Let $\mathcal T(T)$ be the alternating extension of the trilinear form with entries
+$T^{Q(b_i+b_j+b_k-K_{ijk})}$, and fix an arc $w$, say $w\in I_3$. The coordinate
+$\mathcal T(T)(\mathrm x(T),\mathrm y(T),e_w)$ equals, by \eqref{eq:tau3},
+$\sum_{i\in I_1,j\in I_2}T^{Q(b_i+b_j+b_w-K_{ijw})}(\mathrm x_i\mathrm y_j-\mathrm y_i\mathrm x_j)$. The
+exponents occurring are $u+u'+Qb_w-QK_{ijw}$ with $u\in\mathfrak D_i$, $u'\in\mathfrak D_j$, so they lie in
+$[Q(b_i+b_j+b_w-K_{ijw}),\ Q(e_i+e_j+b_w-K_{ijw})]\subseteq[0,Q(1-w_w)]$ by \eqref{eq:triple}; this is a
+polynomial of degree $<Q$. At $T=\zeta^n$ its value is $\zeta^{nQb_w}(x_1(n)Y^f_2(n)-Y^f_1(n)x_2(n))$, which
+vanishes for $n\in\Omega$ ($Y_i^f=fx_i$) and for $n\in S$ ($x_i(n)=0$). So the polynomial vanishes at all
+$Q$-th roots of unity and is zero. The same holds for $w\in I_1\cup I_2$ (the exponents are bounded in the same
+way, the arc $w$ having positive width and closed or open digits on the other lists). So
+$\mathcal T(T)(\mathrm x(T),\mathrm y(T),\cdot)=0$ identically.
+
+Now put $T=\zeta^se^{t/Q}$. As $\zeta^{sQ(b_i+b_j+b_k-K)}=\zeta^{sQb_i}\zeta^{sQb_j}\zeta^{sQb_k}$, we get
+$\mathcal T(T)(y,y',y'')=\tau(t)(\Delta y,\Delta y',\Delta y'')$ with $\Delta=\operatorname{diag}
+(\zeta^{sQb_v})$ and $\tau(t)$ the exponential form. Moreover $\zeta^{sQb_v}\mathrm x_v(\zeta^se^{t/Q})=
+\sum_uc_u\zeta^{su}e^{t(u/Q-b_v)}=v_v(s)+tp_v(s)+O(t^2)$, and likewise
+$\zeta^{sQb_v}\mathrm y_v(\zeta^se^{t/Q})=Y_v(s)+O(t)$. Hence
+$0=\tau(t)\bigl(v(s)+tp(s)+O(t^2),\mathbf Y(s)+O(t),\Delta\,\cdot\bigr)$. The constant term is
+$J(v(s),\mathbf Y(s),\cdot)=0$ as $v(s)\in E$. The coefficient of $t$ is
+$S(v(s),\mathbf Y(s),\cdot)+J(p(s),\mathbf Y(s),\cdot)+J(v(s),\mathbf Y'(s),\cdot)$, whose last term vanishes
+for the same reason. As $\Delta$ is invertible, $B(v(s),p(s))(\mathbf Y(s),\cdot)=0$.
+\end{proof}
+
+By Theorem~\ref{thm:rk}, $j=0$. Fix the complement $C$ of $E$ used in Proposition~\ref{prop:localtest}, and a
+complement $E'$ of $H_v$ in $E$ valid on a nonempty Zariski open set of $v$. The elimination there shows: for
+$v$ in a nonempty Zariski open subset $E^\star\subseteq E^{\circ\circ}$ there is $g(v)\in\CC^3$, rational in
+$v$, with
+\[
+B'|_{C\times C}=\iota_{u(p)+g(v)}\det\quad\text{(via $u:C\cong\CC^3$)},\qquad
+u(\operatorname{rad}B(v,p))=\CC\,(u(p)+g(v))
+\]
+whenever $u(p)+g(v)\ne0$. (With $j=0$, $\operatorname{rad}B'=H_v\oplus\operatorname{rad}(B'|_{C\times C})$,
+and $u$ kills $H_v$ and $E'$; every alternating form on $\CC^3$ is $\iota_q\det$, and its radical is $\CC q$.)
+Write $g=(g_1,g_2,g_3)$ and, for $s\in S$,
+\[
+r_i(s)=p_i(s)+g_i(v(s)),\qquad p_i(s)=\sum_{v\in I_i}p_v(s).
+\]
+By Lemma~\ref{lem:gridfacts}(d) the map $x\mapsto(v(s),u(p(s)))\in E\times\CC^3$ is surjective for each $s$,
+so we may assume (genericity) $v(s)\in E^\star$ and $r_i(s)\ne0$ for all $s\in S$ and all $i$. Then by
+Lemma~\ref{lem:kerneleq} there are linear functionals $u_s$ on $P$ with
+\begin{equation}\label{eq:response}
+Y^f_i(s)=r_i(s)\,u_s(f)\qquad(f\in P,\ s\in S,\ i=1,2,3).
+\end{equation}
+
+\begin{lemma}[the response function]\label{lem:gchar}
+\textup{(a)} For $v\in E^\star$ and $p\in D$, $\operatorname{rk}B(v,p)\in\{2k,2k+2\}$, and
+$\operatorname{rk}B(v,p)=2k$ if and only if $u(p)=-g(v)$. In particular $g$ does not depend on the auxiliary
+choices ($C$, $E'$), and it is the vector $F$ characterized in this way in Step~\ref{A:orbit}.
+\textup{(b)} For a listwise scaling $\sigma=(c_1,c_2,c_3)$, $c_i\ne0$ ($\sigma$ multiplies $D_i$ by $c_i$),
+$g_i(\sigma v)=c_ig_i(v)$. Hence, once $g_i(v)=G_i(v_i)$ (Lemma~\ref{lem:separation}), $G_i$ is homogeneous of
+degree one.
+\end{lemma}
+
+\begin{proof}
+(a) With $j=0$, $\operatorname{rk}B(v,p)=2k+\operatorname{rk}(\iota_{u(p)+g(v)}\det)$, which is $2k$ if
+$u(p)+g(v)=0$ and $2k+2$ otherwise. Since $\iota_pJ$ depends on $p$ only through $u(p)$, the condition
+characterizes $g(v)$. (b) By \eqref{eq:tau3}, $S(\sigma y,\sigma y',\sigma y'')=c_1c_2c_3S(y,y',y'')$ and
+likewise for $J$, so $B(\sigma v,\sigma p)(\sigma y,\sigma y')=c_1c_2c_3B(v,p)(y,y')$ and the ranks of
+$B(\sigma v,\sigma p)$ and $B(v,p)$ agree. Also $u(\sigma p)=(c_iu_i(p))_i$. So by (a), for generic $v$ (and
+$\sigma v$ generic), $u(p)=-g(v)$ iff $u(\sigma p)=-g(\sigma v)$, i.e.\ $g(\sigma v)=(c_ig_i(v))_i$.
+\end{proof}
+
+\paragraph{Sections.} $P$ is the kernel of a linear system (in the unknowns $f$ and the digit coefficients of
+$Y^f_1,Y^f_2,Y^f_3$) whose matrix depends polynomially on $x$. On the nonempty Zariski open set of $x$ where
+its rank is maximal, a fixed nonzero maximal minor gives a basis of $P$ by rational functions of $x$ (as in
+Lemma~\ref{lem:graph}); we assume $x$ lies there. So every $f\in P$ is the value at $x$ of a rational section
+$f(x')$, and $Y^{f(x')}_i$, $r_i(s)$ and $u_s(f(x'))=Y_i^{f(x')}(s)/r_i(s)$ are rational near $x$. A dot
+denotes the derivative along a line $x'=x+\sigma\dot x$.
+
+\begin{lemma}[quadratic identity]\label{lem:quad}
+Let $i\ne j$, $k$ the third list, and $\dot x=(0,0,\dot x_k)$ with $\dot x_k\in W_k$ (only list $k$ varies).
+Then for every section $f$, $\dot Y^f_iY^f_j-\dot Y^f_jY^f_i=0$ on $\ZZ/Q$, and
+$(\dot r_ir_j-\dot r_jr_i)(s)u_s(f)^2=0$ for $s\in S$.
+\end{lemma}
+
+\begin{proof}
+On $\Omega$, $Y^f_i=fx_i$ with $x_i$ fixed, so $\dot Y^f_i=\dot fx_i$ and the expression is
+$\dot fx_ifx_j-\dot fx_jfx_i=0$. It lies in $V_iV_j\subseteq V_{\mathfrak D_i+\mathfrak D_j}$, so it vanishes
+identically by Lemma~\ref{lem:gridfacts}(a). At $s\in S$ insert \eqref{eq:response} and differentiate: the
+terms with $\dot u_s$ cancel.
+\end{proof}
+
+Call $s\in S$ \emph{active} if $u_s\ne0$. On the open set of the sections the set of $x$ at which a given $s$ is
+inactive is Zariski closed. If every $s$ were inactive on a nonempty open set, then every $Y_i^f$ would vanish on
+$S$, i.e.\ lie in $W_i$, and $f\mapsto Y_1^f$ would embed $P$ into $W_1$ ($f=Y^f_1/x_1$ on $\Omega$), so
+$\dim P=O(1)$ by Lemma~\ref{lem:gridfacts}(b), contrary to Proposition~\ref{prop:dimlower} for large $Q$
+($4a-1>0$). Hence some $s_*\in S$ is active for generic $x$; we assume it.
+
+\begin{lemma}[separation]\label{lem:separation}
+Each $g_i$ depends only on the component $v_i$ of $v\in E=E_1\oplus E_2\oplus E_3$.
+\end{lemma}
+
+\begin{proof}
+Let $i\ne j$ and $k$ the third list. By Lemma~\ref{lem:quad} at $s_*$ (where $u_{s_*}(f)\ne0$ for some $f$),
+$\dot r_ir_j=\dot r_jr_i$ for every $\dot x_k\in W_k$. Here $r_i(s_*)=p_i(s_*)+g_i(v(s_*))$ depends on $x_k$ only
+through $v_k(s_*)$, and by Lemma~\ref{lem:gridfacts}(d) the derivative $\dot v_k(s_*)$ ranges over all of
+$E_k$. So, writing $\rho=(\pi_i+g_i(v))/(\pi_j+g_j(v))$ as a rational function of $(v,\pi_i,\pi_j)\in E\times
+\CC^2$, all derivatives of $\rho$ in the directions of $E_k$ vanish at the point $(v(s_*),p_i(s_*),p_j(s_*))$.
+This holds for all $x$ in a nonempty Zariski open set, and by Lemma~\ref{lem:gridfacts}(d) the image of that set
+under the surjective linear map $x\mapsto(v(s_*),p_i(s_*),p_j(s_*))$ is Zariski dense in $E\times\CC^2$. So
+$\partial_\eta\rho=0$ identically for $\eta\in E_k$, i.e.\ $(\partial_\eta g_i)(\pi_j+g_j)=(\pi_i+g_i)
+(\partial_\eta g_j)$ as rational functions; comparing the coefficients of the independent variables $\pi_j$ and
+$\pi_i$ gives $\partial_\eta g_i=\partial_\eta g_j=0$. So $g_i$ does not depend on $v_k$ for each $k\ne i$.
+\end{proof}
+
+Write $g_i(v)=G_i(v_i)$ with $G_i$ rational on $E_i$. For $s\in S$ and $v\in I_i$ let $\alpha_v(s)$ be the
+$v$-th coordinate of a gradient of $G_i$ at $v_i(s)$ (a vector of $\CC^{I_i}$ whose pairing with $E_i$ is the
+differential; it is determined up to adding a constant vector) minus $b_v$:
+\[
+\alpha_v(s)=(\nabla G_i(v_i(s)))_v-b_v .
+\]
+For $\dot x_i\in W_i$ with digit coefficients $\dot c_u$, the definitions give
+\begin{equation}\label{eq:rdot}
+\dot r_i(s)=\sum_{v\in I_i}\sum_{u\in\mathfrak D_v}\dot c_u\zeta^{su}\bigl(u/Q+\alpha_v(s)\bigr),
+\end{equation}
+and $\dot r_j=0$ for $j\ne i$ (Lemma~\ref{lem:separation}). (Changing the gradient by a constant does not
+change \eqref{eq:rdot}, as $\sum_u\dot c_u\zeta^{su}=\dot x_i(s)=0$.)
+
+\begin{proposition}[outputs with prescribed proportionality; the interface used in Step~\ref{A:orbit}]\label{prop:outputs}
+For $s\in S$ and list $i$ put
+\[
+t_i(s)=\sum_{v\in I_i}\sum_{u\in\mathfrak D_v}\frac uQ\,c_u\zeta^{su},\qquad
+\alpha_i(v_i)=G_i(v_i)-\sum_{v\in I_i}b_v\,v_v ,
+\]
+so that $r_i(s)=t_i(s)+\alpha_i(v_i(s))$. Let $\Omega'\subseteq\Omega$ be any subset (for instance
+$\{aQ+1,\dots,Q\}$). For generic inputs $x\in W_1\times W_2\times W_3$, let $\mathcal O$ be the space of triples
+$(Y_1,Y_2,Y_3)$, $Y_i\in V_i$ (output digit vectors supported on the digits of list $i$), such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for each $n\in\Omega'$, $(Y_1(n),Y_2(n),Y_3(n))=\varphi_n\,(x_1(n),x_2(n),x_3(n))$ for some scalar
+$\varphi_n$;
+\item for each $s\in S$, $(Y_1(s),Y_2(s),Y_3(s))=\psi_s\,(r_1(s),r_2(s),r_3(s))$ for some scalar $\psi_s$.
+\end{enumerate}
+Then $\dim\mathcal O\ge(4a-1)Q-O(1)$. The conditions (i), (ii) are the vanishing of the $2\times2$ minors of
+$\bigl(\begin{smallmatrix}Y(n)\\x(n)\end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix}Y(s)\\r(s)
+\end{smallmatrix}\bigr)$; they are linear in the digit coefficients of $Y$, with coefficients that are
+polynomials in the input digit coefficients for (i) and rational functions of them for (ii) (through
+$G_i$). Consequently, if $\mathsf C(x)$ denotes the matrix of these conditions, then at every input $x$ (generic
+or not) at which its entries are defined, $\operatorname{rk}\mathsf C(x)\le\sum_i|\mathfrak D_i|-(4a-1)Q+O(1)$.
+\end{proposition}
+
+\begin{proof}
+The formula for $r_i(s)$ is the definition of $p_i(s)$ rearranged:
+$p_i(s)=\sum_v\sum_u(u/Q-b_v)c_u\zeta^{su}=t_i(s)-\sum_vb_vv_v(s)$, and $g_i(v)=G_i(v_i)$
+(Lemma~\ref{lem:separation}). For $f\in P$ the triple $(Y^f_i)$ lies in $\mathcal O$: on $\Omega\supseteq\Omega'$,
+$Y^f_i=fx_i$, and on $S$, $Y^f_i(s)=r_i(s)u_s(f)$ by \eqref{eq:response}. The map $f\mapsto(Y^f_i)$ is
+injective ($f=Y^f_1/x_1$ on $\Omega$). So $\dim\mathcal O\ge\dim P\ge(4a-1)Q-O(1)$ by
+Proposition~\ref{prop:dimlower}. The rank statement: at generic $x$, $\operatorname{rk}\mathsf C(x)=
+\sum_i|\mathfrak D_i|-\dim\mathcal O$; the generic rank of a matrix of rational functions is its maximal rank
+over the points where the entries are defined (its minors are rational functions).
+\end{proof}
+
+\subsubsection{The overlap identity}
+For finitely many $f_b,g_b\in P$ let $H=\sum_bf_bg_b\in\CC^\Omega$ and $h_s=\sum_bu_s(f_b)u_s(g_b)$
+($s\in S$). Define $\phi:\ZZ/Q\to\CC$ by $\phi(w)=-\sum_{t\in\Omega}x_3(t)H(t)\zeta^{tw}$.
+
+\begin{proposition}[overlap identity]\label{prop:overlap}
+There are constants $d_s$ ($s\in S$) such that for every digit $u$ of an arc $v\in I_1$ and every digit $u'$
+of an arc $v'\in I_2$,
+\begin{equation}\label{eq:overlap}
+\phi(u+u')=\sum_{s\in S}\Bigl[h_sr_3(s)\Bigl(\alpha_v(s)+\alpha_{v'}(s)+\frac{u+u'}Q\Bigr)+d_s\Bigr]
+\zeta^{s(u+u')} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $\dot x=(\dot x_1,0,0)$, $\dot x_1\in W_1$, and take sections $f_b$ (the $g_b$ fixed). Put
+$G=\sum_b(\dot Y_1^{f_b}Y_3^{g_b}-\dot Y_3^{f_b}Y_1^{g_b})\in V_1V_3$. On $\Omega$,
+$\dot Y^{f_b}_1=\dot f_bx_1+f_b\dot x_1$ and $\dot Y_3^{f_b}=\dot f_bx_3$, so $G=\dot x_1x_3H$. At $s\in S$, by
+\eqref{eq:response} and $\dot r_3=0$, $G(s)=\dot r_1(s)r_3(s)h_s$. For $y\in V_2$,
+$\sum_{n\in\ZZ/Q}G(n)y(n)=0$ by \eqref{eq:digitavoid}. Writing $y(n)=\sum_{u'}e_{u'}\zeta^{nu'}$ and using
+\eqref{eq:rdot},
+\[
+\sum_{u\in\mathfrak D_1,u'\in\mathfrak D_2}\dot c_ue_{u'}\,N_1(u,u')=0,\qquad
+N_1(u,u')=\phi(u+u')-\sum_{s\in S}h_sr_3(s)\Bigl(\alpha_{v(u)}(s)+\frac uQ\Bigr)\zeta^{s(u+u')},
+\]
+$v(u)$ the arc of $u$. As $e$ is arbitrary and $\dot c$ ranges over $W_1$, each column $N_1(\cdot,u')$ lies in
+the annihilator of $W_1$ in $\CC^{\mathfrak D_1}$, which is spanned by the vectors $a_s=(\zeta^{su})_{u}$,
+$s\in S$. Symmetrically (vary $x_2$), each row of $N_2(u,u')=\phi(u+u')-\sum_sh_sr_3(s)(\alpha_{v(u')}(s)+u'/Q)
+\zeta^{s(u+u')}$ lies in the span of the $a'_t=(\zeta^{tu'})_{u'}$, $t\in S$. Let
+$N(u,u')=\phi(u+u')-\sum_sh_sr_3(s)(\alpha_{v(u)}(s)+\alpha_{v(u')}(s)+(u+u')/Q)\zeta^{s(u+u')}$. Then
+$N=N_1-[\text{a matrix whose columns are in }\operatorname{span}(a_s)]$, so the columns of $N$ lie in
+$\operatorname{span}(a_s)$, and likewise its rows lie in $\operatorname{span}(a'_t)$. The $a_s$ ($s\in S$) are
+independent (Vandermonde, $|\mathfrak D_1|\ge R$), so $N=\sum_sa_s\gamma_s^t$ uniquely, and evaluating at $R$
+digits where the $a_s$ are independent shows $\gamma_s\in\operatorname{span}(a'_t)$; thus
+$N(u,u')=\sum_{s,t\in S}d_{st}\zeta^{su}\zeta^{tu'}$. If $u,u+1$ are digits of one arc of $X_1$ and
+$u',u'+1$ digits of one arc of $X_2$, then $N(u+1,u')=N(u,u'+1)$ (both depend on $u+u'+1$ and the same arcs).
+So $\sum_{s,t}d_{st}(\zeta^s-\zeta^t)\zeta^{su}\zeta^{tu'}=0$ on these pairs; there are at least $R$ such $u$
+and $R$ such $u'$ ($L>s$), so by independence $d_{st}(\zeta^s-\zeta^t)=0$, i.e.\ $d_{st}=0$ for $s\ne t$. Put
+$d_s=d_{ss}$.
+\end{proof}
+
+\subsubsection{No coordinate unit}
+Let $U=\{(u_s(f))_{s\in S}:f\in P\}\subseteq\CC^S$ and $U^2$ the span of the pointwise products of elements of
+$U$. Every element of $U^2$ is $(h_s)_{s\in S}$ for some $H=\sum_bf_bg_b$ as above.
+
+\begin{lemma}[span bound]\label{lem:span}
+Let $X,Y\subseteq\TT$ be finite unions of closed arcs $[\beta_i,\beta_i+p_i]$ and $[\beta'_j,\beta'_j+q_j]$
+with $p_i,q_j>0$, $\sum p_i=\sum q_j=a$, rational starts, and suppose that every connected component of
+$X+Y$ is a union of pair arcs $[\beta_i+\beta'_j,\beta_i+\beta'_j+p_i+q_j]$ all having the same starting point.
+Let $\mathcal F\subseteq\TT$ be the (finite) subgroup generated by the differences $\beta_i-\beta_{i'}$ and
+$\beta'_j-\beta'_{j'}$, and $h=|\mathcal F|$. If $\mu(X+Y)<3a$, $a>1/4$ and $\mu(X+Y)\le1-a$, then
+$h\max_ip_i\le\mu(X+Y)-a$ and $h\max_jq_j\le\mu(X+Y)-a$.
+\end{lemma}
+
+\begin{proof}
+Put $\sigma=\mu(X+Y)$, $f_i=\beta_i-\beta_1\in\mathcal F$, $g_j=\beta'_j-\beta'_1\in\mathcal F$. Distinct arcs of
+$X$ have distinct starts, so the $f_i$ are distinct; the same for the $g_j$. Note $p_i,q_j\le a<1/2$. Let
+$X''=\bigcup_i[f_i,f_i+p_i/h]$ and $Y''=\bigcup_j[g_j,g_j+q_j/h]$. As $\mathcal F=h^{-1}\ZZ/\ZZ$ (a finite
+subgroup of $\TT$ is cyclic) and $p_i/h<1/h$, these are bodies with $\mu(X'')=\mu(Y'')=a/h$. For
+$\varphi\in\mathcal F$ let $M_\varphi=\max\{p_i+q_j:f_i+g_j=\varphi\}$ (over nonempty sets). Then
+$X''+Y''=\bigcup_\varphi[\varphi,\varphi+M_\varphi/h]$, a disjoint union since $M_\varphi\le2a<1$; so
+$\mu(X''+Y'')=\sum_\varphi M_\varphi/h$. On the other hand the start of the pair arc $(i,j)$ of $X+Y$ is
+$\beta_1+\beta'_1+f_i+g_j$, so by hypothesis $X+Y$ is the disjoint union over $\varphi$ of the arcs
+$[\beta_1+\beta'_1+\varphi,\beta_1+\beta'_1+\varphi+M_\varphi]$ (pair arcs with distinct starts lie in distinct
+components), and $\sigma=\sum_\varphi M_\varphi$. Let $Z''=-\cl(\TT\setminus(X''+Y''))$. As in the proof of
+Proposition~\ref{prop:model}, $(X'',Y'',Z'')$ satisfies avoidance; its deficit is $\rho''=(\sigma-2a)/h$, which is
+less than $a/h$ (as $\sigma<3a$) and less than $\mu(Z'')=1-\sigma/h$ (as $2\sigma-2a\le2-4a<1\le h$). So it is a
+strict trio. The multiplier $h$ maps $X''$ onto $\bigcup_i[0,p_i]=[0,\max p_i]$ and $Y''$ onto
+$[0,\max q_j]$, arcs of total length $\le2a<1$. Let $h_0\le h$ be the least multiplier putting $X'',Y''$ into
+closed arcs of total length less than one. By Lemma~\ref{lem:rect}, $h_0X''$ and $h_0Y''$ lie in closed arcs of
+length $a/h+\rho''=(\sigma-a)/h\le(1-2a)/h<1/(2h)$. The points $h_0f_i$ lie in one such arc, so
+$h_0(f_i-f_{i'})\in h^{-1}\ZZ/\ZZ$ lies within distance $<1/(2h)$ of $0$, hence is $0$; likewise
+$h_0(g_j-g_{j'})=0$. As these differences generate $\mathcal F$, $h\mid h_0$, so $h_0=h$. Thus
+$[0,\max p_i]=hX''$ lies in a closed arc of length $(\sigma-a)/h<1$, so $\max p_i\le(\sigma-a)/h$; likewise
+$\max q_j\le(\sigma-a)/h$.
+\end{proof}
+
+\begin{proposition}[no coordinate unit]\label{prop:nounit}
+For generic $x$, no coordinate vector $e_{s_0}$ ($s_0\in S$) lies in $U^2$.
+\end{proposition}
+
+\begin{proof}
+Suppose $(h_s)=e_{s_0}$ for some $H$. In \eqref{eq:overlap} the left side and $\sum_sd_s\zeta^{s(u+u')}$ depend
+only on $u+u'$ modulo $Q$, and $r_3(s_0)\ne0$. Hence
+\[
+\Lambda(u,u')=\alpha_{v}(s_0)+\alpha_{v'}(s_0)+(u+u')/Q
+\]
+($u$ a digit of $v\in I_1$, $u'$ a digit of $v'\in I_2$) depends only on $u+u'$ modulo $Q$. Write
+$\alpha_v=\alpha_v(s_0)$. Let $K$ be a component of $X_1+X_2$, with a real lift $\tilde K$; for each pair
+$(v,v')$ whose pair arc lies in $K$ let $\kappa_{vv'}\in\ZZ$ be such that $[b_v+b_{v'},e_v+e_{v'}]-\kappa_{vv'}
+\subseteq\tilde K$. If $t\in\tilde K\cap Q^{-1}\ZZ$ lies in the lifted pair arcs of $(v,v')$ and $(\nu,\nu')$,
+then $Q(t+\kappa_{vv'})$ and $Q(t+\kappa_{\nu\nu'})$ are sums of digits of these arcs (the closed digits of an
+arc pair fill all integer points of the sum interval) with the same residue, so
+$\alpha_v+\alpha_{v'}+\kappa_{vv'}=\alpha_\nu+\alpha_{\nu'}+\kappa_{\nu\nu'}$. Two pair arcs in $K$ that overlap
+share a point of $Q^{-1}\ZZ$ (their endpoints lie there), and the overlap graph of the pair arcs in $K$ is
+connected ($K$ is connected). So
+\begin{equation}\label{eq:hK}
+\alpha_v+\alpha_{v'}+\kappa_{vv'}=h_K\qquad\text{for all pairs $(v,v')$ in $K$.}
+\end{equation}
+By Proposition~\ref{prop:matched}(iii) every $g\in I_3$ lies in a left contact $(v,v',g)$:
+$b_v+b_{v'}+b_g=K_{vv'g}$. So $-b_g\in X_1+X_2$, and the points just to its left lie in $-\inter X_3$, which is
+disjoint from $X_1+X_2$ (Lemma~\ref{lem:interiors}(b)); so $-b_g$ is the left endpoint of a component $K_g$, and
+distinct $g$ give distinct components. Lift $K_g$ to start at $-b_g$. For a pair $(v,v')$ in $K_g$,
+$b_v+b_{v'}-\kappa_{vv'}\in[-b_g,-b_g+1)$, so $\kappa_{vv'}=\lfloor b_v+b_{v'}+b_g\rfloor=K_{vv'g}$ (Lemma~\ref{lem:floor}); at a left
+contact this is $b_v+b_{v'}+b_g$. So \eqref{eq:hK} gives, for every left contact $(v,v',g)$,
+$(\alpha_v+b_v)+(\alpha_{v'}+b_{v'})+(b_g-h_{K_g})=0$. By the full left rank (Proposition~\ref{prop:matched}(iii))
+the vector $(\alpha_v+b_v)_{v\in I_1},(\alpha_{v'}+b_{v'})_{v'\in I_2},(b_g-h_{K_g})_{g\in I_3}$ lies in
+$\mathcal G$: $\alpha_v+b_v=\theta_1$ on $I_1$ and $\alpha_{v'}+b_{v'}=\theta_2$ on $I_2$. Returning to
+\eqref{eq:hK} on every component $K$: $b_v+b_{v'}-\kappa_{vv'}=\theta_1+\theta_2-h_K$ for all pairs in $K$, i.e.\
+all pair arcs in a component start at the same point. Now Lemma~\ref{lem:span} applies to $X_1,X_2$ (rational
+starts; $\mu(X_1+X_2)\le1-a<3a$ by Lemma~\ref{lem:interiors}(b) and $a>1/4$): with $h=|\mathcal F|$, every arc of
+$hX_1$ starts at $hb_{v_1}$ ($h\mathcal F=0$), so $hX_1$ lies in an arc of length $h\max_vw_v\le1-2a$, and so
+does $hX_2$. As $2(1-2a)<1$, Lemma~\ref{lem:rect} makes the trio good, contrary to its badness.
+\end{proof}
+
+\begin{lemma}[squares of a family]\label{lem:matroid}
+Let $(a_s)_{s\in\Sigma}$ be a finite family of nonzero vectors in a vector space $V$. For $T\subseteq\Sigma$ let
+$\rho(T)=\dim\operatorname{span}\{a_s:s\in T\}$ and $\sigma(T)=\dim\operatorname{span}\{a_s\otimes a_s:s\in T\}
+\subseteq V\otimes V$. Call $s,s'$ linked if some minimal linearly dependent subfamily of $(a_t\otimes a_t)$
+contains both, and let $\Sigma=\Sigma_1\sqcup\dots\sqcup\Sigma_c$ be the classes of the equivalence relation
+generated. Then $\sigma(\Sigma)=\sum_l\sigma(\Sigma_l)$, and $\sigma(\Sigma_l)\ge2\rho(\Sigma_l)-1$ for each $l$.
+\end{lemma}
+
+\begin{proof}
+Write $A_s=a_s\otimes a_s$ and $\mathcal S_l=\operatorname{span}\{A_s:s\in\Sigma_l\}$. \emph{Directness.} Choose
+bases $\mathcal B_l\subseteq\{A_s:s\in\Sigma_l\}$ of $\mathcal S_l$. If $\bigcup_l\mathcal B_l$ were dependent, it
+would contain a minimal dependent subfamily, which is not contained in one $\mathcal B_l$ and so contains elements
+of two classes; but its elements are pairwise linked. So the sum of the $\mathcal S_l$ is direct.
+
+\emph{The bound,} by induction on $|\Sigma|$, adding one element $A=A_s$ to a family whose classes satisfy the
+bound. If $A$ is independent of the old family, $\{s\}$ is a new class (no minimal dependent set contains it) with
+$\sigma=\rho=1$, and the old classes are unchanged. Otherwise write $A=\sum_lM_l$ with $M_l\in\mathcal S_l$
+(uniquely, by directness), and let $l_1,\dots,l_J$ ($J\ge1$) be the indices with $M_l\ne0$. Expanding each $M_l$
+in $\mathcal B_l$, $A$ together with the basis elements used forms a minimal dependent family (the expansion of
+$A$ in the independent set $\bigcup\mathcal B_l$ is unique), which meets every $\Sigma_{l_\iota}$; and a minimal
+dependent family containing $A$ meets only classes with $M_l\ne0$ (if it met $\Sigma_l$ with $M_l=0$, the part in
+$\Sigma_l$ would give a smaller dependence). So the new classes are $\Sigma'=\{s\}\cup\Sigma_{l_1}\cup\dots\cup
+\Sigma_{l_J}$ and the old classes with $M_l=0$; and $\sigma(\Sigma')=\sum_\iota\sigma(\Sigma_{l_\iota})$. Let
+$V_\iota=\operatorname{span}\{a_t:t\in\Sigma_{l_\iota}\}$. Since $M_{l_\iota}\in V_\iota\otimes V_\iota$,
+the matrix $A=a_s\otimes a_s$ has its column space $\CC a_s$ inside $\sum_\iota V_\iota$, so
+$\rho(\Sigma')=\dim\sum_\iota V_\iota=\sum_\iota\rho(\Sigma_{l_\iota})-b$, where $b$ is the dimension of the kernel
+of the sum map $\pi:\bigoplus_\iota V_\iota\to V$. The element $\widetilde M=\bigoplus_\iota M_{l_\iota}$ of
+$(\bigoplus V_\iota)^{\otimes2}$ has rank at least $J$ (block diagonal with $J$ nonzero blocks) and
+$(\pi\otimes\pi)\widetilde M=A$ has rank one; as $\pi\otimes1$ and $1\otimes\pi$ each lower the rank by at most
+$b$, $1\ge J-2b$. Hence $\sigma(\Sigma')\ge\sum_\iota(2\rho(\Sigma_{l_\iota})-1)=2\rho(\Sigma')+2b-J\ge
+2\rho(\Sigma')-1$.
+\end{proof}
+
+\begin{proposition}[Step~\ref{A:dim}, upper bound]\label{prop:dimupper}
+$2\dim P\le R+O(1)$. Consequently $4a-1\le a/2$, i.e.\ $a\le2/7$.
+\end{proposition}
+
+\begin{proof}
+\emph{$\dim U\ge\dim P-O(1)$:} if $u_s(f)=0$ for all $s$, then $Y^f_1\in W_1$, and $f\mapsto Y_1^f$ is
+injective; so the kernel of $f\mapsto(u_s(f))_s$ has dimension $\le\dim W_1=O(1)$.
+
+\emph{Shifts.} Let $D_0=\operatorname{diag}(\zeta^s)_{s\in S}$. Let $P_0\subseteq P$ consist of the $f$ such
+that, for every arc $v$, the coefficient of $Y^f_{i(v)}$ at the last digit of $v$ is zero; $\operatorname{codim}
+P_0\le s$. For $f\in P_0$, $n\mapsto\zeta^nY^f_i(n)$ has the digit coefficients of $Y_i^f$ shifted by one inside
+each arc, so it lies in $V_i$, and on $\Omega$ it equals $(\zeta^nf(n))x_i(n)$. So $f'=\zeta^\cdot f\in P$ with
+$Y^{f'}_i=\zeta^\cdot Y_i^f$, and by \eqref{eq:response} $u_s(f')=\zeta^su_s(f)$. Hence $D_0U_0\subseteq U$
+for $U_0=\{(u_s(f)):f\in P_0\}$, of codimension $\le s$ in $U$. Write $U=U_0\oplus U_1$, $\dim U_1\le s$. Then
+$D_0U^2\subseteq U^2+D_0(U_1U_1)$ (as $D_0(\phi\psi)=(D_0\phi)\psi$), so
+$\dim(U^2+D_0U^2)-\dim U^2\le s^2$.
+
+\emph{Components.} For $s'\in S$ let $a_{s'}\in U^*$ be the coordinate functional; discard those with
+$a_{s'}=0$ (the coordinate vanishes on $U$). Then $\dim U=\rho(\text{all})$, and $U^2$ is the image of
+$\operatorname{Sym}^2U$ under $\phi\psi\mapsto(a_{s'}(\phi)a_{s'}(\psi))_{s'}$, so $\dim U^2=\sigma(\text{all})$
+in the notation of Lemma~\ref{lem:matroid}, and for each class $\Sigma_l$ the projection $\Pi_l$ of $U^2$ to
+$\CC^{\Sigma_l}$ has dimension $\sigma(\Sigma_l)$. By directness, $\dim U^2=\sum_l\dim\Pi_l$, so
+$U^2=\bigoplus_l\Pi_l$ (with $\Pi_l\subseteq\CC^{\Sigma_l}$). $D_0$ preserves each $\CC^{\Sigma_l}$. If
+$D_0\Pi_l\subseteq\Pi_l$, then $\Pi_l$, invariant under a diagonal matrix with distinct entries ($\zeta^{s'}$,
+$s'\in S$, are distinct), is spanned by the coordinate vectors it contains, and being nonzero it contains some
+$e_{s_0}\in U^2$, contrary to Proposition~\ref{prop:nounit}. So each class adds at least one dimension in
+$U^2+D_0U^2=\bigoplus_l(\Pi_l+D_0\Pi_l)$, and the number $c$ of classes is at most $s^2$. By
+Lemma~\ref{lem:matroid},
+$\dim U^2=\sum_l\sigma(\Sigma_l)\ge2\sum_l\rho(\Sigma_l)-c\ge2\dim U-s^2\ge2\dim P-O(1)$.
+
+\emph{Conclusion.} $U^2\subseteq\CC^S$, so $\dim U^2\le R$. With Proposition~\ref{prop:dimlower},
+$2(4a-1)Q-O(1)\le aQ-L+O(1)$ for all large $Q$; divide by $Q$ and let $Q\to\infty$.
+\end{proof}
+
+

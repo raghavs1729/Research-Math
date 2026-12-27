@@ -1,0 +1,2 @@
+'CirclePlan.equalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CirclePlan.jingMeng' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,539 @@
+% Part W9, slice 3: three runs, proof of Proposition \ref{prop:runs3} (hand reductions; the finite
+% computations are stated exactly here and described in the appendix, Section \ref{sec:w9-programs}).
+%
+% New notation in this slice:
+%   for a permutation (X,Y,Z) of the sets of a trio, W=-Z; integer lifts W_i, X_j, Y_l of the runs
+%   (Definition \ref{def:w9-table}); gaps G_i; the gap table F=F[X,Y;W]; \gamma,\alpha,\beta the run counts;
+%   H_d (a function on \ZZ with \gamma-periodic increments d), D=d_0+...+d_{\gamma-1};
+%   M_F the matrix of mixed differences (Definition \ref{def:w9-mixed});
+%   e_U=|U|-r-3 (the excess of a set U of the trio); start and end contacts (Definition \ref{def:w9-contact}).
+
+\subsubsection{Three runs: proof of Proposition~\ref{prop:runs3}}\label{sec:w9-runs}
+
+Throughout this subsection $T$ is an admissible trio (with both corrections) at a prime $p$; it is not
+assumed extremal or saturated. Recall that $T$ is \emph{solved} if there is $d\ne0$ with
+$\ell_d(U)\le|U|+r+1$ for each set $U$ of $T$. Runs are taken in direction $1$ after a common dilation, which
+preserves admissibility and solvedness. We write $e_U=|U|-r-3\ge0$ for a set $U$ of $T$; thus
+\begin{equation}\label{eq:w9-p}
+p=r+|A|+|B|+|C|=4r+9+e_A+e_B+e_C .
+\end{equation}
+
+\paragraph{General reductions.}
+
+\begin{lemma}[small excess]\label{lem:w9-small}
+An admissible trio with $r\le0$ is solved.
+\end{lemma}
+
+\begin{proof}
+By Cauchy--Davenport (as at the start of \S\ref{sec:C1}) $r\ge-1$. We quote \cite[p.~6]{Gry25}: ``When
+$r=-1$, Vosper's Theorem [\dots] implies that Conjecture~1.2 holds without restriction. When $r=0$, [\dots]
+Conjecture~1.2 is true without restriction for $r=0$.'' If $T$ is not saturated, let $x\notin X$ with
+$0\notin(X\cup\{x\})+Y+Z$ for a permutation $(X,Y,Z)$ of its sets; the new trio has excess $r-1\ge-1$, so $r=0$, and
+its sets have at least $r+3=(r-1)+4$ elements, so it is admissible whatever its corrections. At excess $-1$ no
+point can be added. So adding at most one point gives a saturated admissible trio $T^*$ with excess
+$r^*\in\{-1,0\}$ whose sets contain those of $T$ in their positions, with $\sum_U(|U^*|-|U|)=r-r^*$. Order two sets
+of $T^*$ as $(X^*,Y^*)$ with $|X^*|\ge|Y^*|$; by the converse part of Lemma~\ref{lem:pair-to-trio} the pair
+satisfies the hypotheses of Conjecture~\ref{conj}, and its conclusion, which holds by the quotation, says that
+$T^*$ is solved by some $d$. Then for each set $U$ of $T$, $\ell_d(U)\le\ell_d(U^*)\le|U^*|+r^*+1\le|U|+r+1$.
+\end{proof}
+
+\begin{lemma}[descent]\label{lem:w9-descent}
+Let $T=(X,Y,Z)$ be an admissible trio with $r\ge1$, and let $T'=(X',Y',Z)$ be an admissible solved trio at the
+same prime with $X'\supseteq X$ (the set $Z$ is common to both). Then $T$ is solved.
+\end{lemma}
+
+\begin{proof}
+Let $d$ solve $T'$, with excess $r'$. Then $\ell_d(X)+\ell_d(Z)\le\ell_d(X')+\ell_d(Z)\le|X'|+|Z|+2r'+2
+=p-|Y'|+r'+2\le p-1$, as $|Y'|\ge r'+3$. Since $r\ge1$, admissibility gives $|U|\ge r+3+\delta^1_U$ for every set
+$U$ of $T$ ($\delta^1_U\le\delta_U$), so Proposition~\ref{prop:2.11} applies to $T$, and its part~(3) holds for
+the pair $(X,Z)$; by part~(1), $T$ is solved.
+\end{proof}
+
+\begin{lemma}[three sufficient conditions]\label{lem:w9-hts}
+Let $T$ be an admissible trio with $r\ge1$. Then $T$ is solved in each of the following cases.
+\begin{enumerate}[label=(\alph*)]
+\item Two sets of $T$ carry an additive height with values in $\ZZ$ which is nonconstant on one of them.
+\item Some set of $T$ is the union of at most two runs in some direction.
+\item For some direction $d$, a progression $G\subsetneq\Zp$ of difference $d$, and two sets $X,Z$ of $T$, a
+translate of $X$ lies in $G$ and $-Z$ lies in $\Zp\setminus G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $X,Y$ be the two sets, $|X|\ge|Y|$, and $Z$ the third. The pair hypotheses \eqref{eq:pairhyp} hold:
+$|Y|\ge r+3\ge4$; $|X+Y|\le p-|Z|=|X|+|Y|+r\le|X|+2|Y|-3$ and $p-|Z|\le p-4$, as $0\notin X+Y+Z$; and if $X,Y$
+are translates then $\delta_Y=1$ (first correction, $r\ge0$), so $|Y|\ge r+4$ and $|X+Y|\le|X|+2|Y|-4$. By
+Theorem~\ref{thm:heights}(a), $X+Y$ is isomorphic to a sumset of subsets of $\ZZ$, and by
+Proposition~\ref{prop:2.11} (part~(5) implies part~(1); its hypotheses hold as in the proof of
+Lemma~\ref{lem:w9-descent}) $T$ is solved. (b) The hypotheses of Lemma~\ref{lem:torus} follow from
+admissibility ($r\ge1$; a translate of another set has $\delta=1$), and its conclusion is part~(5) of
+Proposition~\ref{prop:2.11}. (c) $\ell_d(X)\le|G|$, and $\Zp\setminus G$ is a progression of difference $d$
+with $p-|G|$ terms containing $-Z$, so $\ell_d(Z)=\ell_d(-Z)\le p-|G|$. Part~(3) of
+Proposition~\ref{prop:2.11} holds, hence part~(1).
+\end{proof}
+
+\paragraph{Gap tables.}
+
+\begin{definition}[gap tables]\label{def:w9-table}
+Let $(X,Y,Z)$ be a permutation of the sets of a trio $T$ and $W=-Z$; suppose that $W$, $X$, $Y$ have
+$\gamma,\alpha,\beta\ge1$ runs (in direction $1$; none of them is $\Zp$, as $|X|+|Y|+|Z|<p$). Choose integer
+intervals $W_0,\dots,W_{\gamma-1}$ lifting the runs of $W$, in increasing order and contained in an interval of
+$p$ consecutive integers, and put $W_{i+\gamma}=W_i+p$ for all $i\in\ZZ$; let $G_i$ be the (nonempty) set of
+integers strictly between $\max W_{i-1}$ and $\min W_i$, the \emph{gap} before $W_i$. Choose lifts $X_j$
+(period $\alpha$, $X_{j+\alpha}=X_j+p$) and $Y_l$ (period $\beta$) in the same way. The \emph{gap table}
+$F=F[X,Y;W]$ is defined by: \emph{$X_j+Y_l\subseteq G_{F(j,l)}$} (Lemma~\ref{lem:w9-table}(a)). It is
+\emph{normalized} if $F(0,0)=0$. The gap of $W$ with index $i\bmod\gamma$ is \emph{used} if $F(j,l)\equiv
+i\pmod\gamma$ for some $j,l$.
+\end{definition}
+
+\begin{lemma}\label{lem:w9-table}
+In the situation of Definition~\ref{def:w9-table}:
+\begin{enumerate}[label=(\alph*)]
+\item for all $j,l\in\ZZ$ the integer interval $X_j+Y_l$ lies in exactly one gap;
+\item $F$ is nondecreasing in each variable, and $F(j+\alpha,l)=F(j,l)+\gamma=F(j,l+\beta)$;
+\item for $0\le l\le\beta$ and $0\le j\le\alpha$: $F(j,0)\le F(j,l)\le F(j,0)+\gamma$ and $F(0,l)\le F(j,l)\le
+F(0,l)+\gamma$;
+\item another choice of the lifts and of the runs numbered $0$ replaces $F$ by $(j,l)\mapsto F(j+s,l+t)+c$
+for some integers $s,t,c$; conversely every such table arises from some choice.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $X_j+Y_l$ is an interval of $|X_j|+|Y_l|-1<p$ consecutive integers whose residues lie in $X+Y$, which is
+disjoint from $W=-Z$ as $0\notin X+Y+Z$. So it is disjoint from $\bigcup_iW_i$, the set of all integers with
+residue in $W$, and it lies in one maximal interval of the complement of that set, that is, in one gap.
+(b) $\min(X_{j+1}+Y_l)>\min(X_j+Y_l)$, and gaps further to the right have larger indices; similarly in $l$. The
+periodicity holds because $X_{j+\alpha}+Y_l=X_j+Y_l+p$ and $G_{i+\gamma}=G_i+p$. (c) follows from (b). (d) A
+different starting run of $X$ or $Y$ shifts $j$ or $l$, a different starting run of $W$ adds a constant, and a
+different window adds multiples of $p$ to the lifts, which by (b) is again an index shift and a constant;
+conversely, these choices realize every $(s,t,c)$.
+\end{proof}
+
+\begin{lemma}[rows and columns]\label{lem:w9-rowcol}
+Let $T$ be admissible with $r\ge1$. If some row $l\mapsto F(j,l)$ ($0\le l<\beta$) of a gap table takes only one
+value modulo $\gamma$, or some column $j\mapsto F(j,l)$ ($0\le j<\alpha$) does, then $T$ is solved.
+\end{lemma}
+
+\begin{proof}
+Let the row $j$ be constant modulo $\gamma$ with value $i$, and let $x\in X_j$. For each $l$, $x+Y_l\subseteq
+X_j+Y_l\subseteq G_{F(j,l)}$, whose residues are those of $G_i$. So the translate $x+Y$ lies in the set $G$ of
+residues of $G_i$, a progression of difference $1$ with fewer than $p$ terms, and $-Z=W$ lies in $\Zp\setminus G$.
+Lemma~\ref{lem:w9-hts}(c) applies to $(Y,Z)$. For a column $l$ take $y\in Y_l$ and argue with $y+X$.
+\end{proof}
+
+\begin{lemma}[filling a gap]\label{lem:w9-fill}
+Let $T$ be admissible with $r\ge1$, and suppose that the gap of $W=-Z$ with index $i$ is unused. Let $Z'=Z\cup
+(-\overline{G_i})$, where $\overline{G_i}$ is the set of residues of $G_i$. Then $T'=(X,Y,Z')$ is an admissible
+trio with excess $r'=r-|G_i|<r$, its set $-Z'$ has $\gamma-1$ runs, and if $T'$ is solved then so is $T$.
+\end{lemma}
+
+\begin{proof}
+If $x+y\in-Z'=W\cup\overline{G_i}$ for $x\in X$, $y\in Y$, then $x+y\notin W$, and with lifts $\tilde x\in X_j$,
+$\tilde y\in Y_l$, the integer $\tilde x+\tilde y\in G_{F(j,l)}$ has its residue in $\overline{G_i}$; distinct gaps
+modulo $\gamma$ have disjoint residues, so $F(j,l)\equiv i$, contrary to the hypothesis. So $T'$ is a trio,
+with $r'=r-|G_i|$; its sets have at least $r+3\ge r'+4$ elements, so it is admissible. Filling one gap merges two
+runs of $W$ ($\gamma\ge2$, since the only gap of a set with one run is used, as $X+Y\neq\emptyset$). If $d$ solves
+$T'$, then $\ell_d(U)\le|U|+r'+1<|U|+r+1$ for $U=X,Y$ and $\ell_d(Z)\le\ell_d(Z')\le|Z|+|G_i|+r'+1=|Z|+r+1$.
+\end{proof}
+
+\begin{definition}[mixed differences]\label{def:w9-mixed}
+For $d=(d_0,\dots,d_{\gamma-1})\in\mathbb Q^\gamma$ let $H_d:\ZZ\to\mathbb Q$ be the function with $H_d(0)=0$ and
+$H_d(n+1)-H_d(n)=d_{n\bmod\gamma}$; then $H_d(n+\gamma)=H_d(n)+D$, $D=\sum_kd_k$, and $H_d$ is linear in $d$. For
+a gap table $F$ with run counts $(\gamma;\alpha,\beta)$, $M_F$ is the matrix of the linear forms
+\[
+\mu_{j,l}(d)=H_d(F(j,l))-H_d(F(j,0))-H_d(F(0,l))+H_d(F(0,0))\qquad(1\le j<\alpha,\ 1\le l<\beta)
+\]
+in $d$ (rows indexed by $(j,l)$, columns by $k$); its entries are integers.
+\end{definition}
+
+\begin{lemma}[separability]\label{lem:w9-sep}
+$M_Fd=0$ if and only if there are $u,v:\ZZ\to\mathbb Q$ with $H_d(F(j,l))=u_j+v_l$ for all $j,l\in\ZZ$; then one
+can take $u_{j+\alpha}=u_j+D$, $v_{l+\beta}=v_l+D$. Consequently the rank of $M_F$ does not change if $F$ is
+replaced by $(j,l)\mapsto F(j+s,l+t)+c$.
+\end{lemma}
+
+\begin{proof}
+If $H_d\circ F=u_j+v_l$, every $\mu_{j,l}(d)$ vanishes. Conversely, put $u_j=H_d(F(j,0))$ for $0\le j<\alpha$,
+$v_l=H_d(F(0,l))-H_d(F(0,0))$ for $0\le l<\beta$, and extend by $u_{j+\alpha}=u_j+D$, $v_{l+\beta}=v_l+D$. For
+$0\le j<\alpha$, $0\le l<\beta$, $H_d(F(j,l))=u_j+v_l$ holds trivially if $j=0$ or $l=0$, and by $\mu_{j,l}(d)=0$
+otherwise. For $j=j_0+a\alpha$, $l=l_0+b\beta$ with $0\le j_0<\alpha$, $0\le l_0<\beta$, Lemma~\ref{lem:w9-table}(b)
+gives $H_d(F(j,l))=H_d(F(j_0,l_0)+(a+b)\gamma)=u_{j_0}+v_{l_0}+(a+b)D=u_j+v_l$. Separability is invariant under
+index shifts; and $H_d(n+c)-H_d(c)=H_{d'}(n)$ with $d'_k=d_{k+c}$ (indices modulo $\gamma$), so the kernel for
+$F+c$ is the image of the kernel for $F$ under a permutation of coordinates.
+\end{proof}
+
+\begin{lemma}[the rank condition]\label{lem:w9-rank}
+Let $T$ be admissible with $r\ge1$, $F=F[X,Y;W]$ a gap table in which every gap of $W$ is used, and $d\in\ZZ^\gamma$
+a nonzero vector with $M_Fd=0$. If $D=0$, or $p\nmid D$, or $X$ or $Y$ contains two consecutive elements of one
+run, then $T$ is solved.
+\end{lemma}
+
+\begin{proof}
+Take $u,v$ as in Lemma~\ref{lem:w9-sep} (they are integer valued, as $d$ is integral). For $x\in X$ let $\tilde x$ be
+its lift in $X_j$ with $0\le j<\alpha$ and put $f(x)=pu_j-D\tilde x$; for $y\in Y$ with lift $\tilde y\in Y_l$,
+$0\le l<\beta$, put $g(y)=pv_l-D\tilde y$. If $\tilde x\in X_j$ is replaced by $\tilde x+p\in X_{j+\alpha}$, the
+value $pu_{j+\alpha}-D(\tilde x+p)$ is the same; so $f(x)=pu_j-D\tilde x$ for \emph{every} lift $\tilde x\in X_j$,
+$j\in\ZZ$, and likewise for $g$. Let $x+y=x'+y'$ in $\Zp$, with lifts $\tilde x\in X_j$, $\tilde y\in Y_l$,
+$\tilde x'\in X_{j'}$, $\tilde y'\in Y_{l'}$; then $s=\tilde x+\tilde y\in G_{F(j,l)}$, $s'=\tilde x'+\tilde y'\in
+G_{F(j',l')}$ and $s'=s+kp$ for an integer $k$. As $G_{F(j,l)}+kp=G_{F(j,l)+k\gamma}$, $F(j',l')=F(j,l)+k\gamma$ and
+$H_d(F(j',l'))=H_d(F(j,l))+kD$. Hence
+\[
+f(x')+g(y')=pH_d(F(j',l'))-Ds'=pH_d(F(j,l))+pkD-Ds-Dkp=f(x)+g(y),
+\]
+so $(f,g)$ is an additive height on $(X,Y)$ with values in $\ZZ$. It is nonconstant: if $x,x+1$ are consecutive
+elements of a run of $X$, their lifts are consecutive integers of one $X_j$, and $f(x+1)-f(x)=-D$, nonzero
+unless $D=0$; if $p\nmid D$, then $f(x)\equiv-D\tilde x\pmod p$ is injective on $X$ and $|X|\ge2$; if $D=0$, then
+$H_d$ is $\gamma$-periodic and not constant ($d\ne0$), so $H_d(k)\ne H_d(k+1)$ for some $k$, and as the gaps with
+indices $k$ and $k+1$ modulo $\gamma$ are used, $f(x)+g(y)=pH_d(F(j,l))$ takes two different values, so $f$ or $g$
+is nonconstant. (Consecutive elements of $Y$ are treated like those of $X$.) Lemma~\ref{lem:w9-hts}(a)
+concludes.
+\end{proof}
+
+\begin{corollary}\label{cor:w9-rank}
+Let $T$ be admissible with $r\ge1$ and not solved, and let $F=F[X,Y;W]$ be a gap table in which every gap of $W$
+is used.
+\begin{enumerate}[label=(\roman*)]
+\item If $X$ or $Y$ has a run with at least two elements, then $M_F$ has rank $\gamma$.
+\item If $\gamma=3$, then $M_F$ has rank $3$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) Otherwise $M_F$ has a nonzero integer kernel vector, and Lemma~\ref{lem:w9-rank} applies. (ii) By
+Lemma~\ref{lem:w9-table}(c), $H_d(F(j,l))-H_d(F(j,0))=\sum_{F(j,0)\le n<F(j,l)}d_{n\bmod3}$ is a sum over at most
+three consecutive $n$, with distinct residues; so its coefficients are $0$ or $1$, and likewise for
+$H_d(F(0,l))-H_d(F(0,0))$. Hence the entries of $M_F$ lie in $\{-1,0,1\}$. If the rank is $2$, the cross product of
+two independent rows is a nonzero integer kernel vector with entries $2\times2$ minors, of absolute value at most
+$2$; if the rank is $1$, the cross product of a nonzero row $\varrho$ with a unit vector not parallel to $\varrho$ is
+one with entries in $\{-1,0,1\}$; if the rank is $0$, take a unit vector. Then $|D|\le6<13\le p$ (by
+\eqref{eq:w9-p}, $p\ge4r+9\ge13$), so $D=0$ or $p\nmid D$, and Lemma~\ref{lem:w9-rank} applies.
+\end{proof}
+
+\begin{lemma}[the two other tables]\label{lem:w9-inverse}
+In the situation of Definition~\ref{def:w9-table} with $(X,Y,Z)=(B,C,A)$, put $A_i=-W_{-i}$ (the runs of $A$ in
+increasing order, $A_{i+\gamma}=A_i+p$) and $(-C)_q=-C_{-q}$ (the runs of $-C$ in increasing order, with
+$(-C)_{q+\beta}=(-C)_q+p$), and number the gaps of $-C$ so that the gap with index $q$ is the one before
+$(-C)_q$. For $j,i\in\ZZ$ let $L(j,i)=\min\{l\in\ZZ:F(j,l)>-i\}$. Then $B_j+A_i$ lies in the gap of $-C$ with index
+$1-L(j,i)$: the gap table $F[B,A;-C]$ for these lifts is $(j,i)\mapsto1-L(j,i)$. Symmetrically
+$F[C,A;-B](l,i)=1-\min\{j:F(j,l)>-i\}$.
+\end{lemma}
+
+\begin{proof}
+$L(j,i)$ is finite by Lemma~\ref{lem:w9-table}(b). Let $l=L(j,i)$. Since $F(j,l)\ge1-i$, the gap containing $B_j+C_l$
+lies to the right of $W_{F(j,l)-1}$, hence of $W_{-i}$: $y+z'>w$ for $y\in B_j$, $z'\in C_l$, $w\in W_{-i}$. Since
+$F(j,l-1)\le-i$, $B_j+C_{l-1}$ lies to the left of $W_{F(j,l-1)}$, hence of $W_{-i}$: $y+z<w$ for $z\in C_{l-1}$.
+With $a=-w\in A_i$: $-z'<a+y<-z$. So $A_i+B_j$ lies strictly between $\max(-C_l)$ and $\min(-C_{l-1})$, that is,
+between the consecutive runs $(-C)_{-l}$ and $(-C)_{1-l}$, in the gap with index $1-l$. The second statement is
+the first with $B$ and $C$ exchanged (and $F$ transposed).
+\end{proof}
+
+\paragraph{Part (a): two sets with at most three runs.}
+
+\begin{definition}[the system of a table]\label{def:w9-system}
+Let $m\ge1$ and let $F$ be a normalized $3\times3$ array of integers, extended by $F(j+3,l)=F(j,l)+m=F(j,l+3)$. The
+system $S(F)$ is the following list of affine inequalities in the real variables $X_i,a_i$ ($0\le i<m$), $Y_j,b_j$,
+$Z_l,c_l$ ($0\le j,l<3$) and $p$, where for an integer $t$ we write $\tilde X_t=X_{t\bmod m}+\lfloor t/m\rfloor p$,
+$\tilde a_t=a_{t\bmod m}$:
+\begin{enumerate}[label=(S\arabic*)]
+\item $a_i,b_j,c_l\ge1$;
+\item $X_i+a_i+1\le X_{i+1}$ ($0\le i<m-1$) and $X_{m-1}+a_{m-1}+1\le X_0+p$, and the same for the $Y_j,b_j$ and
+the $Z_l,c_l$ (with $3$ in place of $m$);
+\item for $0\le j,l<3$ and $t=F(j,l)$: $\tilde X_{t-1}+\tilde a_{t-1}\le Y_j+Z_l$ and $Y_j+Z_l+b_j+c_l-1\le\tilde X_t$;
+\item with $r=p-\sum a_i-\sum b_j-\sum c_l$: $r\ge1$, and $e_A=\sum a_i-r-3$, $e_B=\sum b_j-r-3$, $e_C=\sum c_l-r-3$
+are $\ge0$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[realization]\label{lem:w9-pair3-system}
+Let $T=(A,B,C)$ be admissible with $r\ge1$, where $B,C$ have $3$ runs and $A$ has $m$ runs, and let $F$ be a
+normalized table equivalent (Lemma~\ref{lem:w9-table}(d)) to a gap table $F[B,C;-A]$ of $T$. Then $S(F)$ has an
+integer solution in which $p$ is the prime, $r$ the excess of $T$, $(a_i)$, $(b_j)$, $(c_l)$ the lengths of the runs
+of $-A$, $B$, $C$, and $(X_i)$, $(Y_j)$, $(Z_l)$ the starts of integer lifts of these runs.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:w9-table}(d) there is a choice of lifts whose gap table is $F$. Take for $X_i,a_i$ the start and
+the length of the lift $W_i$ ($0\le i<m$), and similarly for $Y_j,b_j$ and $Z_l,c_l$. (S1) holds; (S2) says that
+consecutive lifted runs are separated by at least one missing integer, which is the definition of runs, the last
+one by the window condition of Definition~\ref{def:w9-table}; (S3) says $\max W_{t-1}<\min(B_j+C_l)$ and
+$\max(B_j+C_l)<\min W_t$, which is $B_j+C_l\subseteq G_t$; (S4) is $r\ge1$ and admissibility ($\delta\ge0$).
+\end{proof}
+
+\begin{lemma}[translates]\label{lem:w9-align}
+Let $T$ be admissible with $r\ge1$ and let $U,V$ be two of its sets with $e_U=e_V$. If $(e_A,e_B,e_C)$ is one of
+$(0,0,0)$, $(2,0,0)$, $(0,2,0)$, $(0,0,2)$, $(1,1,0)$, $(1,0,1)$, $(0,1,1)$, then $U$ and $V$ are not translates of each
+other. Moreover, if $U$ and $V$ both have three runs, with lifted starts $S^U_0<S^U_1<S^U_2$ and lengths
+$\lambda^U_0,\lambda^U_1,\lambda^U_2$ (periodically extended, $S^U_{n+3}=S^U_n+p$), and similarly for $V$, then $U$ and
+$V$ are translates if and only if, for some $k\in\{0,1,2\}$, the four integers
+\[
+q_1=\delta_1-\delta_0,\quad q_2=\delta_2-\delta_0,\quad q_3=\lambda^U_0-\lambda^V_k,\quad q_4=\lambda^U_1-\lambda^V_{k+1},
+\qquad\text{where }\delta_n=S^U_n-S^V_{n+k},
+\]
+all vanish (given $|U|=|V|$).
+\end{lemma}
+
+\begin{proof}
+Translates have equal sizes, so equal excesses. If $e_U=e_V=0$, they would be translates of size $r+3$, but the
+first correction ($r\ge0$) gives $\delta_U=1$ and $|U|\ge r+4$. In the patterns listed, the only other equal pair is
+$e_U=e_V=1$ with the third set $Z'$ of excess $0$: if $r\ge2$, $U,V$ would be translates of size $r+4$, and the
+second correction gives $\delta_{Z'}=1$, so $|Z'|\ge r+4$, a contradiction; if $r=1$, \eqref{eq:w9-p} gives $p=15$, not a
+prime. For the second statement: a translation maps runs onto runs preserving their cyclic order, so if $U=V+c$ the
+run $n$ of $U$ is the run $n+k$ of $V$ shifted by one integer $\delta$ for some $k$, giving $q_1=\dots=q_4=0$;
+conversely $q_1=q_2=0$ and $q_3=q_4=0$ make the runs $0,1$ of $U$ translates by $\delta_0$ of the runs $k,k+1$ of $V$, and
+the runs $2$, $k+2$ start at points differing by $\delta_0$ and have equal lengths since $|U|=|V|$.
+\end{proof}
+
+\begin{lemma}[reflection]\label{lem:w9-reflect}
+If $T=(A,B,C)$ is admissible and not solved, so is $-T=(-A,-B,-C)$, with the same run counts; and if $F$ is a gap
+table $F[B,C;-A]$ of $T$, then $(j,l)\mapsto1-F(-j,-l)$ is a gap table $F[-B,-C;A]$ of $-T$.
+\end{lemma}
+
+\begin{proof}
+Negation preserves sizes, the condition $0\notin A+B+C$, translates, runs and the lengths $\ell_d$. With the lifts
+$(-B)_j=-B_{-j}$, $(-C)_l=-C_{-l}$, $(-W)_i=-W_{-i}$ (increasing), $(-B)_j+(-C)_l=-(B_{-j}+C_{-l})\subseteq
+-G_{F(-j,-l)}$, and $-G_n$ lies between $-W_n=(-W)_{-n}$ and $-W_{n-1}=(-W)_{1-n}$, so it is the gap before
+$(-W)_{1-n}$.
+\end{proof}
+
+\begin{lemma}[the certificates of part (a)]\label{lem:w9-pair3}
+Let $\mathcal L_m$ ($m=3,4$) be the set of normalized $3\times3$ integer arrays $F$, up to the equivalence
+$F\sim F(\cdot+s,\cdot+t)-F(s,t)$, such that: $F$ is nondecreasing in each variable (with the periodic extension
+$F(j+3,l)=F(j,l)+m=F(j,l+3)$); every row and every column takes at least two values modulo $m$; and the three matrices
+$M_F$ (period $m$), $M_{F'}$ and $M_{F''}$ (period $3$) have full rank, where $F'(j,i)=-\min\{l:F(j,l)>-i\}$ and
+$F''(l,i)=-\min\{j:F(j,l)>-i\}$ for $0\le j,l<3$, $0\le i<m$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $|\mathcal L_3|=36$ and $|\mathcal L_4|=104$ (out of $91$ and $657$ classes before the rank condition);
+\item for every $F\in\mathcal L_4$, $S(F)$ has no real solution;
+\item for every $F\in\mathcal L_3$, $S(F)$ together with $e_A+e_B+e_C\ge4$ has no real solution;
+\item let $\mathcal E$ be the seven excess patterns of Lemma~\ref{lem:w9-align}. For every $F\in\mathcal L_3$ other
+than the two arrays with rows $(0,0,1),(0,1,2),(1,2,3)$ and $(0,0,1),(1,2,3),(2,3,3)$, and every pattern in $\mathcal E$,
+the system $S(F)$ with $(e_A,e_B,e_C)$ fixed to the pattern, together with the conditions ``$U,V$ are not translates''
+of Lemma~\ref{lem:w9-align} for the pairs and alignments $k$ listed in Section~\ref{sec:w9-programs}, has no
+integer solution;
+\item the reflections $(j,l)\mapsto1-F(-j,-l)$ of the two excepted arrays are equivalent to arrays of
+$\mathcal L_3$ covered by (d).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are finite computations, made with exact integer arithmetic by the program described in
+Section~\ref{sec:w9-programs}. Statement~(a) is an enumeration. Statements~(b) and~(c) are proved by exhibiting, for
+each system, nonnegative integers $\lambda_1,\dots,\lambda_N$ such that $\sum_k\lambda_k\phi_k$ is a positive constant,
+where the system is written $\phi_k\le0$ with affine $\phi_k$; adding the inequalities gives a positive constant
+$\le0$, a contradiction (each certificate is checked separately against the original inequalities). In~(d), the
+condition that $U,V$ are not translates in alignment $k$ is, by Lemma~\ref{lem:w9-align}, ``$q_1\ne0$ or $q_2\ne0$ or
+$q_3\ne0$ or $q_4\ne0$''; for integers this is the union of the cases $q_1\le-1$; $q_1\ge1$; $q_1=0,q_2\le-1$;
+$q_1=0,q_2\ge1$; \dots; $q_1=q_2=q_3=0,q_4\ge1$. The program proves the infeasibility of the system augmented by each
+such case, recursively for the listed alignments, stopping at a branch as soon as its system (without further
+alignment conditions) has a certificate; every branch ends with a certificate. In total $465$ certificates are
+checked. Statement~(e) is checked directly.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:runs3}(a)]
+Fix $p$; we argue by induction on $r$. If $r\le0$, Lemma~\ref{lem:w9-small}. Let $r\ge1$, assume (a) for admissible
+trios at $p$ of smaller excess, and suppose $T$ is not solved, two of its sets having at most three runs in a
+direction, which we take to be $1$. By Lemma~\ref{lem:w9-hts}(b) no set has at most two runs; name the sets so that
+$B,C$ have three runs and $A$ has $m\ge3$ runs. Each of $B,C$ has a run with two elements ($|B|\ge4$).
+
+\emph{All gaps are used} in the three gap tables $F=F[B,C;-A]$, $F[B,A;-C]$, $F[C,A;-B]$: otherwise
+Lemma~\ref{lem:w9-fill} gives an admissible trio of smaller excess containing $T$ in all positions in which two sets
+still have at most three runs (the filled set loses a run; the other two sets are unchanged), which is solved by
+induction, and then $T$ is solved.
+
+By Lemma~\ref{lem:w9-rowcol}, every row and column of $F$ takes two values modulo $m$. By Corollary~\ref{cor:w9-rank}(i)
+(the pair $(B,C)$ has consecutive elements), $M_F$ has rank $m$, so $m\le4$, the number of rows. By
+Lemma~\ref{lem:w9-inverse} and Corollary~\ref{cor:w9-rank}(i) (applied to $F[B,A;-C]$ and $F[C,A;-B]$, period $3$,
+with consecutive elements in $B$, resp.\ $C$), and Lemma~\ref{lem:w9-sep} (the rank is unchanged by the common
+shift of the gap numbers between $1-L$ and $-L$, and by equivalence), $M_{F'}$ and $M_{F''}$ have rank $3$. By
+Lemma~\ref{lem:w9-table}, the normalized class of $F$ is in $\mathcal L_m$; let $F$ be the representative listed. By
+Lemma~\ref{lem:w9-pair3-system}, $S(F)$ has an integer solution with the data of $T$. By
+Lemma~\ref{lem:w9-pair3}(b), $m=3$. By~(c), $e_A+e_B+e_C\le3$, and by \eqref{eq:w9-p} and the oddness of $p$ the sum
+is even, so the excess pattern is in $\mathcal E$. By Lemma~\ref{lem:w9-align} the sets with equal excess are not
+translates, so the integer solution satisfies the conditions of~(d) (the alignment quantities of
+Lemma~\ref{lem:w9-align} are affine in the variables; for $A$ the runs in increasing order are $-W_2,-W_1,-W_0$ with
+starts $1-X_i-a_i$ and lengths $a_i$). If $F$ is not one of the two excepted arrays, (d) gives a contradiction. If it
+is, replace $T$ by $-T$ (Lemma~\ref{lem:w9-reflect}): its table is equivalent to an array covered by (d), by~(e), and
+the same argument gives a contradiction.
+\end{proof}
+
+\paragraph{Part (b): one set with at most three runs.}
+Fix $p$ and suppose that some admissible trio at $p$ with a set having at most three runs in some direction is not
+solved. Among all such trios choose one, $T$, with least excess $r$ (\emph{a minimal failure}). By
+Lemma~\ref{lem:w9-small}, $r\ge1$; every admissible trio at $p$ of excess less than $r$ having a set with at most
+three runs in some direction is solved. Take the direction to be $1$.
+
+\begin{lemma}[run counts]\label{lem:w9-r3counts}
+In a minimal failure, after naming the sets, $A$ has three runs, $B$ and $C$ have $b\le c$ runs, and
+\[
+(b,c)\in\{(4,4),(4,5),(5,5)\},\qquad 0\le e_A\le5-c .
+\]
+\end{lemma}
+
+\begin{proof}
+A set with at most two runs, or two sets with at most three runs, would make $T$ solved
+(Lemma~\ref{lem:w9-hts}(b), Proposition~\ref{prop:runs3}(a)). So $A$ has three runs and the others $b,c\ge4$; let $b\le c$.
+Put $A'=A\cap(A+1)$ and $C'=C\cup(C-1)$. Then $A'$ is $A$ with the first element of each run removed, so
+$|A'|=|A|-3$ and $A'$ has at most three runs (and is nonempty, as $|A|\ge4$); $|C'|=|C|+c$; and $0\notin A'+B+C'$,
+since $a+b+(z-1)=(a-1)+b+z$ with $a-1\in A$. The excess of $T'=(A',B,C')$ is $r'=r+3-c<r$. Suppose $e_A\ge6-c$, that
+is $|A'|\ge r'+3$. The sets $B$ and $C'$ have at least $r+3\ge r'+4$ and more than $r'+4$ elements; so they pass the
+test of admissibility, and the set $A'$ carries no correction when $|A'|=r'+3$ (the first needs a translate of equal
+size, the second needs $|B|=|C'|=r'+4$). So $T'$ is admissible, has a set with at most three runs and excess $r'<r$,
+hence is solved, and $T$ is solved by Lemma~\ref{lem:w9-descent} (with $B$ common and $C\subseteq C'$). Hence
+$e_A\le5-c$, which forces $c\le5$.
+\end{proof}
+
+\begin{definition}[contacts]\label{def:w9-contact}
+A \emph{start contact} is a triple of runs, one of each of $A$, $B$, $C$, whose first elements have sum $1$ in $\Zp$; an
+\emph{end contact} is a triple whose last elements have sum $-1$. An endpoint (first or last element of a run)
+\emph{participates} in the contacts of its kind that contain its run.
+\end{definition}
+
+\begin{lemma}[contacts]\label{lem:w9-contact}
+In a minimal failure every first element of a run of $A$, $B$ or $C$ participates in a start contact, and every last
+element in an end contact.
+\end{lemma}
+
+\begin{proof}
+Let $s$ be the first element of a run of a set $X$ of $T$, and $(X,Y,Z)$ a permutation of the sets. If $s-1$ could be
+added to $X$ (that is, $0\notin(X\cup\{s-1\})+Y+Z$), the trio $T''$ so obtained would have excess $r-1$, sets of at
+least $r+3=(r-1)+4$ elements (so it is admissible), and a set with at most three runs (adding a point adjacent to a
+run does not increase the number of runs of $A$; the other sets are unchanged); so it would be solved, and then $T$
+too: a solution $d$ of $T''$ gives $\ell_d(X)\le|X|+1+(r-1)+1$ and $\ell_d(U)\le|U|+r$ for the other sets. Hence
+$s-1+y+z=0$ for some $y\in Y$, $z\in Z$. If $y-1\in Y$, then $s+(y-1)+z=0$ with $s\in X$, impossible; so $y$ is the
+first element of a run of $Y$, and likewise $z$; and $s+y+z=1$. For last elements use $e+1$ and $y+1$.
+\end{proof}
+
+\begin{lemma}[unique contacts]\label{lem:w9-unique}
+In a minimal failure, let $s\ne s'$ be first elements of runs of one set $X$ such that each participates in exactly one
+start contact, $(s,y,z)$ and $(s',y',z')$, with $y,y'$ in the set $Y$ and $z,z'$ in $Z$. Then $y\ne y'$ and $z\ne z'$. The
+same holds for end contacts.
+\end{lemma}
+
+\begin{proof}
+Suppose $y=y'$. Put $X^\circ=X\cup\{s-1,s'-1\}$ and $Y^\circ=Y\setminus\{y\}$. By the proof of
+Lemma~\ref{lem:w9-contact}, every pair $(y_1,z_1)\in Y\times Z$ with $(s-1)+y_1+z_1=0$ consists of first elements of
+runs and gives a start contact $(s,y_1,z_1)$; so the only such pair is $(y,z)$, and similarly $(y,z')$ for $s'-1$. After
+the removal of $y$, no sum $(s-1)+y_1+z_1$ or $(s'-1)+y_1+z_1$ with $y_1\in Y^\circ$, $z_1\in Z$ is $0$; so
+$T^\circ=(X^\circ,Y^\circ,Z)$ (in the positions of $X,Y,Z$) is a trio, with excess $r-1$ ($s-1,s'-1\notin X$ are distinct).
+Its sets have at least $r+5=(r-1)+6$, $r+2=(r-1)+3$ and $r+3=(r-1)+4$ elements. The set $Y^\circ$, if of size $(r-1)+3$,
+carries no correction: it is not a translate of a set of different size, and the second correction would need
+$|X^\circ|=|Z|=(r-1)+4$. So $T^\circ$ is admissible. Deleting an endpoint of a run, or adding a point adjacent to a run,
+does not increase the number of runs; so the set of $T^\circ$ in the position of $A$ has at most three runs. By
+minimality $T^\circ$ is solved, and Lemma~\ref{lem:w9-descent} ($Z$ common, $X\subseteq X^\circ$) shows that $T$ is solved: a
+contradiction. The case $z=z'$ and the case of end contacts are the same.
+\end{proof}
+
+\begin{lemma}[contacts in the table]\label{lem:w9-contact-table}
+In a minimal failure let $F=F[B,C;-A]$ be a gap table, with lifts $W_i=[X_i,X_i+a_i-1]$ of the runs of $W=-A$ ($\gamma=3$),
+$B_j=[Y_j,Y_j+b_j-1]$, $C_l=[Z_l,Z_l+c_l-1]$, and put, for $v=F(j,l)$,
+\[
+\mathrm{lo}(j,l)=Y_j+Z_l-\tilde X_{v-1}-\tilde a_{v-1}\ \ge0,\qquad \mathrm{hi}(j,l)=\tilde X_v+1-Y_j-Z_l-b_j-c_l\ \ge0 .
+\]
+The run of $A$ that is $-W_i$ has first element $1-X_i-a_i$ and last element $-X_i$. Then the runs $-W_i$, $B_j$, $C_l$
+form a start contact if and only if $v\equiv i+1\pmod3$ and $\mathrm{lo}(j,l)=0$, and then $F(j-1,l)<v$ and $F(j,l-1)<v$;
+they form an end contact if and only if $v\equiv i\pmod3$ and $\mathrm{hi}(j,l)=0$, and then $F(j+1,l)>v$ and $F(j,l+1)>v$.
+\end{lemma}
+
+\begin{proof}
+The inequalities $\mathrm{lo},\mathrm{hi}\ge0$ are $B_j+C_l\subseteq G_v$. Start contact: $(1-X_i-a_i)+Y_j+Z_l\equiv1$, i.e.
+$Y_j+Z_l\equiv X_i+a_i\pmod p$. The integer $\tilde X_{i'}+\tilde a_{i'}$ ($i'\equiv i\bmod3$) is the first element of the
+gap $G_{i'+1}$, and $Y_j+Z_l=\min(B_j+C_l)$ lies in $G_v$; so the congruence holds if and only if $Y_j+Z_l=\tilde X_{v-1}+
+\tilde a_{v-1}$ with $v-1\equiv i$, i.e. $\mathrm{lo}(j,l)=0$. Then $B_j+C_l$ starts at the first element of $G_v$, while
+$B_{j-1}+C_l$ starts strictly earlier and lies in a gap of index at most $v$; so its gap index is less than $v$; likewise
+for $B_j+C_{l-1}$. End contact: $-X_i+(Y_j+b_j-1)+(Z_l+c_l-1)\equiv-1$, i.e. $\max(B_j+C_l)\equiv X_i-1$, the last
+element of a gap of index $\equiv i$; argue in the same way.
+\end{proof}
+
+\begin{definition}[the system of part (b)]\label{def:w9-run3-system}
+For $(b,c)\in\{(4,4),(4,5),(5,5)\}$ and a normalized $b\times c$ integer array $F$, extended by
+$F(j+b,l)=F(j,l)+3=F(j,l+c)$, let $S'(F)$ be the list of affine inequalities, in the variables $X_i,a_i$ ($i<3$),
+$Y_j,b_j$ ($j<b$), $Z_l,c_l$ ($l<c$), $p$, given by (S1), (S2) (with $3,b,c$ runs), (S3) for all $0\le j<b$, $0\le l<c$ (with
+$m=3$), (S4), and $e_A\le5-c$. A pair $(j,l)$ is a \emph{possible start contact} of the runs $-W_{(v-1)\bmod3}$, $B_j$,
+$C_l$ if $F(j-1,l)<v$ and $F(j,l-1)<v$ ($v=F(j,l)$), and a \emph{possible end contact} of $-W_{v\bmod3}$, $B_j$, $C_l$ if
+$F(j+1,l)>v$ and $F(j,l+1)>v$.
+\end{definition}
+
+\begin{lemma}[the branching rules]\label{lem:w9-branch}
+Let $T$ be a minimal failure and $F$ a normalized array equivalent to a gap table $F[B,C;-A]$ of $T$, or of $-T$, or, if
+$b=c$, of the trio with $B$ and $C$ exchanged. Then $S'(F)$ has an integer solution $x$ carrying the data of the
+corresponding trio (as in Lemma~\ref{lem:w9-pair3-system}), and $x$ satisfies:
+\begin{enumerate}[label=(B\arabic*)]
+\item every run of each of the three sets has at least one possible start contact and one possible end contact whose
+slack ($\mathrm{lo}$, resp.\ $\mathrm{hi}$) vanishes at $x$;
+\item there are no two endpoints of one set, each with exactly one vanishing slack among its possible contacts of its kind,
+whose contacts share the run of a second set;
+\item $p$ is a prime: $p\in\{13,17,19,23,29\}$ or $p\ge31$ with $p\not\equiv0\pmod5$; $e_A+e_B+e_C$ is even; and for every
+difference $h$ of two starts of one set and every integer $q$, and for every $j$,
+\[
+5h-qp\equiv-q\,(p\bmod5)\pmod5,\qquad 5b_j-r+e_A+e_B+e_C\equiv(p\bmod5)-4\pmod5;
+\]
+\item if $b=c$ and $B,C$ are translates (all alignment quantities of some alignment vanish, Lemma~\ref{lem:w9-align} with $b$
+runs), then $e_B=e_C\ge1$, and if $e_B=e_C=1$ and $e_A=0$ then $r\le1$;
+\item all variables are integers;
+\item the trio (determined up to translations of its sets by $r$, $e_A$, $e_B$, the differences of starts within each set and
+all lengths) is not solved.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The symmetries are justified by Lemma~\ref{lem:w9-reflect} (which exchanges start and end contacts and maps a minimal failure
+to a minimal failure) and by the symmetry of all hypotheses in $B$ and $C$ when $b=c$. The solution $x$ exists by the proof of
+Lemma~\ref{lem:w9-pair3-system}, together with $e_A\le5-c$ (Lemma~\ref{lem:w9-r3counts}). (B1) is Lemma~\ref{lem:w9-contact}
+with Lemma~\ref{lem:w9-contact-table}. (B2) is Lemma~\ref{lem:w9-unique} with Lemma~\ref{lem:w9-contact-table}: an endpoint
+with exactly one vanishing slack participates in exactly one contact. (B3): $p\ge13$ by \eqref{eq:w9-p}; $e_A+e_B+e_C=p-4r-9$ is
+even; $5h\equiv0$ and $qp\equiv q(p\bmod5)$; and $-r+e_A+e_B+e_C=p-5r-9$. (B4) is Lemma~\ref{lem:w9-align}'s argument: equal
+excess $0$ is excluded by the first correction, and $e_B=e_C=1$, $e_A=0$, $r\ge2$ by the second. (B5) and (B6) hold by
+construction and since $T$ fails.
+\end{proof}
+
+\begin{lemma}[the certificates of part (b)]\label{lem:w9-run3-cert}
+For $(b,c)\in\{(4,4),(4,5),(5,5)\}$ let $\mathcal L_{b,c}$ be the set of normalized $b\times c$ integer arrays, one in each
+class under index shifts, simultaneous reflection $F\mapsto1-F(-\cdot,-\cdot)$ and (if $b=c$) transposition, that are
+nondecreasing, have every row and column taking two values modulo $3$, have row and column spans at most $3$, and whose matrices
+$M_F$ (period $3$), $M_{F'}$ (period $c$) and $M_{F''}$ (period $b$) have full rank, $F',F''$ as in Lemma~\ref{lem:w9-inverse}.
+Then $|\mathcal L_{4,4}|=592$, $|\mathcal L_{4,5}|=3{,}915$, $|\mathcal L_{5,5}|=24{,}792$ (out of $1{,}408$, $15{,}835$ and $73{,}958$
+classes before the rank condition). For every $F$ in these sets, the conditions (B1)--(B6) of Lemma~\ref{lem:w9-branch} are
+incompatible with $S'(F)$: for all but $445$, $1{,}711$ and $12{,}375$ arrays respectively this follows from (B1) and (B2) alone
+(some run has no possible contact, or two endpoints with a single possible contact share a partner); for the others the
+program constructs a tree of exhaustive integer case distinctions, each leaf of which is either an infeasible system with a
+checked certificate ($3{,}339$, $1{,}816$ and $13{,}072$ certificates respectively) or, for $p\le29$, a single trio determined up
+to translations which is checked to be solved, against (B6) (eight such leaves, all with $(b,c)=(4,4)$).
+\end{lemma}
+
+\begin{proof}
+A finite computation, described in Section~\ref{sec:w9-programs}. Each case distinction is one of the following, and each is
+exhaustive for the integer points satisfying (B1)--(B6): (i) for an endpoint none of whose possible contacts has vanishing slack
+at the current rational point, or for two endpoints as in (B2) at that point, the cases ``this slack vanishes'' for each candidate
+contact in turn, the earlier candidates being required to have slack at least $1$ (if none vanishes, (B1) or (B2) fails);
+(ii) for an affine form $\phi$ with integer values in a residue class $s$ modulo $n$ (by (B3) or (B5)), whose value at the current
+point lies strictly between two consecutive values $k<k+n$ of that class, the cases $\phi\le k$ and $\phi\ge k+n$; (iii) for (B4),
+when the current point has $B,C$ translates in an alignment, the cases given by the alternatives of (B4) and, for each alignment
+quantity $q$, $q\le-1$, $q\ge1$ and $q=0$; (iv) for $p\le29$, when the current point is integral and determines the trio, the
+direct check that the trio is solved (against (B6)) and the cases $\phi\le\phi(x)-1$, $\phi\ge\phi(x)+1$, $\phi=\phi(x)$ for the
+determining parameters $\phi$, the last case being the one just checked. For $p\ge31$ every leaf is a certificate: the program
+stops with an error if a branch with $p\ge31$ survives all case distinctions.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:runs3}(b)]
+Suppose a minimal failure $T$ exists. By Lemma~\ref{lem:w9-r3counts}, $(b,c)\in\{(4,4),(4,5),(5,5)\}$. By
+Lemma~\ref{lem:w9-contact} and Lemma~\ref{lem:w9-contact-table} every gap of $-A$ is used (the start contact of the run $-W_i$
+puts some $B_j+C_l$ in the gap after $W_i$), and likewise every gap of $-B$ and of $-C$ in the other two tables. By
+Lemma~\ref{lem:w9-rowcol} the rows and columns of $F[B,C;-A]$ take two values modulo $3$; by Lemma~\ref{lem:w9-table}(c) the
+spans are at most $3$; by Corollary~\ref{cor:w9-rank}(ii) $M_F$ has rank $3$, and by Corollary~\ref{cor:w9-rank}(i) with
+Lemmas~\ref{lem:w9-inverse} and~\ref{lem:w9-sep} the other two matrices have full rank ($A$ has a run with two elements, as
+$|A|\ge4$). So, after a symmetry, the table is in $\mathcal L_{b,c}$, and Lemma~\ref{lem:w9-branch} gives an integer point of
+$S'(F)$ with (B1)--(B6), which Lemma~\ref{lem:w9-run3-cert} excludes.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fourruns}]
+An extremal failure with $r\ge1$ is an admissible trio that is not solved, so by Proposition~\ref{prop:runs3}(b) none of its sets
+has at most three runs in any direction.
+\end{proof}
+
+\begin{remark}[where the corrections enter]\label{rem:w9-runs-corr}
+The first correction enters part~(a) and part~(b) through Lemma~\ref{lem:w9-align} and (B4) (equal excess $0$), and through the
+pair hypotheses in Lemma~\ref{lem:w9-hts}(a); the second correction through the pattern $(1,1,0)$ with $r\ge2$. The control run
+of Section~\ref{sec:w9-programs} shows that the translate exclusions are needed: without them the program of part~(b) reaches,
+for $p=29$, $r=5$, the trio with $-A=\{0,1,5,6,10,11,12,13\}$, $B=\{0,1,2,5,6,7,12,17\}$ and $C=B+14$, which avoids $0$, has
+three sets of size $8=r+3$ with $B,C$ translates, and is not solved.
+\end{remark}

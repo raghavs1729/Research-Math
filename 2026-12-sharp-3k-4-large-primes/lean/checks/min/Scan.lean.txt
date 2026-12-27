@@ -1,0 +1,19 @@
+import P.Test
+import Lean
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  let mut modules : Nat := 0
+  let mut count : Nat := 0
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`P).isPrefixOf mod || (`LowDensity).isPrefixOf mod then
+      modules := modules + 1
+      for n in data.constNames do
+        count := count + 1
+        let axs ← collectAxioms n
+        unless axs.all (allowed.contains ·) do
+          throwError "unexpected axiom dependency in {mod}, {n}: {axs}"
+  unless modules > 0 ∧ count > 0 do throwError "no project declarations checked"
+  logInfo m!"Checked {count} declarations in {modules} project modules."

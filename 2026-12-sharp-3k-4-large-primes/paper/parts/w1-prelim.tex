@@ -1,0 +1,344 @@
+% Part I: algebraic preliminaries (shared by Sections 5.2--5.6 and by Section 6).
+%
+% New notation introduced here (not in Section 2 of the main text):
+%   \Lambda^kV^*            alternating k-forms on V
+%   \iota_x\tau             contraction tau(x,.,.)
+%   \operatorname{rad}\,\omega   radical (kernel) of an alternating bilinear form
+%   \operatorname{rk}       rank of an alternating bilinear form (always even)
+%   \operatorname{Pf}_e     Pfaffian with respect to an ordered basis e
+%   F_J                     principal Pfaffian on an index set J of coordinates
+%   \Omega_y=\iota_y\tau    the contraction of a fixed three-form at y
+%   H, \bar D=D/H, \bar\omega, A_h, \lambda_s, E_s, d_s
+%                           generic kernel, quotient, induced form, commuting operators,
+%                           their eigenforms, joint generalized eigenspaces, half-dimensions
+%   \operatorname{ct}(f)    content of a Laurent polynomial
+%   w(f), \W(f)             width (unscaled, and scaled on the cover z=w^d)
+%
+\subsection{Algebraic preliminaries}\label{sec:alg}
+
+All vector spaces in this subsection are finite dimensional over a field $K$ of characteristic zero;
+in applications $K=\CC$ or $K$ is a field of rational functions over $\CC$. For a vector space $V$,
+$\Lambda^kV^*$ is the space of alternating $k$-linear forms on $V$. For $\tau\in\Lambda^3V^*$ and
+$x\in V$ the \emph{contraction} is $\iota_x\tau=\tau(x,\cdot,\cdot)\in\Lambda^2V^*$.
+
+\subsubsection{Alternating bilinear forms}
+For $\omega\in\Lambda^2V^*$ the \emph{radical} is $\operatorname{rad}\omega=\{v:\omega(v,\cdot)=0\}$,
+and the \emph{rank} is $\operatorname{rk}\omega=\dim V-\dim\operatorname{rad}\omega$, the rank of any
+Gram matrix of $\omega$. The form induced by $\omega$ on $V/\operatorname{rad}\omega$ is nondegenerate.
+For a subspace $W\subseteq V$, $\operatorname{rk}(\omega|_W)\le\operatorname{rk}\omega$, and
+$\operatorname{rk}(\omega+\omega')\le\operatorname{rk}\omega+\operatorname{rk}\omega'$ (both are
+statements about ranks of Gram matrices).
+
+\begin{lemma}[normal form]\label{lem:darboux}
+Let $\omega\in\Lambda^2V^*$ have rank $\rho$. Then $\rho=2d$ is even, and there is a basis
+$f_1,g_1,\dots,f_d,g_d,c_1,\dots,c_{n-2d}$ of $V$ with $\omega(f_i,g_i)=1=-\omega(g_i,f_i)$, all other
+values of $\omega$ on pairs of basis vectors zero, and $c_1,\dots,c_{n-2d}$ a basis of
+$\operatorname{rad}\omega$.
+\end{lemma}
+
+\begin{proof}
+Induction on $\dim V$. If $\omega=0$ take any basis. Otherwise choose $f,g$ with $\omega(f,g)=1$. Put
+$W=\{v:\omega(f,v)=\omega(g,v)=0\}$. For $v\in V$, $v-\omega(v,g)f+\omega(v,f)g\in W$ (evaluate
+$\omega(f,\cdot)$ and $\omega(g,\cdot)$, using $\omega(f,f)=\omega(g,g)=0$), so $V=\langle f,g\rangle+W$,
+and the sum is direct because $af+bg\in W$ gives $b=\omega(f,af+bg)=0$ and $a=-\omega(g,af+bg)=0$.
+The radical of $\omega$ is the radical of $\omega|_W$, since $\omega(\langle f,g\rangle,W)=0$ and
+$\omega$ is nondegenerate on $\langle f,g\rangle$. Apply the induction hypothesis to $\omega|_W$.
+\end{proof}
+
+\paragraph{Pfaffians.} Let $\dim V=2d$ and let $e=(e_1,\dots,e_{2d})$ be an ordered basis with dual basis
+$e^*_1,\dots,e^*_{2d}$. For $\omega\in\Lambda^2V^*$ define $\operatorname{Pf}_e(\omega)\in K$ by
+\[
+\omega^{\wedge d}=d!\,\operatorname{Pf}_e(\omega)\,e_1^*\wedge\cdots\wedge e_{2d}^*,
+\]
+where $\omega^{\wedge d}$ is the $d$-th exterior power in the exterior algebra of $V^*$. It is a
+homogeneous polynomial of degree $d$ in the entries $\omega(e_i,e_j)$ with integer coefficients.
+
+\begin{lemma}\label{lem:pf}
+Let $\dim V=2d$, $e$ an ordered basis and $\omega\in\Lambda^2V^*$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For a linear map $M:V\to V$, $\operatorname{Pf}_e(\omega(M\cdot,M\cdot))=\det M\cdot
+\operatorname{Pf}_e(\omega)$.
+\item $\operatorname{Pf}_e(\omega)^2=\det\bigl(\omega(e_i,e_j)\bigr)_{i,j}$.
+\item $\operatorname{Pf}_e(\omega)\ne0$ if and only if $\omega$ is nondegenerate.
+\item If $V=V_1\oplus V_2$ with $\omega(V_1,V_2)=0$ and $e$ is the concatenation of ordered bases
+$e',e''$ of $V_1,V_2$ (of even dimensions), then $\operatorname{Pf}_e(\omega)=\operatorname{Pf}_{e'}
+(\omega|_{V_1})\operatorname{Pf}_{e''}(\omega|_{V_2})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Pull-back by $M$ is an algebra endomorphism $M^*$ of the exterior algebra of $V^*$, and on the top
+degree it is multiplication by $\det M$. Hence $(M^*\omega)^{\wedge d}=M^*(\omega^{\wedge d})=d!
+\operatorname{Pf}_e(\omega)\det M\,e_1^*\wedge\cdots\wedge e_{2d}^*$.
+(b) If $\omega$ is degenerate, choose $0\ne v\in\operatorname{rad}\omega$ and a basis $v=v_1,\dots,v_{2d}$;
+in the dual basis $v^*_j$ the form $\omega$ is a combination of $v_i^*\wedge v_j^*$ with $i,j\ge2$, so
+$\omega^{\wedge d}$ lies in the exterior power of the span of $v_2^*,\dots,v_{2d}^*$, which is zero in
+degree $2d$; and the Gram determinant vanishes. If $\omega$ is nondegenerate, Lemma~\ref{lem:darboux}
+gives a basis $\phi=(f_1,g_1,\dots,f_d,g_d)$ in which $\omega=\sum_if_i^*\wedge g_i^*$. Expanding,
+$\omega^{\wedge d}=d!\,f_1^*\wedge g_1^*\wedge\cdots\wedge f_d^*\wedge g_d^*$, so
+$\operatorname{Pf}_\phi(\omega)=1$, and the Gram matrix $G_\phi$ of $\omega$ in $\phi$ is block diagonal with
+blocks $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, so $\det G_\phi=1$. Let $N$ be the
+matrix with $\phi_k=\sum_iN_{ik}e_i$. Then $\phi_1^*\wedge\cdots\wedge\phi_{2d}^*=(\det N)^{-1}e_1^*\wedge
+\cdots\wedge e_{2d}^*$, so $\operatorname{Pf}_e(\omega)=(\det N)^{-1}\operatorname{Pf}_\phi(\omega)=
+(\det N)^{-1}$; and $G_\phi=N^tG_eN$, so $\det G_e=(\det N)^{-2}$.
+(c) follows from (b). (d) In the exterior algebra, $\omega=\omega_1+\omega_2$ with $\omega_1$ in the
+subalgebra generated by the dual basis of $e'$ and $\omega_2$ in that generated by the dual basis of
+$e''$; these commute (even degree), and $\omega_1^{\wedge j}=0$ for $2j>\dim V_1$. Hence
+$\omega^{\wedge d}=\binom{d}{d_1}\omega_1^{\wedge d_1}\wedge\omega_2^{\wedge d_2}$ with $2d_i=\dim V_i$,
+which is the claim after dividing by $d!=\binom d{d_1}d_1!d_2!$.
+\end{proof}
+
+\paragraph{Principal Pfaffians.} Let $V$ have a basis $(e_v)_{v\in I}$ indexed by a totally ordered set
+$I$. For $J\subseteq I$ of even size let $F_J(\omega)=\operatorname{Pf}_{(e_v)_{v\in J}}(\omega|_{V_J})$,
+where $V_J=\langle e_v:v\in J\rangle$, the basis taken in increasing order.
+
+\begin{lemma}\label{lem:principal}
+Let $\omega\in\Lambda^2V^*$ have rank $2d$. Then $F_J(\omega)=0$ whenever $|J|>2d$, and for $|J|=2d$ the
+following are equivalent: \textup{(i)} $F_J(\omega)\ne0$; \textup{(ii)} the images of $e_v$, $v\in J$,
+form a basis of $V/\operatorname{rad}\omega$; \textup{(iii)} $V=V_J\oplus\operatorname{rad}\omega$.
+Some $J$ with $|J|=2d$ satisfies them. In particular $\operatorname{rk}\omega$ is the largest size of an
+index set with nonzero principal Pfaffian.
+\end{lemma}
+
+\begin{proof}
+$\operatorname{rk}(\omega|_{V_J})\le2d$, so $F_J=0$ for $|J|>2d$ by Lemma~\ref{lem:pf}(c). Let $|J|=2d$.
+(ii)$\Leftrightarrow$(iii) by dimensions. If (iii) holds, the projection $V_J\to V/\operatorname{rad}\omega$
+is an isomorphism carrying $\omega|_{V_J}$ to the induced nondegenerate form, so (i) holds. If (i) holds,
+$\omega|_{V_J}$ is nondegenerate, so $V_J\cap\operatorname{rad}\omega=0$, and (iii) follows by dimensions.
+Since the $e_v$ span $V$, their images span $V/\operatorname{rad}\omega$ and contain a basis.
+\end{proof}
+
+\begin{lemma}[kernel as a graph]\label{lem:graph}
+In the situation of Lemma~\ref{lem:principal} let $|J|=2d$ with $F_J(\omega)\ne0$. For each $c\in
+I\setminus J$ there is a unique $h_c\in\operatorname{rad}\omega$ of the form $h_c=e_c-\sum_{v\in J}
+\alpha_{cv}e_v$, and $(h_c)_{c\notin J}$ is a basis of $\operatorname{rad}\omega$. The coefficients are
+$\alpha_{c\cdot}=G_J^{-1}g_c$, where $G_J=(\omega(e_v,e_{v'}))_{v,v'\in J}$ and $g_c=(\omega(e_c,
+e_{v'}))_{v'\in J}$ (as column vectors, with the convention $\omega(h_c,e_{v'})=0$); by Cramer's rule they
+are polynomials in the entries of $\omega$ divided by $\det G_J=F_J(\omega)^2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:principal}(iii), $e_c=w+h$ with $w\in V_J$, $h\in\operatorname{rad}\omega$ uniquely;
+$h_c=h$. These $|I|-2d=\dim\operatorname{rad}\omega$ vectors are independent (their $e_c$-coordinates).
+The linear system $\omega(e_c-\sum_v\alpha_{cv}e_v,e_{v'})=0$, $v'\in J$, has matrix $G_J^t=-G_J$, and
+$\det G_J=F_J^2$ by Lemma~\ref{lem:pf}(b).
+\end{proof}
+
+\subsubsection{Generic rank and generic kernel}\label{sec:generic}
+Let $Y$ be a nonempty Zariski open subset of an affine space over $\CC$ (in applications $Y\subseteq
+\CC^\times\times\CC^n$), and let $\omega_y\in\Lambda^2V^*$, $y\in Y$, have Gram entries in the coordinate
+ring $\CC[Y]$ (for instance Laurent polynomials in $z$ and polynomials in the other coordinates). Then
+$\omega$ is also a form over the function field $\CC(Y)$, and we write $\operatorname{rk}\omega$ for its rank
+there. By Lemma~\ref{lem:principal} applied over $\CC(Y)$ and at each point, $\operatorname{rk}\omega_y\le
+\operatorname{rk}\omega$ for all $y$, with equality exactly off the common zero set of the principal
+Pfaffians of size $\operatorname{rk}\omega$, a proper Zariski closed subset. This common value is the
+\emph{generic rank}. A statement holds \emph{at a generic argument} (or \emph{generically}) if it holds on
+a nonempty Zariski open subset of $Y$; finitely many generic statements hold simultaneously generically.
+
+The \emph{generic kernel} of $\omega$ is its radical $H\subseteq V\otimes\CC(Y)$ over the function field.
+Fix $J$ with $F_J\ne0$ in $\CC(Y)$ and $|J|=\operatorname{rk}\omega$. By Lemma~\ref{lem:graph} over
+$\CC(Y)$, $H$ has the basis $h_c(y)$ ($c\notin J$) with coefficients regular on $\{F_J\ne0\}$, and at every
+point of that open set the $h_c(y)$ form a basis of $\operatorname{rad}\omega_y$. So the specialization of
+$H$ at a generic point is the kernel at that point, and $\dim\operatorname{rad}\omega_y$ is constant
+there. We use the same letter $H$ (or $H_y$) for the kernel at a generic point.
+
+\subsubsection{The commuting operators of a contraction}\label{sec:commuting}
+Fix $\tau\in\Lambda^3D^*$ and write $\Omega_y=\iota_y\tau$ for $y\in D$. Let $2d$ be the generic rank of
+$y\mapsto\Omega_y$ on $D$ (a linear family), and let $x\in D$ with $\operatorname{rk}\Omega_x=2d$. Put
+\[
+H=\operatorname{rad}\Omega_x,\qquad \bar D=D/H,\qquad \bar\omega=\text{the nondegenerate form induced by
+}\Omega_x\text{ on }\bar D .
+\]
+Bars denote images in $\bar D$; arguments in $\bar D$ may be given by any representatives in $D$.
+
+\begin{lemma}\label{lem:commuting}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $h\in H$, $\Omega_h(H,D)=0$, so $\Omega_h$ induces an alternating form on $\bar D$, and there
+is a unique linear operator $A_h$ on $\bar D$ with
+\[
+\bar\omega(A_h\bar u,\bar v)=\tau(h,u,v)\qquad(u,v\in D).
+\]
+The map $h\mapsto A_h$ is linear, $A_x=I$, and each $A_h$ is self-adjoint for $\bar\omega$:
+$\bar\omega(A_h\bar u,\bar v)=\bar\omega(\bar u,A_h\bar v)$.
+\item If $s\mapsto y(s)\in D$ and $s\mapsto h(s)$ are differentiable near $s=0$, with $y(0)=x$,
+$h(s)\in\operatorname{rad}\Omega_{y(s)}$ and $h(0)=h$, then $\overline{h'(0)}=A_h\overline{y'(0)}$.
+Every $h\in H$ is the value at $x$ of a section $h(y)$ of $\operatorname{rad}\Omega_y$ that is regular
+(rational without pole) on a Zariski neighbourhood of $x$.
+\item $A_hA_k=A_kA_h$ for all $h,k\in H$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\operatorname{rk}\Omega_x$ is the generic rank, by \S\ref{sec:generic} there are $J$ and a Zariski
+neighbourhood $Y_0$ of $x$ on which $F_J(\Omega_y)\ne0$ and $\operatorname{rad}\Omega_y$ has the regular
+basis $h_c(y)$ of Lemma~\ref{lem:graph}; for $h=\sum_c\gamma_ch_c(x)\in H$ the section
+$h(y)=\sum_c\gamma_ch_c(y)$ proves the second assertion of (b). Let $y(s),h(s)$ be as in (b) and put
+$u=y'(0)$. Differentiating $\tau(y(s),h(s),v)=0$ at $s=0$ gives $\tau(u,h,v)+\tau(x,h'(0),v)=0$, i.e.
+\begin{equation}\label{eq:dker}
+\Omega_x(h'(0),v)=\tau(h,u,v)\qquad(v\in D).
+\end{equation}
+Taking $y(s)=x+su$ and the regular section through $h$ shows that \eqref{eq:dker} holds for every $u\in D$
+with some vector $h'(0)$ depending on $u$. For $v\in H$ the left side of \eqref{eq:dker} vanishes, so
+$\tau(h,u,v)=0$ for all $u\in D$, $v\in H$: this is $\Omega_h(D,H)=0$, and by alternation
+$\Omega_h(H,D)=0$. So $(u,v)\mapsto\tau(h,u,v)$ is an alternating form on $\bar D$, and since $\bar\omega$ is
+nondegenerate there is a unique $A_h$ as in (a); uniqueness gives linearity in $h$, and $A_x=I$ because
+$\tau(x,u,v)=\bar\omega(\bar u,\bar v)$. Self-adjointness: $\bar\omega(A_h\bar u,\bar v)=\tau(h,u,v)=
+-\tau(h,v,u)=-\bar\omega(A_h\bar v,\bar u)=\bar\omega(\bar u,A_h\bar v)$. Now \eqref{eq:dker} reads
+$\bar\omega(\overline{h'(0)},\bar v)=\bar\omega(A_h\bar u,\bar v)$ for all $v$, which is (b).
+
+(c) Let $h(y),k(y)$ be regular sections through $h,k$ on $Y_0$. At every $y\in Y_0$ the rank of
+$\Omega_y$ is the generic rank, so (a) at $y$ gives $\tau(h(y),k(y),v)=0$ for $v\in D$. Differentiate at
+$x$ along $y=x+su$, writing $h',k'$ for the derivatives: $\tau(h',k,v)+\tau(h,k',v)=0$. By (a) and (b),
+$\tau(h,k',v)=\bar\omega(A_h\overline{k'},\bar v)=\bar\omega(A_hA_k\bar u,\bar v)$ and
+$\tau(h',k,v)=-\tau(k,h',v)=-\bar\omega(A_kA_h\bar u,\bar v)$. As $u,v$ are arbitrary and $\bar\omega$ is
+nondegenerate, $A_hA_k=A_kA_h$.
+\end{proof}
+
+\begin{lemma}[joint eigenforms]\label{lem:eigen}
+In the situation of Lemma~\ref{lem:commuting} there are pairwise distinct linear forms
+$\lambda_1,\dots,\lambda_q\in H^*$ with $\lambda_s(x)=1$, and a decomposition $\bar D=\bigoplus_sE_s$
+into subspaces invariant under all $A_h$, pairwise orthogonal for $\bar\omega$, with
+$\dim E_s=2d_s>0$ and $\sum_sd_s=d$, such that $A_h|_{E_s}-\lambda_s(h)I$ is nilpotent for every
+$h\in H$. If $d_s=1$ then $A_h|_{E_s}=\lambda_s(h)I$. Assume $K=\CC$ or, more generally, that the
+eigenvalues of the operators $A_h$ lie in $K$; otherwise the statement holds after extending scalars to
+an algebraic closure, the $\lambda_s$ then being defined over it.
+\end{lemma}
+
+\begin{proof}
+Let $h_1,\dots,h_n$ be a basis of $H$. Decompose $\bar D$ into the generalized eigenspaces of $A_{h_1}$,
+then each of these into the generalized eigenspaces of $A_{h_2}$ restricted to it, and so on; each step
+produces subspaces invariant under all $A_h$, because the $A_h$ commute. Call the final nonzero subspaces
+$E_s$; on $E_s$ each $A_{h_j}$ has a single eigenvalue $\mu_{sj}$, and $E_s\ne E_t$ differ in some
+$\mu_{\cdot j}$. Two generalized eigenspaces $E',E''$ of one self-adjoint $A$ for distinct eigenvalues
+$\mu'\ne\mu''$ are orthogonal: if $(A-\mu')^N$ kills $E'$, then $(A-\mu')^N$ is invertible on $E''$, and
+$\bar\omega((A-\mu')^Ne',e'')=\bar\omega(e',(A-\mu')^Ne'')$ shows $\bar\omega(e',E'')=0$. So distinct $E_s$
+are orthogonal. Hence $\bar\omega$ is nondegenerate on each $E_s$ and $\dim E_s$ is even by
+Lemma~\ref{lem:darboux}. For $h=\sum_jc_jh_j$, $A_h|_{E_s}-\sum_jc_j\mu_{sj}I=\sum_jc_j(A_{h_j}-
+\mu_{sj})|_{E_s}$ is a sum of commuting nilpotent operators, hence nilpotent. Put
+$\lambda_s(h)=\sum_jc_j\mu_{sj}$; then $\lambda_s(x)=1$ since $A_x=I$, and the $\lambda_s$ are distinct
+since the $E_s$ differ in some $\mu_{\cdot j}$. If $d_s=1$, $N=A_h|_{E_s}-\lambda_s(h)$ is self-adjoint,
+so $(u,v)\mapsto\bar\omega(Nu,v)$ is alternating on the plane $E_s$, hence a multiple $c\,\bar\omega|_{E_s}$;
+thus $N=cI$, and nilpotency gives $c=0$.
+\end{proof}
+
+\begin{lemma}[Pfaffian identity]\label{lem:pfid}
+In the situation of Lemma~\ref{lem:eigen}, fix a basis $(e_v)$ of $D$ and $J$ with $|J|=2d$. Then for
+all $h\in H$
+\[
+F_J(\Omega_h)=F_J(\Omega_x)\prod_s\lambda_s(h)^{d_s}.
+\]
+Consequently $\operatorname{rad}\Omega_h=H$ for $h\in H$ with $\prod_s\lambda_s(h)\ne0$; and if
+$\lambda_s(h)=0$ for exactly the indices $s\in\Sigma$, then $\dim\operatorname{rad}\Omega_h\ge\dim H+
+2|\Sigma|$.
+\end{lemma}
+
+\begin{proof}
+If the images of $e_v$, $v\in J$, are not a basis of $\bar D$, some $0\ne w\in D_J\cap H$ exists (the map
+$D_J\to\bar D$ is between spaces of equal dimension $2d$ and not injective). Then $\Omega_x(w,\cdot)=0$
+and $\Omega_h(w,\cdot)=0$ by Lemma~\ref{lem:commuting}(a), so both Pfaffians vanish by
+Lemma~\ref{lem:pf}(c). Otherwise the projection $\pi:D_J\to\bar D$ is an isomorphism with
+$\Omega_x|_{D_J}=\bar\omega(\pi\cdot,\pi\cdot)$ and $\Omega_h|_{D_J}=\bar\omega(A_h\pi\cdot,\pi\cdot)$. Let
+$G$ be the Gram matrix of $\bar\omega$ in the basis $\pi e_J$ and $M_h$ the matrix of $A_h$ in it; the Gram
+matrix of $\bar\omega(A_h\cdot,\cdot)$ is $M_h^tG$. By Lemma~\ref{lem:pf}(b),
+$F_J(\Omega_h)^2=\det(M_h)\det G=F_J(\Omega_x)^2\prod_s\lambda_s(h)^{2d_s}$. Both $F_J(\Omega_h)$ and
+$F_J(\Omega_x)\prod_s\lambda_s(h)^{d_s}$ are polynomials on $H$ with equal squares, so, the polynomial ring
+being a domain, they are equal or opposite; at $h=x$ they are equal and $F_J(\Omega_x)\ne0$. For the
+consequences: $\bar\omega(A_h\cdot,\cdot)$ is nondegenerate iff $A_h$ is invertible iff no $\lambda_s(h)$
+vanishes; and the form $\bar\omega(A_h\cdot,\cdot)$ is the orthogonal sum of its restrictions to the
+$E_s$, the restriction to $E_s$ being degenerate when $\lambda_s(h)=0$ (then $A_h|_{E_s}$ is nilpotent),
+with radical of even codimension in $E_s$ (Lemma~\ref{lem:darboux}), hence of dimension $\ge2$.
+\end{proof}
+
+\paragraph{Three lists.} Let $D=D_1\oplus D_2\oplus D_3$ with bases indexed by disjoint sets $I_1,I_2,I_3$,
+and let $\tau=\sum T_{ijk}\,e_i^*\wedge e_j^*\wedge e_k^*$, the sum over $(i,j,k)\in I_1\times I_2\times
+I_3$. For $y\in D$ write $y=y_1+y_2+y_3$ with $y_i\in D_i$. Then for $y,y',y''\in D$
+\begin{equation}\label{eq:tau3}
+\tau(y,y',y'')=\sum_{\sigma}\operatorname{sgn}(\sigma)\,T\bigl(y^{\sigma}_1,y^{\sigma}_2,y^{\sigma}_3\bigr),
+\end{equation}
+where $\sigma$ runs over the bijections from $\{1,2,3\}$ (the lists) to the three arguments, and
+$y^\sigma_i$ is the $D_i$-component of the argument $\sigma(i)$. In particular $\tau$ vanishes when two
+arguments lie in the same $D_i$, and $\Omega_y(u,v)=T(y_1,u_2,v_3)\pm\cdots$ is the alternating matrix
+built from the three bilinear forms $T(y_1,\cdot,\cdot)$, $T(\cdot,y_2,\cdot)$, $T(\cdot,\cdot,y_3)$.
+
+\begin{lemma}\label{lem:hlists}
+In this situation, $\bar h_i=A_h\bar x_i$ for every $h\in H$ and $i=1,2,3$, where $h_i,x_i\in D_i$ are
+the components. Consequently, for every $s$ the components of $\bar h_1,\bar h_2,\bar h_3$ in an $E_s$ with
+$d_s=1$ are $\lambda_s(h)$ times those of $\bar x_1,\bar x_2,\bar x_3$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma_s$ multiply the $D_1$-component by $1+s$. By \eqref{eq:tau3}, $\tau(\sigma_s\cdot,\sigma_s\cdot,
+\sigma_s\cdot)=(1+s)\tau$. Hence $\Omega_{\sigma_sx}(\sigma_sh,\sigma_sv)=(1+s)\Omega_x(h,v)=0$ for all $v$,
+so $\sigma_sh\in\operatorname{rad}\Omega_{\sigma_sx}$. Apply Lemma~\ref{lem:commuting}(b) to
+$y(s)=x+sx_1$, $h(s)=h+sh_1$: $\bar h_1=A_h\bar x_1$. The same for the lists $2,3$. The consequence
+follows from Lemma~\ref{lem:eigen}.
+\end{proof}
+
+\begin{lemma}\label{lem:dec}
+If $R=\alpha\wedge\beta\wedge\gamma$ is decomposable, then $\operatorname{rk}\iota_vR\le2$ for every $v$.
+\end{lemma}
+
+\begin{proof}
+$\iota_vR=\alpha(v)\beta\wedge\gamma-\beta(v)\alpha\wedge\gamma+\gamma(v)\alpha\wedge\beta$ vanishes on
+the common kernel of $\alpha,\beta,\gamma$, of codimension $\le3$; so its rank is at most $3$, hence at most
+$2$ by Lemma~\ref{lem:darboux}.
+\end{proof}
+
+In the notation of Section~\ref{sec:notation}, $J=u_1\wedge u_2\wedge u_3$ is the form of this type with
+$T_{ijk}=1$ for all triples, and it is decomposable.
+
+\subsubsection{Laurent polynomials, primitivity and widths}\label{sec:width}
+Let $\Lambda=\CC[z,z^{-1}]$, a principal ideal domain whose units are $cz^r$ ($c\ne0$, $r\in\ZZ$) and
+whose primes are, up to units, $z-c$ with $c\ne0$. Let $x=(x_v)_{v\in I}$ be variables. An element
+$f\in\Lambda[x]$ is written $f=\sum_\beta f_\beta(z)x^\beta$; its \emph{content} $\operatorname{ct}(f)$ is a
+generator of the ideal of $\Lambda$ generated by the $f_\beta$, and $f$ is \emph{primitive} if
+$\operatorname{ct}(f)$ is a unit, i.e.\ if there is no $c\ne0$ with $f(c,x)=0$ identically.
+
+\begin{lemma}[Gauss]\label{lem:gauss}
+A product of primitive elements of $\Lambda[x]$ is primitive. Every nonzero $f\in\CC(z)[x]$ is
+$f=\kappa f_0$ with $\kappa\in\CC(z)^\times$ and $f_0\in\Lambda[x]$ primitive, uniquely up to units of
+$\Lambda$. If $f_0\in\Lambda[x]$ is primitive and $f_0=gh$ with $g,h\in\CC(z)[x]$, then $f_0=g_0h_0$ with
+primitive $g_0,h_0\in\Lambda[x]$ proportional to $g,h$ over $\CC(z)$.
+\end{lemma}
+
+\begin{proof}
+If $f,g$ are primitive and $c\ne0$, then $f(c,x)$ and $g(c,x)$ are nonzero in the domain $\CC[x]$, so
+$(fg)(c,x)\ne0$. For the second assertion clear denominators and divide by the content. For the third,
+write $g=\kappa g_0$, $h=\kappa'h_0$ with $g_0,h_0$ primitive; then $f_0=\kappa\kappa'g_0h_0$ with
+$g_0h_0$ primitive, so $\kappa\kappa'$ is a unit of $\Lambda$ by the uniqueness in the second assertion;
+absorb it into $g_0$.
+\end{proof}
+
+\paragraph{Widths.} Fix real numbers $b_v\le e_v$ ($v\in I$), the lifts of the endpoints of the arcs
+indexed by the variables. For $0\ne f=\sum f_{r\beta}z^rx^\beta\in\Lambda[x]$ put
+\[
+w(f)=\max\{r+\beta\cdot e: f_{r\beta}\ne0\}-\min\{r+\beta\cdot b:f_{r\beta}\ne0\},
+\]
+where $\beta\cdot e=\sum_v\beta_ve_v$. On the cover $z=w^d$ ($d\ge1$), for $0\ne P=\sum P_{r\beta}w^rx^\beta
+\in\CC[w,w^{-1}][x]$ put
+\[
+\W(P)=\max\{r+d\,\beta\cdot e:P_{r\beta}\ne0\}-\min\{r+d\,\beta\cdot b:P_{r\beta}\ne0\}.
+\]
+These agree with the definitions in Step~\ref{A:cover}.
+
+\begin{lemma}\label{lem:width}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $w(f)\ge0$, with $w(f)=0$ for units of $\Lambda$; and $w(fg)=w(f)+w(g)$ for nonzero $f,g$. The
+same holds for $\W$.
+\item $\W(f(w^d,x))=d\,w(f)$.
+\item If $f=\kappa f_0$ with $\kappa\in\Lambda$, then $w(f_0)\le w(f)$; in particular the width of a
+primitive representative is the least width in its class modulo $\CC(z)^\times\cap\Lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\phi_e(r,\beta)=r+\beta\cdot e$ and $\phi_b(r,\beta)=r+\beta\cdot b$. Since $b\le e$ and
+$\beta\ge0$, $\phi_e\ge\phi_b$ on each monomial, so the maximum of $\phi_e$ is at least the minimum of
+$\phi_b$. For a unit $cz^r$ both extremes equal $r$. For the product, let $f^{\rm top}$ be the sum of the
+terms of $f$ on which $\phi_e$ is maximal, and similarly $g^{\rm top}$; the terms of $fg$ of
+$\phi_e$-weight $\max\phi_e(f)+\max\phi_e(g)$ are exactly those of $f^{\rm top}g^{\rm top}$, which is
+nonzero since $\Lambda[x]$ is a domain, and no term of $fg$ has larger weight. So
+$\max\phi_e(fg)=\max\phi_e(f)+\max\phi_e(g)$; likewise for $\min\phi_b$. The proof for $\W$ is the same with
+the weights $r+d\beta\cdot e$, $r+d\beta\cdot b$. (b) The monomial $z^rx^\beta$ becomes $w^{dr}x^\beta$, of
+weights $d(r+\beta\cdot e)$ and $d(r+\beta\cdot b)$. (c) By (a), $w(f)=w(\kappa)+w(f_0)$ and $w(\kappa)\ge0$.
+\end{proof}

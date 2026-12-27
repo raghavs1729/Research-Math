@@ -1,0 +1,185 @@
+% Part W8: tools used by Stages 1(c) and 2 (charges, a common step, blocks).
+
+\subsection{Tools: charges, a common step, and blocks}\label{sec:w8-tools}
+
+The lemmas of this subsection are finite statements about one normalized failure (Lemmas
+\ref{lem:w8-charge}--\ref{lem:w8-step}) or about one finite set of integers (Lemma~\ref{lem:w8-blocks}).
+We add one input to Lemma~\ref{lem:w8-inputs}:
+\begin{itemize}
+\item[(I10)] (Corollary~\ref{cor:runs-exchange}) if $X,Y$ are distinct sets of a normalized failure and
+$d\ne0$ with $v_X(d)<x$, then $v_Y(d)\le2v_X(d)-1$.
+\end{itemize}
+Indeed $v_{uX_0+s}(d)=v_{X_0}(u^{-1}d)$, so Corollary~\ref{cor:runs-exchange} transports. We use repeatedly
+that, for any set $U$ of residues or of integers and any $d,d'$,
+\begin{equation}\label{eq:w8-vsub}
+v_U(-d)=v_U(d),\qquad v_U(d+d')\le v_U(d)+v_U(d'),
+\end{equation}
+where $v_U(d)=|(U+d)\setminus U|$: the first since $|(U+d)\setminus U|=|U|-|U\cap(U+d)|=|(U-d)\setminus U|$ for
+finite $U$; the second since $(U+d+d')\setminus U\subseteq\bigl((U+d+d')\setminus(U+d')\bigr)\cup\bigl((U+d')\setminus U\bigr)$.
+If $U\subseteq[0,L]$ is a set of integers with $L<p$ and $0\le d<p-L$, the cyclic and the integer exit counts
+of $U$ agree, since $U+d\subseteq[0,p-1]$.
+
+\subsubsection{Charges to the high slack}
+
+\begin{lemma}[charges]\label{lem:w8-charge}
+Let $(A,B,C;\bar q)$ be a normalized failure, $(X,Y,Z)$ a permutation, $q$ a lift and $q'=P-q$.
+\begin{enumerate}[label=(\alph*)]
+\item If $0<q\le\min\{L_Y,L_Z\}$ and $q'>D_Y+D_Z$, then
+\[
+E_X\le|V_Y\cap[0,D_Z]|+|V_Z\cap[0,D_Y]| .
+\]
+\item If $q=-t<0$ and $L_Y\ge D_Z+t-1$, then
+\[
+E_X+t-1\le|V_Y\cap[0,D_Z+t-1]|+|V_Z\cap[0,D_Y+t-1]| .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Here $0<q\le P$, so Lemma~\ref{lem:w8-strip} applies: $E_X=h_Y+h_Z-\sigma_0-\sigma_1\le
+h_Y+h_Z-\sigma_1$. Recall that $\sigma_1$ is the number of positions $w\in[0,q']$ with $w\notin Y_1$ and
+$w\notin q'-Z_1$, where $Y_1=V_Y\cap[0,q']$, $Z_1=V_Z\cap[0,q']$. Let $q-s$ ($0\le s\le D_Y$) be an integer of
+the strip of $Y$ not in $Y$, and put $w=L_Y-q+s$. Since $q\le L_Y$, $w\ge0$; and $w\le L_Y-q+D_Y=q'$ (recall
+$L_Y-q'=q-D_Y$). As $q-s\notin Y$ (or $q-s<0$), $w\notin V_Y$, so $w\notin Y_1$. Its reflection is
+$q'-w=D_Y-s\in[0,D_Y]$, and $D_Y\le q'$ (as $q\le L_Y$); so $w\in q'-Z_1$ if and only if $D_Y-s\in V_Z$.
+Hence each of the $h_Y$ strip holes of $Y$ with $D_Y-s\notin V_Z$ gives a position counted by $\sigma_1$,
+lying in $[q'-D_Y,q']$, and distinct holes give distinct positions. Symmetrically (exchange $Y$ and $Z$ and
+reflect), each strip hole $q-s'$ of $Z$ ($0\le s'\le D_Z$) with $D_Z-s'\notin V_Y$ gives the position
+$D_Z-s'\in[0,D_Z]$, which is not in $q'-Z_1$ (as $L_Z-q+s'\notin V_Z$, using $q\le L_Z$) nor in $Y_1$. Since
+$q'>D_Y+D_Z$, the intervals $[0,D_Z]$ and $[q'-D_Y,q']$ are disjoint. Therefore
+\[
+\sigma_1\ge\bigl(h_Y-|V_Z\cap[0,D_Y]|\bigr)+\bigl(h_Z-|V_Y\cap[0,D_Z]|\bigr),
+\]
+and (a) follows.
+
+(b) Now $q'=P+t\ge L_Y+D_Y\ge L_Y$, and likewise $q'\ge L_Z$, so $V_Y,V_Z\subseteq[0,q']$. As in the proof of
+Lemma~\ref{lem:w8-strip}, $V_Y$ and $q'-V_Z$ are disjoint ($(L_Y-y)+(L_Z-z)=q'$ means
+$y+z+L_X=p+q$), so $\sigma_1:=q'+1-y-z\ge0$, and by Lemma~\ref{lem:w8-ids}(b)
+\[
+\sigma_1=P+t+1-(p-L_X+E_X)=D_Y+D_Z+t+1-E_X ,
+\]
+using $P-p+L_X=D_Y+D_Z$. The $q'-L_Y=D_Y+t$ positions $w=L_Y+1+i$ ($0\le i<D_Y+t$) are not in $V_Y$, and
+$w\notin q'-V_Z$ unless $q'-w=D_Y+t-1-i\in V_Z$. The $D_Z+t$ positions $w\in[0,D_Z+t-1]$ are not in $q'-V_Z$
+(since $q'-w\ge q'-D_Z-t+1=L_Z+1$), and $w\notin V_Y$ unless $w\in V_Y$. The two ranges $[L_Y+1,q']$ and
+$[0,D_Z+t-1]$ are disjoint since $L_Y\ge D_Z+t-1$. Hence
+$\sigma_1\ge(D_Y+t-|V_Z\cap[0,D_Y+t-1]|)+(D_Z+t-|V_Y\cap[0,D_Z+t-1]|)$; comparing with the value of $\sigma_1$
+gives (b).
+\end{proof}
+
+\begin{lemma}[prices]\label{lem:w8-price}
+Let $(A,B,C;\bar q)$ be a normalized failure, $(X,Y,Z)$ a permutation, $q$ a lift with $-p<q\le P$ and
+$q'=P-q$. Let $X_1=V_X\cap[0,q']$, and let $\sigma_1(X,Z)=q'+1-|X_1|-|V_Z\cap[0,q']|$. For every
+$u\in V_Y\cap[0,q']$:
+\[
+\bigl|(X_1+u)\setminus X_1\bigr|\le u+\sigma_1(X,Z),\qquad \sigma_1(X,Z)\ge0 .
+\]
+If moreover $0\le u<p-L_X$, then $v_X(u)\le u+\sigma_1(X,Z)+|X\cap[0,q-D_X-1]|$.
+\end{lemma}
+
+\begin{proof}
+For $a\in V_X$, $u\in V_Y$, $c\in V_Z$ (the deficits of $L_X-a',L_Y-b',L_Z-c'$), $a+u+c=q'$ means
+$a'+b'+c'=L_A+L_B+L_C-q'=p+q$, a forbidden sum. So $X_1+u$ is disjoint from $q'-(V_Z\cap[0,q'])$; in
+particular ($u=0\in V_Y$) $\sigma_1(X,Z)\ge0$. An element of $(X_1+u)\setminus X_1$ either exceeds $q'$ (at
+most $u$ of them, coming from $X_1\cap(q'-u,q']$), or lies in $[0,q']$ and in neither $X_1$ nor
+$q'-(V_Z\cap[0,q'])$ (at most $\sigma_1(X,Z)$ of them). For the last assertion, $X$ is the union of
+$L_X-X_1$ (the elements in $[L_X-q',L_X]=[q-D_X,L_X]$) and $X\cap[0,q-D_X-1]$. An element $x$ of the first part
+with $x-u\notin X$ (residues) has $L_X-x+u\notin X_1$: either $L_X-x+u>q'$, or $L_X-x+u\in[0,q']$ and then
+$x-u\ge q-D_X\ge0$ is an integer of $[0,L_X]$ not in $X$. So the first part contributes at most
+$|(X_1+u)\setminus X_1|$ to $v_X(-u)=v_X(u)$, and the second part at most its size.
+\end{proof}
+
+\subsubsection{A common step}
+
+\begin{lemma}[quotient path]\label{lem:w8-path}
+Let $S$ be a finite set of integers with $|S|\ge2$, $g=\gcd(S-S)$, $N=(\max S-\min S)/g$, and suppose
+$\max S-\min S\le\kappa(|S|-1)$ for a real $\kappa\ge1$. Then $g\le\kappa$, and for every integer $j\ge0$, $jg$ is
+a sum of at most $2k_0+1+\lfloor j/N\rfloor$ elements of $S-S$, where $k_0=\lfloor2\kappa/g\rfloor$.
+Consequently, for every set $U$ of residues or of integers, $v_U(jg)\le\bigl(2k_0+1+j/N\bigr)\max_{d\in S-S}v_U(d)$.
+\end{lemma}
+
+\begin{proof}
+Put $T=(S-\min S)/g\subseteq[0,N]$, a set of integers containing $0$ and $N$ with $\gcd(T-T)=1$ and $|T|=|S|$.
+Then $N\ge|S|-1$ and $gN=\max S-\min S\le\kappa(|S|-1)\le\kappa N$, so $g\le\kappa$. If $N=1$, then $T=\{0,1\}$
+and $j$ is a sum of $j=\lfloor j/N\rfloor$ elements of $T-T$. Let $N\ge2$. In $\ZZ/N\ZZ$ the image $\bar T$ of $T$
+has $|S|-1$ elements ($0$ and $N$ coincide, the other elements of $T$ lie in $[1,N-1]$), and $\bar T-\bar T$
+generates $\ZZ/N\ZZ$ since $\gcd(T-T)=1$. Let $0=w_0,w_1,\dots,w_k=\bar j$ be a shortest path from $0$ to $\bar
+j$ in the Cayley graph of $\ZZ/N\ZZ$ with generating set $\bar T-\bar T$. For even indices $a<b$ the translates
+$\bar T+w_a$ and $\bar T+w_b$ are disjoint: otherwise $w_b-w_a\in\bar T-\bar T$, and replacing $w_a,\dots,w_b$ by
+a single step shortens the path, as $b-a\ge2$. These $\lfloor k/2\rfloor+1$ disjoint translates lie in a group of
+order $N$, so $(\lfloor k/2\rfloor+1)(|S|-1)\le N\le\kappa(|S|-1)/g$. Hence $\lfloor k/2\rfloor\le\kappa/g-1$ and
+$k\le2\lfloor k/2\rfloor+1\le2\kappa/g-1$, so $k\le k_0$. Lifting each step to an element of $T-T\subseteq[-N,N]$
+gives $j\equiv\delta_1+\dots+\delta_k\pmod N$ with $|\delta_1+\dots+\delta_k|\le kN$. For $0\le j\le N$ this gives
+$j=\delta_1+\dots+\delta_k+cN$ with an integer $|c|\le k+1$; as $N\in T-T$ and $T-T=-(T-T)$, $j$ is a sum of at most
+$2k+1\le2k_0+1$ elements of $T-T$. For general $j$ write $j=aN+b$ with $0\le b<N$ and $a=\lfloor j/N\rfloor$.
+Multiplying by $g$ gives the statement, since $g(T-T)=S-S$. The last assertion follows from~\eqref{eq:w8-vsub}.
+\end{proof}
+
+(For $\kappa=10$ and $g=1$ this gives $k\le19$, the bound of the source.)
+
+\begin{lemma}[a common step]\label{lem:w8-step}
+Let $(A,B,C;\bar q)$ be a normalized failure with $r\ge11$ (so that \ref{I:loss} applies), let $q$ be a lift with
+$0<|q|$, put $t=\max\{0,-q\}$, $q'=P-q$, $W=1+|q|+\max_X|E_X|$, and assume
+\begin{equation}\label{eq:w8-stephyp}
+q'>4W+2t,\qquad |q|\le\min_XL_X-4W,\qquad 20W<p-\max_XL_X .
+\end{equation}
+Then there is an integer $g\in[1,10]$ such that for every set $X$ and every integer $j\ge1$
+\[
+v_X(jg)\le 2000\,W\Bigl(\frac{j}{W_E+t}+1\Bigr)+2W .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:w8-collide}, $W_E\ge3$; by Lemma~\ref{lem:w8-ids}(c) and $E_X\ge-|E_X|$,
+$0\le D_X\le E_Y+E_Z\le2W_E$, so $D_Y+D_Z+2t\le4W_E+2t<q'$ and $D_Z+t-1\le 2W_E+t\le L_Y$. Choose $X$ with
+$E_X=W_E$. Lemma~\ref{lem:w8-charge} applies ((a) if $q>0$, with $q\le\min L_X$; (b) if $q<0$) and gives,
+after exchanging the names $Y,Z$ if necessary, a set $S\subseteq V_Y\cap[0,D_Z+t]$ with
+$|S|\ge(W_E+t-1)/2$ if $q<0$ and $|S|\ge W_E/2$ if $q>0$. In both cases $|S|\ge2$ and
+\[
+|S|-1\ge(W_E+t)/5,
+\]
+by integrality: if $W_E+t\ge5$ this follows from $|S|\ge(W_E+t-1)/2$; if $W_E+t\le4$ then $|S|\ge2$ (as
+$|S|\ge3/2$) and $|S|-1=1\ge4/5$. Also $\max S-\min S\le D_Z+t\le2W_E+t\le2(W_E+t)$, so
+Lemma~\ref{lem:w8-path} applies with $\kappa=10$: $g=\gcd(S-S)\le10$ and $k_0\le20$, and $N=(\max S-\min S)/g\ge|S|-1\ge(W_E+t)/5$.
+
+\emph{Prices of differences of $S$.} Let $U\in\{X,Z\}$ and $U'$ the third set (so $\{U,U'\}=\{X,Z\}$). For
+$u\in S\subseteq V_Y\cap[0,q']$ (note $D_Z+t\le q'$) and $0\le u\le 3W<p-L_U$, Lemma~\ref{lem:w8-price} gives
+$v_U(u)\le u+\sigma_1(U,U')+|U\cap[0,q-D_U-1]|$. Here $|U\cap[0,q-D_U-1]|\le\max\{0,q\}\le W$, and
+$u\le D_Z+t\le 2W$. For $\sigma_1(U,U')$: if $q\ge0$, Lemma~\ref{lem:w8-strip} for the pair $(U,U')$ with third
+set $Y$ gives $\sigma_1\le\sigma_0+\sigma_1=h_U+h_{U'}-E_Y\le D_U+D_{U'}+2+W\le 5W+2$; if $q<0$, the computation
+in the proof of Lemma~\ref{lem:w8-charge}(b) gives $\sigma_1=D_U+D_{U'}+t+1-E_Y\le 4W_E+t+1+W\le6W$. So
+$v_U(u)\le 9W+2\le 10W$ (as $W\ge4$), and by~\eqref{eq:w8-vsub} $v_U(d)\le20W$ for $d\in S-S$. Lemma~\ref{lem:w8-path}
+gives, for $j\ge1$,
+\[
+v_U(jg)\le(41+j/N)\cdot20W\le 820W+\frac{100\,W\,j}{W_E+t}.
+\]
+
+\emph{The set $Y$.} If $v_X(jg)<x$, (I10) gives $v_Y(jg)\le2v_X(jg)$. Otherwise $v_X(jg)\ge x$, and
+$v_Y(jg)\le y\le x+|y-x|\le v_X(jg)+2W$, because $|y-x|=|e_Y-e_X|$ and $0\le e_U=E_{U'}+E_{U''}-3-D_U\le2W$
+for every set $U$ (Lemma~\ref{lem:w8-ids}(c)). In both cases
+$v_Y(jg)\le2(820W+100Wj/(W_E+t))+2W$, which implies the claim.
+\end{proof}
+
+\subsubsection{Blocks}
+
+\begin{lemma}[blocks]\label{lem:w8-blocks}
+Let $M\ge1$, $\Lambda\ge1$ and $c_0>0$ be integers, and $f:\{0,1,\dots,M\}\to\{0,1\}$. Suppose that for every
+$j\in[1,2\Lambda]$ the number of $k$ with $0\le k,k+j\le M$ and $f(k)\ne f(k+j)$ is at most $c_0(j+\Lambda)$. Partition
+$\{0,\dots,M\}$ into the blocks $B_i=[i\Lambda,(i+1)\Lambda)$ ($0\le i<\lfloor (M+1)/\Lambda\rfloor$) and a final
+incomplete block. Let $\bar f$ be the function that is constant on each complete block, equal to the majority
+value of $f$ there (ties broken towards $0$), and equal to $0$ on the incomplete block. Then
+\[
+\#\{k:\ f(k)\ne\bar f(k)\}\le 10c_0\Lambda+\Lambda,\qquad
+\#\{i:\ \bar f\ \text{changes between}\ B_i\ \text{and}\ B_{i+1}\}\le 20c_0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Count the pairs $(k,k')$ with $0<k'-k\le2\Lambda$ and $f(k)\ne f(k')$: by hypothesis there are at most
+$\sum_{j=1}^{2\Lambda}c_0(j+\Lambda)\le c_0(2\Lambda^2+\Lambda+2\Lambda^2)\le5c_0\Lambda^2$ of them. A complete block with $\mu$
+minority points ($\mu\le\Lambda/2$) contains at least $\mu(\Lambda-\mu)\ge\mu\Lambda/2$ such pairs (all at distance
+$<\Lambda$). So the total number of minority points in complete blocks is at most $10c_0\Lambda$, which with the
+incomplete block (fewer than $\Lambda$ points) bounds $\#\{f\ne\bar f\}$ by $10c_0\Lambda+\Lambda$. If the majorities of
+$B_i$ and $B_{i+1}$ differ, the majority points of $B_i$ (at least $\Lambda/2$) and of $B_{i+1}$ (at least $\Lambda/2$)
+form at least $\Lambda^2/4$ pairs at distance at most $2\Lambda$ with different values, and these pairs are disjoint for
+different $i$. So there are at most $20c_0$ changes.
+\end{proof}

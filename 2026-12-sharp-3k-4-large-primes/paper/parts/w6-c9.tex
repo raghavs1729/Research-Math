@@ -1,0 +1,72 @@
+% Part III.3, Section 4: Step C9 and the assembly of Theorem C.
+\subsection{The remaining lists}\label{sec:w6-C9}
+
+\begin{proposition}[Step~\ref{C:rest}]\label{prop:w6-C9}
+There is no extremal sequence with $L=4$.
+\end{proposition}
+
+\begin{proof}
+Suppose $L=4$. The cores $X_1,X_2,X_3\subseteq\TT_4$ are finite unions of nondegenerate closed arcs, each of total length
+one, none has a translation period (\ref{Q:arcs}), and $0\notin\inter X_1+\inter X_2+\inter X_3$ (\ref{Q:avoid}). Each has at
+least three components (Proposition~\ref{prop:w6-C7}). If all three had exactly three components and were translates of one
+another, \ref{T:hyp} would hold, which Proposition~\ref{prop:w6-C8} excludes. So Theorem~B$'$, applied to $(X_1,X_2,X_3)$,
+gives a positive integer $d$ such that $dX_1$, $dX_2$, $dX_3$ lie in closed arcs of length at most two. This
+contradicts~\ref{Q:W}.
+\end{proof}
+
+Theorem~B$'$ is used here only through its statement; its proof is the subject of Section~\ref{sec:proofB}. No rationality of
+the endpoints of the cores is needed here: Theorem~B$'$ is stated, and proved, for arbitrary real endpoints (the reduction to
+rational endpoints is Proposition~\ref{prop:w3-approx}, inside its proof).
+
+\subsection{Proof of Theorem C}\label{sec:w6-assembly}
+
+\begin{proof}[Proof of Theorem~C]
+Suppose that no $p_0$ as in Theorem~C exists. Then Conjecture~\ref{conj} fails at infinitely many primes: at each of them
+there are $A,B\subseteq\Zp$ satisfying its hypotheses, with both corrections, for which its conclusion fails. By
+Lemma~\ref{lem:pair-to-trio} each such pair gives an admissible trio $(A,B,-(\Zp\setminus(A+B)))$ that is not solved, with
+the same excess $r$; and the conclusion of Theorem~C for $(A,B)$ is the statement that this trio is solved. Step~\ref{C:ext}
+(Corollary~\ref{cor:rinfty}) chooses at each such prime an extremal failure and a subsequence along which $r\to\infty$ and
+$p/(r+3)\to L\in[4,63/4]$. Steps~\ref{C:half}--\ref{C:circle} apply to this sequence for every value of $L$ in this
+interval (Sections~\ref{sec:C3setting}--\ref{sec:C5arcs}). If $L>4$, Step~\ref{C:above} gives a contradiction
+(Proposition~\ref{prop:above}). If $L=4$, Steps~\ref{C:two}--\ref{C:rest} give a contradiction
+(Propositions~\ref{prop:w6-C7}, \ref{prop:w6-C8} and~\ref{prop:w6-C9}). Hence Conjecture~\ref{conj} fails at only finitely
+many primes, and any $p_0$ larger than all of them has the property stated in Theorem~C.
+\end{proof}
+
+\subsubsection*{The two corrections}
+The corrections of Conjecture~\ref{conj} enter the proof only through the admissibility of trios. In the order of the
+steps:
+\begin{itemize}
+\item \emph{Step~\ref{C:ext}} uses both corrections, in the admissibility of the trio built from a counterexample and of
+every modified trio compared with an extremal failure (Remark~\ref{rem:C1-corrections}).
+\item \emph{Step~\ref{C:half}} uses the first correction at the places listed in Section~\ref{sec:C2-corrections}, items
+(a)--(e) of the first entry, and the second correction at the places listed there in the second entry; the use of the
+second correction in the translate step of the wrap case excludes exactly the profile of Example~\ref{ex:G6}
+(Remark~\ref{rem:ex6}).
+\item \emph{Step~\ref{C:windows}} at $L=4$ uses the first correction twice, both times for two sides of size $r+3$ that are
+translates: in Lemma~\ref{lem:isosum} and in the case of three equal cores at the end of Section~\ref{sec:C4four}.
+\item \emph{Step~\ref{C:three}} uses the first correction for two translates of size $R=r+3$ and the second correction for two
+translates of size $r+4$ with a third set of size $r+3$ (Proposition~\ref{prop:w6-C8}).
+\item \emph{Steps~\ref{C:compact}, \ref{C:circle}, \ref{C:above}, \ref{C:two} and \ref{C:rest}} use no correction
+directly. They use the consequences~\ref{E:min}--\ref{E:exch} and~\ref{E:half} of Steps~\ref{C:ext} and~\ref{C:half} (in whose
+proofs the corrections are used, as just listed), and the minimality~\ref{E:min} is applied in the end only to trios all of whose
+sets have at least $r'+4$ elements, $r'$ being the new excess, which are admissible whatever the corrections are
+(Section~\ref{sec:C3gain}, Proposition~\ref{prop:localopt} through Lemma~\ref{lem:gridradius}, and
+Proposition~\ref{prop:circle}).
+\end{itemize}
+
+\subsubsection*{Ineffectivity}
+The proof gives no value of $p_0$. Step~\ref{C:ext} assumes failures at infinitely many primes and passes to a subsequence;
+Steps~\ref{C:half}--\ref{C:rest} pass to further subsequences, use weak and Hausdorff limits, and derive a contradiction for
+the limit objects (Steps~\ref{C:compact}--\ref{C:circle} and the constants $\eta,\eta'$ there are obtained by contradiction,
+with no estimate in terms of $p$). None of the steps bounds the largest prime at which a failure can occur, and we do not
+know any algorithm that would extract such a bound from the proof as written.
+
+\subsubsection*{What this proof of Theorem~C rests on}
+The assembly above is a complete deduction from the statements of Steps~\ref{C:ext}--\ref{C:rest}, of
+Theorem~A (used in Step~\ref{C:above}) and of Theorem~B$'$ (used in Step~\ref{C:rest}). The proofs of all these steps and of
+Theorems~A and~B$'$ are written in Sections~\ref{sec:proofA}--\ref{sec:proofC}; the three algebraic inputs of
+Proposition~\ref{prop:w2-tri} are proved in Appendix~\ref{sec:alg-inputs}, and the computations used in proofs (the certificates of
+Proposition~\ref{prop:runs3} in Step~\ref{C:half}, and one linear-algebra check in Lemma~\ref{lem:w2-tri1}(c)) are described in
+Section~\ref{sec:programs} and Appendix~\ref{sec:w9-programs}. The other computations listed in Section~\ref{sec:programs} are illustrations or
+tests, and no proof uses them.

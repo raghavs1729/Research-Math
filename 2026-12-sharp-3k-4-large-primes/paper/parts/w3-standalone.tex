@@ -1,0 +1,52 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\textwidth=15.5cm
+\oddsidemargin=0.3cm
+\evensidemargin=0.3cm
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{step}{Step}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremBp}{Theorem B$'$}
+\newtheorem*{theoremC}{Theorem C}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\Zp}{\ZZ/p\ZZ}
+\newcommand{\und}{\quad\text{and}\quad}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\W}{\mathcal{W}}
+\providecommand{\todo}[1]{\par\noindent\fbox{\parbox{0.95\linewidth}{\textbf{To do.} #1}}\par}
+
+% Labels of main.tex and Part I, produced by parts/code/w3/build.sh from a full build.
+\makeatletter\IfFileExists{code/w3/labels.aux}{\input{code/w3/labels.aux}}{}\makeatother
+\begin{document}
+\title{Part II: proof of Theorem B$'$ (standalone draft)}
+\maketitle
+\setcounter{section}{5}
+\section{Proof of Theorem B$'$}\label{sec:proofB-standalone}
+\makeatletter\def\input@path{{../}}\makeatother
+\input{parts/w3-sec6}
+\bibliographystyle{amsplain}
+\bibliography{../refs,w3-refs}
+\end{document}

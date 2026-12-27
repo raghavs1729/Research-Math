@@ -1,0 +1,789 @@
+% Step C4: excluding windows on the cores.
+\subsection{Windows on the cores}\label{sec:C4}
+
+A \emph{window} of length $\ell$ for a set $Y\subseteq G$ and a nontrivial character $\chi$ of $G$ is a closed arc
+$J\subseteq\TT$ of length $\ell$ with $\chi(Y)\subseteq J$. By Lemma~\ref{lem:group}(c), $\chi(x)=c\cdot x$ with
+$c\notin\Lambda$. Put $n_p=\sum_kc_k\xi_{p,k}\bmod p$; since $c\notin\Lambda$, $n_p\ne0$ for large $p$, and
+$\chi(\phi_p(a))=an_p/p\bmod1$. Let $d_p=n_p^{-1}\bmod p$.
+
+\begin{lemma}[transfer of windows]\label{lem:transfer}
+Let $\chi$ be a nontrivial character of $G$ and $J$ a closed arc of length $\ell<1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\chi(K_i)\subseteq J$, then $\operatorname{diam}_{d_p}X_{i,p}\le(\ell+o(1))p$.
+\item If $\chi(X_i)\subseteq J$, then all but $o(p)$ points of $X_{i,p}$ lie in a progression of difference $d_p$
+with at most $(\ell+o(1))p$ terms.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $\epsilon>0$ let $J_\epsilon$ be the open $\epsilon$-neighborhood of $J$ in $\TT$. The set of $a\in\Zp$ with
+$an_p/p\in J_\epsilon$ is $\{d_pt: t\in\ZZ,\ t/p\in J_\epsilon\}$, a progression of difference $d_p$ with at most
+$(\ell+2\epsilon)p+1$ terms. (a) $\chi$ is uniformly continuous on $\T$ (it extends to $\T$ as $x\mapsto c\cdot x$), and
+by Hausdorff convergence $\phi_p(X_{i,p})$ is eventually within any given distance of $K_i$; so eventually
+$\chi(\phi_p(X_{i,p}))\subseteq J_\epsilon$. (b) The closed set $F=\{x\in\T:\ c\cdot x\notin J_\epsilon\}$ has
+$\limsup_p\sigma_{i,p}(F)\le\sigma_i(F)=\mu(D_i\cap F)\le\mu(D_i\setminus X_i)=0$. Let $\epsilon\to0$ slowly.
+\end{proof}
+
+\subsubsection{Above four}\label{sec:C4above}
+
+\begin{proposition}[no two short windows above four]\label{prop:above4}
+Let $L>4$. No nontrivial character of $G$ puts both $X_1$ and $X_2$ in windows of length $2\alpha$.
+\end{proposition}
+
+By Lemma~\ref{lem:transfer}(b) and $2\alpha p=(2+o(1))R$, it suffices to prove:
+
+\begin{proposition}\label{prop:above4grid}
+Let $L>4$. There are no subsequence and $m_p\in\Zp\setminus\{0\}$ such that, for $Y\in\{X_{1,p},X_{2,p}\}$, all but $o(R)$
+points $a$ of $Y$ have $am_p\bmod p$ in an interval of at most $(2+o(1))R$ consecutive residues.
+\end{proposition}
+
+The proof occupies the rest of this subsection. In it, $A=X_{1,p}$, $B=X_{2,p}$ and $S=A+B=\Zp\setminus(-X_{3,p})$
+(by~\ref{E:sat}); so $|A|,|B|=R+o(R)$ and $|S|=|A|+|B|+r=3R+o(R)$ (Lemma~\ref{lem:sizes}, \ref{E:range}).
+
+\emph{Coordinates.} For a nonzero multiplier $m=m_p$ let $\iota(a)=L\,(am\bmod p)/p\in\TT_L=\RR/L\ZZ$. Then
+$\iota(a+a')=\iota(a)+\iota(a')$, consecutive residues $am$ are at distance $L/p=(1+o(1))/R$, and the measures
+$\frac1R\sum_{a\in Y}\delta_{\iota(a)}$ of subsets $Y\subseteq\Zp$ are dominated by
+$\frac1R\sum_{a\in\Zp}\delta_{\iota(a)}$, which converges weakly to Lebesgue measure on $\TT_L$. Hence every weak limit of
+such measures has a density with values in $[0,1]$ (\emph{grid bound}). We use \emph{units}: a set of $k$ residues has mass
+$k/R$. Weak limits are taken along subsequences, which we do not rename. For a multiplier as above write $f_A,f_B,s$ for
+the densities of the weak limits of the measures of $A,B,S$, and $A_*,B_*$ for Hausdorff limits of $\iota(A),\iota(B)$.
+Then $\int f_A=\int f_B=1$ and $\int s=3$.
+
+\begin{enumerate}[label=\textup{(D\arabic*)}]
+\item\label{D:dom} \emph{Domination.} If $x\in A_*$ then $f_B(y-x)\le s(y)$ for almost every $y$; likewise with $A,B$
+exchanged. (Take $x_p\in A$ with $\iota(x_p)\to x$; $x_p+B\subseteq S$, and the measure of $\iota(x_p+B)$ is the
+translate of that of $\iota(B)$.) In particular $\operatorname{supp}f_A\subseteq A_*$.
+\item\label{D:hole} \emph{Holes.} If $q$ lies in the support of the measure $(1-s)\,dy$, then $f_A(x)+f_B(q-x)\le1$ for
+almost every $x$. (There are $z_p\notin S$ with $\iota(z_p)\to q$, by the portmanteau theorem applied to the complements;
+$A$ and $z_p-B$ are disjoint, so the sum of their measures is dominated by the grid measure.)
+\item\label{D:E8} \emph{Diameters.} There is no integer $q\ge1$ and closed arcs $I,J\subseteq\TT_L$ with $|I|+|J|<L$,
+$qA_*\subseteq I$, $qB_*\subseteq J$. (Otherwise, for small $\epsilon$ and large $p$, $q\iota(a)$ is within $\epsilon$ of $I$
+for all $a\in A$, so $A$ lies in a progression of difference $(qm_p)^{-1}$ with at most $(|I|+2\epsilon)p/L+1$ terms, and
+likewise $B$; the two diameters total less than $p$, contrary to~\ref{E:diam}.)
+\end{enumerate}
+
+\begin{lemma}[retained sums]\label{lem:P0}
+Let $A_0\subseteq A$, $B_0\subseteq B$ with $|A\setminus A_0|,|B\setminus B_0|=o(R)$. Then $\liminf|A_0+B_0|/R>2$.
+\end{lemma}
+
+\begin{proof}
+By Cauchy--Davenport $|A_0+B_0|\ge|A_0|+|B_0|-1=2R-o(R)$. Suppose $|A_0+B_0|/R\to2$ along a subsequence. The trio
+$(A_0,B_0,C')$ with $C'=-(\Zp\setminus(A_0+B_0))$ avoids zero and has excess $r'=|A_0+B_0|-|A_0|-|B_0|=o(R)$, while
+its sizes are $R-o(R)$, $R-o(R)$ and $(L-2+o(1))R$; so it is admissible with $r'<r$ and, by~\ref{E:min}, solved. In a
+common step the progressions for $A_0,B_0$ have at most $R+o(R)$ terms. Take $\iota$ with the inverse of that step. As
+$|A_0|,|B_0|=R-o(R)$, after independent translations the measures of $A_0$, $B_0$ converge to Lebesgue measure on
+$[0,1]$, and that of $A_0+B_0$ to Lebesgue measure on $[0,2]$ (it lies in $[0,2+o(1)]$ and has mass $2+o(1)$).
+
+If some $u\in A_*\cup B_*$, say $u\in A_*$, has a representative in $(2,L-1)$, take $x_p\in A$ with $\iota(x_p)\to u$;
+the sets $A_0+B_0$ and $x_p+B_0$ lie in $S$ and their limits are Lebesgue measure on the disjoint arcs $[0,2]$ and
+$[u,u+1]$, of total mass $3=\int s$; by the grid bound $s=1_{[0,2]\cup[u,u+1]}$. For every $z\in A_*$,
+\ref{D:dom} gives $[z,z+1]\subseteq\operatorname{supp}s=[0,2]\cup[u,u+1]$, so $z\in[0,1]\cup\{u\}$; likewise for $B_*$.
+By~\ref{D:E8} (arcs $[0,u]$ or $[u,L+1]$ for both sets), $u\ge L/2$ and $L+1-u\ge L/2$, so $2u\bmod L\in[0,2]$ and
+$2A_*,2B_*\subseteq[0,2]$: this contradicts~\ref{D:E8} with $q=2$, as $4<L$.
+
+Otherwise $A_*\cup B_*\subseteq[-1,2]$. Let $s_0,t_0\ge0$ be the largest excursions of $A_*\cup B_*$ to the left of $0$
+and to the right of $1$, attained at points $y_-,y_+$. By~\ref{D:dom} with the opposite retained set, the arcs
+$[y_-,y_-+1]$ and $[y_+,y_++1]$ carry $s=1$; their parts $[-s_0,0)$ and $(2,2+t_0]$ lie outside $[0,2]$ and are disjoint
+as $2+t_0+s_0\le4<L$. So $3=\int s\ge2+s_0+t_0$, and $A_*,B_*$ lie in arcs of length $1+s_0+t_0\le2$, contradicting~\ref{D:E8}.
+\end{proof}
+
+\emph{Setup.} Suppose $m_p$ as in Proposition~\ref{prop:above4grid} exists. For $Y\in\{A,B\}$ the measures of the
+points in the intervals converge, along a subsequence, to measures with densities $f_A,f_B$ supported in closed arcs of
+length at most $2$; translate $A$ and $B$ independently so that the smallest arcs within these windows containing the
+supports are $[0,a]$ and $[0,b]$, the \emph{tight spans}. Then $1\le a,b\le2$, the endpoints $0,a$ lie in
+$\operatorname{supp}f_A\subseteq A_*$, and $0,b$ in $\operatorname{supp}f_B\subseteq B_*$. Put
+\[
+D=a+b,\quad h=D-2,\quad \Delta_A=2-a,\quad\Delta_B=2-b,\quad g=L-D>\Delta_A+\Delta_B,\quad E=\int_D^Ls .
+\]
+By the portmanteau theorem all but $o(R)$ points of $A$ satisfy $\iota(a)\in[-o(1),a+o(1)]$, and likewise for $B$; let
+$A_0,B_0$ be these points. Then $A_0+B_0\subseteq S$ lies in $[-o(1),D+o(1)]$, so by Lemma~\ref{lem:P0}
+$\int_0^Ds>2$ and $E<1$.
+
+\emph{Hypotheses kept below.} In what follows we work with \emph{spans} $[0,a]$, $[0,b]$ with $1\le a,b\le2$ such that:
+the supports of $f_A,f_B$ lie in the spans; the four endpoints lie in $A_*$, $B_*$ respectively; $E<1$ (with $E$ the
+$s$-mass outside $[0,D]$); $\min\{a,b\}<2$; and, if one span has length $2$, the other density has both endpoints of its
+span in its support. The tight spans satisfy all of these except possibly $\min\{a,b\}<2$.
+
+\emph{The case $a=b=2$.} If $E>0$, the sets $A_0,B_0$ have $|A_0+B_0|\le(3-E+o(1))R$. The trio $(A_0,B_0,
+-(\Zp\setminus(A_0+B_0)))$ avoids zero, has excess at most $(1-E+o(1))R<r$ and sizes $R-o(R)$, $R-o(R)$,
+$(L-3+E+o(1))R$, so it is admissible and, by~\ref{E:min}, solved; its common step puts $A_0,B_0$ in progressions with at
+most $(2-E+o(1))R$ terms. Restart the whole argument with the inverse of this step as the new multiplier: the new tight
+spans are at most $2-E<2$. If $E=0$, Lemma~\ref{lem:equalspans} below gives a contradiction. So we may assume all the
+hypotheses kept.
+
+\begin{lemma}[equal spans two]\label{lem:equalspans}
+The tight spans cannot be $a=b=2$ with $E=0$.
+\end{lemma}
+
+\begin{proof}
+Work in half units: positions are multiplied by $1/2$ and masses too, so the circle is $\TT_P$ with $P=L/2=2+\epsilon$,
+$\epsilon>0$, densities stay in $[0,1]$, the inputs have mass $1/2$ and tight spans $[0,1]$, and $s$ is supported in
+$[0,2]$ with mass $3/2$. Write $X=A_0$, $Y=B_0$ and $f_X,f_Y$ for their densities, $X^*=A_*$, $Y^*=B_*$.
+
+\emph{Gaps.} By~\ref{D:E8} (two arcs of length $1<P/2$) some point lies in $X^*\cup Y^*$ outside $[0,1]$; say $x\in X^*$.
+By~\ref{D:dom}, $x$ and $x+1$ (translates of the endpoints $0,1\in\operatorname{supp}f_Y$) lie in
+$\operatorname{supp}s\subseteq[0,2]$ modulo $P$. So $x=2-t$ with $0\le t\le1-\epsilon$, and $f_Y=0$ on $(t,t+\epsilon)$,
+since $x+(t,t+\epsilon)=(2,P)$ carries no mass of $s$. The same holds with $X,Y$ exchanged.
+
+\emph{Projection modulo the span.} Let $m$ be the span of $X$ in residues ($X$ lies in $\{0,\dots,m\}$ after
+translation, $0,m\in X$ and $m=(2+o(1))R$); $Y$ lies in $\{0,\dots,m+o(m)\}$. Project to $\ZZ/m\ZZ$: the images
+$\bar X,\bar Y$ have $m/2+o(m)$ elements. \emph{Claim: $|\bar X+\bar Y|=m-o(m)$.} Otherwise, along a subsequence,
+$|\bar X+\bar Y|\le(1-c)m$; by Kneser's theorem with $H$ the stabilizer of $\bar X+\bar Y$,
+$(1-c)m\ge|\bar X+H|+|\bar Y+H|-|H|\ge m-|H|-o(m)$, so $H$ has index $k\le1/c+o(1)$. As $\bar X+\bar Y\ne\ZZ/m\ZZ$ is a
+union of $H$-cosets, if $\bar X,\bar Y$ meet $i,j$ cosets then $i+j-1\le k-1$, while $i,j\ge k/2-o(1)$; hence
+$i=j=k/2$ and $\bar X,\bar Y$ fill their cosets up to $o(m)$ elements. These cosets are residue classes modulo $k$, so
+$f_X=f_Y=1/2$ almost everywhere on $[0,1]$, contradicting the gaps. The same holds modulo the span of $Y$.
+
+\emph{Missing sums.} Let $\ell$ and $r_1$ be the densities of the weak limits of the measures of $[0,m]\setminus S$ and of
+$([m,2m]\setminus S)-m$ (in half units both live on $[0,1]$). For all but $o(m)$ residues $c$ in $\bar X+\bar Y$, one of
+$c,c+m$ is a sum $x+y$, $x\in X$, $y\in Y$ (for $c$ at distance $\ge o(m)$ from $0$ and $m$, only these two lifts are
+possible). If $c\in Y$ then $c=0+c$ and $c+m=m+c$ are both in $S$. So, except for $o(m)$ residues, the events $c\in Y$,
+$c\notin S$, $c+m\notin S$ are pairwise exclusive, and $f_Y+\ell+r_1\le1$ almost everywhere on $[0,1]$. The integrals
+add to $1/2+(2-3/2)=1$; hence $f_Y+\ell+r_1=1$. Exchanging $X,Y$ (the shift is $m'=m+o(m)$) gives $f_X=f_Y=:f$ and
+\begin{equation}\label{eq:pc1}
+f+\ell+r_1=1\quad\text{a.e. on }[0,1].
+\end{equation}
+
+\emph{Signs.} Let $\mathcal U,\mathcal V$ be the closed supports of $\ell\,dx$ and $r_1\,dx$, and
+$\gamma(t)=2\int_0^tf-t$, so $\gamma(0)=\gamma(1)=0$. By~\ref{D:hole} at $u\in\mathcal U$ and at $1+v$, $v\in\mathcal V$,
+\begin{equation}\label{eq:pc2}
+f(x)+f(u-x)\le1\ \text{a.e. on }(0,u),\qquad f(x)+f(1+v-x)\le1\ \text{a.e. on }(v,1);
+\end{equation}
+integrating, $\gamma\le0$ on $\mathcal U$ and $\gamma\ge0$ on $\mathcal V$, with equality in~\eqref{eq:pc2} almost
+everywhere when $\gamma$ vanishes at the point. Hence $\ell=0$ a.e.\ on $\{\gamma>0\}$ and $r_1=0$ a.e.\ on $\{\gamma<0\}$.
+
+\emph{Monotonicity from shifts.} We use twice the following fact. \emph{If $\phi\in L^1(I)$ on an interval $I=(\alpha_0,
+\beta_0)$ and there are $h_n\downarrow0$ with $\phi(x+h_n)\le\phi(x)$ for almost every $x\in(\alpha_0,\beta_0-h_n)$, then
+$\phi$ agrees almost everywhere with a nonincreasing function.} Indeed the set $\mathcal R$ of $h\in(0,\beta_0-\alpha_0)$
+with this property is closed under addition (when the sum stays in range), and closed in $(0,\beta_0-\alpha_0)$ by
+continuity of translation in $L^1$ applied to $\int(\phi(x+h)-\phi(x))_+dx$ over $(\alpha_0,\beta_0-h-\delta)$; the
+multiples of the $h_n$ are dense, so $\mathcal R$ is everything; comparing averages of $\phi$ over $(x,x+\eta)$ and
+$(y,y+\eta)$ for Lebesgue points $x<y$ gives the claim. The same holds for nondecreasing.
+
+\emph{Zero sets.} Let $u_0$ be the essential supremum of $\{\gamma=0,\ell>0\}$ ($0$ if this set is null) and $w_0$ the
+essential infimum of $\{\gamma=0,r_1>0\}$ ($1$ if null). For $0<v<u_0$ the set $Q$ of $a\in\mathcal U\cap(v,1)$ with
+$\gamma(a)=0$ has positive measure, and equality holds in~\eqref{eq:pc2} at each $a\in Q$; by Steinhaus' theorem (via
+continuity of translation in $L^1$) $Q-Q$ contains an interval $(-\eta,\eta)$, and comparing equality at $a$ and $a+h$
+gives $f(x+h)=f(x)$ a.e.\ on $(0,v)$ for $0<h<\eta$; so $f$ is constant on $(0,u_0)$, and as $\gamma$ has zeros there,
+$f=1/2$ a.e.\ on $(0,u_0)$. Likewise $f=1/2$ on $(w_0,1)$. As $f$ vanishes on an interval, $u_0<w_0$. Since $\gamma$ is
+absolutely continuous, $\gamma'=2f-1=0$ a.e.\ on $\{\gamma=0\}$; by~\eqref{eq:pc1} and the definitions of $u_0,w_0$,
+$\{\gamma=0\}\cap(u_0,w_0)$ is null. On $(0,u_0)$, $\gamma=0$ and $r_1=0$ a.e.; on $(w_0,1)$, $\ell=0$ a.e.
+
+\emph{Case 1: a positive component $(y_0,z)$ of $\{\gamma>0\}$ with $u_0<z<w_0$.} For small $\delta$, $\ell=0$ on
+$(z-\delta,z)$, so $\int_{z-\delta}^zr_1=\int_{z-\delta}^z(1-f)=(\delta+\gamma(z-\delta))/2\ge\delta/2$; hence $z\in\mathcal V$
+and $z-h_n\in\mathcal V$ for some $h_n\downarrow0$. Equality in~\eqref{eq:pc2} at $z$ and the inequality at $z-h_n$ give
+$f(x-h_n)\le f(x)$ on $(z,1)$; so $f$ is nondecreasing on $(z,1)$, $\gamma$ is convex there, and $\gamma\le0$ on $[z,1]$;
+thus $\gamma<0$ a.e.\ on $(z,w_0)$, and in the same way $z\in\mathcal U$ with $z+h_n'\in\mathcal U$, $h'_n\downarrow0$, so
+$f$ is nonincreasing on $(0,z)$. Letting $h\to0$ in~\eqref{eq:pc2} at $z+h$ with $0<x<h$ gives $f(0+)+f(z+)\le1$, and
+equality at $z$ gives $f(0+)+f(z-)=1$; symmetrically $f(z-)+f(1-)\le1=f(z+)+f(1-)$. So $f(z-)=f(z+)$, and this common
+value is the essential infimum of $f$, which is $0$. As $f=0$ on some interval and is monotone on each side of $z$, it
+vanishes on an interval adjacent to $z$ on at least one side. If on the left, $(z-\eta,z)$, equality at $z$ gives $f=1$
+on $(0,\eta)$. Let $b_1$ be the infimum of the support of $f$ restricted to $[z,1]$; $f>0$ a.e.\ on $(b_1,1)$ by
+monotonicity (and $b_1<1$, as otherwise equality at $z$ in the second form of~\eqref{eq:pc2} would force $f=1$ on $(z,1)$).
+By~\ref{D:dom}, translating $1_{(0,\eta)}\le f$ by points of $\operatorname{supp}f\cap(b_1,1)\subseteq Y^*$ gives $s=1$ on
+$(b_1,1)$. As $f(z+)=0$, $\gamma<0$ on $(z,1)$, so $r_1=0$ there and $s=1-\ell=f$ on $(z,1)$ by~\eqref{eq:pc1}; so $f=1$ on
+$(b_1,1)$ and $b_1>z$. We now show that $f=1_K$ with $K=[0,\kappa]\cup[\tfrac12+\kappa,1]$, $\kappa=z/2\in(0,\tfrac12)$. On $(z,1)$ we have shown $f=0$ on
+$(z,b_1)$ and $f=1$ on $(b_1,1)$, so $s=f=0$ on $(z,b_1)$. On $(0,z)$, $f$ is nonincreasing with $f(x)+f(z-x)=1$ (equality at $z$). Let
+$\sigma$ be the supremum of $\operatorname{supp}f\cap[0,z]$; as $f=0$ on $(z-\eta,z)$, $\sigma\le z-\eta<z$, and as $f$ is nonincreasing on
+$(0,z)$, $f>0$ almost everywhere on $(0,\sigma)$. Suppose $\sigma>z/2$, and take $y\in\operatorname{supp}f\cap[0,z]$ with $z/2<y\le\sigma$
+(it exists by the definition of $\sigma$). Then $y\in Y^*$ by~\ref{D:dom}, and~\ref{D:dom} gives $f(x-y)\le s(x)=0$ for almost every
+$x\in(z,b_1)$, that is, $f=0$ almost everywhere on $(z-y,b_1-y)$. The interval $(z-y,\min\{\sigma,b_1-y\})$ is nonempty ($z-y<z/2<\sigma$ and
+$z<b_1$) and lies in $(0,\sigma)$, where $f>0$ almost everywhere: a contradiction. So $\sigma\le z/2$, $f=0$ on $(z/2,z)$, and
+$f(x)=1-f(z-x)=1$ on $(0,z/2)$. The total mass $\int f=z/2+(1-b_1)=1/2$ gives $b_1=\tfrac12+\kappa$. If instead the vacant interval is on
+the right, the same argument after the reflection $x\mapsto1-x$ gives the same form. By~\ref{D:dom} and the
+total mass, $s=1_{K+K}$ with $K+K=[0,2\kappa]\cup[\tfrac12+\kappa,1+\kappa]\cup[1+2\kappa,2]$ (three disjoint arcs of total length
+$3/2$). Every $x\in X^*\cup Y^*$ satisfies $x+K\subseteq K+K$ modulo $P$. If $x\in[0,1]$, testing $x+[0,\kappa]$ gives $x\in K$.
+Otherwise $x=2-t$ with $(t,t+\epsilon)\subseteq(\kappa,\frac12+\kappa)$; $x+[0,\kappa]$ ends above $1+\kappa$, so lies in
+$[1+2\kappa,2]$, giving $t\le1-2\kappa$; and $x+[\frac12+\kappa,1]$ reduces modulo $P$ to an arc starting below $\frac12+\kappa$,
+so lies in $[0,2\kappa]$, giving $t\ge1-2\kappa-\epsilon$. With $y=3\kappa$ and $x=1+2\kappa+\sigma$ this reads
+$\max\{0,\frac12-y+\epsilon\}\le\sigma\le\min\{\epsilon,1-y\}$, so $\frac12\le y\le1$, $\epsilon\le\frac12$, and
+$3x-2P=2y-1+3\sigma-2\epsilon\in[0,1-\epsilon]$, while $3K\subseteq[0,y]\cup[y-\frac12-\epsilon,1-\epsilon]$ modulo $P$. These sets lie in
+one arc of length at most $1$ (check the cases $y\ge1-\epsilon$, $y<1-\epsilon$, and the sign of $y-\frac12-\epsilon$). So
+$3X^*,3Y^*$ lie in arcs of length $1$ each (in half units), total $2<P$: contrary to~\ref{D:E8}.
+
+\emph{Case 2: otherwise.} Every positive component of $\gamma$ meeting $(u_0,w_0)$ ends at or after $w_0$, so there is
+$z\in[u_0,w_0]$ with $\gamma\le0$ on $[0,z]$ and $\gamma\ge0$ on $[z,1]$; then $\gamma(z)=0$, $r_1=0$ a.e.\ on $(0,z)$ and
+$\ell=0$ a.e.\ on $(z,1)$, so by~\eqref{eq:pc1} $s=f$ on $(0,z)$ and $s(1+\cdot)=f$ on $(z,1)$. Take the exterior point
+$x=2-t$ with $f=0$ on $(t,d)$, $d=t+\epsilon$. Then $\gamma(d)=\gamma(t)-\epsilon$, which excludes $t\le z\le d$. If $d<z$:
+by~\ref{D:dom}, $f(y+d)\le s(y+d+x)=s(y+P)=s(y)=f(y)$ for a.e.\ $y\in(0,\min\{z,1-d\})$. If $z\le1-d$, integrating over
+$(0,z)$ gives $\gamma(z+d)\le\gamma(d)+\gamma(z)\le-\epsilon<0$, while $z+d\in[z,1]$; if $1-d<z$, integrating over $(0,1-d)$
+gives $0=\gamma(1)\le\gamma(d)+\gamma(1-d)<0$. If $t>z$, apply the reflection $x\mapsto1-x$ to both inputs and $y\mapsto2-y$ to
+the sums: the sign pattern of $\gamma$ is preserved with $1-z$ in place of $z$, and the gap becomes $(1-d,1-t)$ with right
+end below $1-z$; the previous case applies.
+\end{proof}
+
+\emph{Holes.} From now on the hypotheses kept hold. For $q\in\operatorname{supp}((1-s)\,dy)$:
+\begin{itemize}
+\item if $0\le q\le\min\{a,b\}$, then integrating~\ref{D:hole} over $(0,q)$ gives $F_A(q)+F_B(q)\le q$, where
+$F_A(x)=\int_0^xf_A$; as $F_A(q)\ge1-(a-q)$ and $F_B(q)\ge1-(b-q)$, $q\le h$;
+\item if $\max\{a,b\}\le q\le D$, reflecting the spans gives $D-q\le h$;
+\item if $b\le q\le a$ (say $b\le a$), integrating~\ref{D:hole} over $(q-b,q)$ gives $(1-(a-b))+1\le b$, so $a=2$, $f_A=1$
+on $[0,a]\setminus[q-b,q]$ and equality holds in~\ref{D:hole} on $(q-b,q)$; two such points $q<q'$ would give $f_A=1$ on
+$(q,q')$ and then $f_B=0$ near $0$, contrary to $0\in\operatorname{supp}f_B$; so this strip carries no hole mass.
+\end{itemize}
+Let $U(x)=1-s(x)$ and $V(x)=1-s(D-x)$ for $0<x<h$, zero elsewhere, with closed supports $\mathcal U,\mathcal V$ (of the
+measures $U\,dx$, $V\,dx$). As $h\le\min\{a,b\}$ and $2\ge\max\{a,b\}$, $\int(U+V)=D-\int_0^Ds=D-3+E$. For $u\in\mathcal U$,
+$v\in\mathcal V$,
+\begin{equation}\label{eq:pe2}
+F_A(u)+F_B(u)\le u,\qquad F_A(a-v)+F_B(b-v)\ge2-v,
+\end{equation}
+with equality in~\ref{D:hole} (at $u$, resp.\ at $D-v$) almost everywhere on the overlap when equality holds here.
+
+\begin{lemma}[remainders]\label{lem:remainders}
+The functions $J_A(x)=1-f_A(x)-U(x)-V(a-x)$ on $(0,a)$ and $J_B(x)=1-f_B(x)-U(x)-V(b-x)$ on $(0,b)$ are nonnegative
+almost everywhere, and $\int J_A=\Delta_B-E$, $\int J_B=\Delta_A-E$.
+\end{lemma}
+
+\begin{proof}
+By~\ref{D:dom} with the points $0,b\in B_*$: $f_A\le s$ and $f_A(x)\le s(x+b)$, i.e.\ $U\le1-f_A$ and $V(a-\cdot)\le1-f_A$.
+It suffices that $\mathcal U\cap(a-\mathcal V)$ and $\mathcal U\cap(b-\mathcal V)$ are finite. Order $a\ge b$, $k=a-b$. If
+$u\in\mathcal U$, $v\in\mathcal V$, $u+v=b$, subtracting the two inequalities of~\eqref{eq:pe2} gives
+$F_A(u+k)-F_A(u)\ge\Delta_B$, so $k\ge\Delta_B$, $a=2$, $k>0$ (as $\min\{a,b\}<2$), equality throughout and $f_A=1$ on
+$(u,u+k)$. Then no point of $\mathcal U$ lies in $(u,u+k]$ (at such $u'$, \ref{D:hole} with $f_A=1$ on $(u,u')$ gives $f_B=0$
+on $(0,u'-u)$), and no point $q'$ of $b-\mathcal V$ lies in $(u-k,u)$ (\ref{D:hole} at $a+q'$ with $f_A=1$ on $(u,u+k)$
+gives $f_B=0$ on $(b+q'-u,b)$, contrary to $b\in\operatorname{supp}f_B$). So these contacts are $k$-separated, hence
+finite. If $u+v=a$, subtracting gives $F_B(u-k)-F_B(u)\ge\Delta_A$, so $a=2$, equality throughout, $f_B=0$ on $(u-k,u)$, and
+equality in~\ref{D:hole} at $u$ on $(0,u)$. Two such contacts $u<u'$ with $u'-u=\rho<k$ give $f_B=0$ on $(u,u')$, hence
+$f_A=1$ on $(0,\rho)$ by equality at $u'$, and $f_A(x+\rho)=f_A(x)$ on $(0,u)$ by comparing equality at $u$ and $u'$; so
+$f_A=1$ on $(0,u')$ and $f_B=0$ on $(0,u')$, contrary to $0\in\operatorname{supp}f_B$. So these contacts are finite. The
+integrals follow from $\int f_A=1$ and $\int(U+V)=D-3+E$.
+\end{proof}
+
+\begin{lemma}[no reversal]\label{lem:noreversal}
+Let $a\ge b$ and $\mathcal Q=b-\mathcal V$. Then $q\ge u$ for all $q\in\mathcal Q$, $u\in\mathcal U$.
+\end{lemma}
+
+\begin{proof}
+Suppose not. The infimum of $u-q$ over pairs with $q<u$ is attained and positive: a sequence of such pairs with
+$u_n-q_n\to0$ would converge to a contact $c=u=q$ of the first kind in Lemma~\ref{lem:remainders}, near which there is no
+point of $\mathcal U$ in $(c,c+k]$ and none of $\mathcal Q$ in $(c-k,c)$, so $q_n\ge c\ge u_n$ eventually. Take a minimizing
+pair $q<u$; then $(q,u)$ meets neither support, so $U=V(b-\cdot)=0$ there and, by Lemma~\ref{lem:remainders},
+$F_B(u)-F_B(q)\ge u-q-\Delta_A+E$. Subtracting the inequalities of~\eqref{eq:pe2} (at $u$ and at $v=b-q$),
+$F_A(u)-F_A(q+k)\le u-q-\Delta_B-(F_B(u)-F_B(q))\le-k-E$. For $k>0$ the left side exceeds $-k$ (as $u>q$); so $k=0$, $E=0$
+and equality holds throughout: $a=b<2$, $\Delta=2-a>0$, $f_A=f_B=0$ on $(q,u)$, $u-q=\Delta$, both remainders vanish off
+$(q,u)$, so $f_A=f_B=:f$, and~\ref{D:hole} is an equality at $u$ on $(0,u)$ and at $a+q$ on $(q,a)$. In particular $f=1$
+on $(0,\Delta)$ and on $(a-\Delta,a)$.
+
+Points of $\mathcal U$ accumulate at $u$ from the right ($u$ is not isolated in the support of a measure with density,
+and $(q,u)\cap\mathcal U=\emptyset$); comparing~\ref{D:hole} at $u+\rho_n$ with equality at $u$ gives $f(x+\rho_n)\le f(x)$
+on $(0,u)$, so $f$ is nonincreasing on $(0,u)$ by the fact on monotonicity from shifts in the proof of
+Lemma~\ref{lem:equalspans}. Likewise $f$ is nondecreasing on $(q,a)$. The function $2F(x)-x$ is concave on $[0,u]$, vanishes
+at $0$ and $u$, and has slope $1$ on $(0,\Delta)$; so it is positive on $(0,u)$ and by~\eqref{eq:pe2} $\mathcal U\cap(0,u)=
+\emptyset$; by reflection $\mathcal Q\cap(q,a)=\emptyset$. Hence on $(u,a)$, $J=0$ and $V(a-\cdot)=0$, so $s=f$ there
+(on $(u,h)$, $s=1-U=f$; on $(h,a)$, $U=0$, so $f=1$ and $f\le s\le1$). Let $c\ge u$ be the infimum of $\operatorname{supp}f\cap(q,a)$; $f>0$ on $(c,a)$.
+Translating $1_{(0,\Delta)}\le f$ by points of $(c,a)\subseteq B_*$ gives $s=1$ on $(c,a)$, so $f=1$ there; reflecting,
+$f=1_K$ with $K=[0,\alpha_1]\cup[c,c+\beta_1]$, $c+\beta_1=a$, $\alpha_1=u/2$, $\beta_1=(a-q)/2$, $\alpha_1+\beta_1=1$. Here
+$c>u=2\alpha_1$ (if $c=u$, translating $(0,\Delta)$ by $c$ gives $s=1$ on $(u,u+\Delta)$, against the accumulation of
+$\mathcal U$ at $u$), and $c>1$ by the reflected statement. So $K+K=[0,2\alpha_1]\cup[c,c+1]\cup[2c,2a]$, three disjoint arcs
+of total length $3$, and $s=1_{K+K}$.
+
+Reflecting if necessary, $\alpha_1\ge\beta_1$. Each $x\in A_*\cup B_*$ satisfies $x+K\subseteq K+K$. If $x+[0,\alpha_1]$ lies in
+the first or second arc, $x\in K$. Otherwise $x=2c+t$ with $0\le t\le2\beta_1-\alpha_1=2-3\alpha_1$, and such $x$ exists
+by~\ref{D:E8}. Since $c>1\ge2\beta_1$, $x+[c,c+\beta_1]$ starts above $2a$ and must lie in $L+[0,2\alpha_1]$; so
+$y=3c+t-L\in[0,3\alpha_1-1]$. Then $3x-2L=2y+t\in[0,3\alpha_1]$, while $3K\subseteq[0,3\alpha_1]\cup(3c-L+[0,3\beta_1])$ with
+$3\alpha_1-2\le3c-L=y-t\le3\alpha_1-1$ and $3\alpha_1\le2$. These lie in one arc of length at most $2$, so $3A_*,3B_*$ lie
+in arcs of length $2$, contrary to~\ref{D:E8}.
+\end{proof}
+
+\emph{Edge bounds.} Let $z=\max\mathcal U$ and $w=\max\mathcal V$ ($0$ for an empty set). By Lemma~\ref{lem:noreversal}
+(with the inputs ordered so that $a\ge b$), $z\le b-w$. Counting masses below $z$, above $a-w$ resp.\ $b-w$ by~\eqref{eq:pe2},
+and in between by the grid bound, $2\le(z+w)+(D-2(z+w))$, so $z+w\le h\le\min\{a,b\}$. In particular $V(a-\cdot)=V(b-\cdot)=0$
+on $(0,z)$ and $U=0$ on $(a-w,a)$ and on $(b-w,b)$. Let $C(x)=2F_B(x)-x$ and write $J^\ell(\rho)$, $J^r(\rho)$ for the
+integrals of $J$ over the initial and terminal intervals of length $\rho$ of its domain. For $u\in\mathcal U$,
+by~\eqref{eq:pe2} and Lemma~\ref{lem:remainders}, $C(u)\le F_B(u)-F_A(u)=J_A^\ell(u)-J_B^\ell(u)$. Since
+$C(v)+2J_B^\ell(v)=v-2\int_0^vU$ for $v\le z$ increases between points of $\mathcal U$,
+\begin{equation}\label{eq:pe4}
+C(v)+2J_B^\ell(v)\le J_A^\ell(z)+J_B^\ell(z)\ \ (0\le v\le z),\qquad C(y)\ge\Delta_B-J_A^r(w)-J_B^r(w)\ \ (b-w\le y\le b),
+\end{equation}
+the second by reflection and $C(b)=\Delta_B$.
+
+\begin{lemma}\label{lem:pe56}
+Let $-d\in A_*$ with $0<d\le b$. Then
+\begin{equation}\label{eq:pe56}
+C(d)\ge-\Delta_A+2E\qquad\text{or}\qquad d-F_B(d)\le\Delta_A-E .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\ref{D:dom}, $f_B(x+d)\le s(x)=f_B(x)+J_B(x)$ for a.e.\ $x\in(0,v)$, $v=\min\{z,b-d\}$; integrating,
+$C(v+d)\le C(d)+C(v)+2J_B^\ell(v)$. If $v+d\ge b-w$, \eqref{eq:pe4} gives
+$C(d)\ge\Delta_B-J_A^\ell(z)-J_A^r(w)-J_B^\ell(z)-J_B^r(w)\ge\Delta_B-(\Delta_B-E)-(\Delta_A-E)$, as the initial and terminal
+intervals are disjoint ($z+w\le h$). Otherwise $v=z<b-d$ and $(z,z+d)$ meets neither $\mathcal U$ nor $b-\mathcal V$, so
+$F_B(z+d)-F_B(z)=d-\int_z^{z+d}J_B$, while the integrated translate bound gives $F_B(z+d)-F_B(z)\le F_B(d)+J_B^\ell(z)$; hence
+$d-F_B(d)\le\int J_B=\Delta_A-E$.
+\end{proof}
+
+\begin{lemma}[exterior points]\label{lem:exterior}
+Every point of $A_*$ lies in $[-\Delta_A,a+\Delta_A]$; likewise for $B_*$ with $\Delta_B$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in A_*\setminus[0,a]$, $x=-d$ with $0<d<L-a=b+g$. The reflection of the whole configuration ($A\mapsto a-A$,
+$B\mapsto b-B$, $S\mapsto D-S$) preserves all hypotheses and maps $d$ to $b+g-d$. \emph{Case $g\le d\le b$}, $t=d-g$.
+Translating $B$ by $x$ sends $(t,d)$ into the exterior arc $(D,L)$, so $F_B(d)-F_B(t)\le E$, and $d-F_B(d)\ge g-E>\Delta_A-E$:
+the second alternative of~\eqref{eq:pe56} fails, in either orientation. If $U$ and $V(b-\cdot)$ both vanished on $(t,d)$,
+then $F_B(d)-F_B(t)=g-\int_t^dJ_B\ge g-\Delta_A+E>E$; so, after reflecting if necessary, $\int_t^dU>0$. Let $u$ be the least
+point of $\mathcal U\cap[t,d]$; on $(t,u)$, $U=0$ and $V(b-\cdot)=0$ (as $u\le z\le b-w$), so $\int_t^uJ_B=u-t-F_B(u)+F_B(t)$.
+Then
+\begin{align*}
+C(d)&=C(u)+2(F_B(d)-F_B(u))-(d-u)\le J_A^\ell(u)-\int_t^uJ_B+2(F_B(d)-F_B(u))-(d-u)\\
+&\le\Delta_B-E-g+2(F_B(d)-F_B(t)),
+\end{align*}
+which is at most $\Delta_B+E-g<-\Delta_A+E$, contradicting the first alternative of~\eqref{eq:pe56}. \emph{Remaining case},
+after reflection, $0<d<g$. If $d\ge b$, the translate of $B$ by $x$ lies in the exterior arc, so $1\le E$: impossible. So
+$d<b$, $F_B(d)\le E$, and either alternative of~\eqref{eq:pe56} gives $d\le\Delta_A$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:above4grid}]
+\emph{If $E=0$ for the tight spans} (so not $a=b=2$, by Lemma~\ref{lem:equalspans}), the remaining case in the proof of
+Lemma~\ref{lem:exterior} gives $F_B(d)=0$ for some $d>0$, contrary to $0\in\operatorname{supp}f_B$; so $A_*\subseteq[0,a]$,
+$B_*\subseteq[0,b]$, and $a+b<4<L$ contradicts~\ref{D:E8}. \emph{If $E>0$}, Lemma~\ref{lem:remainders} gives
+$\Delta_A,\Delta_B\ge E>0$, so $a,b<2$. Let $-\alpha_2$ and $a+\beta_2$ be the extreme points of $A_*$ in
+$[-\Delta_A,a+\Delta_A]$ (Lemma~\ref{lem:exterior}; this lift is unambiguous as $a+2\Delta_A<L$). Replace the span of $A$ by
+$[-\alpha_2,a]$, translated to $[0,a']$ with $a'=a+\alpha_2\le2$: the supports stay inside the spans, the endpoints lie in
+$A_*$, $B_*$, the span of $B$ is unchanged and tight, and the exterior mass does not increase. Lemmas~\ref{lem:remainders}
+--\ref{lem:exterior} apply to the new spans. The point $a'+\beta_2$, if $\beta_2>0$, is outside $[0,a']$ and cannot be within
+$\Delta_{A'}=2-a'$ of the left end, since $L-a'-\beta_2>2-a'$ (as $\beta_2\le1$); so $\beta_2\le2-a'$, and $A_*$ lies in an arc
+of length $a'+\beta_2\le2$. Starting again from the tight spans with the roles of $A$ and $B$ exchanged, $B_*$ lies in an arc of
+length at most $2$. Two arcs of total length at most $4<L$ contradict~\ref{D:E8}.
+\end{proof}
+
+This proves Proposition~\ref{prop:above4} and the statement~\ref{W} for $L>4$.
+
+\subsubsection{No three core windows at four}\label{sec:C4four}
+
+\begin{proposition}[no three semicircles at four]\label{prop:four}
+Let $L=4$. No nontrivial character of $G$ puts $X_1,X_2,X_3$ in closed semicircles.
+\end{proposition}
+
+We first record the inputs used throughout and prove the case where a core is a single full band in some character; then,
+for three cores in semicircles of one character, we treat in turn the cases of no tight cover, exactly one tight cover, at least two tight
+covers, and finally three equal cores.
+
+\emph{Normalization.} Scale $\mu$ to total mass $4$, so that each core has mass $1$, and characters to $\pi:G\to\TT_4$ (onto,
+by Lemma~\ref{lem:group}(c)). A \emph{band} is $\pi^{-1}(I)$ for an arc $I$. We may translate the three sides independently by
+elements $g_1,g_2,g_3$ of $G$; on the grids this is realized by translating the finite sides by $a_{i,p}$ with
+$\phi_p(a_{i,p})\to g_i$ (Lemma~\ref{lem:group}(d)), and the forbidden sum $0$ becomes $q=g_1+g_2+g_3$ in the limit and
+$a_{1,p}+a_{2,p}+a_{3,p}$ on the grids. Write $X,Y,Z$ for the translated cores in some order and $K_X,K_Y,K_Z$ for their
+traces. By Proposition~\ref{prop:traces}, in every order,
+\begin{equation}\label{eq:traceq}
+K_X+Y=G\setminus(q-\inter Z),
+\end{equation}
+so $\mu(X+Y)\le3$. A point of the form (interior point of a core) $+$ (point of another core) lies in the open sum of the two
+interiors (approximate the closed entry from inside and adjust the open one).
+
+\begin{lemma}[inputs at four]\label{lem:fourinputs}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item No nonzero integer $h$ and closed arcs $I,J\subseteq\TT_4$ with $|I|+|J|<4$ satisfy $h\pi(K_X)\subseteq I$,
+$h\pi(K_Y)\subseteq J$ for two distinct traces.
+\item No nonzero integer $h$ puts $\pi(K_X),\pi(K_Y),\pi(K_Z)$ (times $h$) in closed semicircles.
+\item If a core is a union of full bands of $\pi$, then $\ker\pi=\{0\}$ and $\pi$ is an isomorphism $G\to\TT_4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As in Lemma~\ref{lem:transfer}(a) with the character $h\pi$: the grid sides lie in progressions of one difference with
+diameters totaling at most $(|I|+|J|+o(1))p/4<p$, contrary to~\ref{E:diam}. (b) In the same way the three grid sides lie in
+progressions of one difference with diameters at most $p/2+o(p)$, contrary to~\ref{E:half}. (c) The core is then invariant under
+$\ker\pi$, so $\ker\pi=\{0\}$ by Proposition~\ref{prop:cores}; a continuous bijective homomorphism of compact groups is an
+isomorphism.
+\end{proof}
+
+\begin{lemma}[no isomorphic integer sumset]\label{lem:isosum}
+Let $X,Y$ be two distinct sides at the prime $p$. There is no map $\varphi:X\cup Y\to\ZZ$ (defined separately on $X$ and on
+$Y$) such that $\varphi(x)\equiv2x\pmod p$ for all points, and such that $\varphi(x)+\varphi(y)=\varphi(x')+\varphi(y')$ whenever
+$x+y=x'+y'$ in $\Zp$ ($x,x'\in X$, $y,y'\in Y$).
+\end{lemma}
+
+\begin{proof}
+Suppose $\varphi$ exists; put $U=\varphi(X)$, $V=\varphi(Y)$. As $\varphi\equiv2\cdot$ modulo $p$ and $p$ is odd, $\varphi$ is injective
+on $X$ and on $Y$, and $x+y\mapsto\varphi(x)+\varphi(y)$ is a well-defined bijection $X+Y\to U+V$ (well defined by hypothesis,
+injective by reduction modulo $p$). Let $Z$ be the third side; by~\ref{E:sat}, $|U+V|=|X+Y|=p-|Z|=|X|+|Y|+r$. Translate $U,V$ and
+divide by $g=\gcd^*(U+V)$ to get $U',V'$ with $\gcd^*(U'+V')=1$; order them so that $\operatorname{diam}V'\le\operatorname{diam}U'$.
+If $U'+x\subseteq V'$ for some $x$ and $|U'|=|V'|$, then $V=U+gx'$ for an integer $x'$, so $2Y=2X+gx'$ in $\Zp$ and $X,Y$ are
+translates; then (as $r\ge0$ eventually) the first correction gives $|X|=|Y|\ge R+1$. In all cases
+$\min\{|V'|-\delta(U',V'),|U'|-\delta(V',U')\}\ge R=r+3$ (a translate of the larger set cannot lie in the smaller one), so
+$|U'+V'|\le|U'|+|V'|-3+\min\{\dots\}$ and \cite[Theorem~A, p.~336]{BG} gives $\operatorname{diam}U'\le|U'|+r$ and
+$\operatorname{diam}V'\le\min\{|U'|,|V'|\}+r$ (its parameter is $|U'+V'|-|U'|-|V'|+1=r+1$). Hence $X$ and $Y$ lie in progressions
+of difference $2^{-1}g\bmod p$ (nonzero, as $0<g\le\operatorname{diam}U<p$) with diameters at most $|X|+r$ and $|Y|+r$, totaling at
+most $p-|Z|+r\le p-3$. This contradicts~\ref{E:diam}.
+\end{proof}
+
+\paragraph{One full band.} \emph{No core is a single full band in any surjective character} $\pi:G\to\TT_4$ (whether or not the
+other cores lie in semicircles).
+
+\begin{proof}
+Suppose $X=\pi^{-1}([0,1])$ after translation. By Lemma~\ref{lem:fourinputs}(c) identify $G=\TT_4$, so $X=[0,1]$. Let $W=q-Z$,
+regular closed of length $1$. By~\eqref{eq:traceq} (in the order $K_Y+X$), $\TT_4\setminus\inter W=K_Y+[0,1]$ is a union of
+arcs of length $1$; so each of its components has length at least $1$, and the component containing $Y'+[0,1]$ for an open arc
+$Y'\subseteq Y\subseteq K_Y$ has length greater than $1$. As the total length is $3$, there are at most two components; hence $W$
+has at most two components, which are nondegenerate arcs ($W$ is regular closed). Using~\eqref{eq:traceq} in the order $K_Z+X$,
+the same holds for $Y$.
+
+\emph{All single arcs.} If $Y$ and $W$ are single arcs, then $K_Y+[0,1]$ and $K_X+Y$ are an arc of length $3$, so $K_X,K_Y$ lie in
+arcs of length $2$; and $K_Z+[0,1]=\TT_4\setminus(q-\inter Y)$, an arc of length $3$, so $K_Z$ does too. This contradicts
+Lemma~\ref{lem:fourinputs}(b).
+
+\emph{$Y$ and $W$ both split.} Write $Y=[0,a]\cup[t,t+b]$, $a+b=1$, $a<t$, $t+b<4$. The expanded arcs $[0,1+a]$ and
+$[t,t+1+b]$ lie in $\TT_4\setminus\inter W$. If both lay in one component, it would have length more than $2$ (their union is an arc
+of length $t+1+b>2$ or two arcs of total length $3$), and the other at least $1$: total more than $3$. So they lie in different
+components, of total length exactly $(1+a)+(1+b)=3$, and fill them. Any $y\in K_Y$ has $y+[0,1]$ inside one of them, so
+$y\in Y$: $K_Y=Y$. Now $W=[1+a,t]\cup[t+1+b,4]$ with lengths $c=t-1-a$, $d=3-t-b$, $c+d=1$. Computing the four differences,
+\[
+Y-W=[0,\max\{a+d,b+c\}]\cup[\min\{4-t,t\},3],
+\]
+and the gap between the two arcs has length $1-\max\{|a-b|,|c-d|\}>0$ (write $a,b=\frac{1\pm\alpha'}2$, $c,d=\frac{1\pm\gamma}2$; the
+gap is $1-\frac12(|\alpha'+\gamma|+|\alpha'-\gamma|)$). But~\eqref{eq:traceq} in the order $K_Y+Z$ gives
+$K_Y-W=\TT_4\setminus(-\inter X)=[0,3]$. Contradiction.
+
+\emph{Exactly one splits.} Renaming $Y\leftrightarrow Z$ if necessary (the argument above is symmetric in $Y$ and $W=q-Z$), $Y$ is a
+single arc and $W$ splits; translate so that $X=Y=[0,1]$. Then $\TT_4\setminus\inter W$ has two components, one containing $[0,2]$
+(length $\ge2$) and one of length $\ge1$; as the total is $3$, they are $[0,2]$ and $[\xi,\xi+1]$ with $2<\xi<3$. From
+$K_X+[0,1]=K_Y+[0,1]=[0,2]\cup[\xi,\xi+1]$, $K_X=K_Y=[0,1]\cup\{\xi\}$.
+
+On the grids, in the coordinate $\theta(a)=4(an_p\bmod p)/p$ of $\pi$ (Lemma~\ref{lem:transfer}), every point of the two translated
+sides $X_p,Y_p$ corresponding to $X,Y$ is within $o(1)$ of $[0,1]\cup\{\xi\}$ (Hausdorff convergence). Replace the sides by their
+images under multiplication by $n_p$ (an automorphism of $\Zp$ preserving all hypotheses), and lift each point $x$ to the integer
+$i(x)\in[-p/2,p/2)$ with $i\equiv x$, labelling it \emph{remote} if $4i/p$ is near $\xi$ (then we use the representative near
+$\xi p/4$). Sums with $0,1,2$ remote entries have $4(\cdot)/p$ within $o(1)$ of $[0,2]$, $[\xi,\xi+1]$, $\{2\xi\}$. Each of these
+ranges, and each union of two adjacent ones, has diameter less than $4$ ($\xi+1<4$, $\xi<4$), and $[0,2]$, $[\xi,\xi+1]$ are disjoint;
+so for large $p$ two sums congruent modulo $p$ are equal as integers if they are in the same class, cannot be in adjacent classes, and
+differ by exactly $p$ if they have $0$ and $2$ remote entries ($2\xi-[0,2]\subseteq(2,6)$). Put $\varphi(x)=2i(x)-p\,1_{\rm remote}(x)$.
+Then $\varphi\equiv2\cdot$ modulo $p$, and congruent sums of the two classes $0,2$ get equal $\varphi$-sums; so $\varphi$ preserves
+equalities of sums, contradicting Lemma~\ref{lem:isosum}.
+\end{proof}
+
+\paragraph{Tight covers.} Suppose now that a surjective $\pi$ puts $X,Y,Z$ in closed semicircles. Shorten each to the least closed
+arc containing the core (its endpoint fibers meet the core); call a cover \emph{tight} if it has length $2$.
+
+\paragraph{No tight side.} We use the following band theorem, an adaptation to measures of
+\cite[Propositions~4--8]{BG} in the special case needed.
+
+\begin{lemma}[a long open band]\label{lem:orderholes}
+Let $\pi:G\to\TT_4$ be a surjective character, Haar measure of total mass $4$, and $A,B\subseteq G$ regular closed with null boundary,
+of mass $1$ each, with $A\subseteq[0,L]^*$, $B\subseteq[0,M]^*$ (where $I^*=\pi^{-1}(I)$), $0<M\le L<2$, each of the four end fibers
+meeting the corresponding set, and $\mu(A+B)\le3$. Then $O=\inter A+\inter B$ contains an open band of length $2$, unless $L=M$ and
+$A=B$ is the union of two closed full bands $[0,\tau]^*\cup[\tau',L]^*$.
+\end{lemma}
+
+\begin{proof}
+Put $S=A+B$, $h_A=L-1$, $h_B=M-1$ (the masses of the \emph{holes} $[0,L]^*\setminus A$, $[0,M]^*\setminus B$), $H=h_A+h_B<M$, and
+$\varrho=\mu(S)-2\le1$. Since $L+M<4$, we use real coordinates: $A$ over $[0,L]$, $B$ over $[0,M]$, sums over $[0,L+M]$. As $\pi$ is
+open, $\inter A$ lies over $(0,L)$ and $\inter B$ over $(0,M)$, so $O$ lies over $(0,L+M)$. A closed set containing almost all of a
+band of positive length contains the closed band (every point of the closed band has neighborhoods meeting the open band in a set of
+positive measure). A point of $A$ inside an open band has positive mass of $A$ in that band ($A=\cl\inter A$).
+
+\emph{Missing points.} If $w\notin O$ lies over $t\in[0,L+M]$, then $w-\inter B$ misses $A$ and $w-\inter A$ misses $B$. The
+$x\in[0,L]^*$ with $w-x\in[0,M]^*$ form the band over $I_t=[\max\{0,t-M\},\min\{L,t\}]$, of mass $\lambda(t)=\min\{t,M,L+M-t\}$, and
+$x\mapsto w-x$ maps it onto the band over $t-I_t$; almost every such $x$ has $x\notin A$ or $w-x\notin B$ (null boundaries), so
+\begin{equation}\label{eq:oh0}
+\mu(I_t^*\setminus A)+\mu((t-I_t)^*\setminus B)\ge\lambda(t).
+\end{equation}
+As the total hole mass is $H<M$, $t\le H$ or $t\ge L+M-H$. Let $U\subseteq[0,M]$ be the set of $u$ such that some point over $u$ misses
+$O$, and $V\subseteq[0,M]$ the set of $v$ such that some point over $L+v$ misses $O$. They are compact (projections of compact subsets of
+$G\setminus O$), $0\in U$, $M\in V$, and every point of $[0,L+M]^*\setminus O$ lies over $U$ or over $L+V$. By~\eqref{eq:oh0}: for $u\in U$
+the holes of $A$ and of $B$ over $[0,u]$ total at least $u$; for $v\in V$ the holes of $A$ over $[L-M+v,L]$ and of $B$ over $[v,M]$ total
+at least $M-v$. If $u=v$, these four intervals are pairwise non-overlapping on each input, giving $H\ge M$; so $U\cap V=\emptyset$.
+
+\emph{No inversion.} If $\max U<\min V$, take $u=\max U$, $v=\min V$: the two tests use disjoint intervals on each input, so
+$u+M-v\le H$, and $O$ contains the band over $(u,L+v)$, of length $L+M-(u+M-v)\ge L+M-H=2$.
+
+\emph{An inversion.} Otherwise there are $v\in V$, $u\in U$ with $v<u$. As $U,V$ are disjoint compact sets, among such pairs one with least
+$s=u-v>0$ exists; then no point of $U\cup V$ lies in $(v,u)$. Choose $a_0,a_L\in A$ over $0$ and $L$. The part of $[0,L+M]^*\setminus S$ over
+$U$, translated by $-a_0$, and the part over $L+V$, translated by $-a_L$, are holes of $B$ (as $a_0+B,a_L+B\subseteq S$), lying over $U$ and
+over $V$ respectively, hence disjoint; their total mass is $L+M-\mu(S)=H-\varrho$. Call them the \emph{stable} holes of $B$; the others
+have mass $h_B-(H-\varrho)=\varrho-h_A$. No stable hole lies over $(v,u)$. Adding the tests at $u$ and $v$: the intervals counted twice are
+$[v,u]$ on $B$, carrying at most $\varrho-h_A$ (non-stable) or at most $s$ of holes, and $[L-M+v,u]$ on $A$, of length $(s-L+M)_+$. Hence
+\begin{equation}\label{eq:oh1}
+M+s\le H+\min\{\varrho-h_A,s\}+(s-L+M)_+ .
+\end{equation}
+If $s\le L-M$ this gives $M\le H$, impossible. Otherwise $L\le h_B+\varrho=M-1+\varrho\le M$, so $L=M$ and $\varrho=1$. With $L=M$ the
+roles of $A$ and $B$ are symmetric, and equality holds in~\eqref{eq:oh1} in both orders. Consequently: each input has holes on all of
+$(v,u)$, hence (by regular closedness) does not meet $(v,u)^*$; all non-stable holes of each input lie over $[v,u]$; and both tests are
+equalities. Equality in the test at $u$ means that for a missing point $w$ over $u$, for almost every $x$ over $[0,u]$ exactly one of
+$x\notin A$, $w-x\notin B$ holds; for $x$ over $(0,s)$, $w-x$ lies over $(v,u)$, so $w-x\notin B$ and hence $x\in A$. So $A$, and
+symmetrically $B$, contain $[0,s]^*$; likewise both contain $[L-s,L]^*$. In particular $s\le v<u\le L-s$.
+
+\emph{One inversion only.} Any adjacent inverted pair $(v',u')$ (no point of $U\cup V$ strictly between) satisfies the same conclusions, so
+all non-stable holes of $B$, of positive mass $\varrho-h_A=2-L$, lie over $[v',u']$; two distinct adjacent pairs have disjoint open
+intervals, which is impossible. So there is no inversion inside $[0,v]$ and none inside $[u,L]$.
+
+\emph{The lower pieces.} $U\cap(0,v]=\emptyset$: a point $t$ there is $<v$, and $t\ge2s$ because $O$ contains the band over $(0,2s)$; take
+the least one; no point of $V$ precedes it (no inversion in $[0,v]$), so over $(0,t)$ there are no stable holes and no non-stable ones,
+$A,B\supseteq[0,t]^*$, and $O$ contains the fibre over $t$, a contradiction. Let $t_0=\min(V\cap[0,v])$ (note $v\in V$). For $t\in V\cap[0,v]$,
+a missing point $w$ over $L+t$ and the full bands $(L-s,L)^*\subseteq\inter A,\inter B$ show that $A$ and $B$ miss $(t,t+s)^*$. If $t<v$,
+every point of $(t,\min\{t+s,v\})$ lies in $V$ (otherwise an open interval there avoids $U\cup V$, carries no holes, and yet is missed by
+$A$); as $V$ is closed, iterating gives $[t_0,v]\subseteq V$. So $A,B$ miss $(t_0,u)^*$; over $(0,t_0)$ there are no holes; hence
+$A\cap[0,u]^*=B\cap[0,u]^*=[0,t_0]^*$ (using closedness at the endpoint, or $t_0=v$). Reflecting both sets about points over $L$
+exchanges the lists ($t\mapsto L-t$) and gives $A\cap[v,L]^*=B\cap[v,L]^*=[\tau',L]^*$. So $A=B=[0,t_0]^*\cup[\tau',L]^*$.
+\end{proof}
+
+\begin{proof}[The case of no tight side]
+Suppose $\pi$ puts $X,Y,Z$ in semicircles and all three shortened covers have length $<2$. For each pair, say $(X,Y)$ with the longer
+cover first, Lemma~\ref{lem:orderholes} applies (masses $1$; $\mu(X+Y)\le3$ by~\eqref{eq:traceq}; end fibers meet the cores as the covers
+are least). If it gives an open band $\Omega$ of length $2$ in $\inter X+\inter Y$, then $q-K_Z$ misses $\Omega$ (by
+Proposition~\ref{prop:traces}, $K_Z+\inter X\subseteq G\setminus(q-Y)$, so $q-K_Z$ misses $\inter X+Y\supseteq\inter X+\inter Y$), and
+$K_Z$ lies in a semicircle. If this happens for all three pairs, Lemma~\ref{lem:fourinputs}(b) is contradicted.
+
+Otherwise for some pair, say $(X,Y)$, after translation $X=Y=D$ is a union of two full bands. By Lemma~\ref{lem:fourinputs}(c) identify
+$G=\TT_4$, and (reversing if necessary) $D=[0,a]\cup[t,t+b]$ with $a\ge b>0$, $a+b=1$, $t+b=L<2$. Equality $\varrho=1$ in the proof of
+Lemma~\ref{lem:orderholes} gives $\mu(D+D)=3$, so the arcs $[0,2a]$, $[t,t+1]$, $[2t,2L]$ (of total length $3$, inside $[0,2L]$, $2L<4$)
+have disjoint interiors: $t\ge2a\ge1$. By~\eqref{eq:traceq}, $W=q-Z$ is the closure of $\TT_4\setminus(D+D)$ and $D+D=\TT_4\setminus\inter W$.
+If $t=2a=1$, then $D+D=[0,3]$ and $Z$ is a single full band, excluded above. Otherwise, as $W$ lies in an arc of length $<2$, $D+D$
+contains an arc longer than $2$, which forces $t=2a>1$: $D+D=[0,1+2a]\cup[4a,2+2a]$. For $w\in K_X\cup K_Y$, $w+D\subseteq D+D$. If
+$w+[0,a]\subseteq[0,1+2a]$, then $0\le w\le1+a$ and $w+[2a,2a+b]$ lies in $[0,1+2a]$ (so $w\le a$) or in $[4a,2+2a]$ (so $w\ge2a$):
+$w\in D$. Otherwise $w+[0,a]\subseteq[4a,2+2a]$, so $4a\le w\le2+a$ and $a\le2/3$; since $w+2a\ge6a>2+2a$, the arc $w+[2a,2a+b]$ must
+wrap, $w+2a\ge4$; so $a=2/3$ and $w=8/3$. If $K_X,K_Y\subseteq D$, they lie in arcs of length $L<2$ each, contradicting
+Lemma~\ref{lem:fourinputs}(a). If $a=2/3$, tripling maps $D\cup\{8/3\}$ into $[0,2]$, and $q-K_Z$, which misses the open sums
+$(0,4/3)\cup(4/3,7/3)\cup(8/3,10/3)$, lies in $\{4/3\}\cup[7/3,8/3]\cup[10/3,4]$, whose triple lies in $[2,4]$; this contradicts
+Lemma~\ref{lem:fourinputs}(b) with $h=3$.
+\end{proof}
+
+\paragraph{Exactly one tight side.}
+\begin{proof}[The case of exactly one tight side]
+Let $X$ be the tight core and $Y,Z$ the others. Translate so that $X$ lies over $[0,2]$ with $0\in X$ and a point $u\in X$ over $2$,
+and $Y$ over $[0,M]$, $M<2$, with points of $Y$ over $0$ and over $M$. Let $W=q-Z$; it lies in a closed arc $I$ of length $C<2$. Let
+$S=X+Y$ and $O=\inter X+\inter Y$; by~\eqref{eq:traceq}, $S\subseteq K_X+Y=G\setminus\inter W$. Real coordinates: $S$ lies over $[0,2+M]$,
+$2+M<4$.
+
+\emph{Step 1: $Y\cap(0,2)^*=(0,2)^*\setminus(\inter W\cup(\inter W-u))$.} As $0,u\in X\subseteq K_X$, $Y$ misses $\inter W$ and $\inter W-u$.
+These two sets are disjoint ($W$ and $W-u$ lie over $I$ and $I-2$, disjoint as $C<2$), and their parts over $(0,2)$ have total mass
+$\mu(W)=1$ (cut $W$ at the two fibres over the ends of $(0,2)$ and $(2,4)$). So the right side $E$ has mass $1=\mu(Y\cap(0,2)^*)$ and
+contains it. Every point of $E$ lies in $Y$: points of the open set $(0,2)^*\setminus(W\cup(W-u))$ do (an open set almost contained in a
+closed set lies in it), and a point of $\partial W$ (or of $\partial W-u$) in $E$ is a limit of points of $G\setminus W$ that, near it, are
+also outside the disjoint closed set $W-u$.
+
+\emph{Step 2: the lift of $I$.} $Y$ misses $(M,2)^*$, so by Step~1 $(M,2)^*\subseteq\inter W\cup(\inter W-u)$; modulo $2$ the arc $I$
+contains $[M,2]$, so $I$ is $[b,2+a]$ or $[2+b,4+a]$ with $0\le a<b\le M$ ($2+a-b=C<2$). In the first case $W-u$ lies over $[2+b,4+a]$, so
+$(M,2)^*\subseteq\inter W$; but a point of $\inter X$ of small positive phase plus the point of $Y$ over $M$ lies in $S$ over $(M,2)$, contrary
+to $S\cap\inter W=\emptyset$. So $W$ lies over $[2+b,4+a]$ and $W-u$ over $[b,2+a]$. Step~1 then gives $[a,b]^*\subseteq Y$, and
+\begin{equation}\label{eq:edges}
+S\cap(0,a)^*=Y\cap(0,a)^*,\qquad S\cap(2+b,2+M)^*=(u+Y)\cap(2+b,2+M)^*.
+\end{equation}
+Indeed over $(0,a)$ only the test $W$ is present: $Y\cap(0,a)^*=(0,a)^*\setminus\inter W\supseteq S\cap(0,a)^*\supseteq(0+Y)\cap(0,a)^*$; and over
+$(b,M)$ only $W-u$ is present, so $(u+Y)\cap(2+b,2+M)^*=(2+b,2+M)^*\setminus\inter W\supseteq S\cap(2+b,2+M)^*\supseteq(u+Y)\cap(2+b,2+M)^*$.
+
+\emph{Step 3: $O$ contains the band over $(a,2+b)$.} Let $h\notin O$ lie over $l\in(a,2+b)$. Then $h-\inter Y$ misses $X$ and $h-\inter X$
+misses $Y$.
+
+(i) $l\in(a,M]$. If $l\le b$, then for $x\in\inter X$ of small positive phase, $h-x\in[a,b]^*\subseteq Y$, so $h\in\inter X+Y\subseteq O$; so
+$l>b$. The point $h+u$ (over $l+2$) misses $O$: for $l=M$ it lies over the last fibre of $S$; for $l<M$, if $h+u\in O\subseteq\inter S$
+then by~\eqref{eq:edges} $h\in\inter Y$ and $h=0+h\in X+\inter Y\subseteq O$. Inside $[0,2]^*$ the two sets $h-\inter Y$ and $h+u-\inter Y$ meet
+$[0,2]^*$ in $h-(\inter Y\cap(0,l)^*)$, over $(0,l)$, and $h+u-(\inter Y\cap(l,M)^*)$, over $(l+2-M,2)$: disjoint, of total mass $\mu(Y)=1$,
+and missed by $X$, which has mass $1$ in $[0,2]^*$. So these are all the holes of $X$, and $X\supseteq[l,2+l-M]^*$. Adding the point of $Y$
+over $M$ to $(l,2+l-M)^*\subseteq\inter X$ gives $(l+M,2+l)^*\subseteq O\subseteq\inter S$, and by~\eqref{eq:edges}
+$(\max\{b,l+M-2\},l)^*\subseteq\inter Y$, a nonempty band (as $M<2$, $b<l$). Then $h-x\in\inter Y$ for $x\in\inter X$ of small positive
+phase, and $h\in O$: a contradiction.
+
+(ii) $l\in[2,2+b)$. Reflect: $X\mapsto u-X$, $Y\mapsto y_M-Y$ ($y_M\in Y$ over $M$), $Z$ accordingly. The hypotheses are preserved, with
+$(a,b)$ replaced by $(M-b,M-a)$ and $l$ by $2+M-l\in(M-b,M]$; case (i) applies.
+
+(iii) $l\in(M,2)$. Here $h-\inter Y$ lies over $(l-M,l)\subseteq(0,2)$ with mass $1$, so $X\supseteq[0,l-M]^*\cup[l,2]^*$. Starting from the point
+of $Y$ over $0$ and adding the full band $[0,\epsilon]^*\subseteq X$ ($\epsilon<\min\{a,l-M\}$) repeatedly, \eqref{eq:edges} gives
+$[0,a]^*\subseteq Y$; symmetrically (with $[2-\epsilon,2]^*\subseteq X$ and the upper identity) $[b,M]^*\subseteq Y$. With $[a,b]^*\subseteq Y$,
+$Y=[0,M]^*$ is a single full band, excluded above.
+
+\emph{Conclusion.} $q-K_Z$ misses $\inter X+Y\supseteq O$, hence the band over $(a,2+b)$, so $K_Z$ lies in an arc of length $2-(b-a)<2$.
+The same argument with $Z$ in place of $Y$ (and $W'=q-Y$) puts $K_Y$ in an arc of length $<2$. This contradicts
+Lemma~\ref{lem:fourinputs}(a).
+\end{proof}
+
+\paragraph{At least two tight sides.} Let $H=\ker\pi$ with Haar probability $m_H$. For a Borel set $P$ and a phase $\phi$, the
+\emph{fibre density} $\vartheta_P(\phi)=m_H((P-g)\cap H)$ ($g$ any point over $\phi$) satisfies
+$\mu(P\cap I^*)=\int_I\vartheta_P$ by~\eqref{eq:disint} (an identity that uses only the invariance of $\mu$ and Fubini's theorem; and
+$\pi_*\mu$ is Lebesgue measure); for closed $P$ it is upper semicontinuous. (It does not depend on $g$, since replacing $g$ by
+$g+h$, $h\in H$, translates the set by $-h$ inside $H$. Let $\phi_n\to\phi$, $g_n$ over $\phi_n$; pass to a subsequence realizing
+$\limsup\vartheta_P(\phi_n)$ with $g_n\to g'$, so $g'$ lies over $\phi$. Given $\delta>0$, outer regularity gives an open $V\subseteq H$
+containing the compact set $(P-g')\cap H$ with $m_H(V)<\vartheta_P(\phi)+\delta$. For large $n$, $(P-g_n)\cap H\subseteq V$: otherwise there
+are $h_n\in H\setminus V$ with $g_n+h_n\in P$, and a limit point $h\in H\setminus V$ has $g'+h\in P$, that is $h\in(P-g')\cap H\subseteq V$. So
+$\limsup\vartheta_P(\phi_n)\le\vartheta_P(\phi)+\delta$ for every $\delta>0$.)
+
+\begin{proof}[The case of at least two tight sides]
+Let $X,Y$ be tight, over $[0,2]$, and $Z$ over $[0,c]$, $1\le c\le2$; translate so that $0\in X\cap Y\cap Z$ (points over the lower
+ends); choose $u_X\in X$, $u_Y\in Y$ over $2$ and $u_Z\in Z$ over $c$; let $t\in[0,4)$ be the phase of $q$ and $W=q-Z$.
+
+\emph{Step 1 ($c<2$): $0\le t\le c$, and $X,Y\supseteq[t,t+2-c]^*$.} As in Step~1 of the previous case (with the tight $Y$ supplying the
+two points $0,u_Y$, and $W$ lying in an arc of length $c<2$), $X\cap(0,2)^*=(0,2)^*\setminus(\inter W\cup(\inter W-u_Y))$, and likewise for
+$Y$. Translate $Z$ by an element of phase $\sigma\in(0,2-c)$, and $q$ by the same element (so $W=q-Z$ is unchanged and the forbidden
+phase becomes $t+\sigma$). Suppose the new forbidden phase is $2+v$ with $0<v<2$. Then $W$ lies over $[2+v-\sigma-c,2+v-\sigma]$ and $W-u_Y$ over $[v-\sigma-c,v-\sigma]$; as $\sigma>0$ and $\sigma+c<2$, $X$
+contains a full band around $v$. If $x\in X$, $y\in Y$ and $x+y$ has phase in $(v,2)$, then $x+y\in X$ (only $W$ is tested there, and
+$x+y\notin\inter W$ by~\eqref{eq:traceq}); if the phase of $x+y$ is in $(2,2+v)$, then $x+y-u_Y\in X$ (only $W-u_Y$ is tested over $(0,v)$).
+Using points of $Y$ of small positive phase, and points of $Y$ of phase just below $2$ (both exist as $Y=\cl\inter Y$ meets the end fibres),
+the full band around $v$ propagates to all of $(0,2)^*$, contradicting $\mu(X)=1$. So $t+\sigma\in[0,2]$ modulo $4$ for all
+$\sigma\in(0,2-c)$, i.e.\ $0\le t\le c$. In the original position the two tests leave $(t,t+2-c)$ untouched, so $X,Y\supseteq[t,t+2-c]^*$.
+
+\emph{Step 2: domains and exact comparisons.} If $0\le t\le c$ (the \emph{interior case}) each side has a \emph{lower part} over $[0,t]$ and
+an \emph{upper part} over the last $c-t$ of its cover (for $X,Y$: over $[2-c+t,2]$; for $Z$: over $[t,c]$); if $c=2<t$ (the \emph{exterior
+case}) the lower parts are over $[0,t-2]$ and the upper parts over $[t-2,2]$. Upper parts are written in \emph{inward coordinates}
+$x\mapsto u_X-x$ (and similarly), lower parts in ordinary ones; each part lies over $[0,D]$ with $D$ the length of its domain. For two
+parts at corresponding ends of two sides, avoidance with the third side's point at the end ($0$ or $u_\cdot$; in the interior case at the
+same end, in the exterior case at the opposite end, as the forbidden ordinary sum is $t$ or $t+4$, resp.\ $t$) gives an element $\rho$ over
+$D$ with $P_1\cap(\rho-\inter P_2)=\emptyset$; hence $\mu(P_1)+\mu(P_2)\le D$. Summing over the two domains, for the pairs $(X,Z)$ and
+$(Y,Z)$ the total is $(c-1)+1=c$, equal to the total length, so every such comparison is exact; if $c=2$ the same holds for $(X,Y)$, and
+then every part has mass $D/2$. For an exact comparison, $P_1\cap(0,D)^*=(0,D)^*\setminus(\rho-\inter P_2)$ (as in Step~1 of the previous
+case). In the interior case, since all chosen end points are $0$ in the respective coordinates, the same $\rho$ serves for all pairs at
+one end; so when $c=2$ the three lower parts coincide in $(0,t)^*$, and the three upper parts coincide in inward coordinates.
+
+\emph{Step 3: motions.} Let $P_1,P_2$ be exactly compared with the help of the third side $Q$, and $y\in Q$ an entry at inward phase $w$ of the
+same end (interior case) or of the opposite end (exterior case). Avoidance with $y$ in place of the end point gives
+$(P_1+g)\cap(\rho-\inter P_2)=\emptyset$ for $g=\pm(y-y_{\rm end})$, of phase $+w$ (interior case) or $-w$ (exterior case); hence
+$(P_1+g)\cap(0,D)^*\subseteq P_1$, and the same for interiors. Taking $y\to$ the end with $w\downarrow0$, iterating $\lfloor v/w\rfloor$ times and
+passing to a limit in $G$, every displacement $v\in(0,D)$ in the permitted direction is realized by some $g$ with this inclusion (for a point
+whose phase and displaced phase lie in $(0,D)$, all intermediate phases do). With $w=0$ the inclusion holds for every
+$g=y-y_{\rm end}\in H$ with $y$ an entry of the end fibre of $Q$ (not for every $g\in H$); Step~7 uses only these.
+
+\emph{Step 4: $c<2$.} By Steps~1 and~3 each side projects onto its whole cover (each part has points of phase near its end, and motions
+reach every phase of its domain; the middle bands of $X,Y$ are full). Then $\inter X\supseteq(t,t+2-c)^*$ plus $Z$ (projecting onto
+$[0,c]$) gives the band over $(t,t+2)$ in $\inter X+\inter Z$; so $q-K_Y$ misses it and $K_Y$ lies in a semicircle; likewise $K_X$; and
+$(t,t+2-c)^*+Y$ gives the band over $(t,t+4-c)$, so $K_Z$ lies in an arc of length $c$. This contradicts Lemma~\ref{lem:fourinputs}(b).
+
+\emph{Step 5: $c=2$, profiles.} By Step~3 every fibre density profile is nondecreasing (interior case) or nonincreasing (exterior case) in
+inward coordinates, with mean $1/2$ on its domain; the profiles of a part and of its interior agree almost everywhere.
+
+\emph{Step 6: interior case with a nonconstant profile.} We show that every open pair sum contains the band over $(t,2+t)$; then all three
+traces lie in semicircles, contradicting Lemma~\ref{lem:fourinputs}(b). The parts at each end coincide (Step~2). If a part of length $D$
+is nonconstant, its average density on every terminal interval $(w-D,D)$ exceeds $1/2$ (a nondecreasing nonconstant function with mean $1/2$),
+so for a target $g$ over $w\in(D,2D)$ the sets $\{x\in\inter P:\pi(x)\in(w-D,D)\}$ and $g-\{x'\in\inter P:\pi(x')\in(w-D,D)\}$ have total
+mass more than $2D-w$ inside a band of mass $2D-w$, and meet: the open sum contains $(D,2D)^*$. For the lower part this is $(t,2t)$, for
+the upper part $(2t,2+t)$ in ordinary coordinates; if one part has length zero this suffices. If the lower part is constant ($1/2$) and the
+upper one is not, the upper density exceeds $1/2$ just above $t$ (ordinary coordinates); for $w\in(t,2t]$ choose phases $\phi_1$ just above
+$t$ and $\phi_2=w-\phi_1\in(0,t)$ with interior fibre densities summing to more than $1$, so every point over $w$ is an interior sum; the
+reverse case is symmetric, and if both are nonconstant use $\phi_{1,2}=t\pm e$ at $w=2t$.
+
+\emph{Step 7: the index-two subgroup.} Suppose a part has limiting density $\ge1/2$ at its end. By upper semicontinuity the end fibre of
+that core has $m_H$-measure $\ge1/2$, and by Step~3 (with $w=0$) the closed subgroup $\Gamma$ generated by the differences of its entries
+acts on the slices (fibres intersected with the part, inside the open domain) of the parts compared with its help. Indeed, by Step~3 with
+$w=0$ every difference $g$ of two entries of the end fibre satisfies $F+g\subseteq F$ for every such compact slice $F$. Then $F+g=F$: let
+$S$ be the closure of $\{kg:k\ge1\}$; by compactness some subsequence $k_jg$ converges, and we may take $k_{j+1}-k_j\ge2$; then
+$(k_{j+1}-k_j)g\to0$ and $(k_{j+1}-k_j-1)g\to-g$, so $-g\in S$; as $F$ is closed and $F+kg\subseteq F$ for $k\ge1$, $F+s\subseteq F$ for every
+$s\in S$, in particular $F-g\subseteq F$, that is $F\subseteq F+g$. The stabilizer $\{g:F+g=F\}$ of a compact set is a closed subgroup; it
+contains these differences, hence $\Gamma$. As $m_H(\Gamma)\ge1/2$, $\Gamma$ has index at most $2$ in
+$H$. Every index-two subgroup of $H$ is $H\cap\ker\psi$ for the unique character $\psi:G\to\TT_4$ with $2\psi=\pi$: the order-two
+character of $H$ extends to a character $\chi$ of $G$ (restrictions of characters of $G$ are dense in $C(H)$ by Stone--Weierstrass, and
+orthogonality on $H$); $2\chi$ is trivial on $H$, hence $2\chi=n\pi/4$ as maps to $\TT$; if $n$ were even, $\chi-\frac n2\cdot\frac\pi4$ would
+be a nontrivial character with trivial double, contrary to Lemma~\ref{lem:group}(a); so $n$ is odd, $\psi=4\chi-\frac{n-1}2\pi$ (as a map to
+$\TT_4$) satisfies $2\psi=\pi$, and two such differ by a character of order two, hence coincide.
+
+\emph{Step 8: constant profiles.} If all profiles are constant ($1/2$), Step~7 applies at every end, $\Gamma=H\cap\ker\psi$, and every slice
+is a single coset of it, i.e.\ lies over one of the two $\psi$-lifts $\{\phi/2,\phi/2+2\}$ of its phase $\phi$. The choice of lift is the same
+for almost all phases of the domain. To see this, fix a part $P$ with domain $(0,D)$ in inward coordinates, and let $\lambda(\phi)\in\{0,1\}$
+record the lift used by its slice over $\phi$ (a measurable function of $\phi$, defined for almost every $\phi\in(0,D)$). Let $0<v<D$. By
+Step~3 there is $g_v$ of phase $v$ in the permitted direction with $(P+g_v)\cap(0,D)^*\subseteq P$; so for almost every $\phi\in(0,D-v)$ the
+slice over $\phi$, translated by $g_v$, lies in the slice over $\phi+v$. Both are single $\Gamma$-cosets of the same measure $1/2$, so the
+translate equals the slice over $\phi+v$, and $\lambda(\phi+v)\equiv\lambda(\phi)+c(v)\pmod2$ for almost every $\phi\in(0,D-v)$, where
+$c(v)\in\{0,1\}$ depends only on $v$ (through $\psi(g_v)-v/2\in\{0,2\}$). Put $\varphi=(-1)^\lambda$. Then
+\[
+\int_0^{D-v}\varphi(\phi+v)\varphi(\phi)\,d\phi=(-1)^{c(v)}(D-v),
+\]
+and by the continuity of translation in $L^1$ the left side tends to $\int_0^D\varphi^2=D$ as $v\to0$. So $c(v)=0$ for all small $v>0$,
+that is, $\varphi(\cdot+v)=\varphi$ almost everywhere on $(0,D-v)$ for all small $v$. Then the averages of $\varphi$ over $(\phi,\phi+\eta)$
+do not depend on $\phi\in(0,D-\eta)$, and by Lebesgue's differentiation theorem $\varphi$ is almost everywhere constant. As
+$\ker\psi=H\cap\ker\psi$ (because $2\psi=\pi$), a slice equal to one $\Gamma$-coset is a full fibre of $\psi$; so each part is (up to its null
+boundary) one full $\psi$-band of length $D/2$. With $d$ the lower domain length, each core is the union of a $\psi$-lift of $[0,d]$ and one of $[d,2]$ (in $\pi$-phase). If
+$d\in\{0,2\}$ or the two lifts adjoin, the core is a single full $\psi$-band, excluded above. Otherwise it is, up to translation,
+$[0,d/2]\cup[2+d/2,3]$ in $\psi$, i.e.\ $[0,a]\cup[1+a,2]$ with $a=1-d/2$, the same $d$ for all three sides.
+
+\emph{Step 9: exterior case.} If some end density exceeds $1/2$, the group $\Gamma$ of Step~7 is all of $H$; the parts it acts on are unions
+of full fibres with nonincreasing profiles of mean $1/2$, hence full on the initial half of their domains and of end density $1$; since the
+graph joining opposite ends of distinct sides is connected, this propagates to all six parts, and each core is $[0,a]^*\cup[1+a,2]^*$ with
+$a=(t-2)/2$. Otherwise all end densities are at most $1/2$, so all profiles are constant and Step~8 applies.
+
+\emph{Conclusion.} In the remaining cases each core is a union of two full bands of one surjective character ($\pi$ or $\psi$); by
+Lemma~\ref{lem:fourinputs}(c) we may identify $G=\TT_4$ through it, and after translations and possibly the reflection $x\mapsto2-x$ (which
+replaces $a$ by $1-a$) all three cores equal $D=[0,a]\cup[1+a,2]$ with $1/2\le a<1$.
+\end{proof}
+
+\paragraph{The common shape.}
+\begin{proof}[The case of three equal cores]
+Now $G=\TT_4$ (through a surjective character, after Lemma~\ref{lem:fourinputs}(c)), all three translated cores equal
+$D=[0,a]\cup[1+a,2]$ with $1/2\le a<1$, $b=1-a$, and the forbidden sum is $q$. For each $i$, $q-K_i$ misses the open sums of the other two
+cores (Proposition~\ref{prop:traces}), so
+\[
+q-K_i\subseteq J=\TT_4\setminus\bigl((0,2a)\cup(1+a,2+a)\cup(2+2a,4)\bigr)=\{0\}\cup[2a,1+a]\cup[2+a,2+2a].
+\]
+If $a\le2/3$: $J=2+2a-(D\cup\{2+2a\})$ and $3(D\cup\{2+2a\})\subseteq[0,3a]\cup[3a-1,2]\cup\{6a-2\}\subseteq[0,2]$ modulo $4$, so the three sets
+$3K_i$ lie in semicircles, contrary to Lemma~\ref{lem:fourinputs}(b). If $a>2/3$: $q-D\subseteq q-K_i\subseteq J$ and $q-D$ has length $1$,
+equal to that of the two arcs of $J$, so $q-D=[2a,1+a]\cup[2+a,2+2a]$; its longer arc $q-[0,a]$ has length $a>b$, so $q=2+2a$ and
+\[
+D\subseteq K_i\subseteq D\cup\{q\}\qquad(i=1,2,3).
+\]
+If no $K_i$ contains $q$, all traces lie in $[0,2]$, contrary to Lemma~\ref{lem:fourinputs}(b). It remains to exclude \emph{remote}
+points, i.e.\ $q\in K_i$ for some $i$; this is done on the grids.
+
+\emph{Grid set-up.} Use the grid coordinate of the character (a multiplier on $\Zp$) and the translations of the sides realized on the grids
+(Section~\ref{sec:C4four}), so that the forbidden residue is an integer $Q\in[0,p)$ and, with $M=p/4$ and $\mathsf A=Q/2-M$ (real numbers,
+$\mathsf A/M\to a$, $Q/M\to q$), every point of each translated side $X_i$ lies within $o(p)$ of $[0,\mathsf A]$, of $[M+\mathsf A,2M]$, or of $Q$;
+the sides converge in measure to $D$, and (as $D\subseteq K_i$) each of the two \emph{ordinary parts} of $X_i$ has its least and largest
+elements within $o(p)$ of the corresponding anchors. Let $G_i$ be the set of offsets of the \emph{remote part} (points $Q+\gamma$,
+$\gamma=o(p)$) and $g_i=|G_i|$, $G=\sum g_i$. For each ordinary interval $[c,d]$ (anchors $c,d\in\{0,\mathsf A,M+\mathsf A,2M\}$) fix integer
+walls $N=c+\epsilon p$, $N'=d-\epsilon p$ (rounded), with a fixed small $\epsilon>0$ chosen so that all windows are disjoint and the part of
+$(0,\mathsf A)$ strictly between the walls contains a fixed neighborhood of $2bM$ (possible as $0<2b<a$). Let $n_L,n_R$ be the numbers of
+points of the part that are $\le N$, resp.\ $\ge N'$, and define the \emph{effective offsets} $\ell=N+1-n_L-c$, $\varrho=N'+n_R-1-d$; they are
+$o(p)$ by convergence in measure. The part has $d-c+1+\varrho-\ell$ points minus its number of \emph{middle holes} (missing integers strictly
+between the walls). Write $l_i,\varrho_i$ for the offsets of the first part of $X_i$, $u_i,v_i$ for those of the second, and $h_i$ for the
+middle holes of both parts. Then $|X_i|=M+e_i$ with
+\begin{equation}\label{eq:ei}
+e_i=2+\varrho_i+v_i-l_i-u_i+g_i-h_i,
+\end{equation}
+and with $e=\sum e_i$, the excess is $r=4M-\sum|X_i|=M-e$; admissibility $|X_i|\ge r+3$ reads $e+e_i\ge3$.
+
+\emph{Contacts.} Suppose three start anchors (of ordinary parts or the remote anchor $Q$) on the three sides sum to $Q$ exactly. Let the
+actual minima of the two ordinary parts at the second and third places be $c_2+\lambda_2$, $c_3+\lambda_3$, and let the first place be an
+actual point $c_1+\lambda_1$ (its minimum, or a remote point). The integers $y$ with $c_2+\lambda_2\le y$ and $z=Q-(c_1+\lambda_1)-y\ge
+c_3+\lambda_3$ are $1-\lambda_1-\lambda_2-\lambda_3$ in number (an integer), and all such $y,z$ lie below the walls; by avoidance each pair
+needs a missing integer in one of the two start windows, and the pairs use distinct $y$ and distinct $z$. The numbers of missing integers
+from the minimum up to the wall are $\ell_2-\lambda_2$ and $\ell_3-\lambda_3$ (from the definition, as $n_L$ counts all points up to the
+wall). Hence $\lambda_1+\ell_2+\ell_3\ge1$; since every effective start offset is at least the actual minimum offset, also
+$\ell_1+\ell_2+\ell_3\ge1$ when the first place is ordinary; and equality there forces $\lambda=\ell$ at all three places, i.e.\ no missing
+integer in the three start windows. Reflecting, for three end anchors summing to $Q$ modulo $p$ the end offsets satisfy
+$\varrho_1+\varrho_2+\varrho_3\le-1$, with the analogous equality statement.
+
+The anchor identities $0+2(M+\mathsf A)=Q$ and $2\mathsf A+2M=Q$ give, for each $i$ with $j,k$ the other indices, the nonnegative slacks
+\[
+\mathsf a_i=l_i+u_j+u_k-1,\qquad \mathsf b_i=-1-\varrho_j-\varrho_k-v_i .
+\]
+Put $t_i=\mathsf a_i+\mathsf b_i$, $T=\sum t_i$, $P_i=l_i-v_i$, $P=\sum P_i$, $H=\sum h_i$. Summing, $\sum_i(\varrho_i-u_i)=(P-6-T)/2$, and
+substituting in~\eqref{eq:ei},
+\[
+e_i=1+\tfrac{P-T}2-2P_i+t_i+g_i-h_i,\qquad e=3-\tfrac{P+T}2+G-H .
+\]
+So $e+e_i\ge3$ becomes
+\begin{equation}\label{eq:tw2}
+2P_i\le1+G+g_i-H-h_i-(T-t_i),\qquad\text{with equality iff }|X_i|=r+3 .
+\end{equation}
+If $g_i>0$, the contacts $Q+0+0=Q$ and $Q+2M+2M=Q+p$ with the least and the largest remote offsets give $\min G_i+l_j+l_k\ge1$ and
+$\max G_i+v_j+v_k\le-1$, so
+\begin{equation}\label{eq:tw3}
+P_j+P_k\ge2+\max G_i-\min G_i\ge1+g_i .
+\end{equation}
+If $g_i,g_j>0$, then for $\gamma\in G_i$, $\gamma'\in G_j$ the integer $p-Q-\gamma-\gamma'$ (within $o(p)$ of $2bM$, strictly inside the first
+interval and between its walls) is missing from $X_k$; these are $|G_i+G_j|\ge g_i+g_j-1$ integers, so
+\begin{equation}\label{eq:tw4}
+h_k\ge g_i+g_j-1 .
+\end{equation}
+Adding~\eqref{eq:tw2} for $j$ and $k$ and using~\eqref{eq:tw3} for $i$: if $g_i>0$,
+\begin{equation}\label{eq:tw5}
+3(G-g_i)\ge2H+h_j+h_k+T+t_i .
+\end{equation}
+
+\emph{Three remote parts} are impossible: \eqref{eq:tw4} gives $H\ge2G-3$ and $h_j+h_k\ge G+g_i-2$, so~\eqref{eq:tw5} gives $2G+4g_i\le8$,
+while $G\ge3$, $g_i\ge1$.
+
+\emph{One remote part} ($g_i>0=g_j=g_k$): \eqref{eq:tw5} gives $H=T=0$; then~\eqref{eq:tw2} for $j,k$ and~\eqref{eq:tw3} force
+$2P_j=2P_k=1+g_i$ with equality in~\eqref{eq:tw2}: $|X_j|=|X_k|=r+3$. As $T=0$ all contacts are equalities, so all start and end windows of
+$X_j,X_k$ are full, and $H=0$: their ordinary parts are integer intervals. From $\mathsf a_j=\mathsf a_k=0$, $\mathsf b_j=\mathsf b_k=0$ and
+$P_j=P_k$: $l_j-l_k=u_j-u_k=v_j-v_k=\varrho_j-\varrho_k$. So $X_j$ is a translate of $X_k$, both of size $r+3$; as $r\ge0$ eventually, the
+first correction requires size at least $r+4$. Contradiction.
+
+\emph{Two remote parts} ($g_i,g_j>0=g_k$): \eqref{eq:tw5} and~\eqref{eq:tw4} give $3g_j\ge3(g_i+g_j-1)+T+t_i+2h_i+3h_j$, so $g_i=1$, and
+symmetrically $g_j=1$; all the inequalities used are equalities: $T=0$, $h_i=h_j=0$, $h_k=1$, $|X_i|=|X_j|=r+3$ and $P_i=P_j$ by~\eqref{eq:tw2}.
+As before the ordinary parts of $X_i,X_j$ are integer intervals with $l_i-l_j=u_i-u_j=v_i-v_j=\varrho_i-\varrho_j=:\delta$. Equality
+in~\eqref{eq:tw3} and in its two contact inequalities gives the remote offsets $1-l_j-l_k$ on $X_i$ and $1-l_i-l_k$ on $X_j$, which differ by
+$\delta$ as well. So $X_i=X_j+\delta$, both of size $r+3$: excluded by the first correction.
+
+\textbf{This is one of the two places where Step~\ref{C:windows} uses the first correction; the other is Lemma~\ref{lem:isosum}} (two
+translates of equal size, used in the case of one full band). This completes the proof of Proposition~\ref{prop:four}.
+\end{proof}
+
+Propositions~\ref{prop:above4} and~\ref{prop:four} prove Step~\ref{C:windows}.
+

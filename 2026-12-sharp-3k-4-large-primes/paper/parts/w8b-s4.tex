@@ -1,0 +1,1074 @@
+% Part W8b, Stage 4: the quarter-interval case.
+%
+% New notation of this file:
+%   exact cut N, core maximum M_X                                   Definition \ref{def:w8-cut}
+%   t_X=\max H_X, \alpha_X, \omega_X, \psi_X, \mu_X, \mathcal K_X     Definition \ref{def:w8b-seamnot}
+%   colourings (blue, red, blank), G=[1,t]\setminus H                 Lemma \ref{lem:w8b-colour}
+
+\subsection{Stage 4: the quarter-interval case}\label{sec:w8-S4}
+
+In this subsection the normalized failures satisfy (a)--(c) of Proposition~\ref{prop:w8-S1} for a constant
+$K$ of the sequence and a lift $q$, and $|X\triangle[0,\lfloor p/4\rfloor]|=o(p)$ for every set $X$. As before,
+$W=1+|q|+\max_X|E_X|$, $Q=P-q$, $m_X=D_X-q=Q-L_X$, and (Lemma~\ref{lem:w8-scales}) $W_E\ge3$,
+$\max_X|E_X|\le W_E$, $0\le D_X,e_X\le2W_E$, $W\le(K+2)W_E$, $|m_X|\le3W$, $W=o(p)$. Recall also
+$L_X=p/2+o(p)$ and $x=p/4+o(p)$ (Proposition~\ref{prop:w8-S1}(a),(b)).
+
+\subsubsection{The exact cut}
+
+\begin{definition}[exact cut]\label{def:w8-cut}
+In this situation an \emph{exact cut} is a choice, for each $p$ of the current sequence, of an even integer
+$N=N_p$ with $N/W\to\infty$ and $N/p\to0$, such that for all large $p$ and every set $X$, with
+$M_X=\max\bigl(X\cap[0,3p/8]\bigr)$ (the \emph{core maximum}):
+\begin{enumerate}[label=(X\arabic*)]
+\item every element of $X$ lies in $[0,M_X]$ or in $[L_X-N/4,L_X]$;
+\item every integer of $[N/4,M_X-N/4]$ lies in $X$;
+\item $|M_X-p/4|\le N/4$.
+\end{enumerate}
+The elements of $X\cap[L_X-N/4,L_X]$ are the \emph{high points} of $X$, the others its \emph{core points}.
+\end{definition}
+
+For an exact cut and large $p$ the cut notation of Definition~\ref{def:w8-cutnot} is available with this $N$
+($4(|q|+\max|m_X|+1)\le 16W\le N\le\min L_X/4$), and:
+\begin{equation}\label{eq:w8b-exact}
+H_X=V_X\cap[0,N]\subseteq[0,N/4],\qquad V_X\cap[N+1,Q-N-1]=L_X-\bigl(X\cap[N-m_X+1,M_X]\bigr),
+\end{equation}
+every hole of $X$ in $[0,N-m_X]$ is less than $N/4$, and $X\cap I_X\supseteq[N-m_X+1,M_X-N/4]$. Indeed by (X1) an
+element $v\le N$ of $V_X$ is $L_X-x$ with $x\ge L_X-N>M_X$ (by (X3) and $L_X=p/2+o(p)$), so $x\ge L_X-N/4$; and
+$L_X-(N+1)\ge M_X$, $L_X-(Q-N-1)=N+1-m_X$.
+
+\subsubsection{The colour model}
+
+The following two lemmas are statements about finite colourings; they are used for the seam below.
+
+\begin{lemma}[paths]\label{lem:w8b-colour}
+Let $H$ be a finite set of nonnegative integers with $0\in H$, $t=\max H$, $k\ge1$ an integer, and colour each
+integer of $[0,k]$ blue, red or blank, with $0$ blue and $k$ red, such that
+\begin{equation}\label{eq:w8b-rule}
+\text{there are no } j<j' \text{ in } [0,k] \text{ with } j \text{ blue}, j' \text{ red and } j'-j\in H .
+\end{equation}
+Then for every integer $v$ with $0\le v\le\min\{t,k-1\}$ the number of blanks in $(0,k)$ is at least
+$2|H\cap[1,v]|-v$.
+\end{lemma}
+
+\begin{proof}
+If $H\cap[1,v]=\emptyset$ there is nothing to prove. Otherwise let $v'=\max(H\cap[1,v])$, so $1\le v'\le v<k$.
+For $u\in[1,v']$ let $\pi_u$ be the sequence $0,u,u+v',u+2v',\dots,\ell_u,k$, where $\ell_u$ is the largest
+integer $<k$ congruent to $u$ modulo $v'$ (so $\ell_u\ge u$ and $k-v'\le\ell_u<k$). Its \emph{inner vertices}
+$u,u+v',\dots,\ell_u$ lie in $(0,k)$; the inner vertices of different $\pi_u$ are disjoint (different residues
+modulo $v'$). The first jump of $\pi_u$ is $u$, the inner jumps are $v'\in H$, and the last jump is $k-\ell_u\in
+[1,v']$; as $u$ runs through $[1,v']$, the $\ell_u$ run through $[k-v',k-1]$, so the last jumps run through
+$[1,v']$. Call $\pi_u$ \emph{good} if its first and last jumps lie in $H$. The first jump lies outside $H$ for
+$v'-|H\cap[1,v']|$ paths, and the last jump for the same number, so at least
+$v'-2(v'-|H\cap[1,v']|)=2|H\cap[1,v]|-v'$ paths are good (note $H\cap[1,v']=H\cap[1,v]$). A good path contains a blank:
+otherwise its vertices are all coloured, the first is blue and the last red, and some consecutive pair (blue,
+red) has difference in $H$, contradicting~\eqref{eq:w8b-rule}. Since the inner vertices of different paths are
+disjoint and $0,k$ are not blank, there are at least $2|H\cap[1,v]|-v'\ge2|H\cap[1,v]|-v$ blanks in $(0,k)$.
+\end{proof}
+
+\begin{lemma}[tight colourings]\label{lem:w8b-tight}
+In the situation of Lemma~\ref{lem:w8b-colour}, suppose $t\ge1$, $k\ge t+1$, and that the number of blanks in
+$(0,k)$ is exactly $t-2g$, where $G=[1,t]\setminus H$ and $g=|G|$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item for every blue $\beta$ and red $\rho$ with $\rho-\beta>t$, all blanks of $(0,k)$ lie in $(\beta,\rho)$, and
+for every $u\in G$, $\beta+u$ is red and $\rho-u$ is blue;
+\item if $G=\emptyset$, there is $\beta\in[0,k-t-1]$ such that $[0,\beta]$ is blue, $(\beta,\beta+t]$ is blank and
+$(\beta+t,k]$ is red;
+\item if $G\ne\emptyset$ and $k=t+1$, the blue positions are $\{0\}\cup(k-G)$ and the red positions are $G\cup\{k\}$;
+\item if $G\ne\emptyset$ and $k\ge t+2$, then $t$ is even, $H=\{0,2,\dots,t\}$, there are no blanks, $k$ is odd,
+the even positions of $[0,k]$ are blue and the odd ones red.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Apply the proof of Lemma~\ref{lem:w8b-colour} with $v=t$ (so $v'=t$) to the colouring of $[\beta,\rho]$,
+translated by $-\beta$ (it satisfies the rule, with $\rho-\beta\ge t+1$): the open interval $(\beta,\rho)$
+contains at least $2|H\cap[1,t]|-t=t-2g$ blanks, hence all blanks of $(0,k)$. In that proof, with $v'=t$,
+exactly $t-2g$ paths are good (more good paths would need more blanks), so no path has both end jumps in $G$;
+each good path contains exactly one blank and the other $2g$ paths contain none. Let $u\in G$. The path with
+first jump $u$ has last jump in $H$ and no blank; going backwards from $\rho$, its last inner vertex is
+coloured and not blue (it is followed by $\rho$ at a jump in $H$), hence red, and inductively (inner jumps
+$t\in H$) all its inner vertices are red, in particular $\beta+u$. The path with last jump $u$ has first jump in
+$H$ and no blank; going forwards from $\beta$, all its inner vertices are blue, in particular $\rho-u$.
+
+(b) If $G=\emptyset$ then $H=[0,t]$ and there are $t$ blanks. If $j<j'$ are consecutive coloured positions with
+$j$ blue and $j'$ red, then $j'-j\ge t+1$ by the rule, so $(j,j')$ consists of at least $t$ blanks. The colours of
+the coloured positions, read from $0$ (blue) to $k$ (red), change from blue to red once more than from red to
+blue; as each blue-to-red change uses at least $t$ of the $t$ blanks, there is exactly one change and no
+red-to-blue change.
+
+(c) For $u\in[1,t]$ the path $0,u,k$ (with $v'=t$ and $k=t+1$) has the single inner vertex $u$. By (a) with
+$(\beta,\rho)=(0,k)$: if $u\in G$ then $u$ is red; if $k-u\in G$ then $u$ is blue; if $u\in H$ and $k-u\in H$
+the path is good and its blank is $u$.
+
+(d) By (a), if $(\beta,\rho)$ and $(\beta',\rho')$ are blue--red pairs at distances $>t$ with $\beta=\beta'$ and
+$\rho'=\rho+\delta$ ($\delta>0$), then for $u\in G$ the positions $\rho-u$, $\rho+\delta-u$ are blue, and the rule
+applied to the red $\rho+\delta$ and blue $\rho-u$, and to the red $\rho$ and blue $\rho+\delta-u$, shows
+$u+\delta\notin H$ and $u-\delta\notin H$ whenever these lie in $[0,t]$; so $u\pm\delta\in G$ when in $[1,t]$, and
+$u-\delta\ne0$. The same holds if $\rho=\rho'$ and $\beta'=\beta+\delta$ (use the red $\beta+u$, $\beta+\delta+u$).
+Since $G\ne\emptyset$ and $0\notin G$, $\delta=1$ is impossible for such pairs (descending by $1$ from an element
+of $G$ would reach $0$). Note $t\ge2$, as $t\in H$ and $G\subseteq[1,t-1]$.
+
+For $w\in\{1,2\}$ with $w+t<k$, the positions $w$ and $w+t$ are consecutive inner vertices of the path $\pi_w$
+(with $v'=t$, from $0$ to $k$); by (a) its inner vertices are all red, or all blue, or blue up to its unique
+blank and red after it (trace from the two ends); so $w$ is blue or $w+t$ is red. If $1$ were blue, the pairs
+$(0,k)$, $(1,k)$ (distances $k$, $k-1>t$) would contradict the case $\delta=1$; so $t+1$ is red. Then the pairs
+$(0,t+1)$, $(0,t+2)$ show that $t+2$ is not red, so $k\ge t+3$, and $2$ is blue. The pairs $(0,k)$, $(2,k)$
+(distances $>t$) give: $G$ is closed under $\pm2$ inside $[1,t]$ and contains no element $u$ with $u-2=0$; so $G$
+contains no even number, and as $G\ne\emptyset$ it contains all odd numbers of $[1,t]$. Hence $H$ is the set of
+even numbers of $[0,t]$, $t$ is even, $g=t/2$ and there are $t-2g=0$ blanks. From $0$ blue and the jump $2\in H$,
+every even position is blue (an even $j$ is coloured, and red would contradict the rule with the blue $j-2$);
+from $k$ red, the positions $k-2,k-4,\dots$ are red; so $k$ is odd and the odd positions are red.
+\end{proof}
+
+\subsubsection{Contacts}
+
+\begin{lemma}[contacts]\label{lem:w8b-contact}
+Assume an exact cut, let $(X,Y,Z)$ be a permutation, and let $t_V=\max H_V$. Then some core-core sum $y+z$
+($y\in Y$, $z\in Z$ core points) equals a sum of a high point of one of $Y,Z$ and a core point of the other.
+Consequently $M_Y+M_Z\ge\min\{L_Y-t_Y,\,L_Z-t_Z\}$ and
+\[
+\mathcal K_X:=M_Y+M_Z+L_X-p-q\ \ge\ \min\{m_Y-t_Z,\ m_Z-t_Y\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For large $p$, core points lie in $[0,0.26p]$ and high points in $[0.49p,0.51p]$ ((X1), (X3), $L_V=p/2+o(p)$,
+$N=o(p)$). So core-core sums lie in $[0,0.52p]$, mixed sums (one high point) in $[0.49p,0.77p]$, and sums of two
+high points in $[0.98p,1.02p]$. Suppose no core-core sum equals a mixed sum. Define $\phi(v)=2v$ for core points
+and $\phi(v)=2v-p$ for high points, on $Y$ and on $Z$. Then for $y,y'\in Y$, $z,z'\in Z$: $y+z\equiv y'+z'\pmod p$
+holds if and only if $\phi(y)+\phi(z)=\phi(y')+\phi(z')$. Indeed $\phi(v)\equiv2v$ and $2$ is a unit, which gives
+``if''. Conversely, let $y+z\equiv y'+z'$. Two sums of the same type differ by less than $p$, so they are equal,
+and then the $\phi$-sums are equal. A core-core sum and a mixed sum are congruent only if equal (they differ by
+less than $p$), which we excluded. A mixed sum and a sum of two high points are never congruent ($0.77p<0.98p$,
+and they differ by less than $p$). A core-core sum $s$ and a sum $s'$ of two high points are congruent only if
+$s'=s+p$, and then $\phi$-sums are $2s$ and $2s'-2p=2s$. This contradicts \ref{I:iso}. So there are core points
+$y_0\in Y$, $z_0\in Z$ and, say, a high point $y_1\in Y$ and a core point $z_1\in Z$ with $y_0+z_0=y_1+z_1$; then
+$M_Y+M_Z\ge y_0+z_0\ge y_1\ge L_Y-t_Y$. In the other case $M_Y+M_Z\ge L_Z-t_Z$. Finally
+$L_Y-t_Y+L_X-p-q=D_Z-q-t_Y=m_Z-t_Y$, and likewise with $Y,Z$ exchanged.
+\end{proof}
+
+\subsubsection{The negative lift is impossible}
+
+\begin{definition}[seam notation]\label{def:w8b-seamnot}
+Assume an exact cut, and use the cut notation of Definition~\ref{def:w8-cutnot} with its $N$. Put
+$J=[N+1,Q-N-1]$, and for each permutation $(X,Y,Z)$: $t_X=\max H_X$;
+$\alpha_X=t_Y+t_Z+1-m_X$; $\omega_X=2h_X-2-d_X$ and $\psi_X=t_X-\omega_X=d_X+t_X-2h_X+2$;
+$\mu_X=L_X-M_X$; $\mathcal K_X=Q-\mu_Y-\mu_Z$ (which agrees with Lemma~\ref{lem:w8b-contact}, as
+$Q-L_Y-L_Z=L_X-p-q$). Also $\Sigma P=P_A+P_B+P_C$.
+\end{definition}
+
+By~\eqref{eq:w8b-exact}, $\mu_X=\min(V_X\cap J)$, $V_X\cap J=L_X-(X\cap I_X)$ (as $L_X-(Q-N-1)=N+1-m_X$), and
+$V_X$ is the disjoint union of $H_X$, $V_X\cap J$, and $L_X-(X\cap[0,N-m_X])$ (when $m_X\ge0$). For distinct
+$Y,Z$ with third set $X$, the sets $V_Y\cap J$ and $Q-(V_Z\cap J)$ are disjoint ($v+w=Q$ with $v\in V_Y$,
+$w\in V_Z$ means $(L_Y-v)+(L_Z-w)+L_X=p+q$), $J$ is symmetric under $w\mapsto Q-w$, and so
+\begin{equation}\label{eq:w8b-dX}
+d_X=\#\{w\in J:\ w\notin V_Z,\ Q-w\notin V_Y\}
+\end{equation}
+(the cut notation's $d_X$, since $|I_Y|=|J|$ and $Y\cap I_Y=L_Y-(V_Y\cap J)$).
+
+\begin{lemma}[seam identities]\label{lem:w8b-seamid}
+Assume an exact cut and $q\le-1$, and put $b=-1-q\ge0$. Then $m_X\ge1$ for every $X$, and for every permutation
+$(X,Y,Z)$:
+\begin{enumerate}[label=(\alph*)]
+\item $m_X\notin H_Y+H_Z$, and the elements of $H_Y+H_Z$ larger than $m_X$ number at most $P_X$; hence
+$h_Y+h_Z-1\le|H_Y+H_Z|\le m_X+P_X$;
+\item $m_X=U+h_X-2-b-\Sigma P-P_X-e_X-d_Y-d_Z$;
+\item $m_X\le m_Y+m_Z-2P_X-b-e_X-d_Y-d_Z$;
+\item $\alpha_X=U-3h_X+b-1+e_X+\Sigma P+P_X+\psi_Y+\psi_Z$;
+\item $4\Sigma P+e+3b-3=\sum_V\alpha_V-2\sum_V\psi_V=2\sum_V\omega_V+3-\sum_Vm_V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$m_X=D_X-q\ge1$ as $D_X\ge0$. (a) If $s=v+w$ with $v\in H_Y$, $w\in H_Z$ and $s\ge m_X$, then $s\le N/2$
+by~\eqref{eq:w8b-exact}, and Lemma~\ref{lem:w8-cutid}(d) shows $s-m_X\notin X$, with $0\le s-m_X\le N-m_X$. As
+$0\in X$, $s\ne m_X$, and the elements $s>m_X$ give distinct holes $s-m_X$ of $X$ in $[1,N-m_X]$. The first
+inequality is the integer Cauchy--Davenport inequality. (b) By Lemma~\ref{lem:w8-cutid}(b) with $q<0$:
+$D_X=-1+2q+h_X+U-P_X-\Sigma P-\beta_X$ and $\beta_X=e_X+d_Y+d_Z$; subtract $q=-1-b$. (c) By (a) for the pairs
+$(X,Z)$ and $(X,Y)$, $2h_X+h_Y+h_Z\le m_Y+m_Z+P_Y+P_Z+2$; insert in (b), using $U+h_X=2h_X+h_Y+h_Z$. (d) Write
+$t_Y+t_Z=\psi_Y+\psi_Z+\omega_Y+\omega_Z=\psi_Y+\psi_Z+2h_Y+2h_Z-4-d_Y-d_Z$ and insert (b). (e) Sum (d) over the
+three permutations; and $\sum\alpha_V-2\sum\psi_V=2\sum t_V+3-\sum m_V-2\sum(t_V-\omega_V)$.
+\end{proof}
+
+\begin{lemma}[seam paths]\label{lem:w8b-seampath}
+Assume an exact cut, let $(X,Y,Z)$ be a permutation with $\mathcal K_X\ge1$, and colour $j\in[0,\mathcal K_X]$
+blue if $\mu_Z+j\in V_Z$, red if $Q-\mu_Z-j\in V_Y$, blank otherwise. This is a colouring as in
+Lemma~\ref{lem:w8b-colour} for $H=H_X$ and $k=\mathcal K_X$, and its blanks in $(0,k)$ number at most $d_X$.
+Consequently, for every integer $v$ with $0\le v\le\min\{t_X,\mathcal K_X-1\}$,
+\begin{equation}\label{eq:w8b-om}
+\omega_X\le v+2\,|H_X\cap(v,t_X]| .
+\end{equation}
+Also $\omega_X\le2h_X-2$ always (this is~\eqref{eq:w8b-om} with $v=0$ when $\mathcal K_X\ge1$).
+\end{lemma}
+
+\begin{proof}
+For $j\in[0,\mathcal K_X]$, $\mu_Z+j\in[\mu_Z,Q-\mu_Y]\subseteq J$, and $Q-\mu_Z-j\in J$ likewise. A position
+both blue and red would give $v+w=Q$ with $v\in V_Y$, $w\in V_Z$, which is impossible; $0$ is blue
+($\mu_Z\in V_Z$) and $\mathcal K_X$ is red ($Q-\mu_Z-\mathcal K_X=\mu_Y\in V_Y$). If $j<j'$, $j$ blue, $j'$ red and
+$j'-j=v\in H_X\subseteq V_X$, then $(\mu_Z+j)+(Q-\mu_Z-j')+v=Q$, a forbidden sum in high coordinates. A blank $j$
+gives the element $w=\mu_Z+j$ of the set in~\eqref{eq:w8b-dX}, so there are at most $d_X$ blanks. By
+Lemma~\ref{lem:w8b-colour}, $d_X\ge2|H_X\cap[1,v]|-v=2(h_X-1)-2|H_X\cap(v,t_X]|-v$, which
+is~\eqref{eq:w8b-om}. The last assertion is $d_X\ge0$.
+\end{proof}
+
+\begin{proposition}[the seam]\label{prop:w8b-seam}
+If there is an exact cut, then $q\ge1$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:w8-S1}(c), $q\ne0$. Suppose $q\le-1$, and use Lemmas~\ref{lem:w8b-seamid}
+and~\ref{lem:w8b-seampath}, with $b=-1-q\ge0$. Label the sets so that $\alpha_A\ge\alpha_B\ge\alpha_C$. Note that
+$\alpha_X=1$ is impossible ($t_Y+t_Z=m_X$ would be in $H_Y+H_Z$), and that $\alpha_X\ge1$ implies $P_X\ge1$ (the
+sum $t_Y+t_Z>m_X$ gives a hole, Lemma~\ref{lem:w8b-seamid}(a)). By Lemma~\ref{lem:w8b-contact}, for every
+permutation,
+\begin{equation}\label{eq:w8b-K}
+\mathcal K_X\ge\min\{m_Y-t_Z,m_Z-t_Y\}=\min\{t_X+1-\alpha_Y,\ t_X+1-\alpha_Z\}.
+\end{equation}
+In particular, if $\alpha_Y,\alpha_Z\le0$, then $\mathcal K_X\ge t_X+1$ and~\eqref{eq:w8b-om} with $v=t_X$ gives
+$\psi_X\ge0$.
+
+\emph{Step 1: positive tails.} Suppose $\alpha_A\ge1$, so $\alpha_A\ge2$ and $P_A\ge1$. We claim
+\begin{equation}\label{eq:w8b-8}
+\omega_B+\omega_C\le m_A-1+2P_A .
+\end{equation}
+\emph{Case $t_B,t_C<m_A$.} Put $v_B=m_A-t_C-1=t_B-\alpha_A\ge0$ and $v_C=m_A-t_B-1=t_C-\alpha_A\ge0$.
+By~\eqref{eq:w8b-K} and $\alpha_A\ge\alpha_C$, $\mathcal K_B\ge m_A-t_C=v_B+1$; likewise $\mathcal K_C\ge v_C+1$.
+Let $C_B=|H_B\cap(v_B,t_B]|$, $C_C=|H_C\cap(v_C,t_C]|$. For $w\in H_B\cap(v_B,t_B]$, $w+t_C\ge m_A$, hence
+$w+t_C>m_A$, so $C_B\le P_A$ by Lemma~\ref{lem:w8b-seamid}(a); likewise $C_C\le P_A$. The map $w\mapsto m_A-w$
+sends $(v_B,t_B]=[t_B-\alpha_A+1,t_B]$ onto $[m_A-t_B,m_A-t_B+\alpha_A-1]=(v_C,t_C]$, and $w\in H_B$,
+$m_A-w\in H_C$ is impossible; so $C_B+C_C\le\alpha_A$. By~\eqref{eq:w8b-om},
+\begin{equation}\label{eq:w8b-9}
+\omega_B+\omega_C\le v_B+v_C+2(C_B+C_C)\le m_A-1-\alpha_A+2\min\{\alpha_A,2P_A\},
+\end{equation}
+which implies~\eqref{eq:w8b-8}.
+\emph{Case $t_C>m_A>t_B$} ($t_V\ne m_A$ since $m_A\notin H_B+H_C$ and $0\in H_B\cap H_C$). Let $r$ be the number of
+elements of $H_C$ larger than $m_A$ and $l=|H_C\cap[m_A-t_B,m_A-1]|$. The sums $H_B+(H_C\cap(m_A,t_C])$ are
+larger than $m_A$, so $P_A\ge h_B+r-1$; the sums $t_B+w$, $w\in H_C\cap[m_A-t_B,t_C]$, are at least $m_A$ hence
+larger, so $P_A\ge r+l$; and $m_A-(H_C\cap[m_A-t_B,m_A-1])\subseteq[1,t_B]\setminus H_B$, so $l\le t_B-h_B+1$. With
+$v=m_A-t_B-1\in[0,t_C]$ and $\mathcal K_C\ge m_A-t_B=v+1$ (by~\eqref{eq:w8b-K} and $\alpha_A\ge\alpha_B$),
+\eqref{eq:w8b-om} gives $\omega_C\le m_A-t_B-1+2(l+r)$; and $\omega_B\le2h_B-2$. Bounding $l+r\le P_A$, or
+$r\le P_A-h_B+1$ and $l\le t_B-h_B+1$, we get
+\begin{equation}\label{eq:w8b-10}
+\omega_B+\omega_C\le m_A-1+2P_A-|2h_B-2-t_B| ,
+\end{equation}
+which implies~\eqref{eq:w8b-8}. The case $t_B>m_A>t_C$ is the same with $B,C$ exchanged (it uses
+$\alpha_A\ge\alpha_C$).
+\emph{Case $t_B,t_C>m_A$.} Let $l_V=|H_V\cap[0,m_A)|$ and $r_V=h_V-l_V$ ($V=B,C$). The sets $H_B\cap[0,m_A)$
+and $m_A-(H_C\cap[0,m_A))$ are disjoint subsets of $[0,m_A]$, so $l_B+l_C\le m_A+1$; the sums
+$H_B+(H_C\cap(m_A,t_C])$ exceed $m_A$, so $P_A\ge h_B+r_C-1$, and likewise $P_A\ge h_C+r_B-1$. Hence
+$2(h_B+h_C-2)\le(l_B+l_C)+2\max\{l_B,l_C\}+2(r_B+r_C)-4\le(m_A+1)+2(P_A+1)-4$, and
+$\omega_B+\omega_C\le2h_B+2h_C-4$ gives~\eqref{eq:w8b-8}.
+
+Next put $T=\alpha_B+\alpha_C-2\psi_A$. If $\alpha_B\le0$, then $\psi_A\ge0$ and $T\le\alpha_B+\alpha_C\le0$. If
+$0<\alpha_B\le t_A$, take $v=t_A-\alpha_B$; by~\eqref{eq:w8b-K}, $\mathcal K_A\ge t_A+1-\alpha_B=v+1$; each $w\in
+H_A\cap(v,t_A]$ has $w+t_C\ge m_B$, hence $>m_B$, so $|H_A\cap(v,t_A]|\le\min\{\alpha_B,P_B\}$;
+by~\eqref{eq:w8b-om}, $\psi_A\ge\alpha_B-2\min\{\alpha_B,P_B\}$ and $T\le4\min\{\alpha_B,P_B\}-\alpha_B+\alpha_C$. In
+both cases $T\le4P_B$, and by Lemma~\ref{lem:w8b-seamid}(e),
+\begin{equation}\label{eq:w8b-11}
+4\Sigma P+e+3b-3=T+2(\omega_B+\omega_C)-2(m_A-1)-\alpha_A\le T+4P_A-\alpha_A .
+\end{equation}
+(The identity: $\sum\alpha-2\sum\psi=\alpha_A+T-2(t_B+t_C)+2(\omega_B+\omega_C)$ and
+$t_B+t_C=\alpha_A+m_A-1$.) If $\alpha_B>t_A$, then $t_C\ge m_B$, so $t_C>m_B$ and the sums $t_C+H_A$ exceed $m_B$:
+$P_B\ge h_A$ and $\omega_A\le2P_B-2$. Then Lemma~\ref{lem:w8b-seamid}(e),~\eqref{eq:w8b-8} and (c) give
+$4\Sigma P+e+3b\le2\sum\omega+6-\sum m\le4P_B+4P_A+m_A-m_B-m_C$, i.e.\
+$e+3b+4P_C\le m_A-m_B-m_C\le-2P_A-b-e_A-d_B-d_C$; so $P_A=0$, contradicting $P_A\ge1$. Hence $\alpha_B\le t_A$,
+and~\eqref{eq:w8b-11} reads
+\begin{equation}\label{eq:w8b-11b}
+\alpha_A+4P_C+e+3b+(4P_B-T)\le3,\qquad 4P_B-T\ge0 .
+\end{equation}
+We use here, and twice in Step~3, that the total excess $e=e_A+e_B+e_C$ is even: by Lemma~\ref{lem:w8-ids}(a), $p=4r+9+e$ (with $r$ the
+parameter of the failure, not the count in the case above), and $p$ is odd, so $e=p-4r-9$ is even. As $\alpha_A\ge2$, \eqref{eq:w8b-11b} gives
+$4P_C+e+3b\le1$, so $P_C=b=0$ and $e\le1$, hence $e=0$ by parity. So $\alpha_A\in\{2,3\}$ and $P_C=e=b=0$. If $\alpha_B\ge1$, then $\alpha_B\ge2$, $\alpha_C\le0$ (as $P_C=0$), and
+$4P_B-T\ge\alpha_B-\alpha_C\ge2$, contradicting~\eqref{eq:w8b-11b}. So $\alpha_C\le\alpha_B\le0$, $T\le\alpha_B+\alpha_C$,
+and~\eqref{eq:w8b-11b} gives $P_B=0$ and $\alpha_B+\alpha_C\ge-1$.
+
+If $t_C>m_A$, then $t_B\le\alpha_A-2\le1$. If $t_B=1$, then $\alpha_A=3$, $h_B\in\{1,2\}$ and
+$|2h_B-2-t_B|=1$, so~\eqref{eq:w8b-10} improves~\eqref{eq:w8b-8} by one and~\eqref{eq:w8b-11b} by two:
+$\alpha_A\le1$, a contradiction. If $t_B=0$, then $h_B=1$ and Lemma~\ref{lem:w8b-seamid}(b) gives
+$m_B=h_A+h_C-\Sigma P-P_B-e_B-d_A-d_C\le h_A+h_C-P_A$, while $\alpha_B\le0$ gives $m_B\ge t_A+t_C+1\ge h_A+h_C$
+($t_C\ge h_C$, as $m_A\in[1,t_C]$ is not in $H_C$); so $P_A\le0$, a contradiction. The case $t_B>m_A$ is the same
+with $B$ and $C$ exchanged (only $\alpha_B,\alpha_C\le0$ and $P_B=P_C=0$ were used).
+
+So $t_B,t_C<m_A$, and~\eqref{eq:w8b-9} gives $\psi_B+\psi_C=t_B+t_C-\omega_B-\omega_C\ge2\alpha_A-2\min\{\alpha_A,2P_A\}\ge0$;
+also $\psi_A\ge0$ (as $\alpha_B,\alpha_C\le0$). By Lemma~\ref{lem:w8b-seamid}(e) with $\Sigma P=P_A$:
+$4P_A-3=\alpha_A+\alpha_B+\alpha_C-2\sum\psi\le\alpha_A\le3$, so $P_A=1$. If $\alpha_A=3$, then $\psi_B+\psi_C\ge2$ and
+$1=4P_A-3\le3-4$: impossible. So $\alpha_A=2$, $\psi_A=\psi_B+\psi_C=0$, $\alpha_B+\alpha_C=-1$, i.e.\
+$(\alpha_B,\alpha_C)=(0,-1)$; equality in~\eqref{eq:w8b-9} forces $C_B+C_C=2$ with $C_B,C_C\le P_A=1$, so $C_B=C_C=1$
+and~\eqref{eq:w8b-om} gives $\psi_B,\psi_C\ge0$, hence $\psi_B=\psi_C=0$. Now
+Lemma~\ref{lem:w8b-seamid}(d) gives $\alpha_V-P_V=U-3h_V$ for every $V$ (as $b=e=0$, $\Sigma P=1$, all $\psi=0$), so
+$\alpha_A-P_A=1$ and $\alpha_B-P_B=0$ are congruent modulo $3$: a contradiction. Hence $\alpha_A\le0$.
+
+\emph{Step 2: shape.} Now $\alpha_V\le0$, $\mathcal K_V\ge t_V+1$ and $\psi_V\ge0$ for every $V$, and
+Lemma~\ref{lem:w8b-seamid}(e) reads $4\Sigma P+e+3b+2\sum\psi_V+\sum(-\alpha_V)=3$. So $\Sigma P=0$ and
+$\sum\psi\le1$: at least two sets are \emph{tight} ($\psi_V=0$). By (d), $3h_V\ge U-1+b+e_V+\psi_{V'}+\psi_{V''}$ for
+each $V$ (with $V',V''$ the other two sets), so $3h_V\ge U-1$ for every $V$; if $h$ is the least count, this says that the two other counts exceed $h$ by at most $1$ in total (as $U=h_A+h_B+h_C$), so the $h_V$ are all equal or of the form $h,h,h+1$ (the same remark applies to every later passage from $3h_V\ge U-1$ to the counts). Moreover $h\ge2$:
+if $X$ has maximal size, \ref{I:loss} and Lemma~\ref{lem:w8-collide} give three numbers $s\in[0,D_X]$ with
+$s,s+p\in Y+Z$, and for each the deficits of the two summands of $s+p$ add up to $D_X-s\le D_X\le N$, so lie in
+$H_Y$, $H_Z$; thus $|H_Y+H_Z|\ge3$, which is impossible if the counts are $(1,1,1)$ or $(1,1,2)$.
+
+For a tight $V$ with jumps $H=H_V$, $t=t_V\ge1$, $k=\mathcal K_V\ge t+1$, $G=[1,t]\setminus H_V$ and $g=|G|$:
+$d_V=t-2g$, so by Lemma~\ref{lem:w8b-colour} (with $v=t$) the colouring of Lemma~\ref{lem:w8b-seampath} has exactly
+$t-2g$ blanks in $(0,k)$, and these are all the elements of the set~\eqref{eq:w8b-dX} (for the pair of the other two
+sets $V',V''$, with $V''$ the set whose $\mu$ starts the colouring). Lemma~\ref{lem:w8b-tight} applies. Put
+$\pi_{V'}=(V_{V'}\cap J)-\mu_{V'}$ (the \emph{profile} of $V'$). By the colouring, $\pi_{V''}\cap[0,k]$ is the set
+of blue positions and $\pi_{V'}\cap[0,k]=k-(\text{red positions})$; neither contains $k$. An integer $w\in J$ with
+$w>Q-\mu_{V'}=\mu_{V''}+k$ has $Q-w<\mu_{V'}$, so $Q-w\notin V_{V'}$, and $w$ is not an element of~\eqref{eq:w8b-dX}
+(all of these are $\mu_{V''}+j$ with $0<j<k$), so $w\in V_{V''}$; similarly for $V'$. Hence:
+\begin{enumerate}[label=(\roman*)]
+\item both profiles contain every offset in $(k,\,Q-N-1-\mu]$ ($\mu$ the corresponding start), and $k$ is the
+largest offset in $[0,Q-N-1-\mu]$ missing from either profile;
+\item if $G=\emptyset$ (Lemma~\ref{lem:w8b-tight}(b)), both $\pi\cap[0,k]$ are initial intervals $[0,\beta']$
+with $\beta'<k$ (\emph{interval type});
+\item if $G\ne\emptyset$ (Lemma~\ref{lem:w8b-tight}(c),(d)), $\pi_{V'}\cap[0,k]=\pi_{V''}\cap[0,k]$, equal to
+$\{0\}\cup(k-G)$ if $k=t+1$, and to the even numbers of $[0,k]$ if $k\ge t+2$ (\emph{gap type}). A set of gap type
+does not contain $1$ but contains an element of $(1,k)$ (namely $k-u$, $u\in G$, resp.\ $2$, as $k\ge t+3\ge5$),
+so it is not of interval type. The number of integers of $[0,k]$ missing from it is $k-g=h_V$ if $k=t+1$, and
+$(k+1)/2\ge(t+4)/2=h_V+1$ if $k\ge t+2$ (as then $t=2h_V-2$).
+\end{enumerate}
+
+\emph{Step 3: two identical sets.} If the counts are $h,h,h+1$, let $Y,Z$ be the two sets with $h_Y=h_Z=h$; (d)
+gives $U-3h-1+b+e_V+\psi_{V'}+\psi_{V''}=\alpha_V\le0$ with $U=3h+1$, so $b=e_Y=e_Z=0$ and all $\psi=0$; $Y,Z$ are
+tight and $y=z=R$. If all counts are equal, (d) gives $b+e_V+\psi_{V'}+\psi_{V''}\le1$ for each $V$. If some
+$\psi_V=1$, the identity of Step 2 gives $e\le1$, so $e=0$ as $e$ is even (Step~1), and the other two sets are tight of size $R$; if all
+$\psi=0$, then each $e_V\le1$, so $e\le3$ and, $e$ being even (Step~1), $e\in\{0,2\}$, and we take two sets with $e_Y=e_Z$ ($=0$, or $=1$ with $e_X=0$). In
+all cases we have two tight sets $Y,Z$ with $h_Y=h_Z=h$, $y=z$, and either $y=z=R$ or ($y=z=R+1$ and $x=R$).
+
+Apply (i)--(iii) to the tight set $Y$ (pair $X,Z$) and to the tight set $Z$ (pair $X,Y$); both involve the
+profile $\pi_X$. By (i), $\mathcal K_Y$ and $\mathcal K_Z$ are both the largest offset missing from $\pi_X$, so
+$\mathcal K_Y=\mathcal K_Z=:k$, and then $\mu_Y=Q-\mu_X-k=\mu_Z$. By (ii),(iii) $\pi_X\cap[0,k]$ is of interval
+type if and only if $G_Y=\emptyset$, and if and only if $G_Z=\emptyset$.
+
+If $G_Y=G_Z=\emptyset$: $H_Y=[0,t_Y]$, and by (ii) for the set $Z$ (pair $X,Y$), $\pi_Y\cap[0,k]=[0,\beta']$ with
+$\beta'<k$, and $\pi_Y\supseteq(k,Q-N-1-\mu_Y]$. As $\Sigma P=0$, $[0,N-m_Y]\subseteq Y$. In original coordinates
+$Y\cap I_Y=M_Y-\pi_Y$ and $M_Y-(Q-N-1-\mu_Y)=N+1-m_Y$, so
+$Y=[0,M_Y-k-1]\cup[M_Y-\beta',M_Y]\cup[L_Y-t_Y,L_Y]$, a union of three intervals in $[0,L_Y]$ with $L_Y<p-1$; so
+$Y$ has at most three runs in direction $1$, contradicting \ref{I:runs}.
+
+If $G_Y,G_Z\ne\emptyset$: by (iii), $\pi_Z\cap[0,k]=\pi_X\cap[0,k]=\pi_Y\cap[0,k]$, and by (i) and $\mu_Y=\mu_Z$ the
+profiles agree above $k$ too; so $V_Y\cap J=V_Z\cap J$. The number of integers of $[0,k]$ missing from $\pi_X$ is
+$h$ if the corresponding seam has $k=t+1$, and more than $h$ otherwise; so both seams have $k=t+1$ or both have
+$k\ge t+2$. In the first case $t_Y=t_Z=k-1$ and $G_Y=G_Z=k-(\pi_X\cap[1,k-1])$; in the second $H_Y=H_Z$ is the set
+of even numbers of $[0,2h-2]$. So $H_Y=H_Z$. Finally $y=h_Y+|V_Y\cap J|+(N-m_Y+1)$ (as $P_Y=0$) and likewise for
+$z$, so $m_Y=m_Z$ and $L_Y=L_Z$; with $[0,N-m_Y]\subseteq Y\cap Z$ this gives $Y=Z$. The corresponding sets of the
+extremal failure are translates of each other, of size $R$, or of size $R+1=r+4$ with $x=R$; this contradicts
+\ref{I:adm} (first, resp.\ second correction).
+\end{proof}
+
+\subsubsection{Positive lift: short and long sets}
+
+From now on in this subsection we assume an exact cut, so $q\ge1$ by Proposition~\ref{prop:w8b-seam}. We use
+the cut notation with $q\ge0$: $s_X=|X\cap[0,q]|$, $\sigma_X=q+1-s_Y-s_Z\ge0$, $P^+_X$ the number of holes of $X$
+in $(q,N-m_X]$, $A^+=P^+_A+P^+_B+P^+_C$, $\beta_X=e_X+d_Y+d_Z$; and, as in Section~\ref{sec:w8b-three},
+$S_X=X\cap[0,q]$ and $J_X=[0,q]\setminus(q-S_X)$, so that $|J_X|=q+1-s_X$ and $(S_Y+S_Z)\cap[0,q]\subseteq J_X$
+(Lemma~\ref{lem:w8b-elem}(a), whose proof uses only the forbidden sum); also $0\in J_X$ and $q\notin J_X$. Put
+$F_X=H_Y+H_Z$ and $\theta_X=|F_X|-(h_Y+h_Z-1)\ge0$. We call $X$ \emph{short} if $D_X<q$ and \emph{long} if $D_X>q$.
+
+\begin{lemma}[counts at a positive lift]\label{lem:w8b-pos}
+For every permutation $(X,Y,Z)$:
+\begin{enumerate}[label=(\alph*)]
+\item $D_X\ne q$; $D_X=U+h_X-3-\beta_X-\sigma_Y-\sigma_Z-P^+_X-A^+$;
+\item if $s\in F_X$ and $s\ge m_X$, then $s-m_X\notin X$; if moreover $s>D_X$, then $s-m_X$ is a hole of $X$ in
+$(q,N-m_X]$, and if $m_X\le s\le D_X$, then $D_X-s\in J_X$; hence $|F_X|\le(m_X)_++|J_X|+P^+_X$;
+\item if $X$ has maximal size, then $|F_X|\ge3$; and if the counts are $(1,1,2)$
+up to order, this is impossible for each set of maximal size;
+\item if $X$ is short, then $3h_X-U\ge\beta_X-1+A^+-P^+_X+2\theta_X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $D_X=q$, then $m_X=0\in F_X$, and Lemma~\ref{lem:w8-cutid}(d) with $b=c=0$ gives $0\notin X$. By
+Lemma~\ref{lem:w8-cutid}(b),(c): $D_X=-1+2q+h_X+U-P_X-\Sigma P-\beta_X$ with $P_V=q+1-s_V+P^+_V$; and
+$-1+2q-(q+1-s_X)-(3q+3-s_A-s_B-s_C)=-3-(\sigma_Y+\sigma_Z)$.
+(b) By~\eqref{eq:w8b-exact}, $s\le N/2$, so $0\le s-m_X\le N-m_X$ and Lemma~\ref{lem:w8-cutid}(d) applies. If
+$s>D_X$, $s-m_X>q$. If $m_X\le s\le D_X$, then $x:=s-m_X\in[0,q]$ is not in $X$, i.e.\ $q-x=D_X-s\in J_X$. The
+three kinds of $s$ ($s<m_X$; $m_X\le s\le D_X$; $s>D_X$) are injected into $[0,m_X-1]$, $J_X$, and the holes
+counted by $P^+_X$.
+(c) As in Step~2 of the proof of Proposition~\ref{prop:w8b-seam}, using \ref{I:loss} and
+Lemma~\ref{lem:w8-collide}. If the counts are $(1,1,h)$ with $h\le2$ in some order, every $|F_V|\le2$.
+(d) Let $X$ be short, so $m_X<0$. By (b), $D_X-s\in J_X$ for every $s\in F_X\cap[0,D_X]$, and there are at most
+$P^+_X$ elements $s\in F_X$ with $s>D_X$; so at most $D_X+1-(|F_X|-P^+_X)=D_X+2-h_Y-h_Z-\theta_X+P^+_X$ integers of
+$[0,D_X]$ are missing from $J_X$. Let $w$ be the least integer of $(D_X,q]$ not in $J_X$ (it exists, as $q\notin
+J_X$). For $1\le i\le w-1$ consider the pair $(i,w-i)$. If both entries lie in $J_X$, then $i\notin S_Y$ or
+$w-i\notin S_Z$ (otherwise $w\in(S_Y+S_Z)\cap[0,q]\subseteq J_X$), which gives a slack unit with label $(X,Y,i)$ or
+$(X,Z,w-i)$ (Section~\ref{sec:w8b-three}), and different pairs give different labels; these are units of
+$\Sigma_Z\cup\Sigma_Y$, so their number is at most $\sigma_Y+\sigma_Z$. An integer of $[1,w-1]$ missing from $J_X$
+lies in $[1,D_X]$ (as $(D_X,w)\subseteq J_X$) and spoils at most two pairs, and $0\in J_X$. Hence
+\[
+\sigma_Y+\sigma_Z\ge w-1-2(D_X+2-h_Y-h_Z-\theta_X+P^+_X)\ge 2(h_Y+h_Z)+2\theta_X-2P^+_X-D_X-4 .
+\]
+Inserting this in (a) gives $0\le U+h_X+1-\beta_X+P^+_X-A^+-2(h_Y+h_Z)-2\theta_X$, which is (d).
+\end{proof}
+
+\begin{lemma}[common tips]\label{lem:w8b-tips}
+For all large $p$ in the sequence, it is impossible that $H_A,H_B,H_C$ are arithmetic progressions with a common
+difference $g\ge1$ (which may depend on $p$), each with first term $0$ (singletons $\{0\}$ allowed).
+\end{lemma}
+
+\begin{proof}
+Suppose the contrary for infinitely many $p$, and pass to the subsequence of these $p$. If $g\ge2$ for infinitely
+many of them, pass to those: every element of $H_A\cup H_B\cup H_C$ is divisible by $g$, and by~\eqref{eq:w8b-exact} none
+lies in $(N/2,N]$; Lemma~\ref{lem:w8-highsparse} (with $d=g$, allowed to depend on $p$, and $\eta=0$) gives a
+contradiction. So we may assume $g=1$ for every $p$ of the subsequence, and we derive a contradiction for each such $p$. Then
+$H_X=[0,h_X-1]$ for every $X$, $F_X=[0,k_X-1]$ with $k_X=h_Y+h_Z-1$, and $\theta_X=0$. As $m_X\notin F_X$
+(Lemma~\ref{lem:w8b-pos}(b) with $s=m_X$, as $0\in X$), either $m_X<0$ ($X$ short) or $m_X\ge k_X$, i.e.\
+$D_X\ge q+k_X$.
+
+\emph{No short set.} We claim $d_X\ge h_X-1$ for every $X$. By Lemma~\ref{lem:w8b-contact} there are core points
+$y_0\in Y$, $z_0\in Z$ and, say, a high point $z_1\in Z$ and a core point $y_1\in Y$ with $y_0+z_0=y_1+z_1$ (the
+other case is symmetric). Core points are at most $0.26p$, and $y_0+z_0\ge z_1\ge L_Z-N/4$, so
+$y_0,z_0\ge0.23p$; hence $y_0\in I_Y$, $z_0\in I_Z$, and $b_0:=p+q-L_X-z_0\in I_Y$ (Lemma~\ref{lem:w8-cutid}(a)).
+In $I_Y$ call the elements of $Y$ red and those of $p+q-L_X-(Z\cap I_Z)$ blue; red and blue are disjoint
+(Lemma~\ref{lem:w8-cutid}(a)), and the uncoloured integers of $I_Y$ are exactly $d_X$ in number. A red $y$ and a
+blue $p+q-L_X-z$ with $0\le y-(p+q-L_X-z)\le h_X-1$ are impossible, since $y+z+(L_X-j)=p+q$ with
+$j=y-(p+q-L_X-z)\in H_X$. Now $y_0-b_0=y_1+z_1-p-q+L_X\ge L_Z-(h_Z-1)+L_X-p-q=D_Y-q-h_Z+1\ge h_X$ (as $Y$ is
+long). So the red $y_0$ lies above the blue $b_0$; following the coloured integers of $[b_0,y_0]$ upwards, some
+blue is followed by a red at distance at least $h_X$, with only uncoloured integers between them: at least
+$h_X-1$ uncoloured integers. This proves the claim.
+
+With $\epsilon_X=d_X-h_X+1\ge0$ and $\beta'_X=e_X+\epsilon_Y+\epsilon_Z\ge0$, Lemma~\ref{lem:w8-cutid}(b) gives
+$D_X=-1+2q+h_X+U-P_X-\Sigma P-\beta_X=1+2q+2h_X-P_X-\Sigma P-\beta'_X$. Summing, and using $2\Sigma P\ge3(q+1)$
+(Lemma~\ref{lem:w8-cutid}(c)), $\sum D_X\le3+6q+2U-6(q+1)=2U-3$. But $D_X\ge q+k_X$ for all $X$ gives
+$\sum D_X\ge3q+2U-3>2U-3$.
+
+\emph{A short set.} Let $X$ be short. Then $D_X\le q-1$. Put $b_X=\max\{0,D_X-k_X+1\}$. By
+Lemma~\ref{lem:w8b-pos}(b), $[b_X,D_X]\subseteq J_X$ and $P^+_X\ge(k_X-1-D_X)_+$. Let $w$ be the least integer of
+$(D_X,q]$ not in $J_X$; then $[b_X,w-1]\subseteq J_X$, and each pair $(i,w-i)$ with both entries in $[b_X,w-1]$ (and
+$i\ge1$, $w-i\ge1$) gives a slack unit as in the proof of Lemma~\ref{lem:w8b-pos}(d). There are at least
+$w-2b_X+1\ge2k_X-D_X$ such pairs if $b_X>0$, and $w-1\ge D_X$ if $b_X=0$. With Lemma~\ref{lem:w8b-pos}(a), and
+$D_X\ge k_X-1-P^+_X$ when $b_X=0$:
+\begin{equation}\label{eq:w8b-II}
+3h_X-U\ge\beta_X-1+A^+-P^+_X\ \ (b_X=0),\qquad 3h_X-U\ge\beta_X+1+A^++P^+_X\ \ (b_X>0).
+\end{equation}
+(For $b_X=0$: $2(k_X-1-P^+_X)\le2D_X\le U+h_X-3-\beta_X-P^+_X-A^+$. For $b_X>0$:
+$D_X\le U+h_X-3-\beta_X-(2k_X-D_X)-P^+_X-A^+$.) If $b_X=0$ and equality holds in~\eqref{eq:w8b-II}, then
+$D_X=k_X-1-P^+_X$, $w=D_X+1$ and $\sigma_Y+\sigma_Z=D_X$.
+
+\emph{Exactly one short set $X$.} Then $D_Y-D_X\ge h_X+h_Z$ and $D_Z-D_X\ge h_X+h_Y$ (as $D_Y\ge q+k_Y$, $D_X\le
+q-1$). Expressing these differences by Lemma~\ref{lem:w8b-pos}(a) and adding,
+$\sigma_Y+\sigma_Z+2\beta_X+2P^+_X\ge4h_X$; with $D_X\ge0$, i.e.\ $\sigma_Y+\sigma_Z\le U+h_X-3-\beta_X-P^+_X-A^+$,
+this gives $\beta_X\ge3h_X-U+3+A^+-P^+_X\ge3h_X-U+3$, contradicting~\eqref{eq:w8b-II}.
+
+\emph{Exactly two short sets $X,Y$.} Then $D_Z-D_X\ge h_X+h_Y$, so by Lemma~\ref{lem:w8b-pos}(a) and~\eqref{eq:w8b-II},
+$\sigma_Z\ge(3h_X-U)+2h_Y-\beta_X-P^+_X\ge2h_Y-1+A^+-2P^+_X$. Also $\sigma_Z\le q-1$ (as $0\in S_X\cap S_Y$),
+$q-1\le D_Z-k_Z-1$, and $D_Z-k_Z-1\le2h_Z-3-A^+-P^+_Z$ by Lemma~\ref{lem:w8b-pos}(a). Hence
+$h_Z\ge h_Y+1+A^+-P^+_X$, and likewise $h_Z\ge h_X+1+A^+-P^+_Y$. By~\eqref{eq:w8b-II}, $3h_X\ge U-1$ and
+$3h_Y\ge U-1$; these force $h_X=h_Y=h$, $h_Z=h+1$, $A^+=P^+_X=P^+_Y$, hence $A^+=0$, and equality
+in~\eqref{eq:w8b-II} for $X$ and $Y$ with $\beta_X=\beta_Y=0$ (the case $b_X>0$ is excluded, as it would give
+$3h-U=-1\ge1$; likewise for $Y$).
+
+\emph{Three short sets.} By~\eqref{eq:w8b-II}, $3h_V\ge U-1$ for all $V$: the counts are $h,h,h$ or $h,h,h+1$.
+In the second case, as before, the two smaller sets have $\beta=0$, $A^+=0$, $b=0$ and equality. In the first case
+\eqref{eq:w8b-II} excludes $b_V>0$ and gives $\beta_V+A^+-P^+_V\le1$ for all $V$; summing, $2A^+\le3$, so $A^+\le1$;
+as $2h-2-P^+_V\le D_V\le2h-2$ and $\sum D_V$ is odd (Lemma~\ref{lem:w8-ids}(d)), $A^+=1$; the two sets with
+$P^+=0$ have $\beta=0$ and equality in~\eqref{eq:w8b-II}.
+
+\emph{Identification.} In each remaining case we have two short sets, say $X,Y$, with $h_X=h_Y$, $b_X=b_Y=0$,
+$P^+_X=P^+_Y=0$, $\beta_X=\beta_Y=0$ and equality in~\eqref{eq:w8b-II}. Then $e_X=e_Y=0$ and $d_X=d_Y=d_Z=0$;
+$D_X=k_X-1=h_Y+h_Z-2=D_Y$, so $L_X=L_Y$ and $m_X=m_Y$; $H_X=H_Y=[0,h-1]$; the interiors agree, both being the
+complement in $I_X=I_Y$ of the same reflection of $Z\cap I_Z$; and on $(q,N-m_X]$ both sets are full. On $[0,q]$: put
+$w=D_X+1=D_Y+1$. Equality gives $\sigma_Y+\sigma_Z=w-1$, so the $w-1$ pairs $(i,w-i)$, $1\le i\le w-1$, use every
+unit of $\Sigma_Y\cup\Sigma_Z$ exactly once (labels of row $X$): $J_X\setminus S_Y$ and $J_X\setminus S_Z$ lie in
+$[1,w-1]$, and for $1\le i\le w-1$, $i\in S_Y$ if and only if $w-i\notin S_Z$. Since $S_Y,S_Z\subseteq J_X$, also
+$S_Y\cap[w,q]=S_Z\cap[w,q]=J_X\cap[w,q]$. The same argument for row $Y$ gives: for $1\le i\le w-1$, $i\in S_X$ if
+and only if $w-i\notin S_Z$, and $S_X\cap[w,q]=S_Z\cap[w,q]$. Hence $S_X=S_Y$, and $X=Y$ as sets of integers, of size
+$R$; this contradicts \ref{I:adm}.
+\end{proof}
+
+\begin{proposition}[positive thresholds]\label{prop:w8b-noshort}
+If there is an exact cut, then $m_X>0$ (i.e.\ $D_X>q$) for every set $X$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:w8b-pos}(a) every set is short or long. Put $\mathcal B=|J_X|+\sigma_X=2(q+1)-s_A-s_B-s_C$, which
+does not depend on $X$.
+
+\emph{Three short sets are impossible.} Summing Lemma~\ref{lem:w8b-pos}(d) over the three sets,
+$\sum\beta_V+2A^++2\sum\theta_V\le3$, so at most one $\theta_V$ is nonzero. By Lemma~\ref{lem:w8b-pos}(d),
+$3h_V\ge U-1$, so the counts are $h,h,h$ or $h,h,h+1$, and $h\ge2$ by Lemma~\ref{lem:w8b-pos}(c). Two of the
+$\theta_V$ vanish, say $\theta_X=\theta_Y=0$; by Lemma~\ref{lem:w8-apeq}, $H_Y,H_Z$ are arithmetic progressions with a
+common difference, and so are $H_X,H_Z$; as $H_Z$ fixes the difference and all contain $0$, Lemma~\ref{lem:w8b-tips}
+gives a contradiction.
+
+\emph{Comparison of a short and a long set.} If $X$ is short, Lemma~\ref{lem:w8b-pos}(b) gives
+$h_Y+h_Z-1+\theta_X\le|J_X|+P^+_X=\mathcal B-\sigma_X+P^+_X$. If $Y$ is long, the right side of the inequality of
+Lemma~\ref{lem:w8b-pos}(b) for $Y$ is $m_Y+|J_Y|+P^+_Y=D_Y+1-s_Y+P^+_Y=U+h_Y-2-\beta_Y-A^+-\mathcal B$ by
+Lemma~\ref{lem:w8b-pos}(a) (as $\sigma_X+\sigma_Z+s_Y=\mathcal B$), so $2h_Y\ge1+\mathcal B+\beta_Y+A^++\theta_Y$. Hence,
+for $X$ short and $Y$ long, with $Z$ the third set,
+\begin{equation}\label{eq:w8b-ns2}
+h_Y-h_Z\ge\sigma_X+\beta_Y+(A^+-P^+_X)+\theta_X+\theta_Y\ \ge0 .
+\end{equation}
+
+\emph{Exactly one short set $X$.} Applying~\eqref{eq:w8b-ns2} to $(X,Y)$ and to $(X,Z)$: $h_Y=h_Z$, and all terms
+vanish: $\sigma_X=\beta_Y=\beta_Z=0$, $P^+_Y=P^+_Z=0$, $\theta_X=\theta_Y=\theta_Z=0$, and the inequalities of
+Lemma~\ref{lem:w8b-pos}(b) for $Y$ and $Z$ are equalities. If $h_Y=h_Z=1$, then $H_Y=H_Z=\{0\}$; otherwise
+$\theta_X=0$ and Lemma~\ref{lem:w8-apeq} make $H_Y,H_Z$ progressions with the same difference, the same size and
+first term $0$; so $H_Y=H_Z$ and $F_Y=F_Z$. Equality in Lemma~\ref{lem:w8b-pos}(b) for the long set $Y$ with
+$P^+_Y=0$ means $F_Y=[0,m_Y-1]\cup(D_Y-J_Y)$, and likewise for $Z$. As $0\in J_Y\cap J_Z$, $\max F_Y=D_Y$ and
+$\max F_Z=D_Z$; so $D_Y=D_Z$, $L_Y=L_Z$, $m_Y=m_Z$, and $J_Y=J_Z$, i.e.\ $S_Y=S_Z$. Both sets are full on
+$(q,N-m_Y]$; $\beta_Y=\beta_Z=0$ gives $e_Y=e_Z=0$ and $d_X=d_Y=d_Z=0$, so the interiors are the complement of the
+same reflection of $X\cap I_X$; and $H_Y=H_Z$. So $Y=Z$, of size $R$, contradicting \ref{I:adm}.
+
+\emph{Exactly two short sets $X,Y$.} By~\eqref{eq:w8b-ns2}, $h_Z-h_Y\ge\theta_X$ and $h_Z-h_X\ge\theta_Y$, and by
+Lemma~\ref{lem:w8b-pos}(d), $3h_X-U\ge-1+2\theta_X$ and $3h_Y-U\ge-1+2\theta_Y$. Adding,
+$\theta_X+\theta_Y\le2h_Z-h_X-h_Y=-(3h_X-U)-(3h_Y-U)\le2-2(\theta_X+\theta_Y)$, so $\theta_X=\theta_Y=0$. If
+$h_X=1$, then $U\le4$, $h_Y+h_Z\le3$ and $h_Y\le h_Z$, so the counts are $(1,1,h_Z)$ with $h_Z\le2$, which is
+impossible by Lemma~\ref{lem:w8b-pos}(c); likewise $h_Y\ge2$, and $h_Z\ge h_Y\ge2$. Then $\theta_X=0$ and
+$\theta_Y=0$ make $H_Y,H_Z$ and $H_X,H_Z$ progressions with common differences, hence all three with the difference
+of $H_Z$, and Lemma~\ref{lem:w8b-tips} gives a contradiction. So all three sets are long.
+\end{proof}
+
+\subsubsection{Existence of an exact cut}
+
+\begin{lemma}[no isolated points beyond the quarter]\label{lem:w8b-outliers}
+In the situation of Stage~4, after passing to a subsequence there are $\varepsilon'_p\to0$ such that for every
+set $X$ every element of $X$ lies in $[0,(1/4+\varepsilon'_p)p]$ or in $[L_X-\varepsilon'_pp,L_X]$.
+\end{lemma}
+
+We split the proof into three statements.
+
+\begin{lemma}[finitely many clusters]\label{lem:w8b-clusters}
+In the situation of Stage~4, after passing to a subsequence there are a finite set $\Gamma\subseteq(1/4,1/2)$ (not
+depending on $p$) and $w_p=o(p)$ such that every element of every set $X$ lies in $[0,p/4+w_p]$, in $[L_X-w_p,L_X]$, or
+in $O_p=\bigcup_{\gamma\in\Gamma}[\gamma p-w_p,\gamma p+w_p]$.
+\end{lemma}
+
+We prove Lemma~\ref{lem:w8b-clusters} through three lemmas. In them $K_1$ denotes the constant of
+Proposition~\ref{prop:w8-S1}(c), so $W\le(K_1+2)W_E$ (Lemma~\ref{lem:w8-scales}). For a cut $N$ we use the cut notation
+and write, for each set $V$, $a_V$ for the number of holes of $V$ in $(\max\{q,-1\},N-m_V]$ and $b=(-1-q)_+$; so
+$P_V=(q+1)_+-s_V+a_V$, and by Lemma~\ref{lem:w8-cutid}(b),(c)
+\begin{equation}\label{eq:w8b-Ebound}
+E_X=h_Y+h_Z-\sigma_X-a_Y-a_Z-d_X-b\le h_Y+h_Z-a_Y-a_Z-d_X-b
+\end{equation}
+(for $q\ge0$, $P_Y+P_Z=q+1+\sigma_X+a_Y+a_Z$; for $q<0$, $P_Y+P_Z=a_Y+a_Z$, $\sigma_X=0$ and $1+q=-b$). In particular
+$d_X\le1+|q|+h_Y+h_Z+|E_X|\le2N+2W+2$.
+
+\begin{lemma}[two populated high ends]\label{lem:w8b-populated}
+Suppose $W\to\infty$ along the current sequence. Then there are $c>0$, $C_1\ge1$ and $p_0$ such that for every $p\ge p_0$ at
+least two sets $X$ satisfy $|V_X\cap[0,C_1W]|\ge cW$.
+\end{lemma}
+
+\begin{proof}
+If not, there are $p_k\to\infty$ in the sequence with at most one set $X_k$ satisfying $|V_{X_k}\cap[0,kW]|\ge W/k$ at $p_k$.
+Passing to a subsequence with $X_k=X$ constant, for every fixed $C$ the other two sets satisfy $|V_Y\cap[0,CW]|=o(W)$ and
+$|V_Z\cap[0,CW]|=o(W)$. Fix an integer $K\ge16$ and take the cut $N=2\lfloor KW/2\rfloor$ (valid for large $p$, as
+$|q|+\max|m_V|+1\le4W$); then $h_Y,h_Z=o(W)$.
+
+\emph{(1) Orders of magnitude.} By~\eqref{eq:w8b-Ebound}, $E_X\le-a_Y-a_Z-d_X-b+o(W)$. The sums $s=v+0$, $v\in H_X$,
+$0\in H_Z$, with $s>D_Y+b$ satisfy $s-m_Y>b+q\ge-1$ and give distinct holes of $Y$ in $(\max\{q,-1\},N-m_Y]$
+(Lemma~\ref{lem:w8-cutid}(d)); so $h_X\le D_Y+b+1+a_Y$. By Lemma~\ref{lem:w8-ids}(c) and~\eqref{eq:w8b-Ebound} for $Z$,
+$D_Y\le E_X+E_Z\le E_X+h_X+h_Y-b$, so $h_X-1-a_Y\le E_X+h_X+o(W)$, i.e.\ $E_X\ge-a_Y-o(W)$; likewise $E_X\ge-a_Z-o(W)$. With
+the first inequality, $a_Y,a_Z,d_X,b=o(W)$ and $E_X=o(W)$. Then $D_Y,D_Z=h_X+o(W)$, and from $D_Y=E_X+E_Z-3-e_Y$ and
+$E_Z\le h_X+o(W)$: $E_Z=h_X+o(W)$, $e_Y=o(W)$; likewise $E_Y=h_X+o(W)$, $e_Z=o(W)$; and~\eqref{eq:w8b-Ebound} for $Y$ and $Z$
+gives $\sigma_Y,\sigma_Z,a_X,d_Y,d_Z=o(W)$, and for $X$, $\sigma_X=o(W)$. As $W_E=\max E_V=h_X+o(W)$, $h_X\ge W/(K_1+2)-o(W)$;
+and $h_X\le D_Y+b+1+a_Y\le2W_E+o(W)\le3W$ for large $p$ (Lemma~\ref{lem:w8-scales}). Finally at most $a_Y=o(W)$ elements of
+$H_X$ exceed $D_Y+b=h_X+o(W)$, so all but $o(W)$ integers of $[0,h_X]$ lie in $H_X$.
+
+\emph{(2) $q=o(W)$.} If $q<0$, $|q|=b+1=o(W)$. Suppose $q\ge c'W$ for a fixed $c'>0$ along a subsequence. For $v\in H_X$ with
+$v\le D_Y$, $v-m_Y=q-(D_Y-v)\in[q-D_Y,q]$ is not in $Y$ when nonnegative; as $H_X$ contains all but $o(W)$ of $[0,h_X]$ and
+$D_Y=h_X+o(W)$, $S_Y$ misses all but $o(W)$ integers of $[q-n_0,q]$, $n_0=\min\{q,h_X\}$. As $\sigma_Z=o(W)$, $S_X$ and $q-S_Y$
+cover all but $o(W)$ of $[0,q]$; so $S_X$ contains all but $o(W)$ of $[0,n_0]$; likewise ($\sigma_X=o(W)$) $S_Z$. Now if $S_X$
+and $S_Z$ contain all but $o(W)$ of $[0,n]$ with $n\ge c''W$, then every integer $t\in[0,\min\{2n,q\}]$ with
+$\min\{t,2n-t\}\ge\omega_p$ (for a suitable $\omega_p=o(W)$) is in $S_X+S_Z$ (it has $\min\{t,2n-t\}+1$ representations, of
+which $o(W)$ are destroyed), hence $q-t\notin S_Y$; so $S_Y$ misses all but $o(W)$ of $[q-\min\{2n,q\},q]$, and as before
+$S_X$, $S_Z$ contain all but $o(W)$ of $[0,\min\{2n,q\}]$. Since $q\le W$ and $n_0\ge\min\{c',1/(K_1+3)\}W$, after a bounded
+number of doublings $S_X$ and $S_Z$ contain all but $o(W)$ of $[0,q]$; then $q$ has $q+1-o(W)>0$ representations as $s+s'$
+with $s\in S_X$, $s'\in S_Z$, and $s+s'+0=q$ ($0\in Y$) is a forbidden sum. So $q=o(W)$.
+
+\emph{(3) Small deficits of $Y$ and $Z$.} Let $v\in H_Y$ with $v\le N/2$. The sums $v+v'$, $v'\in H_X\cap[0,h_X]$, exceed
+$D_Z=h_X+o(W)$ for all but $o(W)$ of the $v'\ge D_Z-v$, and each sum $s>D_Z$ ($s\le N$) gives a hole $s-m_Z$ of $Z$ counted
+by $a_Z=o(W)$; so $\min\{v,h_X\}=o(W)$, i.e.\ $v=o(W)$ (uniformly in $v$). The same holds for $Z$. Applying this with the cut
+$2N$ (i.e.\ $2K$ in place of $K$), every element of $V_Y\cap[0,N]$ and of $V_Z\cap[0,N]$ is $o(W)$.
+
+\emph{(4) No points of $Y$ above $0.30p$ below its high end.} Let $H'=H_X\cap[1,4W]$; $|H'|\ge h_X-o(W)\ge W/(K_1+3)$. Suppose
+$y\in Y$ with $0.30p<y<L_Y-N$; then $y\in I_Y$. For $v\in Y\cap I_Y$ with $v>0.25p$ and $h\in H'$, if $v-h\notin Y$ then $v-h$
+is a slack position of the pair $(Y,Z)$ ($p+q-L_X-(v-h)\in Z$ would give a forbidden sum with $L_X-h\in X$). As
+$d_X=o(W)<|H'|$, some $v-h$ is in $Y$. Starting from $y$ we obtain elements of $Y$ decreasing to below $0.26p$ with gaps at
+most $4W$; choose among them $v_1>v_2>\dots$ in $(0.26p,0.29p)$ with $5W\le v_i-v_{i+1}\le9W$, at least $0.03p/(9W)-2$ of them.
+The sets $v_i-H'$ are disjoint, and all but $d_X=o(W)$ of their elements lie in $Y\cap(0.26p-4W,0.29p)$; so this set has at
+least $(0.03p/(9W)-2)W/(K_1+3)-o(W)\ge p/(400(K_1+3))$ elements for large $p$, while $|Y\triangle[0,\lfloor p/4\rfloor]|=o(p)$
+gives $o(p)$. So every element of $Y$ is at most $0.30p$ or lies in $L_Y-(V_Y\cap[0,N])\subseteq[L_Y-o(W),L_Y]$; likewise for $Z$.
+
+\emph{(5) A contact gives a contradiction.} Call the elements of $Y,Z$ in $[L-o(W),L]$ high and the others core. As in the
+proof of Lemma~\ref{lem:w8b-contact} (core points in $[0,0.30p]$, high points in $[0.49p,0.51p]$; core-core sums in
+$[0,0.6p]$, mixed sums in $[0.49p,0.81p]$, sums of two high points in $[0.98p,1.02p]$), \ref{I:iso} gives core points $y_0\in
+Y$, $z_0\in Z$ and, say, a high $y_1\in Y$ and a core $z_1\in Z$ with $y_0+z_0=y_1+z_1$ (the other case is symmetric). As
+$y_0+z_0\ge y_1\ge0.49p$, $y_0,z_0\ge0.19p$, so $y_0\in I_Y$, $z_0\in I_Z$. In $I_Y$ call the elements of $Y$ red and those of
+$p+q-L_X-(Z\cap I_Z)$ blue; red and blue are disjoint, the uncoloured positions are $d_X=o(W)$ in number, and a red $v$ and a
+blue $v'$ with $v-v'\in H_X$ are impossible. Hence for a red $v$ (with $[v-h_X,v]\subseteq I_Y$), all but $o(W)$ positions of
+$[v-h_X/2,v]$ are red (each $v-h$, $h\in H_X$, is red or uncoloured, and $H_X\supseteq[0,h_X/2]$ up to $o(W)$); and for a blue
+$v'$, all but $o(W)$ positions of $[v',v'+h_X/2]$ are blue. The blue $b_0=p+q-L_X-z_0$ satisfies
+$y_0-b_0=y_1+z_1-p-q+L_X\ge(L_Y-o(W))+L_X-p-q=D_Z-q-o(W)=h_X-o(W)$. Starting from $y_0$, replace the current red $v$ by a red
+$v'\in[v-h_X/3,v-h_X/4]$ (which exists, the interval having $h_X/12\gg o(W)$ positions) as long as $v-b_0>3h_X/4$; we reach a red
+$v$ with $h_X/3\le v-b_0\le3h_X/4$. Then $[v-h_X/2,v]\cap[b_0,b_0+h_X/2]$ has at least $h_X/4$ positions, all but $o(W)$ of
+them both red and blue: a contradiction.
+\end{proof}
+
+\begin{lemma}[groups]\label{lem:w8b-groups}
+Suppose $W\to\infty$, and let $c,C_1$ be as in Lemma~\ref{lem:w8b-populated}. There is $B$ (depending on $c,C_1$) such that for
+all $\delta\in(0,1/16)$ and $\eta>0$, for large $p$, each set $Y$ has $Y\cap((1/4+\delta)p,(1/2-\delta)p)$ contained in the
+union of at most $B$ intervals of length at most $\eta p$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ be large, $Y$ a set, and $X\ne Y$ a set with $|V_X\cap[0,C_1W]|\ge cW$; put $H'=V_X\cap[1,C_1W]$, so $|H'|\ge cW/2$.
+Take the cut $N=2\lceil(C_1+16)W\rceil$; then $H'\subseteq H_X$ and $d_X\le2N+2W+2\le D_0W$ with $D_0=4C_1+72$. Let
+$\mathcal S=Y\cap((1/4+\delta)p,(1/2-\delta)p)$ and split $\mathcal S$ into \emph{groups}: maximal subsets whose consecutive
+elements differ by at most $C_1W$. For $v\in\mathcal S$ and $h\in H'$, $v-h\in I_Y$, and if $v-h\notin Y$ it is a slack
+position of the pair $(Y,Z)$ (as in Lemma~\ref{lem:w8b-populated}(4)).
+
+\emph{Number of groups.} If $g$ is the least element of a group and $g>(1/4+\delta)p+C_1W$, then $Y$ has no element in
+$[g-C_1W,g-1]$, so the $|H'|$ positions $g-H'$ are slack positions; for different such groups these windows are disjoint. So
+there are at most $D_0W/(cW/2)+1=2D_0/c+1$ groups.
+
+\emph{Extent of a group.} Suppose a group has $\max-\min\ge\eta p$. Choose elements $v_1>v_2>\dots$ of it with
+$2C_1W\le v_i-v_{i+1}\le3C_1W$; there are at least $\eta p/(3C_1W)-1$. The sets $v_i-H'$ are disjoint, contained in
+$((1/4+\delta/2)p,(1/2-\delta)p)$, and all but $d_X\le D_0W$ of their elements are in $Y$; so $Y$ has at least
+$(\eta p/(3C_1W)-1)cW/2-D_0W\ge c\eta p/(7C_1)$ elements in $((1/4+\delta/2)p,(1/2-\delta)p)$ for large $p$, while the quarter
+condition gives $o(p)$. So every group lies in an interval of length $\eta p$, and $B=2D_0/c+1$ works.
+\end{proof}
+
+\begin{lemma}[bounded $W$]\label{lem:w8b-boundedW}
+Suppose $W\le W_0$ along the current sequence. Then the conclusion of Lemma~\ref{lem:w8b-groups} holds, after passing to a
+subsequence, with some $B$ depending on $W_0$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be a set of maximal size. By \ref{I:loss} and Lemma~\ref{lem:w8-collide} there are three distinct $s\in[0,D_X]$ with
+$s,s+p\in Y+Z$; writing $s+p=y+z$, the deficits $L_Y-y\in V_Y$, $L_Z-z\in V_Z$ add up to $D_X-s$, three distinct values; so
+some deficit $g$ with $1\le g\le D_X\le2W_0$ lies in $V_V$ for some $V\ne X$. Pass to a subsequence on which $g$ and $V$ are
+constant. Take the cut $N=32W_0$. Let $U\ne V$. For $u\in U$ with $u-g\notin U$: if $u-g\in I_U$, it is a slack position of
+the pair of $U$ and the third set (a partner $p+q-L_V-(u-g)$ in the third set would give a forbidden sum with $L_V-g\in V$),
+at most $d_V\le2N+2W_0+2$ of them; otherwise $u-g\in[-g,N-m_U]\cup[L_U-N,L_U]$, at most $2N+|m_U|+g+2\le2N+5W_0+2$ positions. So
+$v_U(g)=v_U(-g)\le C_0:=4N+8W_0+4$ (with $v$ as in~\eqref{eq:w8-vsub}). By (I10), $v_V(g)\le2C_0$ (as $v_U(g)<u$). For every set
+$U$, as $U\subseteq[0,L_U]$ and $g<p-L_U$, $U$ is the disjoint union of $v_U(g)\le2C_0$ maximal progressions of integers with
+difference $g$ (each has exactly one element $u$ with $u+g\notin U$). The intersection of such a progression with
+$((1/4+\delta)p,(1/2-\delta)p)$ is a progression with difference $g$ and $o(p)$ terms (quarter condition), hence lies in an
+interval of length at most $go(p)\le\eta p$ for large $p$. So $B=2C_0$ works.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:w8b-clusters}]
+Pass to a subsequence along which $W\to\infty$ or $W$ is bounded; by Lemmas~\ref{lem:w8b-populated}, \ref{lem:w8b-groups}
+and~\ref{lem:w8b-boundedW} (after a further subsequence) there is $B$ such that for all $\delta\in(0,1/16)$, $\eta>0$ and large $p$, each
+set has its elements in $((1/4+\delta)p,(1/2-\delta)p)$ in at most $B$ intervals of length at most $\eta p$. For each set $X$ let
+$\Omega_X(p)=\{x/p:\ x\in X,\ p/4\le x\le p/2\}$, a finite subset of $[1/4,1/2]$. The nonempty compact subsets of $[1/4,1/2]$ form
+a compact space for the Hausdorff distance; passing to a subsequence, for each $X$ either $\Omega_X(p)$ is eventually empty
+(put $\Lambda_X=\emptyset$) or $\Omega_X(p)\to\Lambda_X$, a nonempty compact set. Let $\Gamma_X=\Lambda_X\cap(1/4,1/2)$. If
+$\Gamma_X$ had $B+1$ points $\zeta_0<\dots<\zeta_B$, take $\delta$ with all $\zeta_i\in(1/4+2\delta,1/2-2\delta)$ and $\eta>0$ with
+$\eta\le\delta$ and $\eta<\min(\zeta_{i+1}-\zeta_i)/3$; for large $p$, $X$ has elements $x_i$ with $|x_i/p-\zeta_i|<\eta$, which lie in
+$((1/4+\delta)p,(1/2-\delta)p)$ and are pairwise more than $\eta p$ apart, so no interval of length $\eta p$ contains two of them:
+a contradiction. So $\Gamma=\Gamma_A\cup\Gamma_B\cup\Gamma_C$ is finite. Let $\eta_p$ be the largest Hausdorff distance between
+$\Omega_X(p)$ and $\Lambda_X$ over the sets with $\Lambda_X\ne\emptyset$ (and $0$ if there are none), and
+$w_p=\eta_pp+\max_X|L_X-p/2|+1=o(p)$. An element $x\in X$ with $p/4\le x\le p/2$ is within $\eta_pp$ of $p/4$, of $\gamma p$ for some
+$\gamma\in\Gamma$, or of $p/2$, hence lies in $[0,p/4+w_p]$, in $O_p$, or in $[L_X-w_p,L_X]$; elements below $p/4$ or above
+$p/2$ (and at most $L_X$) are also covered.
+\end{proof}
+
+\begin{lemma}[one set with outliers]\label{lem:w8b-oneside}
+In the situation of Lemma~\ref{lem:w8b-clusters}, call the elements of $X\cap O_p$ the \emph{outliers} of $X$. For large
+$p$ it is impossible that exactly one set has outliers.
+\end{lemma}
+
+\begin{proof}
+Fix $c>0$ with $\Gamma\subseteq(1/4+2c,1/2-2c)$, and let $p$ be large; then the windows of $O_p$ are disjoint, and every
+integer within $2w_p$ of a window but not in it lies in no window and in neither of the other two ranges of
+Lemma~\ref{lem:w8b-clusters}. Suppose $X$ has outliers and $Y,Z$ have none, and let $x$ be the largest outlier of $X$, say
+$|x-\gamma p|\le w_p$. Put $w_Y=p+q-x-L_Z$ and $w_Z=p+q-x-L_Y$; both lie in $(cp,(1/4-c)p)$ for large $p$ (as
+$L_V=p/2+o(p)$, $q=o(p)$), and $w_Y\notin Y$, $w_Z\notin Z$, since $x+L_Z+w_Y=x+L_Y+w_Z=p+q$.
+
+We claim that $\bar q\notin(X\setminus\{x\})+(Y\cup\{w_Y\})+(Z\cup\{w_Z\})$. A forbidden sum would involve $w_Y$ or
+$w_Z$. If it involves $w_Y$ and $z'\in Z$, $x'\in X\setminus\{x\}$, then $x'+z'\equiv x+L_Z$; as $0\le x'+z'\le L_X+L_Z$ and
+$x+L_Z\in((3/4+c)p,(1-c)p)$, $x'+z'=x+L_Z$. If $z'\le p/4+w_p$, then $x'\ge x+L_Z-p/4-w_p>(1/2+c)p>L_X$, impossible. So
+$z'\ge L_Z-w_p$ and $x'=x+(L_Z-z')\in[x,x+w_p]$; by the remark above $x'$ is an outlier of $X$, and $x'\ge x$ gives $x'=x$,
+excluded. The case of $w_Z$ and $y'\in Y$ is symmetric. If it involves both, $x'+w_Y+w_Z\equiv q$ with
+$w_Y+w_Z=2p+2q-2x-L_Y-L_Z\in(2cp,(1/2-2c)p)$ (for large $p$), so $x'+w_Y+w_Z\in(2cp,(1-2c)p)$, which contains no integer
+$\equiv q$. This proves the claim.
+
+Now \ref{I:exch} with $S=X\setminus\{x\}$ ($m=x-1$, $t=1$), $Y'=Y\cup\{w_Y\}$, $Z'=Z\cup\{w_Z\}$ gives
+$2\le t-1+\max\{1,R-m\}=\max\{1,R-x+1\}=1$ (as $x\ge R$): a contradiction.
+\end{proof}
+
+\begin{lemma}[two sets with outliers]\label{lem:w8b-twosides}
+In the situation of Lemma~\ref{lem:w8b-clusters}, for large $p$ it is impossible that two sets have outliers.
+\end{lemma}
+
+\begin{proof}
+Suppose that two sets have outliers for infinitely many $p$; we work along these $p$. Fix $c>0$ with
+$\Gamma\subseteq(1/4+2c,1/2-2c)$. Let $N$ be the least even integer with $N\ge\max\{16W+16,\,8w_p\}$; then
+$N=o(p)$, and for large $p$ the cut notation (Definition~\ref{def:w8-cutnot}) is valid. Since the windows of $O_p$ lie at distance at least $2cp-o(p)>N$ below $L_X$, every element of $X$ in
+$[L_X-N,L_X]$ lies in $[L_X-w_p,L_X]$, and we have $H_X=V_X\cap[0,N]\subseteq[0,w_p]\subseteq[0,N/8]$; so all sums of two
+high deficits are at most $N/4$, and Lemma~\ref{lem:w8-cutid}(d) applies to all of them. Put $F_X=H_Y+H_Z$,
+$\theta_X=|F_X|-(h_Y+h_Z-1)\ge0$, and recall $\beta_X=e_X+d_Y+d_Z$.
+
+\emph{Slack from clusters.} Let $X$ be a set and $Y\ne X$ a set with outliers, $Z$ the third set; let $J$ be the set of
+outliers of $Y$ in one window $[\gamma p-w_p,\gamma p+w_p]$ (nonempty). The elements of $J-H_X$ lie within $2w_p$ of that
+window, so (as in the proof of Lemma~\ref{lem:w8b-oneside}) the elements of $Y$ among them belong to $J$; and
+$|J-H_X|\ge|J|+h_X-1$. A hole $y-v$ of $Y$ ($y\in J$, $v\in H_X$) lies in $I_Y$ and is a slack position of the pair $(Y,Z)$:
+if $p+q-L_X-(y-v)\in Z$, then $y+(p+q-L_X-y+v)+(L_X-v)=p+q$ with $L_X-v\in X$. Hence $d_X\ge h_X-1$. As two sets have
+outliers, every set has a partner with outliers, so $\epsilon_X:=d_X-h_X+1\ge0$ for every $X$; put
+$\beta'_X=e_X+\epsilon_Y+\epsilon_Z\ge0$.
+
+\emph{Budgets.} By Lemma~\ref{lem:w8-cutid}(b), $D_X=-1+2q+h_X+U-P_X-\Sigma P-\beta_X$, i.e.\
+\begin{equation}\label{eq:w8b-oA}
+D_X=1+2q+2h_X-P_X-\Sigma P-\beta'_X .
+\end{equation}
+Let $r_X=|X\cap[0,-m_X-1]|$ ($=0$ if $m_X\ge0$). Each $s\in F_X$ gives an integer $s-m_X\in[-m_X,N-m_X]$ not in $X$
+(Lemma~\ref{lem:w8-cutid}(d) if $s\ge m_X$; negative otherwise), distinct for distinct $s$; the integers of
+$[-m_X,N-m_X]$ not in $X$ number $P_X+m_X+r_X$ (if $m_X\ge0$: the $m_X$ negative ones and the $P_X$ holes; if $m_X<0$: the
+$P_X$ holes of $[0,N-m_X]$ minus the $|m_X|-r_X$ holes below $|m_X|$). So $\lambda_X:=P_X+m_X+r_X-|F_X|\ge0$. Summing
+over $X$ with~\eqref{eq:w8b-oA} and $m_X=D_X-q$:
+\begin{equation}\label{eq:w8b-oB}
+\sum_X(\beta'_X+\theta_X+\lambda_X)+3\Sigma P-\sum_Xr_X=6+3q .
+\end{equation}
+(Indeed $\Sigma P=\sum|F_X|-\sum m_X-\sum r_X+\sum\lambda_X$ with $\sum|F_X|=2U-3+\sum\theta_X$ and
+$\sum m_X=\sum D_X-3q=3+3q+2U-4\Sigma P-\sum\beta'_X$.) Also $|F_X|\ge3$ for a set $X$ of maximal size (by \ref{I:loss} and
+Lemma~\ref{lem:w8-collide}, as in Step~2 of the proof of Proposition~\ref{prop:w8b-seam}), so the counts $h_V$ are not of the
+form $(1,1,1)$ or $(1,1,2)$.
+
+\emph{Case $q>0$.} With $u_X=s_X-r_X=|X\cap[\max\{0,q-D_X\},q]|\ge0$ and Lemma~\ref{lem:w8-cutid}(c),
+$3\Sigma P-\sum r_X=3(q+1)+2\sum\sigma_X+3\sum P^+_X+\sum u_X$, so~\eqref{eq:w8b-oB} becomes
+\begin{equation}\label{eq:w8b-oC}
+\sum_X\bigl(\beta'_X+\theta_X+\lambda_X+2\sigma_X+3P^+_X+u_X\bigr)=3 .
+\end{equation}
+Hence $\sum\sigma_X\le1$. In both cases below, by Lemma~\ref{lem:w8-cutid}(d) the values $m_X+x$, $x\in X\cap[q-D_X,q]$, are not in
+$F_X$; and if $\sum P^+_X=0$, no $s\in F_X$ exceeds $D_X$ (it would give a hole $s-m_X>q$); so then
+$|F_X|\le D_X+1-u_X$.
+
+(i) $\sum\sigma_X=0$. Then $S_A=S_B=S_C=:S$ (each is the complement in $[0,q]$ of the reflection of another), $q-S=[0,q]\setminus
+S$, $|S|=(q+1)/2$, and $S$ is closed under sums at most $q$ ($a,b\in S$, $a+b\le q$ give $q-a-b\notin S$). So $1\notin S$
+(else $q\in S$, while $0\in S$ gives $q\notin S$) and $q-1\in S$. As $\sum D_X$ is odd, some $D_X\ge1$, so $q-1\in
+X\cap[q-D_X,q]$ and $u_X\ge1$; by~\eqref{eq:w8b-oC}, $\sum P^+_X=0$, $P_X=(q+1)/2$ for all $X$, and~\eqref{eq:w8b-oA} gives
+$D_X=2h_X-1-\beta'_X$. Then $h_Y+h_Z-1+\theta_X\le D_X+1-u_X$, i.e.\ $2h_X-h_Y-h_Z+1\ge\beta'_X+u_X+\theta_X$. If the $h$ are not all
+equal, a set $X$ with the least $h_X$ has $2h_X-h_Y-h_Z\le-1$, so $\beta'_X=u_X=0$ and $D_X=2h_X-1\ge1$, whence $u_X\ge1$: a
+contradiction. So all $h_V=h\ge2$, and $1\ge\beta'_X+u_X+\theta_X$ with $D_X\ge2h-2\ge2$, hence $u_X\ge1$: so $u_X=1$,
+$\beta'_X=\theta_X=0$ and $D_X=2h-1\ge3$. If $q\ge3$: $S\cap[q-3,q]=\{q-1\}$, so $2,3\in S$, and by closure every integer of
+$[2,q]$ is in $S$, including $q$: impossible. So $q=1$, $S=\{0\}$, $X\cap[q-D_X,q]=\{0\}$, and $F_X\subseteq[0,D_X]\setminus\{m_X\}
+=[0,2h-1]\setminus\{2h-2\}$ with $|F_X|=2h-1$; so $F_X=[0,2h-3]\cup\{2h-1\}$, which is not an arithmetic progression, while
+$\theta_X=0$ and Lemma~\ref{lem:w8-apeq} make it one.
+
+(ii) $\sum\sigma_X=1$. Then $\sum s_X=(3q+2)/2$, so $q$ is even, and if $\sigma_Z=1$, $\sigma_X=\sigma_Y=0$, then
+$s_X=s_Y=q/2$ and $s_Z=q/2+1$. By~\eqref{eq:w8b-oC}, $\sum P^+=0$ and $\sum(\beta'+\theta+\lambda+u)\le1$. Now
+$P_X=P_Y=q/2+1$, $P_Z=q/2$, and~\eqref{eq:w8b-oA} gives $D_X=2h_X-2-\beta'_X$, $D_Y=2h_Y-2-\beta'_Y$, $D_Z=2h_Z-1-\beta'_Z$; with
+$|F_V|\le D_V+1-u_V$: $2h_X-h_Y-h_Z\ge\beta'_X+u_X+\theta_X$, the same for $Y$, and $2h_Z-h_X-h_Y+1\ge\beta'_Z+u_Z+\theta_Z$. If the $h$
+are not all equal, a minimum at $X$ (or $Y$) would force equality $2h_X=h_Y+h_Z$, i.e.\ all equal; so the minimum is only at
+$Z$, and then $2h_Z-h_X-h_Y+1\le-1$: impossible. So all $h_V=h\ge2$, $\beta'_X=u_X=\beta'_Y=u_Y=0$ and $D_X=D_Y=2h-2\ge2$. As
+$\sigma_X=\sigma_Y=0$, $S_X=S_Y=:S'$, and $S'$ is the complement in $[0,q]$ of $q-T$, $T:=S_Z$. As $u_X=0$ and $D_X\ge2$,
+$q-1,q-2\notin S'$, so $1,2\in T$. $S'$ contains no pair $\{a,q-a\}$ (forbidden sum $a+(q-a)+0$ with $a\in S_X$, $q-a\in S_Y$)
+and not $q/2$; as $|S'|=q/2$, it contains exactly one element of each pair $\{a,q-a\}$, $a<q/2$; so $T=S'\cup\{q/2\}$. If $q=2$,
+then $0=q-2\notin S'$: absurd. Otherwise $1\ne q/2$, so $1\in S'$; and for $t\in T$ with $t+1\le q$, $q-1-t\notin S'$
+(forbidden sum $1+t+(q-1-t)$ with $1\in S_X$, $t\in S_Z$, $q-1-t\in S_Y$), so $t+1\in T$. From $0\in T$ we get $q\in T$:
+impossible.
+
+\emph{Case $q<0$.} Then $m_X=D_X-q\ge1$, $r_X=0$, and all terms of~\eqref{eq:w8b-oB} are nonnegative: $q\in\{-1,-2\}$,
+$\Sigma P\le1$, and $\Sigma P=0$ if $q=-2$. From $|F_X|\le P_X+m_X$ ($\lambda_X\ge0$) and~\eqref{eq:w8b-oA}:
+\begin{equation}\label{eq:w8b-oD}
+h_Y+h_Z-2h_X\le2+q-\Sigma P-\beta'_X-\theta_X\le1 .
+\end{equation}
+So the counts are $h,h,h$ or $h,h,h+1$ (with $h\ge2$).
+
+\emph{(a) Common interval tips are impossible.} Suppose $H_V=[0,h_V-1]$ for all $V$. Let $X$ be a set and $Y$ a partner of $X$
+with outliers and $P_Y=0$. Then $[0,N-m_Y]\subseteq Y$, $Y\cap[L_Y-N,L_Y]=[L_Y-h_Y+1,L_Y]$, and by \ref{I:runs} $Y$ has at least
+four runs in direction $1$; besides the run containing $0$ and the run $[L_Y-h_Y+1,L_Y]$, at least two runs begin at elements
+$y_1<y_2$ of $I_Y$. One of them can be taken to begin at the least outlier $y$ of $Y$ (the least element of $Y$ above
+$p/4+w_p$; it begins a run, and the gap below it has length at least $cp>h_X$, since $Y$ has no elements in
+$(p/4+w_p,(1/4+2c)p-w_p)$); the other begins at some $y'\ne y$ with $y'-1\notin Y$. The
+holes $y-1,\dots,y-(h_X-1)$ and $y'-1$ are distinct, lie in $I_Y$, and are of the form (element of $Y$) minus (element of
+$H_X=[0,h_X-1]$, with $h_X\ge2$), so they are slack positions of the pair $(Y,Z)$: $d_X\ge h_X$, i.e.\ $\epsilon_X\ge1$. If
+$\Sigma P=0$, this applies to every $X$, so $\sum\beta'_X\ge2\sum\epsilon_X\ge6$, contradicting~\eqref{eq:w8b-oB} ($\le3$). If
+$\Sigma P=1$, then $q=-1$ and~\eqref{eq:w8b-oB} gives $\beta'_V=0$, hence $\epsilon_V=0$, for all $V$; let $P_U=1$; for each of the
+two sets $X\ne U$, the third set $V\notin\{X,U\}$ has $P_V=0$, so it has no outliers (else $\epsilon_X\ge1$); so only $U$ has
+outliers: a contradiction.
+
+\emph{(b) Common progression tips are impossible.} If all $H_V$ are arithmetic progressions with first term $0$ and a common
+difference $g$, then $g=1$ is (a), and $g\ge2$ contradicts Lemma~\ref{lem:w8-highsparse} (all high deficits are divisible by
+$g$, and none lies in $(N/2,N]$).
+
+\emph{(c) Vanishing $\theta$.} If $q=-2$ or $\Sigma P=1$, \eqref{eq:w8b-oB} gives $\theta_V=0$ for all $V$; if $q=-1$, $\Sigma P=0$ and
+the counts are $h,h,h+1$, \eqref{eq:w8b-oD} gives $\theta_X=0$ for the two sets $X$ with $h_X=h$. In both cases
+Lemma~\ref{lem:w8-apeq} makes the three $H_V$ progressions with first term $0$ and a common difference (as $h\ge2$): this is
+excluded by (b).
+
+\emph{(d) The remaining case: $q=-1$, $\Sigma P=0$, all counts $h$.} By~\eqref{eq:w8b-oA}, $D_V=2h-1-\beta'_V$ and
+$m_V=2h-\beta'_V$. As $P_V=0$, every $s\in F_V$ is less than $m_V$ (Lemma~\ref{lem:w8-cutid}(d) and $0\in V$). If $H_Y$ and $H_Z$
+were both not intervals, then $t_Y,t_Z\ge h$ and $t_Y+t_Z\ge2h>m_X-1$: impossible. So at most one $H$ is not an interval; if
+none is, (a) applies. Let $H_X$ be the one, so $t_X\ge h$, $H_Y=H_Z=[0,h-1]$, and $t_X+h-1\le m_Y-1=2h-1-\beta'_Y$ forces $t_X=h$
+and $\beta'_Y=0$; likewise $\beta'_Z=0$. Hence $e_Y=e_Z=0$, all $\epsilon_V=0$, $d_V=h-1$ for all $V$, $D_Y=D_Z=2h-1$, so
+$L_Y=L_Z$, $m_Y=m_Z$, $I_Y=I_Z=:I$, and $Y,Z$ are full on $[0,N-m_Y]$ and have the same high points.
+
+If $X$ has outliers, let $J$ be its outliers in one window. The holes of $X$ in $J-H_Y=J-[0,h-1]$ are at least $h-1$ slack
+positions of the pair $(X,Z)$ (as in the first paragraph, with $Y$ in place of $X$) and of the pair $(X,Y)$; as $d_Y=d_Z=h-1$,
+both pairs have exactly these slack positions. So for $w\in I_X$ outside this set, $w\in X$ if and only if
+$p+q-L_Y-w\notin Z$ (pair $(X,Z)$, Lemma~\ref{lem:w8-cutid}(a)), and if and only if $p+q-L_Z-w\notin Y$ (pair $(X,Y)$); and at the
+reflections of the slack positions neither $Y$ nor $Z$ has an element. As $L_Y=L_Z$, $Y\cap I=Z\cap I$. If $X$ has no outliers, then $Y$ and $Z$ have outliers. Put
+$K=I\setminus(p+q-L_Z-(X\cap I_X))$. By Lemma~\ref{lem:w8-cutid}(a) and $d_Z=d_Y=h-1$, $Y\cap I\subseteq K$ and $Z\cap I\subseteq K$
+with $|K\setminus Y|=|K\setminus Z|=h-1$. For a cluster $J$ of $Y$ (its outliers in one window), $J-[0,h-1]\subseteq K$ (an element
+$y-v$, $v\in H_Z$, in $p+q-L_Z-X$ would give a forbidden sum with $L_Z-v\in Z$), and its holes of $Y$ number at least
+$|J|+h-1-|J|=h-1$; so they are all of $K\setminus Y$, $|J-[0,h-1]|=|J|+h-1$, which makes $J$ an interval (as $h\ge2$), and
+near this window $K=J-[0,h-1]$, while $K\cap(\text{elsewhere})=Y\cap(\text{elsewhere})$. In particular $Y$ has only one
+cluster. The same holds for $Z$ with its cluster $J'$. If $J$ and $J'$ were in different windows, then near the window of $J$
+the set $K$ would be both $J-[0,h-1]\ne\emptyset$ and $Z\cap(\text{that window})=\emptyset$; so they are in the same window, and
+$J-[0,h-1]=K\cap(\text{window})=J'-[0,h-1]$ gives $J=J'$. So $Y\cap I=K\setminus(\min J-[1,h-1])=Z\cap I$.
+
+In both cases $Y=Z$, of size $R$: this contradicts \ref{I:adm}. Finally $q\ne0$ by Proposition~\ref{prop:w8-S1}(c).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:w8b-outliers} from Lemmas~\ref{lem:w8b-clusters}--\ref{lem:w8b-twosides}]
+Take the subsequence, $\Gamma$ and $w_p$ of Lemma~\ref{lem:w8b-clusters}. By Lemmas~\ref{lem:w8b-oneside}
+and~\ref{lem:w8b-twosides}, for large $p$ no set has outliers. So every element of $X$ lies in $[0,p/4+w_p]$ or in
+$[L_X-w_p,L_X]$, and $\varepsilon'_p=w_p/p$ works.
+\end{proof}
+
+\begin{lemma}[the middle is full]\label{lem:w8b-full}
+Assume the conclusion of Lemma~\ref{lem:w8b-outliers}. Then there are $\delta_p\to0$ such that, for every set $X$
+and all large $p$, every integer of $[\delta_pp,(1/4-\delta_p)p]$ lies in $X$.
+\end{lemma}
+
+\begin{proof}
+Fix $c\in(0,1/8)$, and let $w\in[cp,(1/4-c)p]$ be an integer not in $X$. By \ref{I:sat}, $\bar q-w\in Y+Z$: there
+are $y\in Y$, $z\in Z$ with $y+z\equiv q-w$. As $0\le y+z\le L_Y+L_Z=p+D_X<2p+q-w$ and $q-w<0$, we get
+$y+z=p+q-w\in[(3/4+c)p+q,(1-c)p+q]$. Call the elements in $[L_V-\varepsilon'_pp,L_V]$ high and the others low. Two low
+elements have sum at most $(1/2+2\varepsilon'_p)p$; a low and a high element have sum in
+$[(1/2-\varepsilon'_p)p-o(p),(3/4+2\varepsilon'_p)p+o(p)]$; two high elements have sum at least $(1-2\varepsilon'_p)p-o(p)$.
+Since $q=o(p)$ and $\varepsilon'_p\to0$, none of these ranges meets $[(3/4+c)p+q,(1-c)p+q]$ for large $p$. So for
+large $p$ (depending on $c$) every integer of $[cp,(1/4-c)p]$ lies in every $X$. Let $p_k$ be such that this holds
+with $c=1/(8+k)$ for all $p\ge p_k$, with $p_k$ increasing; put $\delta_p=1/(8+k)$ for $p_k\le p<p_{k+1}$ (and
+$\delta_p=1/8$ for $p<p_1$).
+\end{proof}
+
+\begin{lemma}\label{lem:w8b-cutexists}
+In the situation of Stage~4, after passing to a subsequence there is an exact cut.
+\end{lemma}
+
+\begin{proof}
+Take the subsequence and $\varepsilon'_p$ of Lemma~\ref{lem:w8b-outliers}, and $\delta_p$ of Lemma~\ref{lem:w8b-full}.
+For large $p$, $M_X=\max(X\cap[0,3p/8])$ satisfies $(1/4-\delta_p)p\le M_X\le(1/4+\varepsilon'_p)p$ (the first by
+Lemma~\ref{lem:w8b-full}, the second as $X\cap[0,3p/8]\subseteq[0,(1/4+\varepsilon'_p)p]$). Let $N$ be the least even
+integer with $N\ge\sqrt{pW}$ and $N\ge8(\varepsilon'_p+\delta_p)p$. Then $N/p\to0$ (as $W=o(p)$) and $N/W\ge\sqrt{p/W}\to\infty$.
+(X1): the elements of $X$ in $[0,(1/4+\varepsilon'_p)p]$ are at most $M_X$, and $L_X-\varepsilon'_pp\ge L_X-N/4$.
+(X2): $N/4\ge\delta_pp$ and $M_X-N/4\le(1/4+\varepsilon'_p-2\varepsilon'_p-2\delta_p)p<(1/4-\delta_p)p$, so
+$[N/4,M_X-N/4]\subseteq[\delta_pp,(1/4-\delta_p)p]\subseteq X$. (X3): $|M_X-p/4|\le(\varepsilon'_p+\delta_p)p\le N/8$.
+\end{proof}
+
+\subsubsection{The first positive lift}
+
+In this part we assume an exact cut, and that moreover $|M_X-p/4|\le N/8$ for every $X$ (Lemma~\ref{lem:w8b-cutexists}
+provides this). We use the following remark: \emph{the hypotheses of Stage~4 and all results of this subsection apply
+to any sequence $(T'_p)$ of extremal failures as in Section~\ref{sec:C2} (along an infinite set of primes) together
+with normalized failures from $T'_p$ satisfying (a)--(c) of Stage~1, the quarter condition, and an exact cut}; indeed
+the proofs use $(\neg\mathrm H)$ only through these properties.
+
+\begin{lemma}[covers]\label{lem:w8b-cover}
+Let $p$ be large, $0\le\gamma\le p/100$, and let $U,V\subseteq\Zp$ be identified with sets of integers in
+$[0,0.26p]\cup[0.49p,0.52p]$, each containing every integer of $[0.02p,0.23p]$. Let $d\ne0$ with $\ell_d(U),\ell_d(V)\le
+p/2+\gamma$ and $\ell_d(U)+\ell_d(V)\le p-1$, and let $\mu\in\Zp$ with $\mu d=1$. Put $\phi(w)=2w$ for $w\le0.26p$ and
+$\phi(w)=2w-p$ for $w\ge0.49p$. Then $\mu\in\{\pm1,\pm2\}$, and:
+\begin{enumerate}[label=(\alph*)]
+\item if $\mu=\pm1$, then $\ell_d(W)\ge\max W-\min W+1$ for $W\in\{U,V\}$;
+\item if $\mu=\pm2$, then $\ell_d(W)\ge\max\phi(W)-\min\phi(W)+1$ for $W\in\{U,V\}$, and
+$\phi(u)+\phi(v)=\phi(u')+\phi(v')$ whenever $u,u'\in U$, $v,v'\in V$ and $u+v=u'+v'$ as integers.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\{a+cd:\ 0\le c\le\ell-1\}$ be a progression of difference $d$ with $\ell=\ell_d(U)$ terms containing $U$, and for
+$u\in U$ let $c(u)\in[0,\ell-1]$ with $u=a+c(u)d$; then $c(u)-c(u')\equiv\mu(u-u')$ and $|c(u)-c(u')|\le\ell-1\le
+p/2+\gamma$. Let $\tilde\mu\in(-p/2,p/2)$ represent $\mu$; replacing $d$ by $-d$ (and $c$ by $\ell-1-c$) we may assume
+$\tilde\mu>0$. For consecutive integers $u,u+1$ of $I=[0.02p,0.23p]$, $c(u+1)-c(u)\in\{\tilde\mu,\tilde\mu-p\}$. If
+$\tilde\mu<p/2-\gamma$, then $|\tilde\mu-p|>p/2+\gamma$, so all these differences are $\tilde\mu$, and
+$(|I|-1)\tilde\mu\le p/2+\gamma$ gives $\tilde\mu<3$. If $\tilde\mu\ge p/2-\gamma$, two consecutive differences cannot be
+equal ($2\tilde\mu$ and $2(p-\tilde\mu)$ exceed $p/2+\gamma$), so they alternate, and with $u_1=\min I$, $\delta=2\tilde\mu-p\ne0$
+($p$ odd) and $K=\lfloor(|I|-2)/2\rfloor$: $c(u_1+2k)=c(u_1)+k\delta$ and $c(u_1+2k+1)=c(u_1)+\varsigma+k\delta$ for $0\le k\le
+K$, with $\varsigma\in\{\tilde\mu,\tilde\mu-p\}$, $|\varsigma|\ge p/2-\gamma$. These values span at least $|\varsigma|+K|\delta|\ge
+p/2-\gamma+K>p/2+\gamma$: impossible. So $\mu\in\{\pm1,\pm2\}$, the same for $V$ (the argument for $V$ gives the same $\mu$,
+which depends only on $d$).
+
+Let $u_0=\lfloor p/8\rfloor\in U\cap V$. If $\mu=\varepsilon\in\{\pm1\}$: for $w\in U$, $c(w)-c(u_0)\equiv\varepsilon(w-u_0)$ with
+$|w-u_0|\le0.4p$; every other integer congruent to $\varepsilon(w-u_0)$ has absolute value at least $0.6p>p/2+\gamma$, so
+$c(w)=c(u_0)+\varepsilon(w-u_0)$, and $\ell-1\ge\max c-\min c=\max U-\min U$. If $\mu=2\varepsilon$: for a core point $w$,
+$2(w-u_0)\in[-0.25p,0.28p]$, and for a high point $2(w-u_0)-p\in[-0.27p,-0.2p]$; in both cases this is the only
+integer of absolute value at most $p/2+\gamma$ congruent to $2(w-u_0)$; so $c(w)=c(u_0)+\varepsilon(\phi(w)-\phi(u_0))$, which
+gives the first assertion of (b). If $u+v=u'+v'$, then $c_U(u)+c_V(v)-c_U(u')-c_V(v')\equiv\mu\cdot0=0$ and has absolute value
+at most $(\ell_d(U)-1)+(\ell_d(V)-1)\le p-3$, so it is $0$, i.e.\ $\varepsilon(\phi(u)+\phi(v)-\phi(u')-\phi(v'))=0$.
+\end{proof}
+
+\begin{definition}[changed trios]\label{def:w8b-changed}
+Assume $q=1$. Put $s=\lfloor p/8\rfloor$. For a set $X$ let $X_{\rm lo}=X\cap[0,s]$, $X_{\rm up}=X\cap[s+1,M_X]$ and
+$X_{\rm hi}=X\cap[L_X-N/4,L_X]$ (so $X$ is their disjoint union, by (X1)). For $\Delta\subseteq\{A,B,C\}$ let
+\[
+X^\Delta=\bigl(X_{\rm lo}\setminus\{0\}\ \text{if}\ X\in\Delta,\ X_{\rm lo}\ \text{otherwise}\bigr)\cup\{s+1\}\cup(X_{\rm up}+1)\cup(X_{\rm hi}+2),
+\]
+and $n_X=\min X^\Delta$. Since $q=1$, $1\notin X$ (forbidden sum $0+0+1$); write $2+j_X$ for the least positive element of
+$X$ ($j_X\ge0$), so $n_X=2+j_X$ if $X\in\Delta$ and $n_X=0$ otherwise.
+\end{definition}
+
+\begin{lemma}\label{lem:w8b-changed}
+Assume $q=1$ and let $\Delta\subseteq\{A,B,C\}$ with $\sum_Xn_X\ge6$. Then for large $p$:
+\begin{enumerate}[label=(\alph*)]
+\item $T^\Delta=(A^\Delta,B^\Delta,C^\Delta)$ satisfies $5\notin A^\Delta+B^\Delta+C^\Delta$ (residues), $|X^\Delta|=x+1-\mathbf 1_{X\in\Delta}$,
+$[N/4,M_X+1-N/4]\subseteq X^\Delta$, and $X\mapsto X^\Delta$ is injective (for fixed $\Delta$-membership);
+\item if $y_0\in Y$, $z_0\in Z$ are core points, $y_1\in Y$ is a high point, $z_1\in Z$ a core point, $y_0+z_0=y_1+z_1$, and
+$z_1\ne0$ or $Z\notin\Delta$, then $(y_0+1)+(z_0+1)=(y_1+2)+z_1$ with all four in the corresponding sets of $T^\Delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Sizes: $s\in X$ (by (X2)), so $s+1\notin X_{\rm up}+1$ and the union is disjoint. The interval: $[N/4,s]\cup\{s+1\}\cup
+([s+1,M_X-N/4]+1)$. Injectivity: $X_{\rm lo}$, $X_{\rm up}$, $X_{\rm hi}$ are recovered from $X^\Delta\cap[1,s]$, $X^\Delta\cap[s+2,M_X+1]$ and
+$X^\Delta\cap[L_X-N/4+2,L_X+2]$. Avoidance: call the elements of $X^\Delta$ in $[0,s]$ low, those in $[s+1,M_X+1]$ middle, those
+in $X_{\rm hi}+2$ high. A sum of three elements, one from each set, lies in $[0,3p/2+3N]$, so it is $\equiv5$ only if it equals $5$
+or $p+5$. It is not $5$: middle and high elements exceed $5$, and three low elements add up to at least $\sum n_X\ge6$. Let the
+sum be $p+5$. Three high elements add up to more than $p+5$; with no high element the sum is at most
+$3(p/4+N/8+1)<p$; if exactly one is high, the two others have sum $p+5-(L_Y-v+2)\ge p/2-o(p)$, which forces both to be
+middle elements at least $p/2-o(p)-(p/4+N/8+1)>s+1$, i.e.\ in $X_{\rm up}+1$ (not $s+1$); with two high elements, the third
+is $5-(D_X+4-v-v')=v+v'-m_X\le N/2$, a low element. In the first case subtracting $(2,1,1)$, in the second $(2,2,0)$, gives a
+triple of $T$ with sum $p+1$, a forbidden sum. (b) $y_0,z_0\ge0.23p$ (as in the proof of Lemma~\ref{lem:w8b-tips}), so they lie in
+$Y_{\rm up}$, $Z_{\rm up}$; and $z_1=y_0+z_0-y_1\le M_Y+M_Z-L_Y+N/4\le N/2+(p/2-L_Y)=o(p)$ (as $N=o(p)$ and $L_Y=p/2+o(p)$), so
+$z_1<s$ and $z_1\in Z_{\rm lo}$.
+\end{proof}
+
+\begin{lemma}[local tails]\label{lem:w8b-local}
+Let $H,H'$ be finite sets of nonnegative integers containing $0$, $t=\max H$, $t'=\max H'$, $h=|H|$, $h'=|H'|$, and let
+$\omega,\omega',\kappa,\kappa'$ be integers with $\omega\le2h-2$, $\omega'\le2h'-2$, and $\omega\le v+2|H\cap(v,t]|$ for all
+integers $0\le v\le\min\{t,\kappa-1\}$, $\omega'\le v+2|H'\cap(v,t']|$ for $0\le v\le\min\{t',\kappa'-1\}$. Let $m\ge1$ be an
+integer with $m\notin H+H'$, $\alpha:=t+t'+1-m\ge1$, $\kappa\ge m-t'$ and $\kappa'\ge m-t$, and let $\Upsilon$ be the number of
+elements of $H+H'$ larger than $m$. Then $\omega+\omega'\le m-1+2\Upsilon$.
+\end{lemma}
+
+\begin{proof}
+We repeat~\eqref{eq:w8b-8} with $(H_B,H_C,m_A,P_A,\omega_B,\omega_C)$ replaced by $(H,H',m,\Upsilon,\omega,\omega')$ and
+$\mathcal K_B\ge m_A-t_C$, $\mathcal K_C\ge m_A-t_B$ replaced by $\kappa\ge m-t'$, $\kappa'\ge m-t$. If $t,t'<m$:
+with $v=m-t'-1=t-\alpha\ge0$ and $v'=m-t-1=t'-\alpha\ge0$ (allowed, as $\kappa\ge v+1$, $\kappa'\ge v'+1$), $C=|H\cap(v,t]|$ and
+$C'=|H'\cap(v',t']|$ satisfy $C,C'\le\Upsilon$ ($w+t'\ge m$, hence $>m$, for $w\in H\cap(v,t]$) and $C+C'\le\alpha$ ($w\mapsto m-w$
+maps $(v,t]$ onto $(v',t']$ and $m\notin H+H'$); so $\omega+\omega'\le v+v'+2(C+C')\le m-1-\alpha+2\min\{\alpha,2\Upsilon\}\le
+m-1+2\Upsilon$. If $t'>m>t$ ($t,t'\ne m$ as $0\in H\cap H'$): with $r=|H'\cap(m,t']|$ and $l=|H'\cap[m-t,m-1]|$ we have
+$\Upsilon\ge h+r-1$, $\Upsilon\ge r+l$, $l\le t-h+1$; $v'=m-t-1$ is allowed ($\kappa'\ge m-t$) and gives $\omega'\le m-t-1+2(l+r)$;
+with $\omega\le2h-2$ this gives $\omega+\omega'\le m-1+2\Upsilon-|2h-2-t|$. The case $t>m>t'$ is symmetric. If $t,t'>m$: with
+$l,l'$ the numbers of elements below $m$ and $r,r'$ above, $l+l'\le m+1$, $\Upsilon\ge h+r'-1$, $\Upsilon\ge h'+r-1$, so
+$2(h+h'-2)\le(l+l')+2\max\{l,l'\}+2(r+r')-4\le m-1+2\Upsilon$.
+\end{proof}
+
+\begin{lemma}[the lift one]\label{lem:w8b-qone}
+Assume an exact cut with $|M_X-p/4|\le N/8$ for all $X$. Then $q\ne1$ for all large $p$.
+\end{lemma}
+
+\begin{proof}
+Suppose $q=1$ along an infinite set of primes; we work along it. By Proposition~\ref{prop:w8b-noshort}, $m_X=D_X-1\ge1$. For
+each permutation, $\mathcal K_X=M_Y+M_Z+L_X-p-1$, and by Lemma~\ref{lem:w8b-contact} and Lemma~\ref{lem:w8b-contact3} (proved in
+Section~\ref{sec:w8-S5} from an exact cut, \ref{I:loss} and the proof of Lemma~\ref{lem:w8b-contact} alone, so there is no
+circularity),
+\begin{equation}\label{eq:w8b-q1}
+\mathcal K_X\ge\min\{m_Y-t_Z,\,m_Z-t_Y\}+\ell_X,\qquad \ell_X=2\ \text{if $X$ has maximal size},\ \ell_X=0\ \text{otherwise}.
+\end{equation}
+By Lemma~\ref{lem:w8b-contact}, each pair $(Y,Z)$ has a contact: core points $y_0,z_0$ and a mixed sum $y_1+z_1=y_0+z_0$, with one
+high summand; we call the core summand of the mixed sum its \emph{low point} (it lies in $Y_{\rm lo}$ or $Z_{\rm lo}$, by the proof of
+Lemma~\ref{lem:w8b-changed}(b)).
+
+\emph{Admissible changed trios with smaller $r$ are impossible.} Let $\Delta$ be as in Lemma~\ref{lem:w8b-changed} with
+$|\Delta|\le2$. Then $r(T^\Delta)=r-3+|\Delta|\le r-1$ and $|X^\Delta|\ge x$, so $|X^\Delta|-r(T^\Delta)\ge x-r+1\ge4$, i.e.\
+$|X^\Delta|\ge r(T^\Delta)+4\ge r(T^\Delta)+3+\delta^\Delta_X$ for every $X$, whatever the corrections $\delta^\Delta$ of $T^\Delta$ are
+(and $r(T^\Delta)\ge-1$ as $r$ is large); so
+$T^\Delta$ is admissible and $T^\Delta\prec T$, hence solved (\ref{I:order}): there is $d\ne0$ with $\ell_d(U)\le|U|+r(T^\Delta)+1\le
+p/2+o(p)$ for every set $U$ of $T^\Delta$, and $\ell_d(U)+\ell_d(U')\le p-|U''|+r(T^\Delta)+2\le p-1$ for two sets $U,U'$ and the third
+$U''$. The sets of $T^\Delta$ satisfy the hypotheses of Lemma~\ref{lem:w8b-cover} (by Lemma~\ref{lem:w8b-changed}(a), (X1), (X3)).
+So $\mu=\pm1$ or $\pm2$. Suppose there is a pair $(Y,Z)$ of sets with $Y,Z\notin\Delta$, or with a contact whose low point is
+not a deleted origin. If $\mu=\pm2$, Lemma~\ref{lem:w8b-changed}(b) gives a contact of $T^\Delta$ on that pair, $u+v=u'+v'$ with
+$u,v$ core and exactly one of $u',v'$ high, so $\phi(u)+\phi(v)-\phi(u')-\phi(v')=p\ne0$, contradicting Lemma~\ref{lem:w8b-cover}(b).
+If $\mu=\pm1$ and the pair $(Y,Z)$ has $Y,Z\notin\Delta$: $\ell_d(Y^\Delta)+\ell_d(Z^\Delta)\ge(L_Y+3)+(L_Z+3)=p+D_X+6>p-1$, by
+Lemma~\ref{lem:w8b-cover}(a).
+
+\emph{Step 1: $j_X\le3$.} If $j_X\ge4$, take $\Delta=\{X\}$ ($n_X\ge6$). The pair of the other two sets has $Y,Z\notin\Delta$; both
+cases $\mu=\pm1,\pm2$ are impossible.
+
+\emph{Step 2: $j_X\le1$.} If $j_X\in\{2,3\}$, choose a contact on the pair of the other two sets and call $Z$ the set
+containing its low point, $Y$ the third; take $\Delta=\{X,Y\}$ ($n_X+n_Y\ge4+2$). The contact survives, so $\mu\ne\pm2$; and for
+$\mu=\pm1$, Lemma~\ref{lem:w8b-cover}(a) gives $\ell_d(X^\Delta)+\ell_d(Z^\Delta)\ge(L_X+3-n_X)+(L_Z+3)=p+D_Y+6-n_X\ge p+1$: impossible.
+
+\emph{Step 3: deleting all origins.} Let $\Delta=\{A,B,C\}$; $\sum n_X=6+J$ with $J=j_A+j_B+j_C\le3$, the sizes are those of $T$,
+so $r(T^\Delta)=r$ and $\Sigma(T^\Delta)=\Sigma(T)$. Let $T''=(X''=X^\Delta-n_X)$ be the translated trio; it avoids $q'':=5-\sum
+n_X=-1-J\le-1$, and $X''\subseteq[0,L''_X]$ with $L''_X=L_X+2-n_X=L_X-j_X$, $0,L''_X\in X''$; the largest cyclic gap of $X''$ is the
+external one (length $p-L''_X\approx p/2$; every other gap lies inside $[0,L''_X]$ and has length at most about $p/4+N$, so the external gap is the unique largest one), so $T''$ is a normalized failure from $T^\Delta$ in the sense of
+Definition~\ref{def:w8-norm} if $T^\Delta$ is a failure. Its high deficits are those of $T$ ($H''_X=H_X$), its core maxima are
+$M''_X=M_X-1-j_X$, and with the cut $2N$ it satisfies (X1)--(X3) (as $|M''_X-p/4|\le N/8+3\le2N/8$).
+
+(i) If $T^\Delta$ is admissible and a failure, then by \ref{I:order} it is an extremal failure. If this happens for infinitely
+many $p$, then along them $(T''_p)$ satisfies the hypotheses of Stage~4 with the lift $q''$ (Stage~1(a),(b) hold with
+$\varepsilon_p$ replaced by $\varepsilon_p+3/p$, since $L''_X=L_X-j_X$ and the sizes are unchanged; Stage~1(c) holds with $K=2$, as
+$0<|q''|\le4\le2W''_E$ and $W''_E\ge3$ by Lemma~\ref{lem:w8-collide}; the quarter condition holds) and has an exact cut, so
+Proposition~\ref{prop:w8b-seam} gives $q''\ge1$: a contradiction. So for large $p$ this does not happen.
+
+(ii) If $T^\Delta$ is admissible and solved, let $d$ be as above (now $r(T^\Delta)=r$, $\ell_d(U)+\ell_d(U')\le p-1$ still holds). If
+$\mu=\pm1$: $\ell_d(X^\Delta)+\ell_d(Y^\Delta)\ge(L_X+3-n_X)+(L_Y+3-n_Y)=p+D_Z+2-j_X-j_Y\ge p$: impossible. If $\mu=\pm2$: by
+Lemma~\ref{lem:w8b-cover}(b), for each set $U$, $\ell_d(U^\Delta)-1\ge\max\phi(U^\Delta)-\min\phi(U^\Delta)$; here $\max\phi(U^\Delta)=2M_U+2$ and
+$\min\phi(U^\Delta)=\min\{4+2j_U,\,2(L_U-t_U+2)-p\}$, and $\ell_d(U^\Delta)\le u+r+1$; hence
+\[
+2M_U+z_U\le u+r+2,\qquad z_U=\max\{-2j_U,\ p-2L_U+2t_U\}.
+\]
+Let $X$ have maximal size. Adding this for $Y$ and $Z$ and using $y+z+2r=p-x+r=p-3-e_X$:
+$2\mathcal K_X=2M_Y+2M_Z+2L_X-2p-2\le2L_X-p-1-e_X-z_Y-z_Z$. If the minimum in~\eqref{eq:w8b-q1} is $m_Y-t_Z$, then with
+$z_Z\ge p-2L_Z+2t_Z$ and $m_Y=D_Y-1$: $2(D_Y-1-t_Z+2)\le2L_X+2L_Z-2p-1-e_X-z_Y-2t_Z$, i.e.\ $3+e_X+z_Y\le0$, impossible as
+$z_Y\ge-2j_Y\ge-2$. The other case is symmetric.
+
+(iii) So, for large $p$, $T^\Delta$ is not admissible: some set $U$ has $|U^\Delta|=|U|<r+3+\delta^\Delta_U$, while $|U|\ge r+3+\delta_U$;
+so $\delta^\Delta_U=1>\delta_U=0$. By the definition of the corrections, there are two sets $Y,Z$ such that $Y^\Delta,Z^\Delta$ are
+translates of each other while $Y,Z$ are not (in the first clause $\{Y,Z\}\ni U$; in the second clause $Y,Z$ are the other two
+sets, of size $r+4$). Translates have translated cyclic gaps, so the unique largest gaps correspond and $Y''=Z''$ as sets of
+integers. If $j_Y=j_Z$, then $Y^\Delta=Z^\Delta$ and by injectivity $Y=Z$, which is excluded. So we may label $j_Y=0$, $j_Z=1$; let $X$
+be the third set and $j=j_X\in\{0,1\}$, so $J=1+j$.
+
+\emph{Step 4: the new translate.} Apply Lemmas~\ref{lem:w8b-seamid} and~\ref{lem:w8b-seampath} to $T''$ with $b=-1-q''=J$. This is
+legitimate although $T''$ need not be a failure: their proofs, and those of Lemmas~\ref{lem:w8-ids}(b),(c) and~\ref{lem:w8-cutid}
+which they use, rest only on the definitions of the quantities (with $r=p-x-y-z$), the counting of the windows of the cut,
+and the absence of the forbidden lift $q''$ from $A''+B''+C''$; and $T''$ has these properties with the cut $2N$. Its thresholds are
+$m''_V=D''_V-q''=m_V+2+j_V$, where $D''_V=D_V-j_{V'}-j_{V''}$. As $Y''=Z''$, all quantities of $Y''$ and $Z''$ agree; we write the
+index $\mathrm a$ for $X''$ and $\mathrm b$ for $Y''$ or $Z''$, and use $P''_V,d''_V,\omega''_V,\psi''_V,\alpha''_V$ for $T''$ (the high deficits
+and $t_V$, $h_V$ are those of $T$). Put $\Pi=P''_{\mathrm a}+2P''_{\mathrm b}$, $e=e_X+2e_Y$ (sizes are unchanged). Lemma~\ref{lem:w8b-seamid}(c),(e) give
+\begin{align}
+m''_{\mathrm a}-2m''_{\mathrm b}&\le-2P''_{\mathrm a}-J-e_X-2d''_{\mathrm b},\label{eq:w8b-q2}\\
+4\Pi+e+3j&=\alpha''_{\mathrm a}+2\alpha''_{\mathrm b}-2\psi''_{\mathrm a}-4\psi''_{\mathrm b}=2(\omega''_{\mathrm a}+2\omega''_{\mathrm b})+3-m''_{\mathrm a}-2m''_{\mathrm b}.\label{eq:w8b-q3}
+\end{align}
+Put $\mathsf M=m''_{\mathrm b}-3$ and $\mathsf R=m''_{\mathrm a}-2-j$. Then $m_Z=\mathsf M$ (as $j_Z=1$), $m_Y=\mathsf M+1$ ($j_Y=0$) and
+$m_X=\mathsf R$; so $\mathsf M,\mathsf M+1\notin H_X+H_Y$ and $\mathsf R\notin H_Y+H_Z$, where $H_Y=H_Z=:H_{\mathrm b}$, $H_X=:H_{\mathrm a}$; and
+$\mathsf M,\mathsf R\ge1$. Since $j_Z=1$, $2\notin Z$; by \ref{I:sat} there are $x\in X$, $y\in Y$ with $x+y\equiv1-2$, so $x+y=p-1$, and as in
+the proof of Lemma~\ref{lem:w8b-five}(e) both are high points: their deficits add up to $L_X+L_Y-p+1=m_Z+2=\mathsf M+2$. So
+$\mathsf M+2\in H_{\mathrm a}+H_{\mathrm b}$ and $\alpha''_{\mathrm b}=t_{\mathrm a}+t_{\mathrm b}+1-m''_{\mathrm b}=t_{\mathrm a}+t_{\mathrm b}-\mathsf M-2\ge0$. The sums of
+$H_{\mathrm a}+H_{\mathrm b}$ larger than $m''_{\mathrm b}=\mathsf M+3$ give distinct holes of $Y''$ (Lemma~\ref{lem:w8b-seamid}(a)), and $\mathsf M,\mathsf
+M+1$ are not sums; so $|(H_{\mathrm a}+H_{\mathrm b})\cap(\mathsf M,\infty)|\le P''_{\mathrm b}+1$. Likewise the sums of $H_{\mathrm b}+H_{\mathrm b}$ larger than
+$m''_{\mathrm a}=\mathsf R+2+j$ give distinct holes of $X''$ and $m''_{\mathrm a}$ is not a sum; so $|(H_{\mathrm b}+H_{\mathrm b})\cap(\mathsf R,\infty)|\le
+P''_{\mathrm a}+1+j$. The seam lengths of $T''$ equal those of $T$: $\mathcal K''_V=M''_{V'}+M''_{V''}+L''_V-p-q''=\mathcal K_V$; and
+\eqref{eq:w8b-q1} gives $\mathcal K_X\ge\mathsf M-t_{\mathrm b}$ and $\mathcal K_Y=\mathcal K_Z\ge\min\{\mathsf R-t_{\mathrm b},\mathsf M+1-t_{\mathrm a}\}$ (the bound for $Z$;
+$\mathcal K_Y=\mathcal K_Z$ since $M_Z=M_Y+1$ and $L_Z=L_Y+1$).
+
+\emph{A bound at $\mathsf M$.} For $\{i,k\}=\{\mathrm a,\mathrm b\}$ with $\mathcal K_i\ge\mathsf M-t_k$:
+\begin{equation}\label{eq:w8b-q5}
+\psi''_i\ge\alpha''_{\mathrm b}+1-2P''_{\mathrm b}\ \ \text{if}\ t_i\ge\alpha''_{\mathrm b}+3,\qquad \omega''_i\le2P''_{\mathrm b}\ \ \text{if}\ t_i<\alpha''_{\mathrm b}+3 .
+\end{equation}
+In the first case $v=t_i-\alpha''_{\mathrm b}-3=\mathsf M-t_k-1\in[0,\mathcal K_i-1]$, and the elements $w\in H_i\cap(v,t_i]$ have $w+t_k\ge\mathsf M$, so
+there are at most $P''_{\mathrm b}+1$ of them; \eqref{eq:w8b-om} for $T''$ gives the claim. In the second case $t_k\ge\mathsf M$, so all
+$w+t_k$ ($w\in H_i$) are at least $\mathsf M$, $h_i\le P''_{\mathrm b}+1$ and $\omega''_i\le2h_i-2\le2P''_{\mathrm b}$.
+
+\emph{Case $\alpha''_{\mathrm b}\ge\alpha''_{\mathrm a}$.} Here $\alpha''_{\mathrm a}=2t_{\mathrm b}+1-m''_{\mathrm a}$, and the inequality means
+$\mathsf R-t_{\mathrm b}\ge\mathsf M-t_{\mathrm a}+1-j\ge\mathsf M-t_{\mathrm a}$; so $\mathcal K_{\mathrm b}\ge\mathsf M-t_{\mathrm a}$ and $\mathcal K_{\mathrm a}\ge\mathsf M-t_{\mathrm b}$. Lemma~\ref{lem:w8b-local}
+(with $H_{\mathrm a},H_{\mathrm b}$, the threshold $\mathsf M$, $\Upsilon\le P''_{\mathrm b}+1$; $t_{\mathrm a}+t_{\mathrm b}\ge\mathsf M+2$) gives
+$\omega''_{\mathrm a}+\omega''_{\mathrm b}\le\mathsf M-1+2P''_{\mathrm b}+2=m''_{\mathrm b}-2+2P''_{\mathrm b}$. If $t_{\mathrm b}<\alpha''_{\mathrm b}+3$, \eqref{eq:w8b-q5} and~\eqref{eq:w8b-q3}
+give $4\Pi+e+3j\le2(\omega''_{\mathrm a}+\omega''_{\mathrm b})+2\omega''_{\mathrm b}+3-m''_{\mathrm a}-2m''_{\mathrm b}\le8P''_{\mathrm b}-1-m''_{\mathrm a}$, i.e.\
+$4P''_{\mathrm a}+e+3j\le-1-m''_{\mathrm a}<0$. Otherwise, writing~\eqref{eq:w8b-q3} as
+$4\Pi+e+3j=2(\omega''_{\mathrm a}+\omega''_{\mathrm b})-2(m''_{\mathrm b}-1)-\alpha''_{\mathrm b}+(\alpha''_{\mathrm a}+\alpha''_{\mathrm b}-2\psi''_{\mathrm b})$ (using
+$t_{\mathrm a}+t_{\mathrm b}=\alpha''_{\mathrm b}+m''_{\mathrm b}-1$) and using~\eqref{eq:w8b-q5} for $i=\mathrm b$: $4\Pi+e+3j\le8P''_{\mathrm b}-4+\alpha''_{\mathrm a}-2\alpha''_{\mathrm b}$,
+i.e.\ $4P''_{\mathrm a}+e+3j\le\alpha''_{\mathrm a}-2\alpha''_{\mathrm b}-4\le-\alpha''_{\mathrm b}-4<0$.
+
+\emph{Case $\alpha''_{\mathrm a}>\alpha''_{\mathrm b}$.} Then $\alpha''_{\mathrm a}\ge1$, and $\alpha''_{\mathrm a}=1$ would put $m''_{\mathrm a}=2t_{\mathrm b}$ in
+$H_{\mathrm b}+H_{\mathrm b}$; so $\alpha''_{\mathrm a}\ge2$, and the sum $2t_{\mathrm b}>m''_{\mathrm a}$ gives $P''_{\mathrm a}\ge1$. Also $\mathsf R-t_{\mathrm b}<\mathsf M+1-t_{\mathrm a}$,
+so $\mathcal K_{\mathrm b}\ge\mathsf R-t_{\mathrm b}$. Lemma~\ref{lem:w8b-local} with $H=H'=H_{\mathrm b}$ (the sets of $Y''$ and $Z''$), threshold
+$\mathsf R$, $\kappa=\kappa'=\mathcal K_{\mathrm b}$ (note $2t_{\mathrm b}+1-\mathsf R=\alpha''_{\mathrm a}+2+j\ge1$) and $\Upsilon\le P''_{\mathrm a}+1+j$ gives
+$2\omega''_{\mathrm b}\le\mathsf R-1+2P''_{\mathrm a}+2+2j=m''_{\mathrm a}-1+j+2P''_{\mathrm a}$. If $t_{\mathrm a}\ge\alpha''_{\mathrm b}+3$, write~\eqref{eq:w8b-q3} as
+$4\Pi+e+3j=4\omega''_{\mathrm b}-2(m''_{\mathrm a}-1)-\alpha''_{\mathrm a}+2\alpha''_{\mathrm b}-2\psi''_{\mathrm a}$ (using $2t_{\mathrm b}=\alpha''_{\mathrm a}+m''_{\mathrm a}-1$) and
+use~\eqref{eq:w8b-q5} for $i=\mathrm a$: $4\Pi+e+3j\le4P''_{\mathrm a}+2j-\alpha''_{\mathrm a}+4P''_{\mathrm b}-2$, i.e.\ $4P''_{\mathrm b}+e+j\le-\alpha''_{\mathrm a}-2<0$.
+If $t_{\mathrm a}<\alpha''_{\mathrm b}+3$, then~\eqref{eq:w8b-q3},~\eqref{eq:w8b-q5} for $i=\mathrm a$ and~\eqref{eq:w8b-q2} give
+$4\Pi+e+3j\le4P''_{\mathrm b}+4P''_{\mathrm a}+2j+1+m''_{\mathrm a}-2m''_{\mathrm b}\le4P''_{\mathrm b}+2P''_{\mathrm a}+j-e_X-2d''_{\mathrm b}$, i.e.\
+$2P''_{\mathrm a}+4P''_{\mathrm b}+e+2j+e_X+2d''_{\mathrm b}\le0$, contradicting $P''_{\mathrm a}\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:w8-S4}]
+By Lemma~\ref{lem:w8b-cutexists} there is an exact cut after passing to a subsequence. By
+Proposition~\ref{prop:w8b-seam}, $q\ge1$; by Lemma~\ref{lem:w8b-qone}, $q\ge2$; by Proposition~\ref{prop:w8b-noshort},
+$m_X>0$ for every $X$.
+\end{proof}

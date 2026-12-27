@@ -1,0 +1,223 @@
+
+import Mathlib.Algebra.Group.Pointwise.Finset.Basic
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Data.Finset.BooleanAlgebra
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+
+open Finset
+open scoped Pointwise
+namespace LowDensity
+
+variable {p : ℕ} [Fact p.Prime]
+
+/-- `X` is a translate of `Y`. -/
+def IsTranslate (X Y : Finset (ZMod p)) : Prop :=
+  ∃ t : ZMod p, X = Y.image (fun y => y + t)
+
+/-- `X` lies in an arithmetic progression with difference `d` having at most `L` terms. -/
+def CoveredBy (d : ZMod p) (L : ℤ) (X : Finset (ZMod p)) : Prop :=
+  ∃ (a : ZMod p) (n : ℕ), (n : ℤ) ≤ L ∧
+    X ⊆ (Finset.range n).image (fun i : ℕ => a + (i : ZMod p) * d)
+
+/-- The excess `r`, defined by `|A+B| = |A| + |B| + r`. -/
+def excess (A B : Finset (ZMod p)) : ℤ :=
+  ((A + B).card : ℤ) - A.card - B.card
+
+/-- `C = -(G \ (A+B))`. -/
+def negCompl (A B : Finset (ZMod p)) : Finset (ZMod p) :=
+  ((A + B)ᶜ).image (fun x => -x)
+
+open Classical in
+/-- The correction `δ_X` for `X`, where `Y, Z` are the other two sets. -/
+noncomputable def delta (r : ℤ) (X Y Z : Finset (ZMod p)) : ℤ :=
+  if (0 ≤ r ∧ (IsTranslate X Y ∨ IsTranslate X Z)) ∨
+     (2 ≤ r ∧ IsTranslate Y Z ∧ (Y.card : ℤ) = r + 4 ∧ (Z.card : ℤ) = r + 4)
+  then 1 else 0
+
+/-- Hypotheses of Conjecture 1.2. -/
+def Hyp (A B : Finset (ZMod p)) : Prop :=
+  A.Nonempty ∧ B.Nonempty ∧ A + B ≠ Finset.univ ∧ B.card ≤ A.card ∧
+  ((A + B).card : ℤ) ≤ A.card + 2 * B.card - 3 - delta (excess A B) B A (negCompl A B) ∧
+  ((A + B).card : ℤ) ≤ p - excess A B - 3 - delta (excess A B) (negCompl A B) A B
+
+/-- Conclusion of Conjecture 1.2. -/
+def Concl (A B : Finset (ZMod p)) : Prop :=
+  ∃ d : ZMod p, d ≠ 0 ∧
+    CoveredBy d (A.card + excess A B + 1) A ∧
+    CoveredBy d (B.card + excess A B + 1) B ∧
+    CoveredBy d ((negCompl A B).card + excess A B + 1) (negCompl A B)
+
+end LowDensity
+
+namespace LowDensity
+
+/-- Conjecture 1.2 of arXiv:2402.15028 at the prime `p`. -/
+def Conjecture12 (p : ℕ) [Fact p.Prime] : Prop :=
+  ∀ A B : Finset (ZMod p), Hyp A B → Concl A B
+
+end LowDensity
+
+namespace BridgePlan
+
+def LargePrimeTheorem : Prop :=
+  ∃ P0 : ℕ, ∀ (p : ℕ) (hp : p.Prime), P0 ≤ p → @LowDensity.Conjecture12 p ⟨hp⟩
+
+def CorollaryAA : Prop :=
+  ∃ P0 : ℕ, ∀ (p : ℕ) (hp : p.Prime), P0 ≤ p → letI : Fact p.Prime := ⟨hp⟩; ∀ A : Finset (ZMod p),
+    ((A + A).card : ℤ) ≤ 3 * A.card - 4 → 4 * (A.card : ℤ) ≤ p + 4 →
+    ∃ d : ZMod p, d ≠ 0 ∧
+      LowDensity.CoveredBy d ((A + A).card - A.card + 1) A ∧
+      ∃ a : ZMod p, ∀ i : ℕ, i < 2 * A.card - 1 → a + (i : ZMod p) * d ∈ A + A
+
+
+end BridgePlan
+namespace BridgePlan.Port
+
+open LowDensity
+
+variable {p : ℕ} [Fact p.Prime]
+
+theorem delta_le_one (r : ℤ) (X Y Z : Finset (ZMod p)) : delta r X Y Z ≤ 1 := by
+  unfold delta; split_ifs <;> norm_num
+
+theorem card_negCompl (A B : Finset (ZMod p)) :
+    ((negCompl A B).card : ℤ) = (p : ℤ) - (A + B).card := by
+  have h1 : (negCompl A B).card = ((A + B)ᶜ).card :=
+    Finset.card_image_of_injective _ neg_injective
+  have h2 := Finset.card_add_card_compl (A + B)
+  rw [ZMod.card] at h2
+  rw [h1]
+  have h3 : (((A + B).card + ((A + B)ᶜ).card : ℕ) : ℤ) = (p : ℤ) := by rw [h2]
+  push_cast at h3
+  linarith
+
+
+end BridgePlan.Port
+
+
+/-!
+# Small doubling at large primes
+
+For every sufficiently large prime `p`, suppose that a set `A` in the cyclic group of
+order `p` satisfies `|A + A| ≤ 3|A| − 4` and `|A| ≤ p/4 + 1`. Then one nonzero step
+gives both a progression of at most `|A + A| − |A| + 1` terms covering `A` and a
+progression of `2|A| − 1` terms inside `A + A`.
+-/
+
+open Finset
+open scoped Pointwise
+
+namespace BridgePlan.Assemble
+
+open LowDensity
+
+/-- The two size bounds absorb both corrections, each at most one. -/
+private theorem doubling_hyp {p : ℕ} [Fact p.Prime] (A : Finset (ZMod p))
+    (h₂ : ((A + A).card : ℤ) ≤ 3 * A.card - 4) (h₄ : 4 * (A.card : ℤ) ≤ p + 4) :
+    Hyp A A := by
+  have hA : A.Nonempty := card_pos.mp (by omega)
+  refine ⟨hA, hA, ?_, le_rfl, ?_, ?_⟩
+  · intro h
+    rw [h, card_univ, ZMod.card] at h₂
+    omega
+  · have := Port.delta_le_one (excess A A) A A (negCompl A A)
+    omega
+  · have := Port.delta_le_one (excess A A) (negCompl A A) A A
+    unfold excess at *
+    omega
+
+/-- If the negative complement is covered by `c, c+d, …, c+(n−1)d`, the first
+`p−n` terms starting at `−c+d` with step `d` avoid the complement. -/
+private theorem inner_progression {p : ℕ} [Fact p.Prime] (A : Finset (ZMod p))
+    {d : ZMod p} (hd : d ≠ 0)
+    (hC : CoveredBy d ((negCompl A A).card + excess A A + 1) (negCompl A A)) :
+    ∃ a : ZMod p, ∀ i : ℕ, i < 2 * A.card - 1 → a + (i : ZMod p) * d ∈ A + A := by
+  obtain ⟨c, n, hn, hcov⟩ := hC
+  rw [Port.card_negCompl, excess] at hn
+  refine ⟨-c + d, ?_⟩
+  intro i hi
+  by_contra h
+  have hneg : -(-c + d + (i : ZMod p) * d) ∈ negCompl A A :=
+    mem_image_of_mem (fun x => -x) (mem_compl.mpr h)
+  obtain ⟨j, hj, heq⟩ := mem_image.mp (hcov hneg)
+  have hjn := mem_range.mp hj
+  -- A collision would give a positive multiple of p strictly below p.
+  have hz : ((j + i + 1 : ℕ) : ZMod p) * d = 0 := by
+    push_cast
+    calc
+      _ = (c + (j : ZMod p) * d) + (-c + d + (i : ZMod p) * d) := by ring
+      _ = 0 := add_eq_zero_iff_eq_neg.mpr heq
+  have hdiv := (mul_eq_zero.mp hz).resolve_right hd
+  rw [ZMod.natCast_eq_zero_iff] at hdiv
+  have := Nat.le_of_dvd (by omega) hdiv
+  omega
+
+/-- The case `A = B` of the large-prime theorem, with both progressions written out. -/
+theorem corollaryAA_final (largePrimeTheorem_final : BridgePlan.LargePrimeTheorem) :
+    ∃ P0 : ℕ, ∀ (p : ℕ), p.Prime → P0 ≤ p → ∀ A : Finset (ZMod p),
+      ((A + A).card : ℤ) ≤ 3 * A.card - 4 → 4 * (A.card : ℤ) ≤ p + 4 →
+      ∃ d : ZMod p, d ≠ 0 ∧
+        (∃ (b : ZMod p) (n : ℕ), (n : ℤ) ≤ ((A + A).card : ℤ) - A.card + 1 ∧
+          A ⊆ (range n).image (fun i : ℕ => b + (i : ZMod p) * d)) ∧
+        ∃ a : ZMod p, ∀ i : ℕ, i < 2 * A.card - 1 → a + (i : ZMod p) * d ∈ A + A := by
+  obtain ⟨P0, h⟩ := largePrimeTheorem_final
+  refine ⟨P0, ?_⟩
+  intro p hp hp₀ A h₂ h₄
+  let : Fact p.Prime := ⟨hp⟩
+  obtain ⟨d, hd, ⟨b, n, hn, hcov⟩, _, hC⟩ := h p hp hp₀ A A (doubling_hyp A h₂ h₄)
+  refine ⟨d, hd, ⟨b, n, ?_, hcov⟩, inner_progression A hd hC⟩
+  unfold excess at hn
+  omega
+
+example : BridgePlan.LargePrimeTheorem → BridgePlan.CorollaryAA := corollaryAA_final
+
+end BridgePlan.Assemble
+
+#print axioms BridgePlan.Assemble.corollaryAA_final
+namespace Audit
+
+section Finite
+variable {p : ℕ} [Fact p.Prime]
+
+def translate (X Y : Finset (ZMod p)) : Prop :=
+  ∃ t : ZMod p, X = Y.image (fun y => y + t)
+
+def progression (d : ZMod p) (L : ℤ) (X : Finset (ZMod p)) : Prop :=
+  ∃ (a : ZMod p) (n : ℕ), (n : ℤ) ≤ L ∧
+    X ⊆ (Finset.range n).image (fun i : ℕ => a + (i : ZMod p) * d)
+
+open Classical in
+noncomputable def correction (r : ℤ) (X Y Z : Finset (ZMod p)) : ℤ :=
+  if (0 ≤ r ∧ (translate X Y ∨ translate X Z)) ∨
+     (2 ≤ r ∧ translate Y Z ∧ (Y.card : ℤ) = r + 4 ∧ (Z.card : ℤ) = r + 4)
+  then 1 else 0
+
+/-- Conjecture 1.2 at a prime p. All size inequalities use signed integers. -/
+def atPrime (p : ℕ) [Fact p.Prime] : Prop :=
+  ∀ A B : Finset (ZMod p),
+    let C := ((A + B)ᶜ).image (fun x => -x)
+    let r := ((A + B).card : ℤ) - A.card - B.card
+    (A.Nonempty ∧ B.Nonempty ∧ A + B ≠ Finset.univ ∧ B.card ≤ A.card ∧
+      ((A + B).card : ℤ) ≤ A.card + 2 * B.card - 3 - correction r B A C ∧
+      ((A + B).card : ℤ) ≤ p - r - 3 - correction r C A B) →
+    ∃ d : ZMod p, d ≠ 0 ∧ progression d (A.card + r + 1) A ∧
+      progression d (B.card + r + 1) B ∧ progression d (C.card + r + 1) C
+
+def largePrimes : Prop :=
+  ∃ p₀ : ℕ, ∀ (p : ℕ) (hp : p.Prime), p₀ ≤ p → @atPrime p ⟨hp⟩
+
+def doubling : Prop :=
+  ∃ p₀ : ℕ, ∀ (p : ℕ) (hp : p.Prime), p₀ ≤ p →
+    letI : Fact p.Prime := ⟨hp⟩
+    ∀ A : Finset (ZMod p),
+      ((A + A).card : ℤ) ≤ 3 * A.card - 4 → 4 * (A.card : ℤ) ≤ p + 4 →
+      ∃ d : ZMod p, d ≠ 0 ∧ progression d ((A + A).card - A.card + 1) A ∧
+        ∃ a : ZMod p, ∀ i : ℕ, i < 2 * A.card - 1 → a + (i : ZMod p) * d ∈ A + A
+end Finite
+theorem atPrime_iff (p : ℕ) [Fact p.Prime] : atPrime p ↔ LowDensity.Conjecture12 p := Iff.rfl
+theorem largePrimes_iff : largePrimes ↔ BridgePlan.LargePrimeTheorem := Iff.rfl
+theorem doubling_iff : doubling ↔ BridgePlan.CorollaryAA := Iff.rfl
+theorem doubling_proof : largePrimes → doubling := BridgePlan.Assemble.corollaryAA_final
+end Audit
+#print axioms Audit.doubling_proof

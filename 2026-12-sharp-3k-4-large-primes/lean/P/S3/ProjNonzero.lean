@@ -1,0 +1,325 @@
+import P.S3.ProjGraph
+import P.S3.ProjAlg
+
+/-!
+# The projected graph lies in a hypersurface (B3.8, main step)
+
+positiveorbit.md l.259–277 ("on projection to `(z, x_X)` the closure is an irreducible hypersurface; the projected chart
+has dimension `m_X` by the product graphs"). `exists_projPoly`: for every list `l` a nonzero polynomial in `z` and the
+variables of list `l` vanishes on the graph points.
+
+Proof. Otherwise `z, x_l` are algebraically independent modulo the (prime) vanishing ideal `I` of the graph, and
+`tangent_identity` gives a tangent vector `w = a/b` at the generic point with `w_z = 0`, `w_l = e_{rep l}`: at a generic
+graph point it satisfies `τ(t)(w, K, K) = 0`, so it is tangent to the graph (`GraphNormal.us_of_nrm`), and by the
+product structure (`GraphNormal.deriv`, uses `b_D ≤ b_E`) its list sum on `l` vanishes, while it is `e^{-t b_{rep}} ≠ 0`.
+-/
+
+open Matrix Module Circle Fuchs Filter Topology MvPolynomial
+
+noncomputable section
+
+set_option linter.unusedSectionVars false
+
+namespace S3
+
+variable {m₁ m₂ m₃ : ℕ} (T : Trio m₁ m₂ m₃) (hn : Nonempty3 m₁ m₂ m₃)
+
+/-- tangent vectors from the normal map: `nrm d = 0` determines the list sums of `d` -/
+theorem GraphNormal.us_of_nrm {J : Finset (Idx m₁ m₂ m₃)} {p : ℂ × (Idx m₁ m₂ m₃ → ℂ) → Fin 3 → ℂ}
+    {z : ℂ × (Idx m₁ m₂ m₃ → ℂ)} (N : GraphNormal T hn J p z) (ht : z.1 ≠ 0) {d : Idx m₁ m₂ m₃ → ℂ}
+    (hNd : nrm (tri (T.tauExp z.1)) (uz T hn J p z) d = 0) :
+    z.1⁻¹ • us d = fderiv ℂ (fun w => p (z.1, w)) z.2 (piE d) := by
+  set Dp := fderiv ℂ (fun w => p (z.1, w)) z.2
+  set s : Fin 3 → ℂ := z.1⁻¹ • fun l => listSum l d
+  have hdE := piE_mem hn d
+  have hd : d = piE d + z.1 • eOf s := eq_piE_add ht d
+  have h1 := N.tan (piE d) hdE
+  have h2 : nrm (tri (T.tauExp z.1)) (uz T hn J p z) (eOf (s - Dp (piE d))) = 0 := by
+    have e : d - (piE d + z.1 • eOf (Dp (piE d))) = z.1 • eOf (s - Dp (piE d)) := by
+      have : (eOf (s - Dp (piE d)) : Idx m₁ m₂ m₃ → ℂ) = eOf s - eOf (Dp (piE d)) :=
+        map_sub (eOfL : (Fin 3 → ℂ) →ₗ[ℂ] (Idx m₁ m₂ m₃ → ℂ)) _ _
+      rw [this, smul_sub]
+      conv_lhs => rw [hd]
+      have hpi : piE (piE d + z.1 • eOf s) = piE d := by rw [← hd]
+      rw [hpi]; abel
+    have h4 := congrArg (nrm (tri (T.tauExp z.1)) (uz T hn J p z)) e
+    rw [map_sub, hNd, h1, sub_zero, map_smul] at h4
+    exact (smul_eq_zero.1 h4.symm).resolve_left ht
+  rw [nrm_eOf] at h2
+  exact sub_eq_zero.1 (eq_zero_of_det3 N.indep h2)
+
+/-- **the normal structure near a generic base point of a focal chart** -/
+theorem exists_graphNormal (hU : UnitaryRankBound) (MM : MatchedMinimum m₁ m₂ m₃)
+    (Rsp : SeparatedResponse m₁ m₂ m₃) (hb4 : bDs MM.T ≤ bEs MM.T)
+    (G : FocalChart m₁ m₂ m₃) (hG : IsFocalChart MM.T Rsp G) :
+    ∃ (J : Finset (Idx m₁ m₂ m₃)) (v₁ : Idx m₁ m₂ m₃ → ℂ) (δ : ℝ), 0 < δ ∧
+      v₁ ∈ (zeroSum : Submodule ℂ (Idx m₁ m₂ m₃ → ℂ)) ∧ ‖v₁ - G.v₀‖ < G.ρ ∧
+      ∀ t v, t ≠ 0 → ‖t‖ < δ → v ∈ (zeroSum : Submodule ℂ (Idx m₁ m₂ m₃ → ℂ)) → ‖v - v₁‖ < δ →
+        GraphNormal MM.T (nonempty3_of_MM MM) J (fun tv => G.p tv.1 tv.2) (t, v) := by
+  have hn := nonempty3_of_MM MM
+  obtain ⟨hv₀, hε, hρ, hhol, hp0, hrk, -⟩ := hG
+  obtain ⟨J, c₁, hJ, hcard, hc₁, hc₁A⟩ := exists_generic_J MM.T hn
+  obtain ⟨f, hf, hfA⟩ := exists_bE_minor hn MM.T hJ hcard hc₁ hc₁A
+  obtain ⟨x, hx1, hx2, hxv⟩ : ∃ x, MvPolynomial.eval x c₁ ≠ 0 ∧ MvPolynomial.eval x f ≠ 0 ∧
+      ‖projE' x - G.v₀‖ < G.ρ := by
+    have hd := dense_eval_ne_zero (mul_ne_zero hc₁ hf)
+    have hc : Continuous (fun x : Idx m₁ m₂ m₃ → ℂ => projE' x) := by
+      have : (fun x : Idx m₁ m₂ m₃ → ℂ => projE' x) = fun x => projZ ℂ *ᵥ x := funext projE'_eq_projZ
+      rw [this]; exact continuous_const.matrix_mulVec continuous_id
+    have ho : IsOpen {x : Idx m₁ m₂ m₃ → ℂ | ‖projE' x - G.v₀‖ < G.ρ} :=
+      isOpen_lt (hc.sub continuous_const).norm continuous_const
+    obtain ⟨x, hx, hx'⟩ := hd.inter_open_nonempty _ ho ⟨G.v₀, by simpa [projE'_of_mem hv₀] using hρ⟩
+    rw [Set.mem_ofPred_eq, map_mul] at hx'
+    exact ⟨x, left_ne_zero_of_mul hx', right_ne_zero_of_mul hx', hx⟩
+  set v₁ := projE' x
+  have hv₁ : v₁ ∈ (zeroSum : Submodule ℂ (Idx m₁ m₂ m₃ → ℂ)) := projE'_mem x
+  obtain ⟨N, l, P, Q, coef, r, c, hP, hQ, hmin⟩ := hfA x hx2
+  have hopen : IsOpen (Metric.ball (0 : ℂ) G.ε ×ˢ Metric.ball G.v₀ G.ρ) :=
+    Metric.isOpen_ball.prod Metric.isOpen_ball
+  have hmem : ((0 : ℂ), v₁) ∈ Metric.ball (0 : ℂ) G.ε ×ˢ Metric.ball G.v₀ G.ρ :=
+    ⟨by simpa using hε, by simpa [dist_eq_norm] using hxv⟩
+  have hbox : ∀ᶠ z in 𝓝 ((0 : ℂ), v₁), z ∈ Metric.ball (0 : ℂ) G.ε ×ˢ Metric.ball G.v₀ G.ρ :=
+    hopen.mem_nhds hmem
+  have hdiff : ∀ z ∈ Metric.ball (0 : ℂ) G.ε ×ˢ Metric.ball G.v₀ G.ρ,
+      DifferentiableAt ℂ (fun tv : ℂ × (Idx m₁ m₂ m₃ → ℂ) => G.p tv.1 tv.2) z := fun z hz =>
+    (hhol z hz).differentiableAt (hopen.mem_nhds hz)
+  have hloc := local_normal MM.T hn (hU MM) hb4 hJ hcard (hc₁A x hx1) l P Q coef r c hP hQ hmin
+    (p := fun tv => G.p tv.1 tv.2) (hbox.mono hdiff) (hbox.mono fun z hz ht hE => by
+      refine hrk z.1 z.2 (norm_pos_iff.2 ht) (by simpa using hz.1) hE (by simpa [dist_eq_norm] using hz.2))
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 hloc
+  refine ⟨J, v₁, δ, hδ, hv₁, hxv, fun t v ht htδ hv hvδ => hball ?_ ht hv⟩
+  rw [Prod.dist_eq, max_lt_iff, dist_zero_right, dist_eq_norm]; exact ⟨htδ, hvδ⟩
+
+/-- the variables `z` and `x_a`, `a` in list `l` -/
+def sL (l : Fin 3) : Set (ZX m₁ m₂ m₃) := {o | Option.elim o True (fun a => listOf a = l)}
+
+theorem omegaP_transpose : (omegaP T)ᵀ = -omegaP T := by
+  refine Matrix.ext fun v w => ?_
+  rw [transpose_apply, omegaP_antisymm, Matrix.neg_apply]
+
+theorem eval_tauP {z : ℂ} (hz : z ≠ 0) (x : Idx m₁ m₂ m₃ → ℂ) (u v w : Idx m₁ m₂ m₃) :
+    eval (fun o => Option.elim o z x) (tauP T u v w) = z ^ Dexp T * T.tauZ z u v w := by
+  rw [tauP, ← RingHom.coe_coe, map_altExtend', Trio.tauZ, mul_altExtend (z ^ Dexp T)]
+  congr 1
+  funext i j k
+  rw [map_pow, zpow_mul_zpow_toNat hz (K_le_Dexp T i j k)]
+  simp
+
+/-- **a nonzero polynomial in `z, x_l` vanishes on the graph points** -/
+theorem exists_projPoly (hU : UnitaryRankBound) (MM : MatchedMinimum m₁ m₂ m₃)
+    (Rsp : SeparatedResponse m₁ m₂ m₃) (hb4 : bDs MM.T ≤ bEs MM.T)
+    (G : FocalChart m₁ m₂ m₃) (hG : IsFocalChart MM.T Rsp G) (l : Fin 3) :
+    ∃ q : MvPolynomial (sL (m₁ := m₁) (m₂ := m₂) (m₃ := m₃) l) ℂ, q ≠ 0 ∧
+      rename Subtype.val q ∈ vanishingIdeal ℂ (gPts MM.T G) := by
+  classical
+  by_contra hcon
+  push Not at hcon
+  set T := MM.T
+  have hn := nonempty3_of_MM MM
+  obtain ⟨J, v₁, δ, hδ0, hv₁, hv₁r, hGN⟩ := exists_graphNormal hU MM Rsp hb4 G hG
+  obtain ⟨hv₀, hε, hρ, hhol, hp0, hrk, -⟩ := hG
+  set I : Ideal (MvPolynomial (ZX m₁ m₂ m₃) ℂ) := vanishingIdeal ℂ (gPts T G)
+  have hind : ∀ q : MvPolynomial (sL (m₁ := m₁) (m₂ := m₂) (m₃ := m₃) l) ℂ, rename Subtype.val q ∈ I → q = 0 :=
+    fun q hq => by_contra fun h => hcon q h hq
+  have hgU := gPts_eq T hn G
+  have hdU := differentiableOn_gMap T hn G hhol
+  have hI : I.IsPrime := by
+    show (vanishingIdeal ℂ (gPts T G)).IsPrime
+    rw [hgU]
+    exact vanishingIdeal_isPrime' (isOpen_gU hn G) (isPreconnected_gU hn G) (gU_nonempty hn G hv₀ hε hρ) hdU
+  have hmemI : ∀ g, g ∈ I → ∀ q ∈ gU hn G, eval (gMap T hn G q) g = 0 := by
+    intro g hg q hq
+    have := (mem_vanishingIdeal_iff.1 hg) _ (show gMap T hn G q ∈ gPts T G by rw [hgU]; exact ⟨q, hq, rfl⟩)
+    exact this
+  -- the point attached to parameters
+  have hpt : ∀ q : ℂ × (NRi hn → ℂ), gMap T hn G q =
+      fun o => Option.elim o (Complex.exp q.1) (shV T q.1 (G.y q.1 (gE hn ℂ *ᵥ q.2))) := fun q => rfl
+  -- rank at the graph points
+  have hrkq : ∀ q ∈ gU hn G, ((omegaP T).map (eval (gMap T hn G q))).rank = twoK T := by
+    intro q hq
+    rw [hpt, map_eval_omegaP T (Complex.exp_ne_zero _), rank_smul_ne_zero (zpow_ne_zero _ (Complex.exp_ne_zero _))]
+    have h1 := hrk q.1 (gE hn ℂ *ᵥ q.2) hq.1 hq.2.1 (gE_mulVec_mem hn _) hq.2.2
+    rw [← h1, Lt_eq_conj, rank_mul_eq_left_of_isUnit_det _ _ (isUnit_det_shift T _),
+      rank_mul_eq_right_of_isUnit_det _ _ (isUnit_det_shift T _)]
+    rfl
+  have hrkF : ((omegaP T).map (psi I)).rank = twoK T := by
+    have hne : (gPts T G).Nonempty := by
+      rw [hgU]; obtain ⟨q, hq⟩ := gU_nonempty hn G hv₀ hε hρ; exact ⟨_, q, hq, rfl⟩
+    refine vanishing_rank (omegaP T) hne fun x hx => ?_
+    rw [hgU] at hx
+    obtain ⟨q, hq, rfl⟩ := hx
+    exact hrkq q hq
+  obtain ⟨r, c, hrc⟩ := Circle.GenRank.exists_submatrix_det_ne_zero ((omegaP T).map (psi I))
+  have hδ : ((omegaP T).submatrix r c).det ∉ I := by
+    rw [← psi_eq_zero_iff, ← det_map_psi]; exact hrc
+  set γ : sL (m₁ := m₁) (m₂ := m₂) (m₃ := m₃) l → ℂ :=
+    fun o => Option.elim o.1 0 (fun a => if a = rep hn l then 1 else 0)
+  obtain ⟨b, a, hb, ha, hMK, hN⟩ := tangent_identity I (omegaP T) (omegaP_transpose T) r c hδ
+    (by rw [Fintype.card_fin]) (sL l) hind γ
+  -- a good parameter
+  set P := b * ((omegaP T).submatrix r c).det
+  have hP : P ∉ I := fun h => (hI.mem_or_mem h).elim hb hδ
+  obtain ⟨q, hqU, hq1, hq2, hqP⟩ : ∃ q ∈ gU hn G, ‖q.1‖ < δ ∧ ‖gE hn ℂ *ᵥ q.2 - v₁‖ < δ ∧
+      eval (gMap T hn G q) P ≠ 0 := by
+    by_contra hno
+    push Not at hno
+    apply hP
+    set t₀ : ℝ := min δ G.ε / 2
+    have hmin : 0 < min δ G.ε := lt_min hδ0 hε
+    have ht₀ : 0 < t₀ := by positivity
+    set q₀ : ℂ × (NRi hn → ℂ) := ((t₀ : ℂ), fun b => v₁ b.1)
+    have hq₀v : gE hn ℂ *ᵥ q₀.2 = v₁ := gE_mulVec_restrict hn hv₁
+    have hnt : ‖(q₀.1 : ℂ)‖ = t₀ := by simp [q₀, abs_of_pos ht₀]
+    set W := {q : ℂ × (NRi hn → ℂ) | q ∈ gU hn G ∧ ‖q.1‖ < δ ∧ ‖gE hn ℂ *ᵥ q.2 - v₁‖ < δ}
+    have hWo : IsOpen W := by
+      have hc : Continuous fun q : ℂ × (NRi hn → ℂ) => gE hn ℂ *ᵥ q.2 :=
+        continuous_const.matrix_mulVec continuous_snd
+      exact (isOpen_gU hn G).inter ((isOpen_lt continuous_fst.norm continuous_const).inter
+        (isOpen_lt (hc.sub continuous_const).norm continuous_const))
+    have hq₀ : q₀ ∈ W := by
+      refine ⟨⟨by rw [hnt]; exact ht₀, by rw [hnt]; linarith [min_le_right δ G.ε, show t₀ = min δ G.ε / 2 from rfl], by rw [hq₀v]; exact hv₁r⟩,
+        by rw [hnt]; linarith [min_le_left δ G.ε, show t₀ = min δ G.ε / 2 from rfl], by rw [hq₀v, sub_self, norm_zero]; exact hδ0⟩
+    have hh : DifferentiableOn ℂ (fun q => eval (gMap T hn G q) P) (gU hn G) :=
+      ((contDiff_eval 1 P).differentiable one_ne_zero).comp_differentiableOn hdU
+    have hz := eqOn_zero' (isOpen_gU hn G) (isPreconnected_gU hn G) hh hq₀.1
+      (Filter.eventually_of_mem (hWo.mem_nhds hq₀) fun q hq => hno q hq.1 hq.2.1 hq.2.2)
+    rw [mem_vanishingIdeal_iff, hgU]
+    rintro _ ⟨q, hq, rfl⟩
+    exact hz q hq
+  -- the data at the chosen point
+  obtain ⟨t, w⟩ := q
+  dsimp only at hq1 hq2 hqP
+  set v := gE hn ℂ *ᵥ w
+  have hv : v ∈ (zeroSum : Submodule ℂ (Idx m₁ m₂ m₃ → ℂ)) := gE_mulVec_mem hn w
+  have ht : t ≠ 0 := norm_pos_iff.1 hqU.1
+  have N := hGN t v ht hq1 hv hq2
+  set y := G.y t v
+  set zz := Complex.exp t
+  have hzz : zz ≠ 0 := Complex.exp_ne_zero t
+  set xs := shV T t y
+  set pt : ZX m₁ m₂ m₃ → ℂ := fun o => Option.elim o zz xs
+  have hpt' : gMap T hn G (t, w) = pt := rfl
+  rw [hpt'] at hqP
+  set ev := eval pt
+  have hev0 : ∀ g ∈ I, ev g = 0 := fun g hg => by
+    have := hmemI g hg (t, w) hqU; rwa [hpt'] at this
+  rw [map_mul] at hqP
+  have hb0 : ev b ≠ 0 := left_ne_zero_of_mul hqP
+  set Mp := (omegaP T).map ev
+  have hMp : Mp = zz ^ Dexp T • contract (T.tauZ zz) xs := map_eval_omegaP T hzz xs
+  have hδp : (Mp.submatrix r c).det ≠ 0 := by
+    rw [show Mp.submatrix r c = ((omegaP T).submatrix r c).map ev from rfl, ← RingHom.mapMatrix_apply,
+      ← RingHom.map_det]
+    exact right_ne_zero_of_mul hqP
+  set Kp := Claim4.blkK Mp r c
+  have hKp : (Claim4.blkK (omegaP T) r c).map ev = Kp := Claim4.blkK_map ev _ r c
+  -- the evaluated tangent identity
+  set α : Idx m₁ m₂ m₃ → ℂ := fun u => ev (a (some u))
+  have hNp : (∑ o, a o • (omegaP T).map (pderiv o)).map ev = zz ^ Dexp T • contract (T.tauZ zz) α := by
+    have hanone : ev (a none) = 0 := by
+      have h := hev0 _ (ha ⟨none, trivial⟩)
+      rw [map_sub, map_mul] at h
+      simpa [γ] using h
+    ext i j
+    rw [Matrix.map_apply, Matrix.sum_apply, map_sum, Fintype.sum_option, Matrix.smul_apply, smul_eq_mul]
+    simp only [Matrix.smul_apply, Matrix.map_apply, smul_eq_mul, map_mul, hanone, zero_mul, zero_add,
+      pderiv_omegaP]
+    show ∑ u, ev (a (some u)) * ev (tauP T u i j) = zz ^ Dexp T * ∑ u, α u * T.tauZ zz u i j
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun u _ => ?_
+    have := eval_tauP T hzz xs u i j
+    rw [show ev (tauP T u i j) = zz ^ Dexp T * T.tauZ zz u i j from this]
+    ring
+  have hgram : Kpᵀ * (zz ^ Dexp T • contract (T.tauZ zz) α) * Kp = 0 := by
+    rw [← hNp, ← hKp, ← Matrix.transpose_map, ← Matrix.map_mul, ← Matrix.map_mul]
+    ext i j
+    exact hev0 _ (hN i j)
+  have hkill : ∀ h h' : Idx m₁ m₂ m₃ → ℂ, contract (T.tauZ zz) xs *ᵥ h = 0 →
+      contract (T.tauZ zz) xs *ᵥ h' = 0 → tri (T.tauZ zz) α h h' = 0 := by
+    intro h h' hh hh'
+    have hk : ∀ h : Idx m₁ m₂ m₃ → ℂ, contract (T.tauZ zz) xs *ᵥ h = 0 → Kp *ᵥ h = (Mp.submatrix r c).det • h := by
+      intro h hh
+      refine Claim4.blkK_mulVec_of_ker ?_
+      rw [hMp, smul_mulVec, hh, smul_zero]
+    have h1 : (Kp *ᵥ h) ⬝ᵥ ((zz ^ Dexp T • contract (T.tauZ zz) α) *ᵥ (Kp *ᵥ h')) = 0 := by
+      have e : (Kp *ᵥ h) ⬝ᵥ ((zz ^ Dexp T • contract (T.tauZ zz) α) *ᵥ (Kp *ᵥ h')) =
+          h ⬝ᵥ ((Kpᵀ * (zz ^ Dexp T • contract (T.tauZ zz) α) * Kp) *ᵥ h') := by
+        rw [← mulVec_mulVec, ← mulVec_mulVec, Matrix.dotProduct_mulVec h, Matrix.vecMul_transpose]
+      rw [e, hgram]; simp
+    rw [hk h hh, hk h' hh', smul_dotProduct, mulVec_smul, dotProduct_smul, smul_mulVec, dotProduct_smul,
+      smul_eq_mul, smul_eq_mul, smul_eq_mul] at h1
+    rw [tri_apply]
+    have hd0 := hδp
+    have hz0 := zpow_ne_zero (Dexp T) hzz
+    simp only [mul_eq_zero, hd0, hz0, false_or] at h1
+    exact h1
+  -- transport to `L_t`
+  set dv : Idx m₁ m₂ m₃ → ℂ := fun u => (shift T t u)⁻¹ * α u
+  have hdv : shV T t dv = α := by
+    funext u
+    show shift T t u * ((shift T t u)⁻¹ * α u) = α u
+    rw [← mul_assoc, mul_inv_cancel₀ (show shift T t u ≠ 0 from Complex.exp_ne_zero _), one_mul]
+  have hA := alt3_tauExp T t
+  have hker : ∀ k : Idx m₁ m₂ m₃ → ℂ, tri (T.tauExp t) y k = 0 → contract (T.tauZ zz) xs *ᵥ shV T t k = 0 := by
+    intro k hk
+    funext i
+    obtain ⟨i', hi'⟩ := shV_surj T t (Pi.single i 1)
+    have h1 : tri (T.tauExp t) y i' k = 0 := by rw [hA.h23, hk]; simp
+    rw [tri_tauExp_eq, hi', tri_apply, single_one_dotProduct] at h1
+    exact h1
+  have hnrm : nrm (tri (T.tauExp t)) (uz T hn J (fun tv => G.p tv.1 tv.2) (t, v)) dv = 0 := by
+    have hk : ∀ k k' : Idx m₁ m₂ m₃ → ℂ, tri (T.tauExp t) y k = 0 → tri (T.tauExp t) y k' = 0 →
+        tri (T.tauExp t) dv k k' = 0 := fun k k' hk hk' => by
+      rw [tri_tauExp_eq, hdv]; exact hkill _ _ (hker k hk) (hker k' hk')
+    have hu := N.data.ker
+    funext j
+    fin_cases j
+    · exact hk _ _ (hu 1) (hu 2)
+    · exact hk _ _ (hu 2) (hu 0)
+    · exact hk _ _ (hu 0) (hu 1)
+  have hus := N.us_of_nrm MM.T hn ht hnrm
+  -- the list sums of `dv`
+  have hα : ∀ u, listOf u = l → α u = (if u = rep hn l then 1 else 0) * ev b := by
+    intro u hu
+    have h := hev0 _ (ha ⟨some u, hu⟩)
+    rw [map_sub, map_mul, eval_C, sub_eq_zero] at h
+    exact h
+  have hsum : us dv l = (shift T t (rep hn l))⁻¹ * ev b := by
+    show ∑ u ∈ Finset.univ.filter (fun u => listOf u = l), (shift T t u)⁻¹ * α u = _
+    rw [Finset.sum_eq_single (rep hn l)]
+    · rw [hα _ (listOf_rep hn l), if_pos rfl, one_mul]
+    · intro u hu hne
+      rw [hα u (Finset.mem_filter.1 hu).2, if_neg hne, zero_mul, mul_zero]
+    · intro h; exact (h (by simp [listOf_rep])).elim
+  have hpiz : ∀ u, listOf u = l → piE dv u = 0 := by
+    intro u hu
+    rw [piE_apply, Pi.sub_apply]
+    have he : (eOf (fun l => listSum l dv) : Idx m₁ m₂ m₃ → ℂ) u = if u = rep hn l then us dv l else 0 := by
+      simp only [eOf, Finset.sum_apply, Pi.smul_apply, eVec_eq_single hn, smul_eq_mul, Pi.single_apply,
+        mul_ite, mul_one, mul_zero]
+      by_cases h : u = rep hn l
+      · rw [if_pos h, Finset.sum_eq_single l]
+        · rw [if_pos h]; rfl
+        · intro j _ hj; rw [if_neg (fun h' => hj (rep_injective hn (h'.symm.trans h)))]
+        · simp
+      · rw [if_neg h]
+        refine Finset.sum_eq_zero fun j _ => if_neg fun h' => h ?_
+        have hj : j = l := by rw [← listOf_rep hn j, ← h', hu]
+        rw [h', hj]
+    rw [he]
+    by_cases h : u = rep hn l
+    · rw [if_pos h, hsum, h]
+      show (shift T t (rep hn l))⁻¹ * α (rep hn l) - _ = 0
+      rw [hα _ (listOf_rep hn l), if_pos rfl, one_mul, sub_self]
+    · rw [if_neg h, sub_zero]
+      simp only [dv, hα u hu, if_neg h, zero_mul, mul_zero]
+  have hder := N.deriv MM.T hn ht l (piE_mem hn dv) hpiz
+  have h1 := congrFun hus l
+  have hder' : fderiv ℂ (fun w => G.p ((t, v).1, w).1 ((t, v).1, w).2) (t, v).2 (piE dv) l = 0 := hder
+  simp only [Pi.smul_apply, smul_eq_mul] at h1
+  rw [hder', hsum] at h1
+  have h2 : (shift T t (rep hn l))⁻¹ * ev b ≠ 0 :=
+    mul_ne_zero (inv_ne_zero (Complex.exp_ne_zero _)) hb0
+  exact h2 ((mul_eq_zero.1 h1).resolve_left (inv_ne_zero ht))
+
+end S3

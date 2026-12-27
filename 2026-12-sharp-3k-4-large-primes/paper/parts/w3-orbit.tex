@@ -1,0 +1,315 @@
+% Part II, file 5: Step B4, the active orbit at one quarter.
+
+\subsection{Step~\ref{B:orbit}: the active orbit at equality}\label{sec:w3-orbit}
+
+By Theorems~\ref{thm:w3-rank} and~\ref{thm:w3-second}, the inputs of Section~\ref{sec:w2-A6} up to and including
+Lemma~\ref{lem:w2-focaleq} hold (see (I8)): the rank-drop graph, its product structure, the normal map and central commutators,
+the irreducible homogeneous primitive equations $f_i(z,x_i)$ and the tangency of Lemma~\ref{lem:w2-focaleq}. We use the full arc
+coordinates $(z,x)$, $\mathbb K=\CC(z,x)$, the generic kernel $H$ of $\iota_x\tau_z$, of dimension $p_H=\dim D-2r\ge2$, its joint
+eigenforms $\lambda$ (normalized by $\lambda(x)=1$, with joint spaces of dimension $2d_\lambda$, $\sum_\lambda d_\lambda=r$;
+Lemma~\ref{lem:eigen}), and the coordinates $s=z-1$, $x_i=v_i+st_ie_i$, $r_i=t_i+\alpha_i(v_i)$ of~\eqref{eq:w2-sz}. A
+\emph{kernel field} is a vector $Y(z,x)\in H$ depending rationally on $(z,x)$; its Jacobian $d_xY$ preserves $H$ and induces $A_Y$ on
+$D/H$ (differentiate $\tau_z(x,Y(x),c)=0$, as at the end of the proof of Lemma~\ref{lem:w2-inker}; only $Y(x)\in H_x$ is used there).
+
+The positive fields of Step~\ref{A:orbit} came from $\dim P\ge(4a-1)Q-O(1)$, which is empty at $a=1/4$. They are replaced by a
+subspace $\mathcal U\subseteq H$ cut out by eigenforms, whose bundles on closed grids have degree at least zero.
+
+\subsubsection{The closed grid}\label{sec:w3-grid}
+Let $Q$ be a multiple of $q_0$, $q=e^{2\pi\mathrm i/Q}$, $R=aQ=Q/4$, $\mathcal S=\{q^n:1\le n\le R\}$ and $\Omega=\{q^n:R<n\le Q\}$.
+On every list use the \emph{closed} digits $B_\alpha=Qb_\alpha,\dots,E_\alpha=Qe_\alpha$, so that, in the notation of
+Lemma~\ref{lem:w2-inputs}, $N_i=R+m_i$ and $L_i=R$ for all three lists. Let $G_i(T)$ be the matrices~\eqref{eq:w2-G}, $G=\bigoplus_iG_i$,
+$M_i(T)$ the companion matrices of Lemma~\ref{lem:w2-inputs}(c), $M=\bigoplus_iM_i$, and $h_i(T)=G_i(T)\mathbf1$, so that
+$u_i(G_i(T)^tp_i)=h_i(T)^tp_i$ and $h_i(qT)=M_i(T)h_i(T)$.
+
+\begin{lemma}\label{lem:w3-grid}
+\textup{(a)} Lemma~\ref{lem:w2-inputs} holds for the closed digits on every list: $\det G_i$ has exactly the simple zeros $\mathcal S$
+on $\CC^\times$; $G_i=G_i^0\operatorname{diag}(T^{B_\alpha})$ with $G_i^0$ regular invertible at $0$, and likewise at $\infty$ with
+$T^{E_\alpha}$; at $\xi\in\mathcal S$ the image of $G_i(\xi)^t$ is $E_i$ and $p_i\mapsto(v_i,t_i)$ is regular and invertible.
+\textup{(b)} $M_i(0)$ and $M_i(\infty)$ are the companion matrices $C_B^{(i)},C_E^{(i)}$ of
+$\mathcal B_i(Z)=\prod_\alpha(Z-e^{2\pi\mathrm ib_\alpha})$ and $\mathcal E_i(Z)=\prod_\alpha(Z-e^{2\pi\mathrm ie_\alpha})$; $M_i(T)$ is regular
+and invertible on $\mathbb P^1$ except at $T=q^R$ (a pole) and $T=1$ (where $\det M_i=0$).
+\textup{(c)} $h_i(\eta)\neq0$ for every $\eta\in\Omega$.
+\end{lemma}
+
+\begin{proof}
+(a) The proof of Lemma~\ref{lem:w2-inputs} uses only that the digits of a list are distinct modulo $Q$ and form runs; here
+$\sum_\alpha(E_\alpha-B_\alpha)=aQ=R$. (b) $q^{B_\alpha}=e^{2\pi\mathrm ib_\alpha}$, $q^{E_\alpha}=e^{2\pi\mathrm ie_\alpha}$; the monic polynomial
+$(T\mathcal E_i(Z)-q^R\mathcal B_i(Z))/(T-q^R)$ is $\mathcal B_i$ at $T=0$ and tends to $\mathcal E_i$ as $T\to\infty$. Its constant term
+$(T\mathcal E_i(0)-q^R\mathcal B_i(0))/(T-q^R)$ vanishes only at $T=q^R\mathcal B_i(0)/\mathcal E_i(0)=q^{R}\prod_\alpha q^{B_\alpha-E_\alpha}=1$.
+(c) The $j$th coordinate of $h_i(q^n)$ is $\sum_uq^{u(j-1+n)}/D_i'(q^u)$, the leading coefficient of the polynomial of degree
+$<N_i$ interpolating $Z^{j-1+n}$ at the $N_i$ points $q^u$. For $n=R+1$ and $j=m_i-1$ the exponent is $N_i-1$, so this coefficient is
+$1$; hence $h_i(q^{R+1})\neq0$. For $R+1\le n<Q$, $h_i(q^{n+1})=M_i(q^n)h_i(q^n)$ with $M_i(q^n)$ invertible by (b); so $h_i$ does not
+vanish at $q^n$, $R+1\le n\le Q$.
+\end{proof}
+
+\subsubsection{The short polynomial test}
+Let $\mathsf b=\max_{i\neq j}m_im_j$ and $\eta_0=1/(8q_0\mathsf b)$.
+
+\begin{proposition}[short polynomial test]\label{prop:w3-short}
+Assume \textup{(c)} and \textup{(n)}. Let $Q$ be a sufficiently large multiple of $q_0$, $p_i$ ($i=1,2,3$) columns of independent indeterminates, $k=\CC(p)$, and
+$c_i(T)\in k[T]^{m_i}$ of degree at most $\eta_0Q$ with
+\begin{equation}\label{eq:w3-short}
+\bigl(h_i(\eta)^tc_i(\eta)\bigr)\bigl(h_j(\eta)^tp_j\bigr)=\bigl(h_i(\eta)^tp_i\bigr)\bigl(h_j(\eta)^tc_j(\eta)\bigr)
+\qquad(\eta\in\Omega,\ i\neq j).
+\end{equation}
+Then $c_i=gp_i$ ($i=1,2,3$) for one $g\in k[T]$.
+\end{proposition}
+
+\begin{proof}
+Suppose not. The failure is the nonvanishing of some coordinate of $c_i\otimes p_j-p_i\otimes c_j$ for some $i\neq j$, a polynomial in
+$T$ whose coefficients are polynomials in the $p$'s; specialize the $p$'s to complex numbers at which it stays nonzero, at which all
+$p_i\neq0$, and at which, for $i,j$ in one block (Theorem~\ref{thm:w3-blocks}), $p_i$ and $\phi_{ij}^tp_j$ are independent, where
+$\phi_{ij}=S_jT_{ij}S_i^{-1}$ ($S_i$ as in Corollary~\ref{cor:w3-joint-companion}); then~\eqref{eq:w3-short} still holds. Fix such $i\ne j$,
+put $\mathsf M=M_i\otimes M_j$, of size $b=m_im_j\le\mathsf b$, and the nonzero row
+\[
+\mathsf P_0(T)=c_i(T)^t\otimes p_j^t-p_i^t\otimes c_j(T)^t,\qquad\mathsf P_{l+1}(T)=\mathsf P_l(qT)\mathsf M(T).
+\]
+By induction $\mathsf P_l(T)(h_i\otimes h_j)(T)=\mathsf P_0(q^lT)(h_i\otimes h_j)(q^lT)$, and $\mathsf P_0(\eta)(h_i\otimes h_j)(\eta)=0$ for
+$\eta\in\Omega$ by~\eqref{eq:w3-short}. The entries of $M_i$ are $(\text{polynomials of degree}\le1)/(T-q^R)$, so
+$\mathsf P_l(T)\prod_{l'<l}(q^{l'}T-q^R)^2$ is a polynomial row of degree $\le\eta_0Q+2l$.
+
+\emph{A recurrent kernel.} Let $\mathsf P(T)$ be the $b\times b$ matrix with rows $\mathsf P_0,\dots,\mathsf P_{b-1}$. For $R<n\le Q-b+1$ the points
+$q^n,\dots,q^{n+b-1}$ lie in $\Omega$, so all rows kill $(h_i\otimes h_j)(q^n)\neq0$ (Lemma~\ref{lem:w3-grid}(c)) and $\det\mathsf P(q^n)=0$;
+the cleared denominators vanish only at $q^{R-l'}$, $l'<b$, which are not among these points. The cleared determinant has degree at most
+$b(\eta_0Q+2b)$, which is less than the number $3Q/4-b+1$ of these points for large $Q$; so $\det\mathsf P=0$. Let $k_0\le b-1$ be the
+least index such that $\mathsf P_{k_0}$ depends linearly on $\mathsf P_0,\dots,\mathsf P_{k_0-1}$ over $\CC(T)$, $\mathsf V(T)$ the span of these
+$k_0$ rows and $\mathsf L(T)\subseteq\CC(T)^b$ their common kernel, of dimension $b'=b-k_0\in[1,b-1]$. The span of
+$\mathsf P_1,\dots,\mathsf P_{k_0}$ is $\mathsf V(qT)\mathsf M(T)$ and lies in $\mathsf V(T)$; dimensions are equal, so
+$\mathsf V(qT)\mathsf M(T)=\mathsf V(T)$ and $\mathsf M(T)\mathsf L(T)=\mathsf L(qT)$.
+
+\emph{The kernel is constant.} Let $\mathsf C(T)$ be a Pl\"ucker vector of $\mathsf L$ with polynomial coordinates without common factor;
+by Lemma~\ref{lem:plucker}(b) applied to the cleared row matrix, its degree $j_0$ is at most $b(\eta_0Q+2b)$. Then
+$(\Lambda^{b'}\mathsf M(T))\mathsf C(T)=c(T)\mathsf C(qT)$ with $c\in\CC(T)^\times$. At a point $T_1\in\CC^\times\setminus\{1,q^R\}$ both
+$\Lambda^{b'}\mathsf M(T_1)$ and $\mathsf C(T_1)$, $\mathsf C(qT_1)$ are finite and invertible resp.\ nonzero, so $c$ has neither zero nor pole there;
+at $T=0$, $\mathsf C(0)\neq0$ and $\Lambda^{b'}\mathsf M(0)\mathsf C(0)=c(0)\mathsf C(0)$, so $c(0)$ is finite, nonzero, and an eigenvalue of
+$\Lambda^{b'}\mathsf M(0)$; at $\infty$, comparing the top coefficients $\mathsf C_\infty$ of $\mathsf C$, $c(\infty)$ is finite nonzero and
+$q^{j_0}c(\infty)$ is an eigenvalue of $\Lambda^{b'}\mathsf M(\infty)$. So $c=\kappa((T-1)/(T-q^R))^{\alpha}$ for an integer $\alpha$, and
+$c(\infty)/c(0)=q^{R\alpha}=\mathrm i^\alpha$. The eigenvalues of $\mathsf M(0)$ and $\mathsf M(\infty)$ are products of numbers
+$e^{2\pi\mathrm ib_\alpha}$, resp.\ $e^{2\pi\mathrm ie_\alpha}$, which are $q_0$th roots of unity; so $c(0)^{q_0}=(q^{j_0}c(\infty))^{q_0}=1$ and
+$q^{4q_0j_0}=1$. As $0\le j_0<Q/(4q_0)$ for large $Q$ (by the choice of $\eta_0$), $j_0=0$: $\mathsf L(T)=\mathsf L_0$ is a constant subspace
+and $\mathsf M(T)\mathsf L_0=\mathsf L_0$, in particular $\mathsf M(0)\mathsf L_0=\mathsf M(\infty)\mathsf L_0=\mathsf L_0$.
+
+\emph{A decomposable vector.} A nonzero $k_0\times k_0$ minor of the cleared rows $\mathsf P_0,\dots,\mathsf P_{k_0-1}$ has degree at most
+$b(\eta_0Q+2b)$, so at all but that many of the points $q^n$, $R<n\le Q-k_0+1$, these rows have rank $k_0$ and their kernel is $\mathsf L_0$;
+at such a point they kill $(h_i\otimes h_j)(q^n)$. So $\mathsf L_0$ contains a nonzero vector $y_i\otimes y_j$.
+
+\emph{The group.} $\mathsf L_0$ is invariant under the closure of the group generated by $\mathsf M(0)=C_B^{(i)}\otimes C_B^{(j)}$ and
+$\mathsf M(\infty)=C_E^{(i)}\otimes C_E^{(j)}$, which contains, by Corollary~\ref{cor:w3-joint-companion} and Theorem~\ref{thm:w3-blocks}(a), the
+elements $S_ig_iS_i^{-1}\otimes S_jg_jS_j^{-1}$. If $i,j$ lie in different blocks, $g_i$ and $g_j$ range independently over $SU(m_i)$ and
+$SU(m_j)$; the orbit of a nonzero vector under $SU(m)$ spans $\CC^m$ (M5), so $\mathsf L_0\supseteq\CC^{m_i}\otimes\CC^{m_j}$, contradicting
+$b'<b$. If they lie in one block, the elements are $g\otimes\phi_{ij}g\phi_{ij}^{-1}$ for $g\in S_iSU(m)S_i^{-1}$; after the change
+$1\otimes\phi_{ij}^{-1}$, $\mathsf L'_0$ is invariant under $g\otimes g$, hence under $X\otimes1+1\otimes X$ for $X$ in the Lie algebra
+$S_i\mathfrak{su}(m)S_i^{-1}$, hence (complex linearity) for $X\in\mathfrak{sl}(m,\CC)$, hence under $g\otimes g$ for $g\in SL(m,\CC)$
+(generated by the exponentials $I+aE_{kl}$, $k\neq l$) and so for $g\in GL(m,\CC)$. It contains $y\otimes y'$, $y'=\phi_{ij}^{-1}y_j$; if
+$y,y'$ are independent, $GL(m,\CC)$ moves $(y,y')$ to any independent pair and $\mathsf L'_0$ contains all $a\otimes b$, hence everything,
+contradicting $b'<b$; otherwise it contains $a\otimes a$ for all $a$. Since $\mathsf P_0$ kills $\mathsf L_0$,
+$(c_i^ta)(p_j^t\phi_{ij}a)=(p_i^ta)(c_j^t\phi_{ij}a)$ for all $a$, i.e.\ $c_i\cdot\phi_{ij}^tp_j=p_i\cdot\phi_{ij}^tc_j$ as products of linear
+forms over $\CC(T)$. As $p_i$ and $\phi_{ij}^tp_j$ are independent, unique factorization gives $c_i=gp_i$ and $c_j=gp_j$ with
+$g\in\CC(T)$, and $g\in\CC[T]$ because some coordinate of $p_i$ is a nonzero constant. This contradicts the choice of $i,j$.
+\end{proof}
+
+\emph{Uses:} (c), (n), rationality (the eigenvalues at $0,\infty$ are roots of unity of order dividing $q_0$), and $a=1/4$
+($c(\infty)/c(0)$ is a fourth root of unity).
+
+\subsubsection{The polar pair and the space $\mathcal U$}
+Let $\mathcal O$ be the discrete valuation ring of $s=z-1$ in $\CC(v,t)(s)=\mathbb K$ (coordinates~\eqref{eq:w2-sz}), and
+$\mathcal H_{\mathcal O}=H\cap\mathcal O^D$ the saturated kernel lattice (in the coordinates $x$); its quotient in $\mathcal O^D$ is torsion
+free, hence free, so $\mathcal H_{\mathcal O}$ is free of rank $p_H$ and its reduction modulo $s$ is injective on
+$\mathcal H_{\mathcal O}/s\mathcal H_{\mathcal O}$.
+
+\begin{lemma}[one polar pair]\label{lem:w3-polar}
+\textup{(a)} The reduction of $\mathcal H_{\mathcal O}$ is the kernel of the reduction of $s^{-1}\iota_x\tau_z$, of dimension $p_H$; the
+sums of its vectors are the multiples of $r=(r_i)_i$.
+\textup{(b)} Let $Y$ be a kernel field which lies in $\mathcal H_{\mathcal O}$ and whose sums reduce to $gr$ with $g\neq0$. Then $A_Y$ has
+exactly two eigenvalues, counted with multiplicity, with negative valuation, both $g/s+O(1)$.
+\textup{(c)} Fix an extension of the valuation to a splitting field of the joint eigenforms. There is exactly one joint eigenform $\ell$
+that takes a value of negative valuation on some vector of $\mathcal H_{\mathcal O}$; $d_\ell=1$, and for a generic combination $Y$ of a
+basis of $\mathcal H_{\mathcal O}$, $\ell(Y)=g/s+O(1)$ with $g\neq0$.
+\end{lemma}
+
+\begin{proof}
+(a) In the coordinates~\eqref{eq:w2-sz}, $s^{-1}\iota_x\tau_z$ is regular at $s=0$ and its reduction is identified (by the diagonal
+change $x=Zy$ of Section~\ref{sec:w2-A6} and the computation in Remark~\ref{rem:w2-signs}) with
+$M(0,v,p)=\iota_vS+\iota_{\mathbf ep}J$, $p+F(v)\leftrightarrow r$; for generic $(v,t)$, $r$ is generic, so by Lemma~\ref{lem:w2-response}
+it has rank $2k+2=2r$ and its kernel is $H_v\oplus\CC\tilde k$ with sums of $\tilde k$ proportional to $r$ (proof of
+Lemma~\ref{lem:w2-response}: the residual is $\iota_{p+F(v)}\det$). The reduction of $\mathcal H_{\mathcal O}$ lies in this kernel and has
+dimension $p_H=\dim D-2r$, which is the dimension of that kernel.
+
+(b) This is Lemma~\ref{lem:w2-polar}(b); its proof uses only that $Y$ is a kernel field, regular in the output coordinates, whose sums
+reduce to $gr$, $g\neq0$, together with (a) (the identification of the reduced kernel) and the fact that $s\,d Y'$ preserves the saturated
+lattice of the kernel (the Jacobian of a kernel field preserves $H$).
+
+(c) Let $Y_1,\dots,Y_{p_H}$ be a basis of $\mathcal H_{\mathcal O}$ (kernel fields, as $\mathcal H_{\mathcal O}$ consists of rational
+vectors) and $Y_c=\sum_jc_jY_j$ with constants $c_j$. By (a) the sums of $Y_c$ reduce to $g(c)r$ with $g$ a nonzero linear form in $c$;
+for generic $c$, (b) applies. For a joint eigenform $\lambda$, $\lambda(Y_c)=\sum_jc_j\lambda(Y_j)$ has, for generic $c$, the valuation
+$\min_j\operatorname{val}\lambda(Y_j)$. By (b), for generic $c$ the eigenvalues $\lambda(Y_c)$ of negative valuation have total multiplicity
+$\sum2d_\lambda=2$, and they equal $g(c)/s+O(1)$; so exactly one $\lambda=\ell$ has $\min_j\operatorname{val}\ell(Y_j)<0$, and $d_\ell=1$.
+\end{proof}
+
+Let $\Delta$ be the orbit of $\ell$ under $\operatorname{Gal}(\overline{\mathbb K}/\mathbb K)$; another extension of the valuation
+gives a conjugate $\ell$, hence the same $\Delta$. Call the joint eigenforms outside $\Delta$ \emph{inactive}. Every member of $\Delta$ has
+$d_\lambda=1$ (conjugacy). Put
+\[
+\mathcal U=\bigcap_{\lambda\ \text{inactive}}\ker\lambda\ \subseteq H ,
+\]
+a subspace defined over $\mathbb K$ (the set of inactive forms is Galois stable), and let $\mathfrak c$ be the dimension of the span of the
+inactive forms in $H^*\otimes\overline{\mathbb K}$; $\dim\mathcal U=p_H-\mathfrak c$.
+
+\subsubsection{The bundles on the closed grid}
+Let $\mathsf k=\CC(P)$ for a column $P=(P_i)_i$ of independent indeterminates, and substitute $z=T^Q$, $x=G(T)^tP$ ($G$ is generically
+invertible, so this is a $\mathsf k(T)$-point of $\mathbb K$ in general position). On $\mathbb P^1_T$ over $\mathsf k$ let $\mathcal D$ be
+the split bundle whose sections in the coordinate $\alpha$ have order $\ge B_\alpha$ at $0$, $\ge-E_\alpha$ at $\infty$, and are regular
+elsewhere, and $\mathcal H_Q\supseteq\mathcal U_Q$ its saturated subbundles with generic fibres $H$ and $\mathcal U$ (after substitution).
+Vector bundles on $\mathbb P^1_{\mathsf k}$ split into line bundles $\mathcal O(d_j)$ over $\mathsf k$, by Grothendieck's theorem in the form
+quoted in the proof of Proposition~\ref{lem:w2-posfields}; $\deg$ is the sum of the $d_j$. A nonzero map $\mathcal O(d)\to\mathcal O$ is a nonzero
+section of $\mathcal O(-d)$, so it exists only if $d\le0$; the global sections of $\mathcal O$ are the constants.
+
+\begin{lemma}\label{lem:w3-detH}
+$\deg\mathcal H_Q\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $\Psi(z,x)$ be the $p_H$-vector of Lemma~\ref{lem:w2-window}, dual by the coordinate volume to $\omega(z,x)^{\wedge r}/(r!(z-1)^{r-1})$, and
+$B_0=\sum_\alpha b_\alpha$. By Lemma~\ref{lem:w2-window} with $\varkappa=1-3a=1/4$, the terms $z^kx^\beta$ of its coordinate $I$ satisfy
+$k+\beta\cdot b\ge\sum_Ib_\alpha-B_0$ and $k+\beta\cdot e\le\sum_Ie_\alpha-B_0+\tfrac14$. After the substitution, $x_\alpha$ has the
+$T$-exponents $B_\alpha,\dots,E_\alpha$, so the $T$-exponents of coordinate $I$ of $T^{QB_0}\Psi(T^Q,G^tP)$ lie in
+$[\sum_IB_\alpha,\ \sum_IE_\alpha+R]$. Put
+\[
+\Sigma(T)=T^{QB_0}\Psi(T^Q,G(T)^tP)\Big/\prod_{\xi\in\mathcal S}(T-\xi).
+\]
+At $\xi\in\mathcal S$, $x(\xi)\in E$ (Lemma~\ref{lem:w3-grid}(a)) and $\omega(1,x)=\iota_xJ=0$ on $E$, so $\omega(T^Q,x(T))=O(T-\xi)$ and
+$\omega^{\wedge r}=O((T-\xi)^r)$, while $(T^Q-1)^{r-1}$ has a zero of order exactly $r-1$; so $\Psi(T^Q,x(T))$ vanishes at $\xi$ and $\Sigma$
+is regular at all finite nonzero points. Its coordinate $I$ has order $\ge\sum_IB_\alpha$ at $0$ and degree $\le\sum_IE_\alpha$, i.e.\ it is a
+section of $\Lambda^{p_H}\mathcal D$. Its generic value spans $\Lambda^{p_H}H$ (the dual of the top nonzero exterior power of $\omega$ spans the
+top exterior power of its radical), and $\Lambda^{p_H}\mathcal H_Q$ is saturated in $\Lambda^{p_H}\mathcal D$ (a saturated subbundle is locally a
+direct summand); so $\Sigma$ is a nonzero global section of $\det\mathcal H_Q$, and $\deg\mathcal H_Q\ge0$.
+\end{proof}
+
+\begin{lemma}[integrality of the inactive forms]\label{lem:w3-integral}
+Let $\mathsf L$ be a finite Galois extension of $\mathsf k(T)$ containing all joint eigenforms. For every place of $\mathsf L$ over a point of
+$\mathbb P^1_{\mathsf k}$, every local section $h$ of $\mathcal H_Q$ at that point, and every inactive $\lambda$, $\lambda(h)$ is integral at
+that place.
+\end{lemma}
+
+\begin{proof}
+At a point $T_1\notin\mathcal S\cup\{0,\infty\}$: write a local section $h$ in the frame $\hat h=G(T)^{-t}h$, as a function of $(T,P)$; its
+entries are rational with denominators prime to $T-T_1$ (regularity), and so are those of the Jacobian $d_P\hat h=G^{-t}(d_xh)G^t$, which is
+conjugate to $d_xh$ (as $x=G^tP$ with $G$ independent of $P$). The characteristic polynomial of $d_xh$ is divisible by that of $A_h$
+($d_xh$ preserves $H$ and induces $A_h$), so every eigenvalue $\lambda(h)$ is a root of a monic polynomial with coefficients in the local ring
+of $T_1$, hence integral. At $T=0$ use the frame $\operatorname{diag}(T^{-B_\alpha})G^{0}(T)^{-t}$, regular invertible on the lattice of
+$\mathcal D$ at $0$ (Lemma~\ref{lem:w3-grid}(a)); likewise at $\infty$. At $\xi\in\mathcal S$: $s=T^Q-1$ is a local parameter, and the change
+$P\mapsto(v,t)$ is regular and invertible at $\xi$ (Lemma~\ref{lem:w3-grid}(a)) and maps a general point of the divisor $T=\xi$ to a general
+point of $s=0$; so the valuation of $T-\xi$ on $\mathsf k(T)$ is the valuation of $s$ on $\CC(v,t)(s)$, the regular sections of $\mathcal H_Q$
+at $\xi$ form the lattice $\mathcal H_{\mathcal O}$, and by Lemma~\ref{lem:w3-polar}(c) every inactive form is regular on it, for every extension
+of the valuation (the extensions are conjugate, and conjugation permutes the inactive forms).
+\end{proof}
+
+\begin{lemma}\label{lem:w3-degU}
+$\deg\mathcal U_Q\ge0$.
+\end{lemma}
+
+\begin{proof}
+If $\mathfrak c=0$ then $\mathcal U_Q=\mathcal H_Q$. Otherwise choose inactive forms $\lambda_1,\dots,\lambda_{\mathfrak c}$ whose restrictions to
+$H/\mathcal U$ are a basis of its dual, and let $\varphi=\lambda_1\wedge\dots\wedge\lambda_{\mathfrak c}$, a nonzero linear form on
+$\Lambda^{\mathfrak c}(H/\mathcal U)\otimes\mathsf L$. For $\sigma\in\operatorname{Gal}(\mathsf L/\mathsf k(T))\subseteq\operatorname{Gal}(\mathsf L/\mathbb K)$,
+$\sigma\varphi$ is again a wedge of inactive forms, and $N=\prod_\sigma\sigma\varphi$ is a Galois invariant, hence $\mathsf k(T)$-rational, nonzero
+form on $(\det(H/\mathcal U))^{\otimes e}$, $e=[\mathsf L:\mathsf k(T)]$. By Lemma~\ref{lem:w3-integral}, at every point of $\mathbb P^1_{\mathsf k}$
+the values of $N$ on a local basis of the lattice $(\det(\mathcal H_Q/\mathcal U_Q))^{\otimes e}$ are integral and rational, hence regular (the local
+ring is integrally closed). So $N$ is a nonzero global section of $(\det(\mathcal H_Q/\mathcal U_Q))^{\otimes-e}$, whence
+$\deg(\mathcal H_Q/\mathcal U_Q)\le0$ and, by Lemma~\ref{lem:w3-detH}, $\deg\mathcal U_Q=\deg\mathcal H_Q-\deg(\mathcal H_Q/\mathcal U_Q)\ge0$.
+\end{proof}
+
+\subsubsection{The inactive forms do not span the dual of $H$}
+
+\begin{lemma}\label{lem:w3-cp}
+$\mathfrak c<p_H$, i.e.\ $\mathcal U\neq0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\mathfrak c=p_H$ and choose $p_H$ independent inactive forms; let $C(z,x)=\langle\ell_1\wedge\dots\wedge\ell_{p_H},\Psi(z,x)\rangle$ and
+$C_0=\prod C^\sigma$ over the $\operatorname{Gal}(\overline{\mathbb K}/\mathbb K)$-translates (with repetitions, $b_0$ factors). $C_0$ is a nonzero
+element of $\mathbb K$. Scaling $x$ by $\lambda$ keeps $H$, divides every $A_h$ ($h$ fixed) by $\lambda$, hence every eigenform by $\lambda$,
+and multiplies $\Psi$ by $\lambda^r$; so $C_0$ is homogeneous of degree $b_0(r-p_H)$ in $x$, and $r>p_H$ because there are at least $p_H$
+inactive eigenforms and at least one in $\Delta$, each with $d_\lambda\ge1$, and $\sum d_\lambda=r$. Put
+\[
+\mathsf F(P)=\Bigl(\frac{T^{QB_0}}{\prod_{\xi\in\mathcal S}(T-\xi)}\Bigr)^{b_0}C_0(T^Q,G(T)^tP).
+\]
+By Lemmas~\ref{lem:w3-detH} and~\ref{lem:w3-integral} (the section $\Sigma$ of $\det\mathcal H_Q$ is regular and the inactive forms are integral on
+$\mathcal H_Q$), each factor is integral at every place over every point of $\mathbb P^1_{\mathsf k}$, including $0$ and $\infty$; the product is
+$\mathsf k(T)$-rational, hence regular on all of $\mathbb P^1_{\mathsf k}$, hence independent of $T$: $\mathsf F\in\CC(P)$, nonzero, homogeneous of
+positive degree in $P$.
+
+Replace $T$ by $qT$: $z$ is unchanged and $G(qT)^tP=G(T)^tM(T)^tP$ (Lemma~\ref{lem:w2-inputs}(c)), while the prefactor changes by a factor
+$\epsilon(T)\in\CC(T)^\times$. So $\mathsf F(M(T)^tP)=\epsilon(T)^{-1}\mathsf F(P)$, and letting $T\to0$ and $T\to\infty$ (where $M$ is regular
+invertible, Lemma~\ref{lem:w3-grid}(b)), $\mathsf F(M(0)^tP)=\chi_0\mathsf F(P)$ and $\mathsf F(M(\infty)^tP)=\chi_\infty\mathsf F(P)$ with constants
+$\chi_0,\chi_\infty$. The set of $g$ with $\mathsf F(gP)\mathsf F(P')=\mathsf F(gP')\mathsf F(P)$ for all $P,P'$ is closed, and contains the group
+generated by $M(0)^t$, $M(\infty)^t$; so it contains its closure, which by Corollary~\ref{cor:w3-joint-companion} contains the elements
+$\hat g=\operatorname{diag}(S_i)^{-t}g^t\operatorname{diag}(S_i)^t$ with $g$ as in Theorem~\ref{thm:w3-blocks}(a). On this group, isomorphic to
+$\prod_{\mathsf B}SU(m_{\mathsf B})$, $\chi(\hat g)=\mathsf F(\hat gP)/\mathsf F(P)$ is a continuous homomorphism to $\CC^\times$; by (M3) it is
+$e^X\mapsto e^{\tilde\chi(X)}$ with $\tilde\chi$ a Lie algebra homomorphism to the abelian $\CC$, which vanishes on
+$[\mathfrak{su},\mathfrak{su}]=\mathfrak{su}$ (Lemma~\ref{lem:w3-simple}); so $\chi=1$ by (M4). Differentiating, the derivations
+$\mathsf F\mapsto d\mathsf F(P)[\hat XP]$ vanish for $X$ in the Lie algebra, hence, being complex linear in $X$, for $X$ in its complexification, which
+consists of the block elements of $\mathfrak{sl}(m_{\mathsf B},\CC)$; integrating, $\mathsf F$ is invariant under the corresponding elements of
+$SL(m_{\mathsf B},\CC)$ (generated by exponentials of elementary matrices). In the coordinates $P'_j=T_{ij}^t\operatorname{diag}(S)^t_jP_j$ of a
+block with base $i$, this group acts by $P'_j\mapsto h^tP'_j$ simultaneously for $j\in\mathsf B$, $h\in SL(m_{\mathsf B},\CC)$, and independently
+on different blocks. Since every block has fewer lists than its count (Theorem~\ref{thm:w3-blocks}), this action is transitive on the tuples with
+$(P'_j)_{j\in\mathsf B}$ independent for every block: complete two such tuples to bases with the same number of further vectors, adjust one further
+vector by a scalar to equalize determinants, and take the linear map between the bases. This set of tuples is a dense open set containing $P$ and
+$2P$, so $\mathsf F(2P)=\mathsf F(P)$, contradicting homogeneity of positive degree.
+\end{proof}
+
+\emph{Uses:} (c), (n) (the spare vector in each block), rationality.
+
+\subsubsection{Nonzero response}
+
+\begin{lemma}\label{lem:w3-response}
+The lattice $\mathcal U_{\mathcal O}=\mathcal U\cap\mathcal O^D$ contains a vector whose sums do not reduce to $0$. Consequently a generic
+combination $Y$ of a basis of $\mathcal U_{\mathcal O}$ is a kernel field in $\mathcal H_{\mathcal O}$ whose sums reduce to $gr$ with $g\ne0$, and
+$\ell(Y)=g/s+O(1)$.
+\end{lemma}
+
+\begin{proof}
+Suppose every vector of $\mathcal U_{\mathcal O}$ has sums divisible by $s$. At $\xi\in\mathcal S$ the regular sections of $\mathcal U_Q$ form
+$\mathcal U_{\mathcal O}$ (as in the proof of Lemma~\ref{lem:w3-integral}). At $\xi$, the image under $G(\xi)^t$ of the regular lattice is exactly
+the set of regular vectors whose sums vanish at $\xi$ ($\det G_i$ has a simple zero there and the image of $G_i(\xi)^t$ is $E_i$), so
+$G^{-t}$ maps $\mathcal U_Q$ into regular vectors at $\xi$; at the other finite nonzero points $G^{-t}$ is regular, and at $0,\infty$ the frames of
+Lemma~\ref{lem:w3-grid}(a) show the same. So $G^{-t}$ is an injective map of $\mathcal U_Q$ into the trivial bundle $\mathcal O^D$. Each line
+summand of $\mathcal U_Q$ maps injectively, so has degree $\le0$; by Lemma~\ref{lem:w3-degU} all have degree $0$. So $\mathcal U_Q$ is spanned by
+global sections whose images are constant vectors: $\mathcal U$ (after substitution) is spanned by vectors $G(T)^tC(P)$ with $C(P)$ independent of
+$T$. At $\eta\in\Omega$, $z=1$ and $\tau_1=J$, so the kernel equation says that the sums of $G(\eta)^tC$ are proportional to those of
+$x=G(\eta)^tP$, which are nonzero (Lemma~\ref{lem:w3-grid}(c)); this is~\eqref{eq:w3-short} with $c_i=C_i$ of degree $0$. By
+Proposition~\ref{prop:w3-short}, $C=gP$; so $\mathcal U=\CC x$. If there is an inactive form, it vanishes on $\mathcal U\ni x$, contradicting
+$\lambda(x)=1$; if there is none, $\mathcal U=H$ has dimension $p_H\ge2$. Both are impossible.
+
+So some vector of $\mathcal U_{\mathcal O}$, hence a generic combination $Y$ of a basis, has sums reducing to a nonzero vector, which is $gr$
+by Lemma~\ref{lem:w3-polar}(a). By Lemma~\ref{lem:w3-polar}(b), $A_Y$ has exactly two polar eigenvalues; inactive forms vanish on $Y$; members of
+$\Delta$ other than $\ell$ are regular on $\mathcal H_{\mathcal O}$ (Lemma~\ref{lem:w3-polar}(c)); so $\ell(Y)=g/s+O(1)$.
+\end{proof}
+
+\begin{proposition}[Step~\ref{B:orbit}]\label{prop:w3-orbit}
+Assume \textup{(c)} and \textup{(n)}. With $\Delta$ and $\mathcal U$ as above:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item every member of $\Delta$ has a joint space of dimension two; every joint eigenform outside $\Delta$ vanishes on $\mathcal U$; no member of
+$\Delta$ vanishes on $\mathcal U$; and $\tfrac12\operatorname{tr}A_Y=\sum_{\lambda\in\Delta}\lambda(Y)$ for $Y\in\mathcal U$;
+\item for every sufficiently large multiple $Q$ of $q_0$, $\deg\mathcal U_Q\ge0$;
+\item there is a kernel field $Y$ with values in $\mathcal U$, regular at $s=0$, whose sums reduce to $gr$, $g\neq0$, with $\ell(Y)=g/s+O(1)$;
+\item the conclusions of Lemma~\ref{lem:w2-mstar} and Proposition~\ref{prop:w2-planes} hold; in particular the projections of the three lists to
+each joint space of $\Delta$ are three distinct lines, and $f_i(1,x_i)=u_i(x_i)B^0_i(x_i)$ with $u_i\nmid B^0_i$, which is~\eqref{eq:fi1}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $d_\lambda=1$ on $\Delta$ by Lemma~\ref{lem:w3-polar}(c) and conjugacy; inactive forms vanish on $\mathcal U$ by definition; $\ell(Y)\neq0$ for
+the $Y$ of Lemma~\ref{lem:w3-response}, and conjugation gives the other members; the half-trace is $\sum_\lambda d_\lambda\lambda(Y)$ (each
+$A_Y|_{V_\lambda}-\lambda(Y)$ is nilpotent on a space of dimension $2d_\lambda$). (ii) is Lemma~\ref{lem:w3-degU}, (iii) is
+Lemma~\ref{lem:w3-response}. (iv) The proofs of Lemma~\ref{lem:w2-mstar} and Proposition~\ref{prop:w2-planes} use, besides
+Lemmas~\ref{lem:w2-graph}--\ref{lem:w2-focaleq}, exactly the assertions (i) and (iii) for ``the field of Lemma~\ref{lem:w2-polar}'' and for
+``$Y\in\mathcal U$''; with the present $\mathcal U$ and the $Y$ of (iii) they apply verbatim.
+\end{proof}
+
+\emph{Uses:} (c) and (n) through Theorem~\ref{thm:w3-rank}, Theorem~\ref{thm:w3-second} (via Section~\ref{sec:w2-A6}), Proposition~\ref{prop:w3-short}
+and Lemma~\ref{lem:w3-cp}; rationality through the grid; $a=1/4$ in Lemma~\ref{lem:w3-detH} ($\varkappa=a$, exactly $R$ marked points) and in
+Proposition~\ref{prop:w3-short}.
+
+The identification used in Lemma~\ref{lem:w3-polar}(a) of the reduction of $s^{-1}\iota_x\tau_z$ in full coordinates with $M(0,v,p)$,
+$p+F(v)\leftrightarrow r$, is that of Remark~\ref{rem:w2-signs}; the computation there does not use $a>1/4$ and applies verbatim.

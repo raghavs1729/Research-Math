@@ -1,0 +1,258 @@
+% Part W8: the limiting forms of Step C2 (the endgame of the finite half-turn obstruction).
+% Setting, inputs, quantities, and the statements of the five stages.
+%
+% New notation of this part (in addition to Sections 2--3 and to Part III.1):
+%   normalized failure (A,B,C;\bar q)      Definition \ref{def:w8-norm}
+%   L_X=\max X, E_X, D_X, P, e_X, e, T_E, W_E  Definition \ref{def:w8-quant}
+%   lift q of \bar q, reversal X^*=L_X-X     Definition \ref{def:w8-lift}
+%   V_X=L_X-X (high coordinates, deficits)    Definition \ref{def:w8-lift}
+%   W=1+|q|+\max_X|E_X|                      Proposition \ref{prop:w8-S1}
+%   v_X(d)=|(X+d)\setminus X| (in \Zp)        as in Part III.1
+
+\subsection{The limiting forms: setting and statements}\label{sec:w8-setting}
+
+In this subsection and the next ones we prove the part of Proposition~\ref{prop:halfturn} that uses the
+half-turn hypothesis. We argue by contradiction, so we assume:
+
+\begin{itemize}
+\item[$(\neg\mathrm{H})$] there are an infinite set $\mathcal P_0$ of primes of the sequence of
+Section~\ref{sec:C2}, nonzero $d_p\in\Zp$ and real numbers $\varepsilon_p\to0$ ($p\in\mathcal P_0$) such
+that $\operatorname{diam}_{d_p}X\le(1/2+\varepsilon_p)p$ for every set $X$ of $T_p$.
+\end{itemize}
+
+This is exactly the negation of Proposition~\ref{prop:halfturn}: ``$\le p/2+o(p)$ along an infinite set of
+primes'' means ``$\le(1/2+\varepsilon_p)p$ with $\varepsilon_p\to0$ along it''. We may and do assume
+$\varepsilon_p\le10^{-3}$ for all $p\in\mathcal P_0$.
+
+\paragraph{Conventions on sequences.} All limits are taken along the current infinite set of primes, which
+is $\mathcal P_0$ at the start; ``after passing to a subsequence'' means that it is replaced by an infinite
+subset. A function $f$ of $p$ is $o(g)$ if $f(p)/g(p)\to0$ along the current set. Every statement proved
+below for the current set holds for each of its infinite subsets, since it is of one of the forms
+``eventually $\Phi(p)$'', ``$f(p)/g(p)\to 0$'', or ``there is no infinite subset on which $\Psi$''; so passing
+to subsequences never invalidates an earlier statement. A constant is \emph{absolute} if it is a specific
+number; a constant \emph{of the sequence} may depend on the sequence $(T_p)_{p\in\mathcal P_0}$ but not on $p$.
+
+\subsubsection{Normalized failures}
+
+\begin{definition}[normalized failure]\label{def:w8-norm}
+Let $T=(A_0,B_0,C_0)$ be an extremal failure at $p$. A \emph{normalized failure from $T$} is a quadruple
+$(A,B,C;\bar q)$, where $A,B,C\subseteq\{0,1,\dots,p-1\}$ and $\bar q\in\Zp$, such that, identifying
+integers with their residues:
+\begin{enumerate}[label=(N\arabic*)]
+\item there are a unit $u\in\Zp^\times$ and integers $s_A,s_B,s_C$ with $X\equiv uX_0+s_X$ for
+$X\in\{A,B,C\}$ (with $X_0$ the corresponding set of $T$), and $\bar q\equiv s_A+s_B+s_C$;
+\item for each $X\in\{A,B,C\}$, $0\in X$, and with $L_X=\max X$ the integers $0,1,\dots,L_X$ form a shortest
+progression of difference $1$ containing $X$ modulo $p$; that is, $\ell_1(X)=L_X+1$.
+\end{enumerate}
+\end{definition}
+
+By (N1), $\bar q\notin A+B+C$ (as residues): $A+B+C\equiv u(A_0+B_0+C_0)+\bar q$ and $0\notin
+A_0+B_0+C_0$. The sets $A,B,C$ have the sizes of $A_0,B_0,C_0$; we write $x=|X|$, $r=r(T)=p-x-y-z$,
+$R=r+3$, and use $(X,Y,Z)$ for an arbitrary permutation of $(A,B,C)$, with lower case letters for sizes.
+
+\begin{lemma}[normalization]\label{lem:w8-normalize}
+Assume $(\neg\mathrm H)$. For every $p\in\mathcal P_0$ there is a normalized failure from $T_p$ with
+$u=d_p^{-1}$ and $L_X\le(1/2+\varepsilon_p)p$ for $X\in\{A,B,C\}$.
+\end{lemma}
+
+\begin{proof}
+Put $u=d_p^{-1}$. The map $w\mapsto uw$ sends progressions of difference $d_p$ to progressions of
+difference $1$ and conversely, so $\ell_1(uX_0)=\ell_{d_p}(X_0)\le(1/2+\varepsilon_p)p+1$. Let
+$\{s,s+1,\dots,s+L\}$ be a shortest progression of difference $1$ containing $uX_0$, $L=\ell_1(uX_0)-1$. Its
+two ends lie in $uX_0$ (otherwise a shorter one exists). Put $s_X=-s$ and let $X$ be the set of least
+nonnegative residues of $uX_0-s$. Then $X\subseteq\{0,\dots,L\}$, $0,L\in X$, so $\max X=L$ and (N2) holds;
+(N1) holds by construction.
+\end{proof}
+
+\begin{definition}[lifts, reversal, high coordinates]\label{def:w8-lift}
+Let $(A,B,C;\bar q)$ be a normalized failure. A \emph{lift} is an integer $q$ with $q\equiv\bar q$. The
+\emph{reversal} is $(A^*,B^*,C^*;\bar q^*)$ with $X^*=L_X-X$ and $\bar q^*=L_A+L_B+L_C-\bar q$. The
+\emph{high coordinates} of $X$ are the elements of $V_X=L_X-X\subseteq[0,L_X]$; an element $L_X-v$ of $X$
+with $v$ small is said to have \emph{deficit} $v$.
+\end{definition}
+
+The reversal is a normalized failure from the same extremal failure: $X^*\equiv(-u)X_0+(L_X-s_X)$, so (N1)
+holds with $\bar q^*$; (N2) holds since $X\mapsto L_X-X$ preserves $\{0,\dots,L_X\}$ and $0,L_X\in X^*$. By
+construction $X^*=V_X$ as a set of integers.
+
+\subsubsection{Inputs}
+
+We use the following facts, all proved in earlier subsections, through their statements. They are stated
+for an extremal failure; we record them in the translated and dilated form valid for a normalized failure.
+
+\begin{lemma}[inputs, transported]\label{lem:w8-inputs}
+Let $(A,B,C;\bar q)$ be a normalized failure from an extremal failure $T$ at $p$ with $r\ge1$. Then:
+\begin{enumerate}[label=(I\arabic*)]
+\item\label{I:diam} (Lemma~\ref{lem:2.11}(i)) $\operatorname{diam}_dX+\operatorname{diam}_dY\ge p$ for every
+$d\ne0$ and distinct sets $X,Y$; in particular $L_X+L_Y\ge p$.
+\item\label{I:iso} (Lemma~\ref{lem:2.11}(ii)) For distinct sets $X,Y$ there are no maps
+$\phi:X\to\ZZ$, $\psi:Y\to\ZZ$ such that, for all $x,x'\in X$ and $y,y'\in Y$, $x+y\equiv x'+y'\pmod p$
+holds if and only if $\phi(x)+\psi(y)=\phi(x')+\psi(y')$.
+\item\label{I:sat} (Lemma~\ref{lem:saturated}) For each permutation $(X,Y,Z)$ and each residue $w$:
+$w\notin X$ if and only if $\bar q-w\in Y+Z$.
+\item\label{I:runs} (Proposition~\ref{prop:fourruns}) Every set has at least four runs in every direction
+$d\ne0$.
+\item\label{I:loss} (Proposition~\ref{prop:loss}) If $r\ge11$
+and $X,Y$ are two sets such that the third set $Z$ has maximal size, then $e(X,Y)\ge3$.
+\item\label{I:exch} (Lemma~\ref{lem:exchange}) If $S\subseteq X$ with $m=|S|>0$, $t=x-m>0$, and
+$Y'\supseteq Y$, $Z'\supseteq Z$ with $\bar q\notin S+Y'+Z'$, then $g=|Y'|+|Z'|-y-z\le t-1+\max\{1,R-m\}$,
+and $g\le t-1+\max\{0,R-m\}$ if $x\le y$ and $x\le z$.
+\item\label{I:rigid} (Corollary~\ref{cor:rigid}) Every additive height on a pair $(X,Y)$ of distinct sets
+with values in $\mathbb Q$ is constant on $X$ and on $Y$.
+\item\label{I:order} (Definition~\ref{def:extremal}) Every admissible trio $T'$ at $p$ with $T'\prec T$ is
+solved; an admissible failing trio $T'$ at $p$ with $r(T')=r(T)$ and $\Sigma(T')=\Sigma(T)$ is an extremal
+failure.
+\item\label{I:adm} (admissibility) $x\ge R+\delta_X$ for each set; in particular $x\ge R$, and if two sets are
+translates of each other then both have at least $R+1$ elements ($r\ge1$, first correction).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $X=uX_0+s_X$ as in (N1) and $\tau(w)=uw+s_X$ for the bijection $X_0\to X$ (similarly for $Y,Z$).
+(I1): a progression of difference $d$ containing $X$ is the image under $w\mapsto uw+s_X$ of one of
+difference $u^{-1}d$ containing $X_0$, and conversely; so $\operatorname{diam}_dX=\operatorname{diam}_{u^{-1}d}X_0$,
+and Lemma~\ref{lem:2.11}(i) applies. For $d=1$, (N2) gives $\operatorname{diam}_1X=L_X$.
+(I2): maps $\phi,\psi$ as stated give $\phi\circ\tau,\psi\circ\tau$ on $X_0,Y_0$ with the same property,
+since $\tau(x_0)+\tau(y_0)\equiv\tau(x_0')+\tau(y_0')$ if and only if $x_0+y_0\equiv x_0'+y_0'$ ($u$ is a
+unit); this contradicts Lemma~\ref{lem:2.11}(ii) (the maps are automatically injective: $\phi(x)=\phi(x')$
+gives $\phi(x)+\psi(y)=\phi(x')+\psi(y)$, hence $x+y\equiv x'+y$).
+(I3): Lemma~\ref{lem:saturated} says $G\setminus X_0=-(Y_0+Z_0)$. Applying $w\mapsto uw+s_X$,
+$G\setminus X=-u(Y_0+Z_0)+s_X=-(Y-s_Y)-(Z-s_Z)+s_X=\bar q-(Y+Z)$.
+(I4): the runs of $X$ in direction $d$ are the images of the runs of $X_0$ in direction $u^{-1}d$.
+(I5): $e(X,Y)=e(X_0,Y_0)$ by the invariance of $e$ under translations and units shown after
+Definition~\ref{def:loss}; Proposition~\ref{prop:loss} applies to the two smaller sets of $T$, ties allowed.
+(I6): apply $w\mapsto u^{-1}(w-s_\bullet)$ to $S,Y',Z'$; the images avoid $0$ in their sum and contain the
+old sets in their positions, and Lemma~\ref{lem:exchange} applies. (I7): an additive height on $(X,Y)$
+composed with $\tau$ is one on $(X_0,Y_0)$; apply Corollary~\ref{cor:rigid}. (I8) is the definition of an
+extremal failure (Definition~\ref{def:extremal}): a failing $T'\prec T$ would contradict the choice of $T$;
+if $T'$ is failing with the same $(r,\Sigma)$, then no admissible failing $T''\prec T'$ exists since
+$T''\prec T'$ if and only if $T''\prec T$. (I9) is admissibility of $T$ and the remark after
+Corollary~\ref{cor:rinfty}.
+\end{proof}
+
+\subsubsection{Quantities and identities}
+
+\begin{definition}\label{def:w8-quant}
+For a normalized failure put, for each permutation $(X,Y,Z)$:
+\begin{gather*}
+e_X=x-R,\quad e=e_A+e_B+e_C,\quad E_X=L_X-x-r,\\ D_X=L_Y+L_Z-p,\quad P=L_A+L_B+L_C-p,
+\end{gather*}
+$T_E=E_A+E_B+E_C$ and $W_E=\max\{E_A,E_B,E_C\}$. (Thus $D_X$ is indexed by the set \emph{not} involved.)
+\end{definition}
+
+\begin{lemma}[identities]\label{lem:w8-ids}
+For a normalized failure with $r\ge1$:
+\begin{enumerate}[label=(\alph*)]
+\item $p=4r+9+e$, $e_X\ge0$, and $e$ is even;
+\item $y+z=p-L_X+E_X$;
+\item $D_X=E_Y+E_Z-3-e_X$ and $P=L_X+D_X$;
+\item $D_A+D_B+D_C=2P-p=2T_E-9-e$;
+\item $D_X\ge0$, hence $0\le P$; and $\bar q\not\equiv0$, $\bar q\not\equiv P$;
+\item the reversal has the same $x,r,e_X,L_X,E_X,D_X,P$, and a lift $q$ of $\bar q$ corresponds to the lift
+$P-q$ of $\bar q^*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $x+y+z=3R+e=3r+9+e$ and $p=r+x+y+z$; $e_X\ge0$ is (I9); $p$ is odd, so $e=p-4r-9$ is even.
+(b) $E_X=L_X-x-r=L_X-x-(p-x-y-z)=L_X-p+y+z$.
+(c) $D_X=L_Y+L_Z-p=(E_Y+y+r)+(E_Z+z+r)-p=E_Y+E_Z+r-x=E_Y+E_Z-3-e_X$; and $L_X+D_X=P$.
+(d) Sum (c) over the three permutations and use $\sum_XD_X=2(L_A+L_B+L_C)-3p$.
+(e) $D_X\ge0$ is (I1) for $d=1$. If $\bar q\equiv0$ then $0+0+0\equiv\bar q$ with $0$ in each set; if
+$\bar q\equiv P\equiv L_A+L_B+L_C$ then $L_A+L_B+L_C$ is a forbidden sum. Both contradict
+$\bar q\notin A+B+C$.
+(f) Sizes and $L_X$ are unchanged, hence so are the other quantities; $\bar q^*=L_A+L_B+L_C-\bar q\equiv P-\bar q$.
+\end{proof}
+
+\begin{lemma}[collisions lie in $\{0,\dots,D_Z\}$]\label{lem:w8-collide}
+Let $(X,Y)$ be a pair of sets of a normalized failure, $Z$ the third set, and regard $X,Y$ as sets of integers
+in $[0,L_X]$, $[0,L_Y]$. Each residue has at most two representations as an element of the integer sumset
+$X+Y$; if it has two, they are $s$ and $s+p$ with $0\le s\le D_Z$. In particular the projection loss of this
+lift is at most $D_Z+1$. If $r\ge11$ and $Z$ has maximal size, then $D_Z\ge2$; consequently $W_E\ge3$ and
+$T_E\ge W_E+3$.
+\end{lemma}
+
+\begin{proof}
+$X+Y\subseteq[0,L_X+L_Y]=[0,p+D_Z]$ and $D_Z<p$ (as $L_X,L_Y<p$ and $L_X+L_Y-p<p$). Two distinct elements
+congruent modulo $p$ differ by exactly $p$, the smaller lies in $[0,D_Z]$, and a third would differ from one
+of them by at least $2p>p+D_Z$. So the loss $|X+Y|-|(X+Y)\bmod p|$ is the number of $s\in[0,D_Z]$ with
+$s,s+p\in X+Y$, at most $D_Z+1$. This lift is a lift in the sense of Definition~\ref{def:loss}, so its loss is
+at least $e(X,Y)\ge3$ by \ref{I:loss}; hence $D_Z\ge2$. By Lemma~\ref{lem:w8-ids}(c),
+$E_X+E_Y=D_Z+3+e_Z\ge5$, so $W_E\ge3$. Finally, if $E_X=W_E$ then $T_E=E_X+(E_Y+E_Z)=W_E+D_X+3+e_X\ge
+W_E+3$.
+\end{proof}
+
+\subsubsection{The five stages}
+
+The proof of Proposition~\ref{prop:halfturn} from $(\neg\mathrm H)$ consists of the following five
+statements, proved in Sections~\ref{sec:w8-S1}--\ref{sec:w8-S5}. Throughout, $(A,B,C;\bar q)$ denotes, for
+each $p$ of the current set, a normalized failure from $T_p$, and all quantities of
+Definition~\ref{def:w8-quant} refer to it.
+
+\begin{proposition}[Stage 1: sizes and the forbidden lift]\label{prop:w8-S1}
+Assume $(\neg\mathrm H)$, and let $(A,B,C;\bar q)$ be the normalized failures of
+Lemma~\ref{lem:w8-normalize}. Then for every $p\in\mathcal P_0$ with $p\ge10^4$ and every set $X$:
+\begin{enumerate}[label=(\alph*)]
+\item $(1/2-\varepsilon_p)p\le L_X\le(1/2+\varepsilon_p)p$, $0\le D_X\le2\varepsilon_pp$, and
+$P\le(1/2+3\varepsilon_p)p$;
+\item $|x-p/4|\le14\varepsilon_pp+2$, $p/4-42\varepsilon_pp-6\le r\le p/4$, $0\le e_X\le56\varepsilon_pp+5$,
+and $-15\varepsilon_pp\le E_X\le50\varepsilon_pp+6$. In particular $p/R\to4$: the limit $L$ of
+Section~\ref{sec:C2} equals $4$.
+\item There are a constant $K$ of the sequence and $p_1$ such that for every $p\in\mathcal P_0$ with $p\ge p_1$,
+after replacing $(A,B,C;\bar q)$ by its reversal if necessary, $\bar q$ has a lift $q$ with
+$0<|q|\le K\,W_E$.
+\end{enumerate}
+Consequently, with these choices, $W:=1+|q|+\max_X|E_X|$ satisfies $4\le W\le(K+1)(50\varepsilon_pp+6)+1$;
+in particular $W=o(p)$.
+\end{proposition}
+
+In the remaining stages we work with normalized failures satisfying the conclusions (a)--(c) of Stage~1
+for some constant $K$ of the sequence, with a fixed lift $q$, and we put
+\[
+W=1+|q|+\max_X|E_X|,\qquad Q=L_A+L_B+L_C-p-q=P-q,\qquad m_X=D_X-q .
+\]
+Thus $Q$ is the lift of $\bar q^*$ attached to $q$, $L_X=Q-m_X$ (as $Q-L_X=L_Y+L_Z-p-q$), and $|m_X|\le|q|+2\varepsilon_pp$.
+
+\begin{proposition}[Stage 2: a common step and limiting profiles]\label{prop:w8-S2}
+In this situation:
+\begin{enumerate}[label=(\alph*)]
+\item there is a constant $C_2$ of the sequence such that for every large $p$ some integer $g_p\in[1,10]$
+satisfies $v_X(jg_p)\le C_2(j+W)$ for every $j\ge1$ and every set $X$ (one may take $C_2=2000K+6002$);
+\item after passing to a subsequence on which $g_p=g$ and the residues of $q$ and of the $L_X$ modulo $g$
+are constant, there are, for each residue $\rho\in\ZZ/g\ZZ$, a finite union $U_\rho$ of closed intervals
+contained in $[0,1/2]$ such that for each set $X$ and each interval $I\subseteq\RR$
+\[
+\frac gp\,\#\{v\in V_X\cap[0,Q]:\ v\equiv\rho\ (\mathrm{mod}\ g),\ v\in pI\}\longrightarrow|U_\rho\cap I| ,
+\]
+and, for each $\rho$, $U_\rho$ and $1/2-U_{Q-\rho}$ have disjoint interiors and union $[0,1/2]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Stage 3: the quarter interval]\label{prop:w8-S3}
+In the situation of Stage~2, after passing to a subsequence and replacing, for each $p$, the normalized
+failure by another normalized failure from the same $T_p$ which again satisfies (a)--(c) of Stage~1 (with
+another constant of the sequence), every set satisfies $|X\,\triangle\,[0,\lfloor p/4\rfloor]|=o(p)$.
+\end{proposition}
+
+\begin{proposition}[Stage 4: the quarter-interval case]\label{prop:w8-S4}
+If normalized failures satisfy (a)--(c) of Stage~1 and $|X\,\triangle\,[0,\lfloor p/4\rfloor]|=o(p)$ for
+every set, then, after passing to a subsequence, there is an exact cut in the sense of
+Definition~\ref{def:w8-cut}, the lift satisfies $q\ge2$, and $m_X>0$ for every set $X$.
+\end{proposition}
+
+\begin{proposition}[Stage 5: the final count]\label{prop:w8-S5}
+The conclusion of Stage~4 is impossible for all large $p$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:halfturn} from the stages]
+Assume $(\neg\mathrm H)$. Lemma~\ref{lem:w8-normalize} gives normalized failures, Stage~1 gives
+(a)--(c), Stage~2 applies, Stage~3 gives normalized failures with (a)--(c) and the quarter limit, Stage~4
+applies to them, and Stage~5 contradicts its conclusion.
+\end{proof}
+
+The stages use only: the inputs \ref{I:diam}--\ref{I:loss}, \ref{I:exch}, \ref{I:order} and~\ref{I:adm}, the input (I10)
+stated in Section~\ref{sec:w8-tools} (Corollary~\ref{cor:runs-exchange}; it is used in Lemmas~\ref{lem:w8-step},
+\ref{lem:w8-int-step} and~\ref{lem:w8b-boundedW}), the integer theorem in the form of Lemma~\ref{lem:integer}, and the
+Cauchy--Davenport theorem. The input \ref{I:rigid} is recorded for completeness; no stage uses it. Proposition~\ref{prop:loss} enters through
+\ref{I:loss}; Propositions~\ref{prop:threshold} and~\ref{prop:unequal} are used only inside the proof of
+Proposition~\ref{prop:loss}, not here.

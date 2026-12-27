@@ -1,0 +1,223 @@
+% Part W4c: the configuration left open in Lemma~\ref{lem:uneqbig} (case (c), S' aperiodic, h in {2,3}).
+% Labels: prefix w4c.  New notation (local to this part): Gamma = (Z/mZ)/H, N = m/h, phi the quotient map;
+% for a subgroup K of Z/mZ and a K-coset x, P_x = P \cap x and Q_x = Q \cap x.
+
+\subsubsection{The remaining configuration of Lemma~\ref{lem:uneqbig}}\label{sec:w4c}
+
+This subsection removes the exception in Lemma~\ref{lem:uneqbig}: the configuration left open there does not
+occur (Lemma~\ref{w4c:main} and Corollary~\ref{w4c:cor}). We keep the notation of the proof of
+Proposition~\ref{prop:unequal}: $(A,B)$ is a minimizing normalized lift with $l<m$, $a=|A|\le b=|B|$,
+$e=e(X,Y)=a-r-1$, $T_0=A+B$, $P=A\bmod m$, $Q=B\bmod m$, $D=P+Q$ in $\ZZ/m\ZZ$, so that $|P|=a$, $|Q|=b-1$,
+$0\in P\cap Q$, and $P\cup Q$ generates $\ZZ/m\ZZ$. As $e\ge2$ (Theorem~\ref{thm:split}), $a=r+e+1\ge r+3$; we
+assume $r\ge11$ and use only the consequence $a\ge14$. A \emph{height} is a rational additive height on $(P,Q)$, or on their images in
+a quotient group of $\ZZ/m\ZZ$, that is nonconstant on one side; by Lemma~\ref{lem:minheights}(c) there is none,
+and each height found below is a contradiction. For a subgroup $K$ of $\ZZ/m\ZZ$ and a $K$-coset $x$ we write
+$P_x=P\cap x$ and $Q_x=Q\cap x$.
+
+\paragraph{An outside result.} We use Kemperman's structure theorem in the form stated by Grynkiewicz
+\cite[p.~5]{GryKST}, which has a condition (iii) not contained in the form of Proposition~\ref{prop:kemperman}.
+(Page numbers of \cite{GryKST} refer to its preprint version, arXiv:0710.1041v1.) The definitions are those of
+\cite[pp.~3--4]{GryKST}. Let $G$ be an abelian group. For $x\in G$ and $A,B\subseteq G$,
+$\nu_x(A,B)=(x-A)\cap B$, so that $|\nu_x(A,B)|$ is the number of representations $x=a+b$ with $a\in A$, $b\in B$.
+A \emph{quasi-periodic decomposition} of $A$ with \emph{quasi-period} $H_a$, a nontrivial subgroup, is a partition
+$A=A_1\cup A_0$ into two disjoint (possibly empty) sets such that $A_1$ is $H_a$-periodic or empty and $A_0$ is
+contained in one $H_a$-coset; $\phi_a$ denotes the quotient map $G\to G/H_a$. Assuming $0\in A\cap B$,
+$N_1(A,B)=(A+B)\setminus A$, and for $U\subseteq B$, $N_1^U(A,B)$ is the set of $x\in N_1(A,B)$ with
+$\nu_x(A,B)=U$ (\cite{GryKST} defines these sets when $N_1(A,B)$ is nonempty; otherwise they are empty here); we write
+$N_1^b$ for $N_1^{\{b\}}$.
+
+\begin{proposition}[{\cite[p.~5]{GryKST}}]\label{w4c:gkst}
+Let $A$ and $B$ be finite, nonempty subsets of an abelian group $G$. Then $|A+B|=|A|+|B|-1$, and, moreover, if $A+B$
+is periodic then $|\nu_c(A,B)|=1$ for some $c$, if and only if there exist quasi-periodic decompositions
+$A=A_1\cup A_0$ and $B=B_1\cup B_0$ with common quasi-period $H_a$, and $A_0$ and $B_0$ nonempty, such that:
+\begin{enumerate}[label=(\roman*)]
+\item $|\nu_c(\phi_a(A),\phi_a(B))|=1$, where $c=\phi_a(A_0)+\phi_a(B_0)$;
+\item $|\phi_a(A)+\phi_a(B)|=|\phi_a(A)|+|\phi_a(B)|-1$;
+\item $|N_1^b(A,B)|=|N_1^a(B,A)|=0$ for all $a\in A_1$ and $b\in B_1$; and
+\item the pair $(A_0,B_0)$ is of one of the following types: (I) $|A_0|=1$ or $|B_0|=1$; (II) $A_0$ and $B_0$ are
+arithmetic progressions with common difference $d$, where the order of $d$ is at least $|A_0|+|B_0|-1$, and
+$|A_0|\ge2$, $|B_0|\ge2$; (III) $|A_0|+|B_0|=|H_a|+1$, and precisely one element $g_0$ satisfies
+$|\nu_{g_0}(A_0,B_0)|=1$; (IV) $A_0$ is aperiodic, $B_0$ has a form described in \cite[p.~5]{GryKST} that is not
+used here, and $|\nu_c(A_0,B_0)|\ne1$ for all $c$.
+\end{enumerate}
+\end{proposition}
+
+(We have left out some parenthetical consequences that \cite[p.~5]{GryKST} records with the types (I)--(IV); they are
+not hypotheses and are not used. Condition (iii) is attributed in \cite[p.~5]{GryKST} to two earlier works of the same
+author, where its proof is given; we have not read those and use the statement as published.) We apply Proposition~\ref{w4c:gkst} only to pairs with $0\in A\cap B$, where the
+definition of $N_1^b$ above applies literally.
+
+\begin{lemma}[alignment]\label{w4c:align}
+Let $\Gamma$ be a finite abelian group and $U,V\subseteq\Gamma$ with $|U|,|V|\ge2$ and $|U+V|=|U|+|V|-1$, and let
+$\kappa_U\in U$, $\kappa_V\in V$ be such that $\kappa_U+\kappa_V$ has exactly one representation in $U+V$. Then
+there are a nontrivial subgroup $L\le\Gamma$ and partitions $U=U_1\cup U_0$, $V=V_1\cup V_0$ such that, with
+$\psi:\Gamma\to\Gamma/L$ the quotient map:
+\begin{enumerate}[label=(\alph*)]
+\item $U_1$ and $V_1$ are unions of $L$-cosets (possibly empty), $\kappa_U\in U_0\subseteq\kappa_U+L$ and
+$\kappa_V\in V_0\subseteq\kappa_V+L$;
+\item $|\psi(U)+\psi(V)|=|\psi(U)|+|\psi(V)|-1$, and $\psi(\kappa_U)+\psi(\kappa_V)$ has exactly one
+representation in $\psi(U)+\psi(V)$;
+\item if $L=\Gamma$, then either $U$ and $V$ are arithmetic progressions with a common difference whose order is at
+least $|U|+|V|-1$, or $|U|+|V|=|\Gamma|+1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose $u_0\in U\setminus\{\kappa_U\}$, $v_0\in V\setminus\{\kappa_V\}$, and put $A=U-u_0$, $B=V-v_0$,
+$a^*=\kappa_U-u_0\ne0$, $b^*=\kappa_V-v_0\ne0$, $x=a^*+b^*$. Then $0\in A\cap B$, $|A+B|=|A|+|B|-1$, and $x$ has the
+single representation $a^*+b^*$ in $A+B$, so $|\nu_x(A,B)|=1$ and the hypothesis of Proposition~\ref{w4c:gkst} holds
+(whether or not $A+B$ is periodic). Let $A=A_1\cup A_0$, $B=B_1\cup B_0$ and $L=H_a$ be as given there. If $x\in A$,
+then $x=x+0$ with $0\in B$ would be a second representation (as $b^*\ne0$); so $x\in N_1(A,B)$, and
+$\nu_x(A,B)=\{b^*\}$, that is $x\in N_1^{b^*}(A,B)$. By (iii), $b^*\notin B_1$, so $b^*\in B_0$. Symmetrically $x\notin B$
+(else $x=0+x$ with $0\in A$), $\nu_x(B,A)=\{a^*\}$, $x\in N_1^{a^*}(B,A)$, and $a^*\in A_0$. Put $U_i=A_i+u_0$,
+$V_i=B_i+v_0$. Then (a) holds: $A_1$ is $L$-periodic or empty, and $A_0$ lies in one $L$-coset, which contains $a^*$;
+likewise for $B$. Since $\psi(A_0)=\psi(a^*)$ and $\psi(B_0)=\psi(b^*)$, (i) and (ii) give (b) for $(A,B)$, and (b) is
+invariant under translating $U$ and $V$. If $L=\Gamma$, then $A_1$ is empty or $\Gamma$; it is not $\Gamma$, as $A_0$
+is nonempty and disjoint from $A_1$; so $A_0=A$, $B_0=B$, and (iv) applies to $(A,B)$. Type (I) is excluded by
+$|A|,|B|\ge2$, type (IV) by $|\nu_x(A,B)|=1$, and types (II), (III) give (c) after translating back.
+\end{proof}
+
+\begin{lemma}[a quotient with an exceptional sum]\label{w4c:quot}
+Let $\Gamma$ be a finite abelian group of order $N$ and $U,V\subseteq\Gamma$ with $|U|+|V|=N+1$, $|U|\ge2$,
+$|V|\ge5$. Let $\kappa_U\in U$, $\kappa_V\in V$ be such that $c=\kappa_U+\kappa_V$ has exactly one representation in
+$U+V$, and suppose there is $c'\in\Gamma$ with
+\begin{equation}\label{w4c:incl}
+(U\setminus\{\kappa_U\})+(V\setminus\{\kappa_V\})\subseteq U\cup\{c'\}.
+\end{equation}
+Then there is a subgroup $\{0\}\ne K\ne\Gamma$ with $V=K\cup\{\kappa_V\}$ and
+$U=(\Gamma\setminus(c+K))\cup(\{\kappa_U\}\cap(c+K))$.
+\end{lemma}
+
+\begin{proof}
+Write $u=|U|$, $v=|V|$, $Z=\Gamma\setminus U$ (so $|Z|=v-1\ge4$) and $W=U\setminus\{\kappa_U\}$ ($|W|=u-1\ge1$).
+Since $c$ has only the representation $\kappa_U+\kappa_V$, $(c-V)\cap U=\{\kappa_U\}$; as $|c-V|+|U|=N+1$, this gives
+$(c-V)\cup U=\Gamma$, so $c-V=Z\cup\{\kappa_U\}$ and $V\setminus\{\kappa_V\}=c-Z$. Hence~\eqref{w4c:incl} reads
+$W+(c-Z)\subseteq U\cup\{c'\}$, and the set $E=W+(c-Z)$ has at most $u+1$ elements. Also $c\notin E$, because
+$W\cap Z=\emptyset$.
+
+Let $K$ be the stabilizer of $E$ and $k=|K|$; $K\ne\Gamma$ as $E\ne\Gamma$. By Kneser's theorem in the general form
+\cite[Theorem~2.3, p.~10]{Gry25} (quoted at the start of the proof of Proposition~\ref{prop:unequal}),
+\[
+u+1\ge|E|\ge|W+K|+|(c-Z)+K|-k=|W+K|+|Z+K|-k .
+\]
+If $k=1$ this reads $u+1\ge|W|+|Z|-1=N-2$, so $v-1=N-u\le3$, contrary to $v\ge5$. So $k\ge2$. Every $K$-coset then
+meets $W\cup Z=\Gamma\setminus\{\kappa_U\}$; if $t$ is the number of $K$-cosets meeting both $W$ and $Z$, then
+$|W+K|+|Z+K|=N+tk$, and the inequality becomes $(v-1)+(t-1)k\le1$. If $t\ge1$ then $v\le2$, a contradiction. So
+$t=0$ and $k\ge v-2\ge3$: no $K$-coset meets both $W$ and $Z$, and $|E|\ge N-k$. As $E$ is a union of $K$-cosets not
+containing $c$, it is disjoint from $c+K$, so $|E|\le N-k$ and $E=\Gamma\setminus(c+K)$. Then
+$\Gamma\setminus(c+K)\subseteq U\cup\{c'\}$, that is $Z\subseteq(c+K)\cup\{c'\}$.
+
+We show $Z\subseteq c+K$. Otherwise $c'\in Z\setminus(c+K)$; the coset $c'+K$ meets $Z$, hence not $W$ ($t=0$), so
+$c'+K\subseteq Z\cup\{\kappa_U\}$; but $(c'+K)\cap Z\subseteq Z\setminus(c+K)\subseteq\{c'\}$, so
+$c'+K\subseteq\{c',\kappa_U\}$ and $k\le2$, a contradiction. As $Z\ne\emptyset$, the coset $c+K$ meets $Z$, hence not
+$W$, so $c+K\subseteq Z\cup\{\kappa_U\}$. Therefore $Z=(c+K)\setminus\{\kappa_U\}$, which gives the stated form of
+$U=\Gamma\setminus Z$, and $V=c-(Z\cup\{\kappa_U\})=c-\bigl((c+K)\cup\{\kappa_U\}\bigr)=K\cup\{\kappa_V\}$, using
+$-K=K$ and $c-\kappa_U=\kappa_V$. Finally $K\ne\{0\}$ as $k\ge3$.
+\end{proof}
+
+\begin{lemma}[fibres]\label{w4c:fibre}
+Suppose no class outside $P$ has two representatives in $T_0$. Let $K$ be a subgroup of $\ZZ/m\ZZ$ of order $k$, and
+$x,y$ two $K$-cosets with $|P_x|+|Q_y|\ge k+2$. Then the coset $x+y$ meets $P$.
+\end{lemma}
+
+\begin{proof}
+Let $A_x=\{z\in A:z\bmod m\in x\}$ and $B_y=\{z\in B:z\bmod m\in y\}$. Reduction modulo $m$ is injective on $A$
+($A\subseteq[0,l]$, $l<m$) and maps $B$ onto $Q$, so $|A_x|=|P_x|$ and $|B_y|\ge|Q_y|$. By
+Lemma~\ref{lem:intequal}, $|A_x+B_y|\ge|A_x|+|B_y|-1\ge k+1$. These integers lie in $T_0\subseteq[0,l+m]
+\subseteq[0,2m-1]$ and their residues lie in the $k$ classes of $x+y$; each class has at most two representatives in
+$[0,2m-1]$. So some class $z\in x+y$ has two representatives in $T_0$, hence $z\in P$.
+\end{proof}
+
+\begin{lemma}[the configuration left open in Lemma~\ref{lem:uneqbig}]\label{w4c:main}
+In the notation above, suppose $|D|=a+b-1$ and $m\ge a+b+2$, so that by~\eqref{eq:uneq2} no class outside $P$ has
+two representatives in $T_0$. Suppose there are $\alpha\notin P$, $\beta\notin Q$ such that $P'=P\cup\{\alpha\}$ and
+$Q'=Q\cup\{\beta\}$ satisfy $|P'+Q'|=a+b$, and a subgroup $\{0\}\ne H\ne\ZZ/m\ZZ$ of order $h\in\{2,3\}$, with
+quotient map $\phi:\ZZ/m\ZZ\to\Gamma=(\ZZ/m\ZZ)/H$, and $H$-cosets $\kappa_U$, $\kappa_V$ (viewed as elements of
+$\Gamma$), such that:
+\begin{enumerate}[label=(H\arabic*)]
+\item $P'\setminus\kappa_U$ and $Q'\setminus\kappa_V$ are unions of $H$-cosets, and $P'\cap\kappa_U$,
+$Q'\cap\kappa_V$ are nonempty;
+\item $\phi(P)=\phi(P')=:U$ and $\phi(Q)=\phi(Q')=:V$;
+\item $|U+V|=|U|+|V|-1$, and $\kappa_U+\kappa_V$ has exactly one representation in $U+V$.
+\end{enumerate}
+Then there is a height. Hence this configuration does not occur.
+\end{lemma}
+
+\begin{proof}
+Put $N=|\Gamma|=m/h$, $u=|U|$, $v=|V|$. By (H1) and (H2), for every $x\in U\setminus\{\kappa_U\}$ the whole coset $x$
+lies in $P'$, so $|P_x|\ge h-1$, with $|P_x|=h$ unless $x=\phi(\alpha)$; likewise $|Q_y|\ge h-1$ for
+$y\in V\setminus\{\kappa_V\}$, with equality only if $y=\phi(\beta)$. As $a=|P|\le hu$, $b-1=|Q|\le hv$, $h\le3$ and
+$b\ge a\ge14$, we have $u\ge5$ and $v\ge5$. A height on the images of $U,V$ in $\Gamma$ or in a quotient of $\Gamma$ is
+a height (these are the images of $P,Q$ in quotients of $\ZZ/m\ZZ$). If the images of $U$ and $V$ in a quotient
+$\Gamma/K'$ are both single points, then $P\cup Q$ lies in the preimage of $K'$ (as $0\in P\cap Q$), which is therefore
+all of $\ZZ/m\ZZ$; so for a proper quotient at least one image has two points, and if the other is a single point,
+an injective labelling of the first (and zero on the second) is a height. We say then that we \emph{vary the other side}.
+
+\emph{Case 1: $U+V=\Gamma$.} For $w\in U+V$ other than $\kappa_U+\kappa_V$ choose a representation $w=x+y$; then
+$x\ne\kappa_U$ or $y\ne\kappa_V$, so by (H1) $x\subseteq P'$ or $y\subseteq Q'$, and $P'+Q'$ contains the whole coset
+$w$. Hence $a+b=|P'+Q'|\ge(N-1)h+1=m-h+1$; with $m\ge a+b+2$ this gives $h\ge3$, so $h=3$. Now let
+$x\in U\setminus\{\kappa_U\}$, $y\in V\setminus\{\kappa_V\}$ with $(x,y)\ne(\phi(\alpha),\phi(\beta))$. Then one of
+$|P_x|,|Q_y|$ equals $3$ and the other is at least $2$, so $|P_x|+|Q_y|\ge5=h+2$, and by Lemma~\ref{w4c:fibre} the coset
+$x+y$ meets $P$, that is $x+y\in U$. So~\eqref{w4c:incl} holds with $c'=\phi(\alpha)+\phi(\beta)$. As
+$|U|+|V|=|U+V|+1=N+1$, $u\ge2$, $v\ge5$, and $\kappa_U+\kappa_V$ is uniquely represented, Lemma~\ref{w4c:quot} gives
+$\{0\}\ne K\ne\Gamma$ with $V=K\cup\{\kappa_V\}$ and $U=(\Gamma\setminus(c+K))\cup(\{\kappa_U\}\cap(c+K))$, where
+$c=\kappa_U+\kappa_V$. Let $\bar U,\bar V$ be the images of $U,V$ in the cyclic group $\Gamma/K$, of order $n\ge2$.
+If $\kappa_V\in K$, then $\bar V=\{0\}$. If $\kappa_V\notin K$, then $\kappa_U=c-\kappa_V\notin c+K$, so
+$U=\Gamma\setminus(c+K)$, $\bar U=(\Gamma/K)\setminus\{\bar c\}$ and $\bar V=\{0,\bar\kappa_V\}$ with
+$\bar\kappa_V\ne0$; then $\bar U+\bar\kappa_V=(\Gamma/K)\setminus\{\bar c+\bar\kappa_V\}\ne\bar U$, so
+$\bar U+\bar V=\Gamma/K$ and $|\bar U+\bar V|=|\bar U|+1$. In both cases $0\in\bar V$, $|\bar V|\le2$ and
+$|\bar U+\bar V|=|\bar U|+|\bar V|-1$. If $|\bar U|\ge2$, Lemma~\ref{lem:qlemma}(0) gives a height on $(\bar U,\bar V)$;
+if $|\bar U|=1$, we vary the other side.
+
+\emph{Case 2: $U+V\ne\Gamma$.} As $u,v\ge2$, Lemma~\ref{w4c:align} applies to $(U,V)$ with $\kappa_U,\kappa_V$; let
+$L$, $U=U_1\cup U_0$, $V=V_1\cup V_0$ and $\psi$ be as there. If $L=\Gamma$: if $U$ and $V$ are progressions
+$g_1+\{0,d,\dots,(u-1)d\}$ and $g_2+\{0,d,\dots,(v-1)d\}$ with $\operatorname{ord}d\ge u+v-1$, then
+$f(g_1+id)=i$, $g(g_2+jd)=j$ is a height, since $x+y=x'+y'$ gives $(i+j-i'-j')d=0$ with $|i+j-i'-j'|\le u+v-2$; and
+$|U|+|V|=N+1$ is impossible, since then for every $w\in\Gamma$ the sets $w-V$ and $U$ have $N+1$ elements in total,
+so they meet, and $U+V=\Gamma$. So $L\ne\Gamma$. Let $H_2\supseteq H$ be the preimage of $L$ in $\ZZ/m\ZZ$; it is a
+proper subgroup of order $h_2=h|L|\ge2h\ge4$, and $(\ZZ/m\ZZ)/H_2\cong\Gamma/L$, so that the images of $P,Q$ modulo
+$H_2$ are $U_2=\psi(U)$ and $V_2=\psi(V)$. Put $\lambda_U=\psi(\kappa_U)$, $\lambda_V=\psi(\kappa_V)$.
+
+Let $x\in U_2\setminus\{\lambda_U\}$, viewed as an $L$-coset of $\Gamma$ and as an $H_2$-coset of $\ZZ/m\ZZ$. Since
+$x\ne\kappa_U+L\supseteq U_0$ and $x$ meets $U$, $x$ meets $U_1$, and as $U_1$ is a union of $L$-cosets,
+$x\subseteq U_1\subseteq U\setminus\{\kappa_U\}$. So every $H$-coset contained in $x$ lies in $P'$ by (H1), the
+$H_2$-coset $x$ lies in $P'$, and $|P_x|\ge h_2-1$. Likewise $|Q_y|\ge h_2-1$ for $y\in V_2\setminus\{\lambda_V\}$.
+For such $x,y$, $|P_x|+|Q_y|\ge2h_2-2\ge h_2+2$, so by Lemma~\ref{w4c:fibre} $x+y$ meets $P$, that is $x+y\in U_2$.
+Thus $(U_2\setminus\{\lambda_U\})+(V_2\setminus\{\lambda_V\})\subseteq U_2$, while $|U_2+V_2|=|U_2|+|V_2|-1$ and
+$\lambda_U+\lambda_V$ has the single representation $\lambda_U+\lambda_V$ (Lemma~\ref{w4c:align}(b)), and
+$0\in V_2$. If $|U_2|\ge2$, Lemma~\ref{lem:qlemma}(2), applied in the cyclic group $(\ZZ/m\ZZ)/H_2$ to $(U_2,V_2)$
+with the elements $\lambda_U$, $\lambda_V$, gives a height; if $|U_2|=1$, we vary the other side.
+\end{proof}
+
+\begin{corollary}\label{w4c:cor}
+In the proof of Lemma~\ref{lem:uneqbig}, case (c) with $S'$ aperiodic and the pair $(P',Q')$ not elementary, the
+subgroup $H$ cannot have order $2$ or $3$. Hence Lemma~\ref{lem:uneqbig} holds without exception: if $|D|=a+b-1$
+then $m\le a+b+1$; and Proposition~\ref{prop:unequal} holds as stated (it uses Proposition~\ref{prop:runs3}, proved in
+Section~\ref{sec:w9-runs}).
+\end{corollary}
+
+\begin{proof}
+In that case $|D|=a+b-1$, $m\ge a+b+2$, $\alpha\notin P$, $\beta\notin Q$, $S'=P'+Q'$ has $a+b$ elements and is
+aperiodic, and $D$ is aperiodic (Lemma~\ref{lem:uneqper}). Proposition~\ref{prop:kemperman} applies to $(P',Q')$
+(here $|P'+Q'|=|P'|+|Q'|-1$ and $\pi(P'+Q')=\{0\}$); as the pair is not elementary, it gives nonempty
+$P'_0\subseteq P'$, $Q'_0\subseteq Q'$ and a subgroup $\{0\}\ne H\ne\ZZ/m\ZZ$ (proper, since $H=\ZZ/m\ZZ$ is possible
+only for elementary pairs) such that $P'_0$, $Q'_0$ lie in $H$-cosets $\kappa_U$, $\kappa_V$, the sets
+$P'\setminus P'_0$, $Q'\setminus Q'_0$ are unions of $H$-cosets, the images $U$, $V$ of $P'$, $Q'$ satisfy
+$|U+V|=|U|+|V|-1$, and $\kappa_U+\kappa_V$ has a unique representation in $U+V$. Then $P'\cap\kappa_U\supseteq P'_0$
+is nonempty, and $P'\setminus\kappa_U=(P'\setminus P'_0)\setminus\kappa_U$ (as $P'_0\subseteq\kappa_U$) is a union of
+$H$-cosets minus one $H$-coset, hence a union of $H$-cosets. The same holds for $Q'$; this is (H1), and (H3) holds. For (H2): if the $H$-coset of $\alpha$ contained no point of $P$, then $P'$ would meet it only in $\alpha$; by
+(H1) this coset is not full in $P'$ (as $h\ge2$), so it is $\kappa_U$ and $P=P'\setminus\kappa_U$ is a union of
+$H$-cosets, whence $D=P+Q$ is $H$-periodic, contradicting Lemma~\ref{lem:uneqper}; so $\phi(P)=\phi(P')$, and likewise
+$\phi(Q)=\phi(Q')$. Lemma~\ref{w4c:main} now excludes $h\in\{2,3\}$, while the proof of Lemma~\ref{lem:uneqbig}
+excludes $h\ge4$ and all other cases. The end of the proof of Proposition~\ref{prop:unequal} used
+Lemma~\ref{lem:uneqbig} only through the inequality $m\le a+b+1$.
+\end{proof}
+
+\begin{remark}\label{w4c:rem}
+Neither the non-extendibility of $P$ and $Q$ nor the equalities $P'+Q=P+Q'=P'+Q'$ of case (c) are used in
+Lemma~\ref{w4c:main}; only (H1)--(H3), the absence of doubled classes outside $P$, $|P'+Q'|=a+b\le m-2$, the absence of
+heights, and the sizes. The size hypothesis $|V|\ge5$ of Lemma~\ref{w4c:quot} cannot be lowered to $|V|\ge3$: in
+$\ZZ/5\ZZ$, $U=\{0,1,2\}$, $V=\{0,2,4\}$, $\kappa_U=1$, $\kappa_V=2$ satisfy its other hypotheses and carry no
+nonconstant height, on $(U,V)$ or on any quotient image (exhaustive check by program for $N\le15$, Section~\ref{sec:programs}:
+configurations without height occur only with $|V|=3$; for $|V|\ge5$ every configuration has the stated form).
+\end{remark}

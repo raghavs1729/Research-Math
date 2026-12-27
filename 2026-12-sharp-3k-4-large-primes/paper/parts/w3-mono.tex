@@ -1,0 +1,340 @@
+% Part II, file 2: the monodromy closures at one quarter.
+
+\subsection{The monodromy closures}\label{sec:w3-mono}
+
+In the proof of Theorem~A the monodromy of the differential equation~\eqref{eq:ode} entered only through its
+unitarity (Lemma~\ref{lem:unitarymono}), because the covariant of Proposition~\ref{prop:covariant} tended to
+zero at $z=1$. At $a=1/4$ it only stays bounded, and we need to know the closure of the monodromy group. This
+subsection determines it. It uses (c) and the counts $m_i\ge3$; it does not use avoidance.
+
+\subsubsection{Matrix groups}
+We use the following facts on closed subgroups of $GL(n,\CC)$, from \cite{Hall00}. A \emph{matrix Lie group} is a
+closed subgroup $K$ of $GL(n,\CC)$ \cite[Definition~2.2, p.~9]{Hall00}; its \emph{Lie algebra} is
+$\mathfrak k=\{X:e^{tX}\in K\text{ for all real }t\}$ \cite[Definition~3.13, p.~37]{Hall00}.
+\begin{enumerate}[label=(M\arabic*)]
+\item $\mathfrak k$ is a real vector space closed under $[X,Y]=XY-YX$ \cite[Theorem~3.16, p.~41]{Hall00}, and
+$gXg^{-1}\in\mathfrak k$ for $g\in K$, $X\in\mathfrak k$ \cite[Proposition~3.15, p.~41]{Hall00}.
+\item There are a neighbourhood $\mathcal V$ of $0$ in $\mathfrak k$ and a neighbourhood $\mathcal V'$ of $I$ in $K$ such
+that $\exp$ maps $\mathcal V$ homeomorphically onto $\mathcal V'$ \cite[Theorem~3.23, p.~45]{Hall00}. Applied to
+$K=GL(n,\CC)$, whose Lie algebra is the space of all matrices, $\exp$ is injective on a neighbourhood of $0$.
+\item If $\varphi:K\to K'$ is a continuous homomorphism of matrix Lie groups, there is a unique real linear map
+$\tilde\varphi:\mathfrak k\to\mathfrak k'$ with $\varphi(e^X)=e^{\tilde\varphi(X)}$ for $X\in\mathfrak k$; moreover
+$\tilde\varphi([X,Y])=[\tilde\varphi(X),\tilde\varphi(Y)]$ and $\tilde\varphi(X)=\frac{d}{dt}\big|_{t=0}\varphi(e^{tX})$
+\cite[Theorem~3.18, p.~42]{Hall00}.
+\end{enumerate}
+By (M2), a compact matrix Lie group with Lie algebra $0$ is finite: $I$ is isolated, hence every point is isolated.
+We also use two elementary facts. (M4) If $g$ is unitary of determinant one, the spectral theorem writes
+$g=W\operatorname{diag}(e^{i\theta_l})W^*$ with $W$ unitary and, after changing one $\theta_l$ by a multiple of
+$2\pi$, $\sum\theta_l=0$; so $g=e^X$ with $X=W\operatorname{diag}(i\theta_l)W^*$ traceless and skew-Hermitian.
+Hence $SU(n)=\exp\mathfrak{su}(n)$, and a matrix Lie group whose Lie algebra contains $\mathfrak{su}(n)$
+contains $SU(n)$. (M5) $SU(n)$ acts transitively on the unit sphere of $\CC^n$ for $n\ge2$ (complete two unit
+vectors to orthonormal bases and fix the determinant by a phase on the second vector).
+
+\begin{lemma}[images]\label{lem:w3-image}
+Let $\varphi:K\to K'$ be a continuous homomorphism of matrix Lie groups with $K$ compact. Then $\varphi(K)$ is a
+matrix Lie group and its Lie algebra is $\tilde\varphi(\mathfrak k)$.
+\end{lemma}
+
+\begin{proof}
+$\varphi(K)$ is compact, hence closed. If $X\in\mathfrak k$, then $e^{t\tilde\varphi(X)}=\varphi(e^{tX})\in\varphi(K)$,
+so $\tilde\varphi(\mathfrak k)$ lies in the Lie algebra of $\varphi(K)$. Conversely let $Y$ be in that Lie algebra,
+$t_n\to0$, $t_n\neq0$, and $g_n\in K$ with $\varphi(g_n)=e^{t_nY}$. By compactness we may assume $g_n\to g$; then
+$\varphi(g)=I$, and $h_n=g^{-1}g_n\to I$ with $\varphi(h_n)=e^{t_nY}$. By (M2), $h_n=e^{X_n}$ with $X_n\in\mathfrak k$,
+$X_n\to0$, for large $n$. Then $e^{\tilde\varphi(X_n)}=e^{t_nY}$ with both exponents tending to $0$, so
+$\tilde\varphi(X_n)=t_nY$ by the injectivity in (M2), and $Y=\tilde\varphi(t_n^{-1}X_n)\in\tilde\varphi(\mathfrak k)$.
+\end{proof}
+
+\begin{lemma}\label{lem:w3-simple}
+Let $n\ge2$. Every nonzero ideal of $\mathfrak{su}(n)$ is $\mathfrak{su}(n)$; in particular
+$[\mathfrak{su}(n),\mathfrak{su}(n)]=\mathfrak{su}(n)$. The commutant of $\mathfrak{su}(n)$ in the algebra of
+$n\times n$ matrices consists of the scalars.
+\end{lemma}
+
+\begin{proof}
+Let $e_1,\dots,e_n$ be the standard basis, $E_{jk}=e_je_k^*$, and put $X_{jk}=E_{jk}-E_{kj}$,
+$Y_{jk}=i(E_{jk}+E_{kj})$ ($j<k$), $Z_{jk}=i(E_{jj}-E_{kk})$; these span $\mathfrak{su}(n)$. Let
+$\mathfrak a\neq0$ be an ideal. For $g\in SU(n)$ and $A\in\mathfrak a$, $gAg^{-1}\in\mathfrak a$: indeed
+$g=e^X$ by (M4), and $e^XAe^{-X}=\sum_{n\ge0}\operatorname{ad}_X^n(A)/n!$ lies in the closed subspace $\mathfrak a$.
+Diagonalizing a nonzero $A\in\mathfrak a$ by such a $g$ we get $0\neq A'=i\operatorname{diag}(d_1,\dots,d_n)\in
+\mathfrak a$ with $d_l$ real, $\sum d_l=0$; so $d_j\neq d_k$ for some $j\neq k$. Then
+$[A',X_{jk}]=(d_j-d_k)Y_{jk}$ and $[A',Y_{jk}]=-(d_j-d_k)X_{jk}$ lie in $\mathfrak a$, and so does
+$[X_{jk},Y_{jk}]=2Z_{jk}$. Permutation matrices, multiplied by a sign to lie in $SU(n)$, conjugate $X_{jk},Y_{jk},Z_{jk}$
+into $\pm X_{j'k'},\pm Y_{j'k'},\pm Z_{j'k'}$ for any $j'\neq k'$. So $\mathfrak a$ contains all the spanning elements.
+The bracket $[\mathfrak{su}(n),\mathfrak{su}(n)]$ is a nonzero ideal ($[X_{12},Y_{12}]\ne0$). Finally, a matrix
+commuting with $\mathfrak{su}(n)$ commutes with its complex span, which contains all $E_{jk}$, $j\neq k$; such a
+matrix is diagonal with equal entries.
+\end{proof}
+
+\begin{lemma}[subalgebras of a sum of simple algebras]\label{lem:w3-goursat}
+Let $\mathfrak s_1,\dots,\mathfrak s_n$ be real Lie algebras each of whose nonzero ideals is itself and which are
+not abelian, and let $\mathfrak h\subseteq\bigoplus_l\mathfrak s_l$ be a subalgebra whose projection $p_l(\mathfrak h)$
+to every $\mathfrak s_l$ is onto. Then there are a partition of $\{1,\dots,n\}$ into blocks $\mathsf B$, for each
+block an element $l_{\mathsf B}\in\mathsf B$, and Lie algebra isomorphisms $\phi_l:\mathfrak s_{l_{\mathsf B}}\to
+\mathfrak s_l$ ($l\in\mathsf B$, $\phi_{l_{\mathsf B}}=\mathrm{id}$), such that
+$\mathfrak h=\bigoplus_{\mathsf B}\{(\phi_l(X))_{l\in\mathsf B}:X\in\mathfrak s_{l_{\mathsf B}}\}$.
+\end{lemma}
+
+\begin{proof}
+Induction on $n$; $n=1$ is clear. Let $\mathfrak h'$ be the projection of $\mathfrak h$ to $\bigoplus_{l<n}\mathfrak s_l$;
+it satisfies the hypotheses, so it has the stated form. Let $N=\{X\in\mathfrak s_n:(0,\dots,0,X)\in\mathfrak h\}$.
+For $(h',h_n)\in\mathfrak h$ and $X\in N$, $[(h',h_n),(0,X)]=(0,[h_n,X])\in\mathfrak h$; as $h_n$ ranges over
+$\mathfrak s_n$, $N$ is an ideal. If $N=\mathfrak s_n$, then $\mathfrak h=\mathfrak h'\oplus\mathfrak s_n$ and $\{n\}$ is a
+new block. If $N=0$, $\mathfrak h$ is the graph of a surjective homomorphism $\psi:\mathfrak h'\to\mathfrak s_n$. Write
+$\mathfrak h'=\bigoplus_{\mathsf B}\mathfrak g_{\mathsf B}$ with $\mathfrak g_{\mathsf B}\cong\mathfrak s_{l_{\mathsf B}}$.
+Each $\psi(\mathfrak g_{\mathsf B})$ is an ideal of $\psi(\mathfrak h')=\mathfrak s_n$ (as $\mathfrak g_{\mathsf B}$ is an
+ideal of $\mathfrak h'$), so it is $0$ or $\mathfrak s_n$; two of them commute, and $\mathfrak s_n$ is not abelian, so
+exactly one, $\psi(\mathfrak g_{\mathsf B_0})$, is $\mathfrak s_n$, and $\psi$ is injective on $\mathfrak g_{\mathsf B_0}$
+(its kernel is an ideal of $\mathfrak g_{\mathsf B_0}$, not the whole). Adding $n$ to $\mathsf B_0$ with
+$\phi_n=\psi\circ(\text{the identification }\mathfrak s_{l_{\mathsf B_0}}\cong\mathfrak g_{\mathsf B_0})$ gives the form.
+\end{proof}
+
+\subsubsection{The monodromy pair of one list}
+Fix a list $X=X_i$ with $m=m_i$ components, lifts $x_l=b_{v_l}$, $y_l=e_{v_l}$, and the equation~\eqref{eq:ode}.
+Fix a base point $z_*$ in the slit disc around $1$ on which the local solution $\Phi^{(1)}=W(t)t^{B_X}$ of
+Section~\ref{sec:rank} is defined, loops $\gamma_0,\gamma_1$ at $z_*$ around $0$ and around $1$ (counterclockwise,
+once), and $\gamma_\infty$ with $\gamma_\infty\gamma_1\gamma_0=1$ as in (F2) there. By Lemma~\ref{lem:unitarymono}
+there is a positive definite Hermitian form invariant under the monodromy of $\Phi^{(1)}$; choose an invertible
+$G_X$ such that the monodromy of the fundamental solution $\Phi_X=\Phi^{(1)}G_X$ is unitary for the standard form
+of $\CC^m$. Put
+\[
+U=M_{\gamma_0},\qquad R=M_{\gamma_1},\qquad V=RU=M_{\gamma_\infty}^{-1}.
+\]
+
+\begin{lemma}[the pair]\label{lem:w3-pair}
+$U,R,V$ are unitary. $U$ has the $m$ distinct eigenvalues $e^{2\pi\mathrm ix_l}$ and $V$ the $m$ distinct eigenvalues
+$e^{2\pi\mathrm iy_l}$. With $W_X=G_X^{-1}\CC\mathbf w$ and $E'_X=G_X^{-1}E_X$, $R$ acts as $e^{2\pi\mathrm ia}$ on
+$W_X$ and as the identity on $E'_X=W_X^\perp$; so $R=I+(e^{2\pi\mathrm ia}-1)ww^*$ for a unit vector $w$ spanning
+$W_X$. If $f_1,\dots,f_m$ are unit eigenvectors of $U$, then $|\langle w,f_l\rangle|^2=\lambda_l>0$, with $\lambda_l$ as
+in the proof of Lemma~\ref{lem:unitarymono}. The covector $\xi\mapsto u(G_X\xi)$ is a nonzero multiple of
+$\langle\cdot,w\rangle$.
+\end{lemma}
+
+\begin{proof}
+Continuation of $\Phi^{(1)}$ once around $1$ multiplies it on the right by $e^{2\pi\mathrm iB_X}$, so
+$R=G_X^{-1}e^{2\pi\mathrm iB_X}G_X$, which has eigenvalue $e^{2\pi\mathrm ia}$ on $W_X$ and $1$ on $E'_X$; since $R$ is
+unitary and $e^{2\pi\mathrm ia}\neq1$, its eigenspaces are orthogonal. The eigenvalues of $U$ and $V$ are those of
+$M_0$ and $M_\infty^{-1}$ in the proof of Lemma~\ref{lem:unitarymono} (the monodromy matrices of two fundamental
+solutions are conjugate), and there the relation $|\langle w,f_l\rangle|^2=p_lq_l/(e^{2\pi\mathrm ia}-1)=\lambda_l$ is
+proved for $R=I+pq^t$ written in an eigenbasis of $U$ (it does not depend on the scaling of that basis, and here
+$pq^t=(e^{2\pi\mathrm ia}-1)ww^*$). Distinctness: by~\eqref{eq:interlace} the $x_l$ are distinct modulo one, and so are the
+$y_l$. Finally $u(G_X\xi)=0$ iff $G_X\xi\in E_X$ iff $\xi\in E'_X=w^\perp$.
+\end{proof}
+
+\begin{lemma}[companion pairs]\label{lem:w3-companion}
+Let $\mathcal B(Z)=\prod_l(Z-e^{2\pi\mathrm ix_l})$, $\mathcal E(Z)=\prod_l(Z-e^{2\pi\mathrm iy_l})$, and let $C_B,C_E$ be
+their companion matrices (any fixed convention, the same for both). There is an invertible $S$ with
+$S^{-1}C_BS=U$ and $S^{-1}C_ES=V$.
+\end{lemma}
+
+\begin{proof}
+Two companion matrices of monic polynomials of the same degree differ in one row only, so $C_EC_B^{-1}=I+pq^t$ has
+rank-one difference from $I$, and so has $VU^{-1}=R$. Let $(A,A')$ be either pair $(C_B,C_E)$ or $(U,V)$; $A$ has the
+distinct eigenvalues $\alpha_l=e^{2\pi\mathrm ix_l}$, $A'=(I+pq^t)A$ has the eigenvalues $\beta_n=e^{2\pi\mathrm iy_n}$. In an
+eigenbasis of $A$, $\det(Z-A')=\prod_l(Z-\alpha_l)\bigl(1-\sum_l\alpha_lp_lq_l/(Z-\alpha_l)\bigr)=\prod_n(Z-\beta_n)$, and
+the residue at $\alpha_l$ gives $p_lq_l=-\prod_n(\alpha_l-\beta_n)/(\alpha_l\prod_{n\neq l}(\alpha_l-\alpha_n))$, which is
+determined by the $\alpha$'s and $\beta$'s and is nonzero (no start of an arc is an end modulo one). Conjugating by a
+diagonal matrix in that eigenbasis replaces $(p_l,q_l)$ by $(c_lp_l,c_l^{-1}q_l)$, so we can make $p$ equal to a fixed
+vector; then $q$ is determined. Hence both pairs are conjugate to the same normal form, by one matrix each.
+\end{proof}
+
+\subsubsection{One list}
+
+\begin{theorem}\label{thm:w3-onelist}
+Suppose the list $X$ has no translation period and $m\ge3$. Then the closure $\mathcal M_X$ of the group generated by $U$
+and $R$ contains $SU(m)$.
+\end{theorem}
+
+\begin{proof}
+For a unit vector $v$ put $R_v=I+(\mathrm i-1)vv^*$ ($e^{2\pi\mathrm ia}=\mathrm i$). Call the lines $\CC gw$,
+$g\in \mathcal M_X$, \emph{orbit lines}; they include the lines $\CC U^jw$, and $R_{gw}=gRg^{-1}\in \mathcal M_X$. Join two orbit lines
+by an edge if they are distinct and not orthogonal.
+
+\emph{Step 1: the lines $\CC U^jw$ span $\CC^m$, and the graph of orbit lines is connected.} In the eigenbasis $f_l$ of
+$U$, the vectors $U^jw$, $0\le j<m$, have coordinates $e^{2\pi\mathrm ijx_l}\langle w,f_l\rangle$; their determinant is
+a Vandermonde determinant in distinct numbers times $\prod_l\langle w,f_l\rangle\neq0$ (Lemma~\ref{lem:w3-pair}). Let
+$\mathcal C$ be the subgraph on the lines $\CC U^jw$, $j\in\ZZ$. Its connected components have mutually orthogonal
+nonzero spans, so there are $r\le m$ of them. $U$ is unitary and maps $\CC U^jw$ to $\CC U^{j+1}w$, so it maps
+components onto components, and it permutes them transitively (every component contains some $\CC U^jw=U^j\CC w$);
+so the spans $\Sigma_0\ni w,\Sigma_1,\dots,\Sigma_{r-1}$ can be numbered with $U\Sigma_k=\Sigma_{k+1}$ (indices modulo
+$r$), and $\CC^m=\bigoplus_k\Sigma_k$ orthogonally. As $w\in\Sigma_0$, $R$ preserves every $\Sigma_k$, so
+$V\Sigma_k=RU\Sigma_k=\Sigma_{k+1}$ as well. Let $\varepsilon=e^{2\pi\mathrm i/r}$ and $\Lambda$ act as $\varepsilon^k$ on
+$\Sigma_k$; then $\Lambda U\Lambda^{-1}=\varepsilon U$ and $\Lambda V\Lambda^{-1}=\varepsilon V$. So the set of
+eigenvalues of $U$, i.e.\ of the $e^{2\pi\mathrm ix_l}$, is invariant under multiplication by $\varepsilon$, and so is that of the
+$e^{2\pi\mathrm iy_l}$: the sets of starts and of ends of the arcs of $X$ are invariant under translation by $1/r$.
+Translation preserves the cyclic order, and the end of an arc is the first end after its start; so $X+1/r=X$. By
+hypothesis $r=1$: $\mathcal C$ is connected. Every orbit line is non-orthogonal to some line of $\mathcal C$ (these span
+$\CC^m$), so the whole graph is connected.
+
+\emph{Step 2: a pair of orbit lines generating an infinite group.} Let $v,v'$ be unit vectors on two joined orbit lines
+(they exist: $\mathcal C$ has at least two lines, as they span $\CC^m$, $m\ge2$, and is connected), $P=\operatorname{span}
+(v,v')$, and $K$ the closure of the group generated by $R_v,R_{v'}$; $K\subseteq \mathcal M_X$, every element of $K$ preserves $P$
+and is the identity on $P^\perp$. Let $\mathcal T$ be the real space of traceless Hermitian operators on $P$ with the
+inner product $\operatorname{tr}(YY')$, and $\pi(g)Y=gYg^{-1}$ for $g$ unitary on $P$; $\pi(g)$ is orthogonal, and if
+$g=e^X$ ($X$ skew-Hermitian) then $\det\pi(g)=e^{\operatorname{tr}\operatorname{ad}_X}=1$ because $\operatorname{ad}_X$
+is skew-symmetric on $\mathcal T$. Every unitary $g$ is such an exponential (spectral theorem), so $\pi$ is a continuous
+homomorphism into $SO(\mathcal T)\cong SO(3)$, with kernel the scalars. To a unit vector $u\in P$ associate the unit
+vector $\hat u=\sqrt2(uu^*-\tfrac12I)$; then $\operatorname{tr}(\hat u\hat u')=2|\langle u,u'\rangle|^2-1$, so orthogonal
+lines give antipodal points and distinct non-orthogonal lines give distinct non-antipodal points. In an orthonormal
+basis $(u,u^\perp)$ of $P$, $R_u|_P=\operatorname{diag}(\mathrm i,1)$ fixes $\hat u$ and multiplies the off-diagonal entries
+of $Y\in\mathcal T$ by $\mathrm i$ and $-\mathrm i$, i.e.\ it is the rotation by a quarter turn about the axis $\hat u$.
+
+Suppose $\pi(K)$ is finite, of order $g_0$. A cyclic group of rotations consists of rotations about the axis of a
+generator; $\pi(K)$ contains quarter turns about the distinct axes $\hat v$, $\hat v'$, so it is not cyclic, and $g_0>4$. Each nonidentity rotation fixes exactly two unit vectors (its poles); counting the
+pairs (nonidentity element, pole fixed by it) by elements and by poles gives $2(g_0-1)=\sum_{\text{orbits }O}|O|(r_O-1)$,
+where $r_O$ is the order of the stabilizer of a point of the orbit $O$ of poles; with $|O|=g_0/r_O$,
+\[
+\sum_O(1-1/r_O)=2-2/g_0 .
+\]
+Each term is at least $1/2$ and the right side is less than $2$, so there are at most three orbits; one orbit would give
+$1-1/r_O\ge2-2/g_0\ge1$, impossible, and two orbits give $1/r_O+1/r_{O'}=2/g_0$, i.e.\ $r_O=r_{O'}=g_0$ and two poles in
+all, so a cyclic group. Hence there are three orbits, $\sum1/r_O=1+2/g_0>1$, and in increasing order
+$(r_O)=(2,2,r)$ with $g_0=2r$, or $(2,3,3)$, $(2,3,4)$, $(2,3,5)$ with $g_0=12,24,60$. The four points $\pm\hat v$, $\pm\hat v'$
+have stabilizers containing a quarter turn, so of order divisible by four. In the case $(2,2,r)$ only the orbit with
+stabilizer order $r$ qualifies, and it has $g_0/r=2$ points; the cases $(2,3,3)$, $(2,3,5)$ have no qualifying orbit. So the
+orders are $(2,3,4)$, $g_0=24$, and the orbit with stabilizer order four has six points, among them $\pm\hat v,\pm\hat v'$.
+The quarter turn about $\hat v$ permutes the other four of these six points; none of them is on its axis, and an orbit of
+size two under it would be fixed by its square, the half turn, which fixes only its poles; so the four points form one orbit
+under the quarter turn and have the same height $\langle\cdot,\hat v\rangle$. They include $\hat v'$ and $-\hat v'$, so the
+height is zero and $\hat v'\perp\hat v$, i.e.\ $|\langle v,v'\rangle|^2=1/2$. Moreover the six points are the images of $\hat v$
+under $\pi(K)$, so the six lines of $P$ corresponding to them are orbit lines; they form three orthonormal bases of $P$
+(antipodal points), and lines from different bases are distinct and not orthogonal.
+
+Suppose now that \emph{every} pair of joined orbit lines generates a finite group. Take one such pair and the six orbit
+lines in $P$ just obtained. Let $L=\CC u$ be an orbit line not contained in $P$, and $a$ the orthogonal projection of $u$
+($|u|=1$) to $P$, so $|a|<1$. For each of the six lines $\CC e$, $|\langle u,e\rangle|^2$ is $0$ or $1/2$ by the previous
+paragraph, and for each of the three orthonormal bases $(e,e')$ of $P$, $|\langle u,e\rangle|^2+|\langle u,e'\rangle|^2=|a|^2<1$;
+so $|a|^2\in\{0,1/2\}$. If $|a|^2=1/2$, then $a$ is orthogonal to one line of each of the three bases, i.e.\ the nonzero
+vector $a$ of the plane $P$ lies on three distinct lines, which is impossible. Hence every orbit line not contained in $P$
+is orthogonal to $P$. Since $m\ge3$, the orbit lines (which span $\CC^m$) are not all in $P$, and the graph would be
+disconnected, contrary to Step~1. So some joined pair $v,v'$ generates an infinite group $\pi(K)$.
+
+\emph{Step 3: $SU(P)\subseteq \mathcal M_X$ for that pair.} $\pi(K)$ is compact and infinite, so its Lie algebra $\mathfrak l$ is
+nonzero (by the remark after (M3)). Identify $\mathfrak{so}(\mathcal T)$ with $\RR^3$ with the cross product. A subalgebra containing
+two independent vectors contains their cross product, which is independent of them; so $\dim\mathfrak l\in\{1,3\}$.
+If $\mathfrak l=\RR n$, then by (M1) every element of $\pi(K)$ maps $\RR n$ to itself, so it preserves the line $\RR n$;
+a quarter turn about an axis $\hat v$ preserves a line only if the line is the axis or perpendicular to it, and in the
+latter case it maps the line to a different line; so $\RR n=\RR\hat v=\RR\hat v'$, contradicting $\hat v\neq\pm\hat v'$.
+So $\mathfrak l=\mathfrak{so}(\mathcal T)$. By Lemma~\ref{lem:w3-image} (with $\varphi=\pi$ restricted to $K$, viewed on
+$P$), $\tilde\pi(\mathfrak k)=\mathfrak{so}(\mathcal T)$, where $\mathfrak k$ consists of skew-Hermitian operators of $P$
+(extended by zero on $P^\perp$) and $\tilde\pi(X)=\operatorname{ad}_X$, whose kernel is the scalars. Hence
+$\mathfrak k+\mathrm i\RR I_P\supseteq\mathfrak{su}(P)$, and $[\mathfrak k,\mathfrak k]=[\mathfrak k+\mathrm i\RR I_P,
+\mathfrak k+\mathrm i\RR I_P]\supseteq[\mathfrak{su}(P),\mathfrak{su}(P)]=\mathfrak{su}(P)$ by Lemma~\ref{lem:w3-simple}.
+By (M1) and (M4), $SU(P)$ (acting as the identity on $P^\perp$) lies in $K\subseteq \mathcal M_X$.
+
+\emph{Step 4: induction.} Suppose $SU(\Pi)\subseteq \mathcal M_X$ (identity on $\Pi^\perp$) for a subspace $\Pi$ of dimension at least two
+containing an orbit line, $\Pi\neq\CC^m$. The orbit lines span $\CC^m$, so some orbit line is not in $\Pi$; by connectedness
+there is a joined pair with one line in $\Pi$ and the other, $\CC u$, not in $\Pi$, hence $u$ not orthogonal to $\Pi$ either. Put
+$\Pi'=R_u\Pi$. Then $SU(\Pi')=R_uSU(\Pi)R_u^{-1}\subseteq \mathcal M_X$. If $\Pi'=\Pi$, take $y\in\Pi$ with $\langle y,u\rangle\neq0$;
+$R_uy-y=(\mathrm i-1)\langle y,u\rangle u\in\Pi$ would put $u$ in $\Pi$; so $\Pi'\neq\Pi$. Both contain $\Pi\cap u^\perp$, of
+dimension $\dim\Pi-1\ge1$, so $\Pi\cap\Pi'=\Pi\cap u^\perp$ and $Z=\Pi+\Pi'$ has dimension $\dim\Pi+1$. Fix a unit vector
+$e\in\Pi\cap\Pi'$. For $y\perp e$ in $\Pi$ or in $\Pi'$, the operator $ye^*-ey^*$ lies in $\mathfrak{su}(\Pi)$ or
+$\mathfrak{su}(\Pi')$; it is real linear in $y$, and $(\Pi\cap e^\perp)+(\Pi'\cap e^\perp)=Z\cap e^\perp$ (dimension count:
+$(\dim\Pi-1)+(\dim\Pi-1)-(\dim\Pi-2)$). So the Lie algebra $\mathfrak m_X$ of $\mathcal M_X$ contains $\mathfrak p=\{ye^*-ey^*:y\in Z\cap
+e^\perp\}$. Let $y_1,\dots,y_n$ be an orthonormal basis of $Z\cap e^\perp$. A direct computation gives, for $y,y'\perp e$,
+\[
+[ye^*-ey^*,\,y'e^*-ey'^*]=y'y^*-yy'^*+\bigl(\langle y,y'\rangle-\langle y',y\rangle\bigr)ee^*,
+\]
+which for $(y,y')=(y_j,y_k)$, $(y_j,\mathrm iy_k)$ ($j\neq k$) and $(y_j,\mathrm iy_j)$ gives $y_ky_j^*-y_jy_k^*$,
+$\mathrm i(y_ky_j^*+y_jy_k^*)$ and $2\mathrm i(y_jy_j^*-ee^*)$. Together with $\mathfrak p$ (which contains $y_je^*-ey_j^*$ and
+$\mathrm i(y_je^*+ey_j^*)$) these span $\mathfrak{su}(Z)$ (the count is $n(n-1)+n+2n=(n+1)^2-1$). By (M1) and (M4),
+$SU(Z)\subseteq \mathcal M_X$. Starting from $\Pi=P$ and repeating, we reach $SU(\CC^m)\subseteq \mathcal M_X$.
+\end{proof}
+
+\emph{Uses:} (c) in Step~1 and $m\ge3$ in Step~2. On the pullback by two of the three-arc list of
+Example~\ref{ex:three} the argument stops in Step~1: there $r=2$.
+
+\subsubsection{Three lists}
+For each list $i$ let $U_i,R_i,V_i$, $w_i$, $W_i=\CC w_i$, $E'_i=w_i^\perp$ be as above, with the same base point and loops for
+the three lists, and let $G\subseteq U(m_1)\times U(m_2)\times U(m_3)$ be the closure of the group generated by the joint
+monodromy matrices $U=(U_i)_i$ and $R=(R_i)_i$; let $\mathfrak g$ be its Lie algebra, and $p_i$ the projections.
+
+\begin{theorem}[blocks]\label{thm:w3-blocks}
+Assume \textup{(c)} and $m_i\ge3$ for all $i$. There is a partition of $\{1,2,3\}$ into blocks; lists in one block have the
+same count; for each block $\mathsf B$ with base $i=l_{\mathsf B}$ and each $j\in\mathsf B$ there is a unitary
+$T_{ij}:\CC^{m_i}\to\CC^{m_j}$ with $T_{ij}w_i=w_j$ ($T_{ii}=I$), such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every choice, for each block $\mathsf B$, of an element $h_{\mathsf B}\in SU(m_{l_{\mathsf B}})$, the element $g$ with
+$g_j=T_{ij}h_{\mathsf B}T_{ij}^{-1}$ for $j\in\mathsf B$, $i=l_{\mathsf B}$, lies in $G$;
+\item for every $g\in G$ and $j\in\mathsf B$ there is $c\in\CC$, $|c|=1$, with $T_{ij}^{-1}g_jT_{ij}=c\,g_i$;
+\item two lists in one block are translates of each other.
+\end{enumerate}
+Consequently, under \textup{(c)} and \textup{(n)}, every block has fewer lists than the common count of its lists.
+\end{theorem}
+
+\begin{proof}
+$p_i(G)$ is compact and contains the monodromy group of list $i$, hence its closure $\mathcal M_{X_i}\supseteq SU(m_i)$
+(Theorem~\ref{thm:w3-onelist}). By Lemma~\ref{lem:w3-image} applied to $p_i$ (for which $\tilde p_i=p_i$), $p_i(\mathfrak g)$ is
+the Lie algebra of $p_i(G)$, which contains $\mathfrak{su}(m_i)$. Put $\mathfrak h=[\mathfrak g,\mathfrak g]\subseteq\mathfrak g$
+(by (M1)); commutators are traceless, so $\mathfrak h\subseteq\bigoplus_i\mathfrak{su}(m_i)$, and $p_i(\mathfrak h)=
+[p_i\mathfrak g,p_i\mathfrak g]\supseteq[\mathfrak{su}(m_i),\mathfrak{su}(m_i)]=\mathfrak{su}(m_i)$ (Lemma~\ref{lem:w3-simple}).
+Lemma~\ref{lem:w3-goursat} gives blocks and isomorphisms $\phi_j:\mathfrak{su}(m_i)\to\mathfrak{su}(m_j)$ (so $m_j=m_i$ by
+dimension), with $\mathfrak h=\bigoplus_{\mathsf B}\mathfrak h_{\mathsf B}$, $\mathfrak h_{\mathsf B}$ the graph of
+$(\phi_j)_{j\in\mathsf B}$.
+
+\emph{$\phi_j$ is implemented by a unitary map.} For $g\in G$, conjugation by $g$ preserves $\mathfrak g$ (M1), hence
+$\mathfrak h$, and preserves $\bigoplus_{j\in\mathsf B}\mathfrak{su}(m_j)$ (it acts listwise), hence preserves
+$\mathfrak h_{\mathsf B}=\mathfrak h\cap\bigoplus_{j\in\mathsf B}\mathfrak{su}(m_j)$. An element of $\mathfrak h_{\mathsf B}$ is
+determined by its $i$-component, so
+\begin{equation}\label{eq:w3-intertwine}
+\phi_j(g_iXg_i^{-1})=g_j\phi_j(X)g_j^{-1}\qquad(X\in\mathfrak{su}(m_i),\ g\in G).
+\end{equation}
+Extend $\phi_j$ complex linearly to $\mathfrak{sl}(m_i,\CC)=\mathfrak{su}(m_i)\oplus\mathrm i\,\mathfrak{su}(m_i)\to
+\mathfrak{sl}(m_j,\CC)$; it is a Lie algebra isomorphism satisfying $\phi_j(X^*)=\phi_j(X)^*$ (as $X^*=-X$ on
+$\mathfrak{su}$). Take $g=R$ in~\eqref{eq:w3-intertwine}. Conjugation by $R_i=I+(\mathrm i-1)w_iw_i^*$ acts on
+$\operatorname{Hom}(W_i,E'_i)=\{yw_i^*:y\in E'_i\}$ by $-\mathrm i$, on $\operatorname{Hom}(E'_i,W_i)$ by $\mathrm i$, and by $1$ on the
+traceless block diagonal operators; so $\phi_j$ maps $\{yw_i^*:y\in E'_i\}$ onto $\{y'w_j^*:y'\in E'_j\}$, and defines a linear
+bijection $\psi:E'_i\to E'_j$ by $\phi_j(yw_i^*)=\psi(y)w_j^*$. A Lie algebra isomorphism preserves the trace form up to the
+factor relating the Killing forms, which is the same on both sides ($\operatorname{tr}(\operatorname{ad}_X\operatorname{ad}_Y)=
+2m\operatorname{tr}(XY)$ on $\mathfrak{sl}(m,\CC)$: expand $\operatorname{ad}_X\operatorname{ad}_Y(E_{kl})$ and sum the diagonal
+coefficients); hence $\operatorname{tr}(\phi_j(X)\phi_j(Y))=\operatorname{tr}(XY)$. With $X=yw_i^*$, $Y=(y'w_i^*)^*=w_iy'^*$ this
+gives $\langle\psi(y),\psi(y')\rangle=\langle y,y'\rangle$: $\psi$ is unitary. Let $T_{ij}$ be $\psi$ on $E'_i$ and $w_i\mapsto w_j$;
+it is unitary, and $T_{ij}XT_{ij}^{-1}=\phi_j(X)$ for $X\in\operatorname{Hom}(W_i,E'_i)$, by adjoints for
+$X\in\operatorname{Hom}(E'_i,W_i)$, and hence on the Lie algebra these generate, which contains the brackets
+$[yw_i^*,w_iy'^*]=yy'^*-\langle y,y'\rangle w_iw_i^*$ and so all of $\mathfrak{sl}(m_i,\CC)$.
+
+(a) For $X\in\mathfrak{su}(m_i)$ the element with components $T_{ij}XT_{ij}^{-1}$ ($j\in\mathsf B$) and zero elsewhere lies in
+$\mathfrak h_{\mathsf B}\subseteq\mathfrak g$, so its exponential lies in $G$; products over blocks lie in $G$, and every
+$h\in SU(m_i)$ is $e^X$ by (M4).
+
+(b) By~\eqref{eq:w3-intertwine}, $g_i^{-1}T_{ij}^{-1}g_jT_{ij}$ commutes with $\mathfrak{su}(m_i)$, so it is a scalar $c$
+(Lemma~\ref{lem:w3-simple}), of modulus one since it is unitary.
+
+(c) Apply (b) to $U$ and $V=RU\in G$: $T_{ij}^{-1}U_jT_{ij}=cU_i$, $T_{ij}^{-1}V_jT_{ij}=c'V_i$, so
+$T_{ij}^{-1}R_jT_{ij}=(c'/c)R_i$. Both $R_i$ and $R_j$ have the eigenvalue $1$ with multiplicity $m_i-1\ge2$ and $\mathrm i$ once;
+so the eigenvalue of multiplicity $m_i-1$ of $(c'/c)R_i$, which is $c'/c$, equals $1$. With $c=e^{2\pi\mathrm i\theta}$, the
+eigenvalues of $U_j$ are those of $U_i$ multiplied by $c$, and the same holds for $V_j$, $V_i$: the starts and the ends of
+$X_j$ are those of $X_i$ translated by $\theta$. As in Step~1 of Theorem~\ref{thm:w3-onelist}, $X_j=X_i+\theta$.
+
+Finally, a block of three lists consists of three mutual translates with the same count; by (n) that count is not three, so
+it is at least four. A block of two lists has count at least three, and a block of one list at least three.
+\end{proof}
+
+\emph{Uses:} (c), $m_i\ge3$ and, for the last sentence, (n). On Example~\ref{ex:three} all three lists form one block of count
+three; on Example~\ref{ex:two} the two lists with two components violate $m_i\ge3$ (Step~2 of Theorem~\ref{thm:w3-onelist} needs
+a third dimension).
+
+\begin{corollary}[simultaneous rotations]\label{cor:w3-rotate}
+Under \textup{(c)} and \textup{(n)}: for every $v=(v_1,v_2,v_3)\in\CC^{m_1}\oplus\CC^{m_2}\oplus\CC^{m_3}$ there is $g\in G$
+with $\langle g_iv_i,w_i\rangle=0$ for $i=1,2,3$.
+\end{corollary}
+
+\begin{proof}
+Treat each block $\mathsf B$ with base $i$ separately. Its lists number fewer than $m_i$ (Theorem~\ref{thm:w3-blocks}), so there
+is a unit vector $y\in\CC^{m_i}$ orthogonal to the vectors $T_{ij}^{-1}v_j$, $j\in\mathsf B$. By (M5) choose $h\in SU(m_i)$ with
+$hy=w_i$. With $g$ as in Theorem~\ref{thm:w3-blocks}(a) ($h_{\mathsf B}=h$), for $j\in\mathsf B$:
+$\langle g_jv_j,w_j\rangle=\langle T_{ij}hT_{ij}^{-1}v_j,T_{ij}w_i\rangle=\langle T_{ij}^{-1}v_j,h^{-1}w_i\rangle=
+\langle T_{ij}^{-1}v_j,y\rangle=0$.
+\end{proof}
+
+\begin{corollary}[companion pairs of three lists]\label{cor:w3-joint-companion}
+Let $C_B^{(i)},C_E^{(i)}$ be the companion pairs of Lemma~\ref{lem:w3-companion} for the three lists, and $S_i$ the conjugating
+matrices. The closure of the group generated by $(C_B^{(i)})_i$ and $(C_E^{(i)})_i$ is $\operatorname{diag}(S_i)\,G\,
+\operatorname{diag}(S_i)^{-1}$; in particular it contains the elements $\operatorname{diag}(S_i)\,g\,\operatorname{diag}(S_i)^{-1}$
+with $g$ as in Theorem~\ref{thm:w3-blocks}(a), and the same holds for the transposes $(C_B^{(i)t})_i$, $(C_E^{(i)t})_i$ with
+$G$ replaced by $\{g^t:g\in G\}$.
+\end{corollary}
+
+\begin{proof}
+$G$ is also the closure of the group generated by $U$ and $V=RU$; conjugation by $\operatorname{diag}(S_i)$ is a homeomorphism.
+Transposition reverses products and preserves closures.
+\end{proof}

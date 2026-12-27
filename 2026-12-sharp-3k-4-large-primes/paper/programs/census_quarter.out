@@ -1,0 +1,100 @@
+g=3 all: pairs 228, with mu(A+B)=3: 36, exceptional classes 0
+g=4 all: pairs 8352, with mu(A+B)=3: 267, exceptional classes 0
+g=5 all: pairs 315056, with mu(A+B)=3: 1090, exceptional classes 3
+    counts (3,3,3), three translates, periodic sets 0: 3
+g=6 all: pairs 16410400, with mu(A+B)=3: 7864, exceptional classes 3
+    counts (3,3,3), three translates, periodic sets 0: 3
+g=7 all: pairs 900184656, with mu(A+B)=3: 38119, exceptional classes 7
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 1
+    counts (3,3,3), three translates, periodic sets 0: 6
+g=8 all: pairs 54339421728, with mu(A+B)=3: 264081, exceptional classes 8
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 2
+    counts (3,3,3), three translates, periodic sets 0: 6
+g=9 m=1 n=1: pairs 1, with mu(A+B)=3: 0, exceptional classes 0
+g=9 m=1 n=2: pairs 104, with mu(A+B)=3: 40, exceptional classes 0
+g=9 m=1 n=3: pairs 3034, with mu(A+B)=3: 224, exceptional classes 0
+g=9 m=1 n=4: pairs 36400, with mu(A+B)=3: 1568, exceptional classes 0
+g=9 m=2 n=2: pairs 5408, with mu(A+B)=3: 550, exceptional classes 1
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 1
+g=9 m=2 n=3: pairs 157768, with mu(A+B)=3: 6800, exceptional classes 1
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 1
+g=9 m=2 n=4: pairs 1892800, with mu(A+B)=3: 24061, exceptional classes 0
+g=9 m=3 n=3: pairs 4681462, with mu(A+B)=3: 45574, exceptional classes 13
+    counts (3,3,3), three translates, periodic sets 0: 13
+g=9 m=3 n=4: pairs 56165200, with mu(A+B)=3: 118708, exceptional classes 0
+g=9 m=4 n=4: pairs 662480000, with mu(A+B)=3: 206677, exceptional classes 0
+g=10 m=1 n=1: pairs 1, with mu(A+B)=3: 0, exceptional classes 0
+g=10 m=1 n=2: pairs 131, with mu(A+B)=3: 50, exceptional classes 0
+g=10 m=1 n=3: pairs 4872, with mu(A+B)=3: 324, exceptional classes 0
+g=10 m=1 n=4: pairs 76748, with mu(A+B)=3: 3024, exceptional classes 0
+g=10 m=2 n=2: pairs 9825, with mu(A+B)=3: 890, exceptional classes 4
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 4
+g=10 m=2 n=3: pairs 365400, with mu(A+B)=3: 14762, exceptional classes 4
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 4
+g=10 m=2 n=4: pairs 5756100, with mu(A+B)=3: 73367, exceptional classes 0
+g=10 m=3 n=3: pairs 12004608, with mu(A+B)=3: 109920, exceptional classes 11
+    counts (3,3,3), three translates, periodic sets 0: 11
+g=10 m=3 n=4: pairs 189107072, with mu(A+B)=3: 396578, exceptional classes 0
+g=10 m=4 n=4: pairs 2964468248, with mu(A+B)=3: 1056303, exceptional classes 0
+g=11 m=1 n=1: pairs 1, with mu(A+B)=3: 0, exceptional classes 0
+g=11 m=1 n=2: pairs 160, with mu(A+B)=3: 60, exceptional classes 0
+g=11 m=1 n=3: pairs 7440, with mu(A+B)=3: 450, exceptional classes 0
+g=11 m=1 n=4: pairs 148800, with mu(A+B)=3: 5400, exceptional classes 0
+g=11 m=2 n=2: pairs 12800, with mu(A+B)=3: 1060, exceptional classes 4
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 4
+g=11 m=2 n=3: pairs 595200, with mu(A+B)=3: 21490, exceptional classes 4
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 4
+g=11 m=2 n=4: pairs 11904000, with mu(A+B)=3: 136240, exceptional classes 0
+g=11 m=3 n=3: pairs 27974400, with mu(A+B)=3: 243574, exceptional classes 17
+    counts (3,3,3), three translates, periodic sets 0: 17
+g=11 m=3 n=4: pairs 559488000, with mu(A+B)=3: 1158150, exceptional classes 0
+g=11 m=4 n=4: pairs 11070720000, with mu(A+B)=3: 4002030, exceptional classes 0
+g=12 m=1 n=1: pairs 1, with mu(A+B)=3: 0, exceptional classes 0
+g=12 m=1 n=2: pairs 193, with mu(A+B)=3: 72, exceptional classes 0
+g=12 m=1 n=3: pairs 10909, with mu(A+B)=3: 605, exceptional classes 0
+g=12 m=1 n=4: pairs 270003, with mu(A+B)=3: 9075, exceptional classes 0
+g=12 m=2 n=2: pairs 20844, with mu(A+B)=3: 1569, exceptional classes 4
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 4
+g=12 m=2 n=3: pairs 1178172, with mu(A+B)=3: 40410, exceptional classes 4
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 4
+g=12 m=2 n=4: pairs 29160324, with mu(A+B)=3: 328502, exceptional classes 0
+g=12 m=3 n=3: pairs 59966773, with mu(A+B)=3: 506032, exceptional classes 19
+    counts (3,3,3), three translates, periodic sets 0: 19
+g=12 m=3 n=4: pairs 1484206491, with mu(A+B)=3: 3039733, exceptional classes 0
+g=12 m=4 n=4: pairs 36577036407, with mu(A+B)=3: 13642467, exceptional classes 0
+g=13 m=1 n=1: pairs 1, with mu(A+B)=3: 0, exceptional classes 0
+g=13 m=1 n=2: pairs 228, with mu(A+B)=3: 84, exceptional classes 0
+g=13 m=1 n=3: pairs 15466, with mu(A+B)=3: 792, exceptional classes 0
+g=13 m=2 n=2: pairs 25992, with mu(A+B)=3: 1815, exceptional classes 7
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 7
+g=13 m=2 n=3: pairs 1763124, with mu(A+B)=3: 54818, exceptional classes 7
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 7
+g=13 m=3 n=3: pairs 120480140, with mu(A+B)=3: 956389, exceptional classes 25
+    counts (3,3,3), three translates, periodic sets 0: 25
+g=14 m=1 n=1: pairs 1, with mu(A+B)=3: 0, exceptional classes 0
+g=14 m=1 n=2: pairs 267, with mu(A+B)=3: 98, exceptional classes 0
+g=14 m=1 n=3: pairs 21320, with mu(A+B)=3: 1014, exceptional classes 0
+g=14 m=2 n=2: pairs 39249, with mu(A+B)=3: 2527, exceptional classes 9
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 9
+g=14 m=2 n=3: pairs 3134040, with mu(A+B)=3: 92897, exceptional classes 9
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 9
+g=14 m=3 n=3: pairs 228550400, with mu(A+B)=3: 1735539, exceptional classes 25
+    counts (3,3,3), three translates, periodic sets 0: 25
+g=15 m=1 n=1: pairs 1, with mu(A+B)=3: 0, exceptional classes 0
+g=15 m=1 n=2: pairs 308, with mu(A+B)=3: 112, exceptional classes 0
+g=15 m=1 n=3: pairs 28696, with mu(A+B)=3: 1274, exceptional classes 0
+g=15 m=2 n=2: pairs 47432, with mu(A+B)=3: 2863, exceptional classes 7
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 7
+g=15 m=2 n=3: pairs 4419184, with mu(A+B)=3: 121090, exceptional classes 7
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 7
+g=15 m=3 n=3: pairs 413939800, with mu(A+B)=3: 3031187, exceptional classes 37
+    counts (3,3,3), three translates, periodic sets 0: 37
+g=16 m=1 n=1: pairs 1, with mu(A+B)=3: 0, exceptional classes 0
+g=16 m=1 n=2: pairs 353, with mu(A+B)=3: 128, exceptional classes 0
+g=16 m=1 n=3: pairs 37835, with mu(A+B)=3: 1575, exceptional classes 0
+g=16 m=2 n=2: pairs 67776, with mu(A+B)=3: 3812, exceptional classes 13
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 13
+g=16 m=2 n=3: pairs 7264320, with mu(A+B)=3: 189939, exceptional classes 13
+    counts (2,2,3), two translates (the two sets of least count), periodic sets 0: 13
+g=16 m=3 n=3: pairs 718789330, with mu(A+B)=3: 4997355, exceptional classes 33
+    counts (3,3,3), three translates, periodic sets 0: 33

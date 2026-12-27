@@ -1,0 +1,81 @@
+% Part II, file 8: Step B7 and the end of the proof of Theorem B'.
+
+\subsection{Step~\ref{B:reduced}: reduced width at equality, and the end of the proof}\label{sec:w3-reduced}
+
+\begin{lemma}[reduced width at equality]\label{lem:w3-reduced}
+Let $X$ be a list of pairwise disjoint nondegenerate closed arcs on $\TT$ with lifts $[b_\alpha,e_\alpha]$, $u=\sum_\alpha x_\alpha$, and $d\ge1$.
+Let $F$ and pairwise distinct $D_j$ be homogeneous in $x$ with Laurent coefficients in $w$, with nonzero specializations at $w=1$, such that
+\[
+F(1,x)=u(x)B(x),\qquad B(x)=C\prod_jD_j(1,x)^{m_j},\quad C\in\CC^\times,\ m_j\in\ZZ ,
+\]
+with $B$ a polynomial, and let $\mathcal D=\prod_jD_j$. If $W=\W(F)\le1/2$ and $c=\W(\mathcal D)\le1/4$, then $dX$ lies in a closed arc of
+length at most $\max(W,c)\le1/2$.
+\end{lemma}
+
+\begin{proof}
+We follow the proof of Lemma~\ref{lem:w2-reduced} and indicate the two places where its hypotheses $W\le1-2a$, $c<a<1/3$ entered.
+
+\emph{A connected graph of positions.} This part is unchanged: it uses only that the windows of $\mathcal D(1,x)$ and of the multipliers
+$[x_\alpha(\partial_\alpha\mathcal D+L_\alpha)](1,x)$ have length at most $c<1/2$ modulo one, so two positions from different components of the graph
+would be at circular distance $\le c$, i.e.\ adjacent. So the monomials of $E(x)=\mathcal D(1,x)B(x)$, with positions $d\beta\cdot b\bmod1$ and edges
+between positions at circular distance $\le c$, form a connected graph.
+
+\emph{A common scalar.} Let $I$ be the window of $F\mathcal D$, of length $W+c\le3/4<1$. As there, every term of $x_\alpha G_\alpha$ has its weight
+interval inside $I$, each monomial occurs in $G_\alpha$ with one power $w^{r_{\alpha,\beta}}$ only, and $G_\alpha(1,x)=E$. The change is here: every
+term of $x_\alpha G_\alpha$ contains the factor $x_\alpha$, so its weight interval has length at least $d(e_\alpha-b_\alpha)>0$, and its left endpoint
+$\ell_{\alpha,\beta}=r_{\alpha,\beta}+d\beta\cdot b+db_\alpha$ lies in an interval of length $W+c-d(e_\alpha-b_\alpha)$. Since $W+2c\le1<1+d(e_\alpha-b_\alpha)$,
+\[
+|\ell_{\alpha,\beta}-\ell_{\alpha,\gamma}|\le W+c-d(e_\alpha-b_\alpha)<1-c .
+\]
+For adjacent $\beta,\gamma$, $\ell_{\alpha,\beta}-\ell_{\alpha,\gamma}=r_{\alpha,\beta}-r_{\alpha,\gamma}+d(\beta-\gamma)\cdot b$ is congruent modulo one to a
+number $\epsilon$ with $|\epsilon|\le c$; as $c\le1/4<1-c$, the only representative of absolute value $<1-c$ is $\epsilon$, which does not depend on
+$\alpha$. By connectedness, $G_\alpha=w^{k_\alpha}G_{\alpha_0}$ with integers $k_\alpha$.
+
+\emph{Euler.} As there, $F\mathcal D=\bigl(\sum_\alpha w^{k_\alpha}x_\alpha\bigr)G_{\alpha_0}$, the linear form $\lambda=\sum_\alpha w^{k_\alpha}x_\alpha$ is prime,
+and its window contains the intervals $k_\alpha+d[b_\alpha,e_\alpha]$, whose images modulo one cover $dX$. The second change: $\lambda$ divides $F$ or
+some $D_j$, so $\W(\lambda)\le\max(W,c)\le1/2<1$, and the image of the window of $\lambda$ modulo one is a closed arc of length $\W(\lambda)$ containing $dX$.
+\end{proof}
+
+\emph{Uses:} the positive length of every arc (the strict inequality $W+2c<1+d(e_\alpha-b_\alpha)$); nothing else at equality.
+
+\begin{proof}[Proof of Theorem~B$'$]
+Suppose Theorem~B$'$ fails. By Proposition~\ref{prop:w3-approx} it fails for a trio with rational endpoints satisfying (c) and (n); normalize it as in
+Section~\ref{sec:w3-normal}. Steps~\ref{B:rank}--\ref{B:cover} (Theorems~\ref{thm:w3-rank}, \ref{thm:w3-second}, Proposition~\ref{prop:w3-orbit} and
+the proof of Step~\ref{B:cover} in Section~\ref{sec:w3-norm}) give $d=|\Delta|\ge1$ and, for every list $i$, the identities~\eqref{eq:w3-sep}; by
+Theorem~\ref{thm:w3-roots}, $\W(F_i)=w(f_i)\le1/2$; and $\W(\prod_jD_j)\le1/4$. The factors $D_j$ are homogeneous and primitive, hence nonzero at
+$w=1$, and $F_i(1,x_i)/u_i(x_i)$ is a polynomial. Lemma~\ref{lem:w3-reduced} (with $X=X_i$) puts $dX_i$ into a closed arc of length at most $1/2$,
+with the same $d$ for $i=1,2,3$. Multiplying lengths by four, $dA$, $dB$, $dC$ lie in closed arcs of length at most two, contrary to the assumption.
+\end{proof}
+
+\begin{remark}[Theorem~B]
+Theorem~B is the special case of Theorem~B$'$ in which $m\ge5$ (so all counts are at least three and the three sets are not three translates with
+three components) and $m+n+\ell\ge17$; its hypotheses $\ell/m+\ell/n<3$, rationality after translations, and $m+n+\ell\ge17$ are not used. In the proof
+above the counts enter only as follows: $m_i\ge3$ in Theorem~\ref{thm:w3-onelist} (Step~2) and Theorem~\ref{thm:w3-blocks}(c); ``fewer lists in a block
+than its count'' in Corollary~\ref{cor:w3-rotate} and Lemma~\ref{lem:w3-cp} (Proposition~\ref{prop:w3-short} uses only $m_i\ge2$); and $M\ge10$, or $M=9$ with a block of one
+list, in Theorem~\ref{thm:w3-second}.
+\end{remark}
+
+\subsubsection{Where the hypotheses enter, and the examples}
+\begin{center}
+\begin{tabular}{p{0.28\linewidth}p{0.64\linewidth}}
+\hline
+Hypothesis & Used in\\\hline
+avoidance & \eqref{eq:w3-triple}: Lemma~\ref{lem:Fbounds}(a) (boundedness at $0,\infty$), Lemmas~\ref{lem:w2-window}, \ref{lem:w3-detH} (the exponent window)\\
+$a=1/4$ exactly & Lemma~\ref{lem:w3-expansion} ($\epsilon=a$), Proposition~\ref{prop:w3-short} ($q^R=\mathrm i$), Lemma~\ref{lem:w3-detH} and Theorem~\ref{thm:w3-roots} (exactly $R=aQ$ marked points)\\
+rational endpoints & obtained in Proposition~\ref{prop:w3-approx}; used in Proposition~\ref{prop:w3-covariant} and the grids\\
+(c) & Theorem~\ref{thm:w3-onelist} (Step~1), hence everything after it\\
+counts $\ge3$ & Theorem~\ref{thm:w3-onelist} (Step~2), Theorem~\ref{thm:w3-blocks}(c)\\
+not three translates of count three & Corollary~\ref{cor:w3-rotate}, Lemma~\ref{lem:w3-cp} (a spare vector in each block); Theorem~\ref{thm:w3-second} at $M=9$\\\hline
+\end{tabular}
+\end{center}
+
+On Example~\ref{ex:three} the three lists are translates with three components; by Theorem~\ref{thm:w3-blocks} they form one block of count three, and
+Corollary~\ref{cor:w3-rotate} would need a nonzero vector of $\CC^3$ orthogonal to three generic vectors. On Example~\ref{ex:periodic} each list is the
+pullback by two of a list with three components, and Step~1 of Theorem~\ref{thm:w3-onelist} finds $r=2$ components of the graph (the period is $1/2$). On
+Example~\ref{ex:two} two of the lists have two components, so Step~2 of Theorem~\ref{thm:w3-onelist} and Theorem~\ref{thm:w3-blocks}(c) are not available;
+moreover these two lists are translates of each other and would form a block of two lists of count two, which Corollary~\ref{cor:w3-rotate} excludes. In each
+case the conclusion $r=k+1$ of Step~\ref{B:rank} is false (Section~\ref{sec:archA}, Step~\ref{A:rank}, for Example~\ref{ex:three}), so the argument
+cannot pass these places.
+
+These remarks on the examples are illustrations and are not used in any proof. That $r=k+1$ is false on the three examples, and that the graph has two
+components for the periodic one, was computed (Section~\ref{sec:programs}, entries~(B1) and~(B2)).

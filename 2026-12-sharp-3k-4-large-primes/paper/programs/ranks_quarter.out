@@ -1,0 +1,18 @@
+Examples: (r, k, j, p_H, dim D); components of the graph of Step 1 for each list
+  Example three (4, 2, 1, 1, 9) [1, 1, 1]
+  Example periodic (8, 6, 1, 2, 18) [2, 2, 2]
+  Example two (3, 1, 1, 1, 7) [1, 1, 1]
+g = 3: all pairs (A,B) up to translation of A and of B, with mu(A+B) = 3
+    neither (solved, hypotheses not satisfied) : 56
+g = 4: all pairs (A,B) up to translation of A and of B, with mu(A+B) = 3
+    neither (solved, hypotheses not satisfied) : 352
+    under the hypotheses : 21
+g = 5: all pairs (A,B) up to translation of A and of B, with mu(A+B) = 3
+    exceptional trios, counts (3, 3, 3), three translates True, periodic False: (r-k, j, p_H) = (2, 1, 1) : 6
+    neither (solved, hypotheses not satisfied) : 1718
+    under the hypotheses : 240
+g = 6: exceptional trios with A = B
+    counts (3, 3, 3), three translates True, periodic False: (r-k, j, p_H) = (2, 1, 1) : 6
+g = 7: exceptional trios with A = B
+    counts (2, 2, 3), three translates False, periodic False: (r-k, j, p_H) = (2, 1, 1) : 2
+    counts (3, 3, 3), three translates True, periodic False: (r-k, j, p_H) = (2, 1, 1) : 12

@@ -1,0 +1,243 @@
+% Part W2, file 3: Steps A8--A9 (the contradiction).
+
+\subsection{Steps~\ref{A:lower} and~\ref{A:upper}: the contradiction}\label{sec:w2-A89}
+
+\subsubsection{The lower bound on a width}
+
+Fix the list $i$, write $X$ for its arcs (lifts $[b_\alpha,e_\alpha]$, total length $a$), $u=\sum_\alpha x_\alpha$,
+and use on $\CC[w^{\pm1}][x]$ the width $\W$ of Step~\ref{A:cover}. The \emph{weight interval} of a term
+$w^rx^\beta$ is $[r+d\beta\cdot b,\,r+d\beta\cdot e]$ and the \emph{window} of a polynomial is the smallest
+interval containing the weight intervals of its terms; its length is $\W$. Windows add under
+multiplication (the extreme weighted parts multiply to nonzero polynomials), so $\W$ is additive and
+nonnegative.
+
+\begin{lemma}[width from the reduced factors]\label{lem:w2-reduced}
+Let $1/4<a<1/3$ and $d\ge1$, and suppose $dX$ (the image of $X$ under multiplication by $d$) is not
+contained in a closed arc of length $1-2a$. Let $F$ and pairwise distinct $D_j$ be homogeneous in $x$, with
+nonzero specializations at $w=1$, such that
+\[
+F(1,x)=u(x)B(x),\qquad B(x)=C\prod_jD_j(1,x)^{m_j},\quad C\in\CC^\times,\ m_j\in\ZZ,
+\]
+with $B$ a polynomial,
+and $\mathcal D=\prod_jD_j$ has $\W(\mathcal D)=c<a$. Then $\W(F)>1-2a$.
+\end{lemma}
+
+\begin{proof}
+Suppose $W:=\W(F)\le1-2a$; then $W+2c<1$. Let $I$ be the window of $F\mathcal D$ (length $W+c$).
+
+\emph{A connected graph of positions.} Let $E(x)=\mathcal D(1,x)B(x)$, a polynomial. Give a monomial $x^\beta$ of $E$
+the position $d\beta\cdot b\bmod1$, and join two monomials whose positions are at circle distance at most
+$c$. With $\partial_\alpha=\partial/\partial x_\alpha$ put $L_\alpha=\sum_jm_j(\mathcal D/D_j)\partial_\alpha D_j$ and
+$G_\alpha=\mathcal D\partial_\alpha F-FL_\alpha$. At $w=1$, $\partial_\alpha F=B+u\partial_\alpha B$ and
+$L_\alpha=\mathcal D\,\partial_\alpha\log B$, so $G_\alpha(1,x)=E(x)$, and a direct computation gives
+\[
+\mathcal D(1,x)\,x_\alpha\partial_\alpha E=E\cdot\bigl[x_\alpha(\partial_\alpha \mathcal D+L_\alpha)\bigr](1,x).
+\]
+The positions of the monomials of $\mathcal D(1,x)$ and of $[x_\alpha(\partial_\alpha \mathcal D+L_\alpha)](1,x)$ lie, modulo one,
+in the window of $\mathcal D$ (the terms of $L_\alpha$ are products of terms of $\mathcal D/D_j$ and $D_j$). If $E=\sum_kE_k$ is
+the splitting of $E$ along the connected components of the graph, a monomial of either side coming from two
+different components would give two positions differing by an element of (window of $\mathcal D$) $-$ (window of
+$\mathcal D$), i.e.\ by at most $c$ modulo one, so they would be adjacent. Hence each $E_k$ satisfies the displayed
+identity separately, for every $\alpha$, and $x_\alpha\partial_\alpha(E_k/E)=0$ for all $\alpha$; so $E_k/E$ is
+constant, and there is a single component.
+
+\emph{A common scalar.} The weight intervals of the terms of $x_\alpha G_\alpha$ lie in $I$; as $|I|<1$, each
+monomial $x^\beta$ occurs in $G_\alpha$ with at most one power of $w$, and since $G_\alpha(1,x)=E$, the terms
+of $G_\alpha$ are $w^{r_{\alpha,\beta}}e_\beta x^\beta$ ($e_\beta$ the coefficients of $E$), with
+$r_{\alpha,\beta}+d\beta\cdot b+db_\alpha\in I$. For adjacent $\beta,\gamma$ the number
+$r_{\alpha,\beta}-r_{\alpha,\gamma}+d(\beta-\gamma)\cdot b$ has absolute value at most $W+c<1-c$ and is congruent
+modulo one to a number $\epsilon$ with $|\epsilon|\le c$ (adjacency), so it equals $\epsilon$, independent of
+$\alpha$. By connectedness $G_\alpha=w^{k_\alpha}G_{\alpha_0}$ for integers $k_\alpha$.
+
+\emph{Euler.} $\deg_xF-\sum_jm_j\deg_xD_j=1$, so $\sum_\alpha x_\alpha G_\alpha=F\mathcal D$ and
+$F\mathcal D=\bigl(\sum_\alpha w^{k_\alpha}x_\alpha\bigr)G_{\alpha_0}$. The linear form
+$\lambda=\sum_\alpha w^{k_\alpha}x_\alpha$ is prime in $\CC[w^{\pm1}][x]$ (its coefficients are units), and its
+window contains the intervals $k_\alpha+d[b_\alpha,e_\alpha]$, which project onto $dX$ modulo one. By hypothesis
+$\W(\lambda)>1-2a>a>c$ (as $a<1/3$). So $\lambda\nmid \mathcal D$, hence $\lambda\mid F$ and $W\ge\W(\lambda)>1-2a$, a
+contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Step~\ref{A:lower}]
+Let $d=|\Delta|$. If two lists $X_j,X_l$ had $dX_j$, $dX_l$ in closed arcs of length $1-2a$, these arcs would
+have total length $2(1-2a)<1$ (as $a>1/4$), and Step~\ref{A:rect} (applied with the multiplier $d$) would make
+the trio good, contrary to its badness. So at least two lists $X_i$ have $dX_i$ in no arc of length $1-2a$. For
+such $i$, \eqref{eq:sep} gives $F_i(1,x_i)=u_i\,C_i\prod_jD_j(1,x_i)^{m_j}$, the quotient $F_i(1,x_i)/u_i$ being a polynomial, with $\W(\prod_jD_j)<a$, the
+$D_j$ distinct, homogeneous and primitive (so nonzero at $w=1$), and $F_i$ homogeneous; $a<1/3$ by
+Step~\ref{A:dim}. Lemma~\ref{lem:w2-reduced} gives $\W(F_i)>1-2a$, and $\W(F_i)=w(f_i)$ by Step~\ref{A:cover}.
+This is~\eqref{eq:lower}.
+\end{proof}
+
+\subsubsection{Interpolation by the remaining roots}
+
+We use the following theorem on the Fourier matrix of prime order.
+
+\begin{lemma}[{Chebotar\"ev; \cite[Lemma~1.3, p.~3]{TaoCheb}, where it is attributed to Chebotar\"ev (1926)
+and proved}]\label{lem:w2-cheb}
+Let $Q$ be prime and $\xi=e^{2\pi i/Q}$. For any two subsets $A,B\subseteq\ZZ/Q$ of equal size, the matrix
+$(\xi^{ab})_{a\in A,b\in B}$ is nonsingular.
+\end{lemma}
+
+(In the cited source the statement reads: for $p$ prime, $1\le n\le p$, distinct $x_1,\dots,x_n$ and distinct
+$\xi_1,\dots,\xi_n$ in $\ZZ/p\ZZ$, the matrix $(e^{2\pi ix_j\xi_k/p})_{1\le j,k\le n}$ has nonzero determinant.)
+
+\begin{lemma}[focal roots]\label{lem:w2-focalroots}
+Let $f(z,x)$ ($x$ the $m$ arc variables of one list of total length $a<1$) be homogeneous of positive degree
+in $x$, with Laurent coefficients in $z$ without common zero in $\CC^\times$, irreducible over $\CC(z)$, with
+$f(1,x)=u(x)B(x)$, $u\nmid B$, and let $w(f)=\max(j+\beta\cdot e)-\min(j+\beta\cdot b)$ over its terms $z^jx^\beta$.
+Assume $w(f)>a$. Let $Q$ be a large prime and, for each arc, $[L_\alpha,U_\alpha]$ an integer interval with
+endpoints within $O(1)$ of $Qb_\alpha$, $Qe_\alpha$; let $X_\alpha(T)$ be Laurent polynomials supported on these
+intervals with independent generic coefficients, $P(T)=f(T^Q,X(T))$, and for tuples $Y$ supported on
+$[L_\alpha,U_\alpha-1]$ (a space of dimension $M=\sum_\alpha(U_\alpha-L_\alpha)=aQ+O(1)$) put
+$J_X(Y)(T)=d_xf(T^Q,X(T))[Y(T)]$. Then $P$ has $N=Qw(f)+O(1)$ distinct nonzero roots, and for every set of $M$
+of them the evaluations of $J_X(Y)$ at these roots determine $Y$.
+\end{lemma}
+
+\begin{proof}
+\emph{Injectivity.} $Y\mapsto J_X(Y)$ is injective for generic $X$; this may be tested at one $X$. Take a set $S$
+of $M$ distinct $Q$th roots of unity and $X$ with $u(X(t))=0$ for $t\in S$. Such $X$ can be chosen with
+$B(X(t))\ne0$ for all $t\in S$: at one $t\in S$ prescribe $X(t)$ in $\ker u$ (values on each arc), then correct
+the other conditions by adding $(T-t)$ times a tuple on the shortened intervals, possible by
+Lemma~\ref{lem:w2-cheb} because the $M$ digits are distinct modulo $Q$ (the arcs are disjoint on the circle);
+as $u\nmid B$, a generic such $X$ has $B(X(t))\ne0$ at each $t$. At $t\in S$, $J_X(Y)(t)=B(X(t))\,u(Y(t))$, so
+$J_X(Y)=0$ gives $u(Y(t))=0$ on $S$ and $Y=0$ by Lemma~\ref{lem:w2-cheb}.
+
+\emph{The roots.} $f_Q(T,x)=f(T^Q,x)$ is irreducible over $\CC(T)$: $\CC(T)/\CC(T^Q)$ is cyclic of prime degree
+$Q$, the distinct irreducible factors of $f_Q$ (normalized by a monomial order) form one Galois orbit with a
+common multiplicity, their number divides $Q$ and is at most $\deg_xf<Q$, hence is one; and the multiplicity is
+one because $f$ is squarefree over $\CC(z)$ and the extension is separable. So $Z=\{(t,v):t\ne0,f_Q(t,v)=0\}$ is
+irreducible and reduced, and the set where $d_xf_Q$ vanishes on $Z$ is a proper closed subset. The extreme
+exponents of $P$ are $\min(Qj+\beta\cdot L)$ and $\max(Qj+\beta\cdot U)$; the extreme parts do not cancel for
+generic coefficients (distinct monomials in the extreme coefficients), so $T^{-L}P$ has degree
+$N=Qw(f)+O(1)$ and nonzero constant term. At boundedly many points, values and a bounded number of derivatives
+of $X$ are simultaneously free (interpolation on each interval). The incidence $\{(X,t):P(t)=0\}$ is an
+affine bundle over $Z$ of fibre dimension $n-m$ ($n$ the number of coefficients), of dimension $n$; its part
+over the zero set of $d_xf_Q$ has dimension $<n$, and on the rest $P'(t)=0$ is one more independent condition
+(freedom of $X'(t)$). So for generic $X$ the $N$ roots are simple.
+
+\emph{Monodromy.} Over the open set of coefficients with these properties, the roots form a finite smooth
+covering. It is doubly transitive: the incidence of two ordered distinct roots is an affine bundle over the
+part of $Z\times Z$ with distinct first coordinates (simultaneous evaluation), hence irreducible, and $N\ge2$.
+It contains a transposition: fix $(t,v)\in Z$ with $d_xf_Q(t,v)\ne0$ and impose $X(t)=v$, $P'(t)=0$ (an affine
+linear system); for generic such coefficients, $P''(t)\ne0$, the extreme conditions hold and all other roots are
+simple (the same dimension count at a second point $t'$, where values and first derivatives remain free), and
+$P(t)$ has nonzero differential in the coefficients; along a transverse line the double root splits as a square
+root, and a small loop exchanges exactly these two roots. A doubly transitive group containing a transposition
+is symmetric.
+
+\emph{Choosing the rows.} $J_X(Y)$ has exponents in $[L,U-1]$ (replace one factor $X_\alpha$ by $Y_\alpha$ in each
+term of $P$), so vanishing at all $N$ roots forces $J_X(Y)=0$; by injectivity some $M$ of the $N$ evaluations
+are independent. The covering by ordered $N$-tuples of roots is connected (symmetric monodromy) and smooth,
+hence irreducible; the determinant of any fixed $M$ of the evaluations is a regular function on it, not
+identically zero (relabel), so all these finitely many determinants are nonzero off a proper closed subset,
+whose image in coefficient space is a proper closed subset.
+\end{proof}
+
+\subsubsection{The upper bound and the contradiction}
+
+Let $\Psi(z,x)$ be the $p$-vector ($p=\dim D-2r$, $p\ge1$) dual by the coordinate volume to
+\[
+\frac{\omega(z,x)^{\wedge r}}{r!\,(z-1)^{r-1}},\qquad\omega(z,x)=\iota_x\tau_z .
+\]
+It is nonzero, polynomial in $x$ and Laurent polynomial in $z$: $\omega(1,x)=\iota_xJ$ lies in the span of
+$u_j\wedge u_l$, so $\omega(1,x)\wedge\omega(1,x)=0$, and in the expansion of $\omega(z,x)^{\wedge r}$ around
+$z=1$ at least $r-1$ factors are differences $\omega(z,x)-\omega(1,x)$, divisible by $z-1$. Put
+$B=\sum_\alpha b_\alpha$ (all arcs) and $\varkappa=1-3a$.
+
+\begin{lemma}[the exponent window]\label{lem:w2-window}
+For every term $z^kx^\beta$ of the coordinate $I$ of $\Psi$ ($I$ a set of $p$ arcs),
+\[
+k+\beta\cdot b\ \ge\ \sum_{\alpha\in I}b_\alpha-B,\qquad k+\beta\cdot e\ \le\ \sum_{\alpha\in I}e_\alpha-B+\varkappa .
+\]
+\end{lemma}
+
+\begin{proof}
+The coordinate $I$ of $\omega^{\wedge r}/r!$ is the Pfaffian of $\omega$ on the complementary $2r$ arcs, a sum over
+perfect matchings of products of $r$ entries $\omega_{\alpha\alpha'}=\sum_\gamma\pm z^{-K_{\gamma\alpha\alpha'}}x_\gamma$.
+A term is a product over $r$ triples $(\gamma_t,\alpha_t,\alpha'_t)$, the pairs partitioning the complement of $I$
+and the $\gamma_t$ giving $\beta$; its exponent is $k=-\sum_tK_t$. By $K_t\le b_{\gamma_t}+b_{\alpha_t}+b_{\alpha'_t}$,
+$k+\beta\cdot b\ge-\sum_{\alpha\notin I}b_\alpha$; by avoidance $e_{\gamma_t}+e_{\alpha_t}+e_{\alpha'_t}\le K_t+1$,
+$k+\beta\cdot e\le r-\sum_{\alpha\notin I}e_\alpha=r+\sum_{\alpha\in I}e_\alpha-B-3a$ (as
+$\sum_\alpha e_\alpha=B+3a$). Dividing by $(z-1)^{r-1}$ does not change the least exponent of $z$ (for fixed $\beta$
+and $I$) and lowers the greatest by $r-1$.
+\end{proof}
+
+\begin{proof}[Proof of Step~\ref{A:upper}]
+Let $i$ be a list with $w(f_i)>1-2a$ (Step~\ref{A:lower}); $f_i$ satisfies the hypotheses of
+Lemma~\ref{lem:w2-focalroots} by Step~\ref{A:orbit} (and $w(f_i)>1-2a>a$). As $a>1/4$, $\varkappa=1-3a<a$, and we may
+fix $D'$ with
+\[
+\varkappa<D'<\min\{a,\ w(f_i)-a\}.
+\]
+Take a large prime $Q$ (a new grid, unrelated to those of Steps~\ref{A:dim}--\ref{A:cover}), $m=\lfloor QD'\rfloor$,
+$L_\alpha=\lceil Qb_\alpha\rceil$, $U_\alpha=\lfloor Qe_\alpha\rfloor$, and Laurent polynomials $X_\alpha(T)$ on
+$[L_\alpha,U_\alpha]$ for all arcs of the three lists.
+
+\emph{Marked graph points.} Choose $m$ distinct $Q$th roots of unity $\xi_s$ and consider the conditions
+\begin{equation}\label{eq:w2-marked}
+f_j(t_s^Q,X_j(t_s))=0\qquad(j=1,2,3,\ s=1,\dots,m),
+\end{equation}
+with $t_s$ near $\xi_s$. Start from a tuple with $u_j(X_j(\xi_s))=0$ for all $j,s$: for each list these are
+$m<aQ-O(1)$ conditions on digits distinct modulo $Q$, independent by Lemma~\ref{lem:w2-cheb}, even with a bounded
+number of digits removed at each end; at each $\xi_s$ the values (and first derivatives) on one list can be
+prescribed in $E_j$ (correct at the other points with $(T-\xi_s)$, resp.\ $(T-\xi_s)^2$, times tuples on shortened
+intervals). Near $(1,x_0)$ with $x_0\in E$ generic, $f_j(1,x_j)=u_jB_j$ with $B_j(x_0)\ne0$
+(Step~\ref{A:orbit}), so $\{f_j=0\}$ is a smooth hypersurface there with $d_{x_j}f_j=B_j\,du_j$; the three
+hypersurfaces meet in a smooth germ of dimension $1+\dim E$ which contains the rank-drop graph of
+Lemma~\ref{lem:w2-graph} (in full coordinates; the $f_j$ vanish on the projected graph, and the graph exists near
+every generic point of $E$, with Taylor coefficients in $z-1$ rational in the initial point), hence equals it.
+With generic first jets, each $\xi_s$ is a simple root of $f_j(T^Q,X_j(T))$. So near the initial tuple
+\eqref{eq:w2-marked} defines a smooth incidence with coordinates $t_s$ and free coefficients (the differentials in the
+coefficients are nonzero multiples of the independent evaluations $u_j(\delta X_j(\xi_s))$, still independent after
+removing one last digit per arc). Its projection to the coefficients of any one list is a submersion (vary the
+$t_s$ to keep that list's equations, by simplicity of the roots, then adjust the other lists); and with the $t_s$
+fixed, evaluation of any one list at any $t\notin\{t_s\}$, $t\ne0$, is a submersion onto its values.
+
+Take a generic point of this incidence, with all $t_s$ off the grid. Then $X(t_s)$ lies on the rank-drop graph
+at $z=t_s^Q\ne1$, so $\Psi(t_s^Q,X(t_s))=0$. Generically all sums $u_j(X_j(\xi))$, $\xi^Q=1$, are nonzero, and
+$\omega(T^Q,X(T))$ has generic rank $2r$.
+
+\emph{Tangency at the unmarked roots.} Let $P(T)=f_i(T^Q,X_i(T))$ and $M=\sum_{\alpha\in i}(U_\alpha-L_\alpha)=aQ+O(1)$.
+By the submersion, the coefficients of list $i$ are generic, so Lemma~\ref{lem:w2-focalroots} applies: $P$ has
+$N=Qw(f_i)+O(1)$ simple nonzero roots and any $M$ of them give independent evaluations of $J_{X_i}$ on tuples
+supported on $[L_\alpha,U_\alpha-1]$. As $D'<w(f_i)-a$, $N-m\ge M$ for large $Q$. At every unmarked root $t$, the
+contraction $\omega(t^Q,X(t))$ has rank $2r$ and
+\begin{equation}\label{eq:w2-tanroot}
+d_{x_i}f_i(t^Q,X_i(t))[h_i]=0\qquad(h\in\ker\omega(t^Q,X(t))).
+\end{equation}
+Indeed, by Step~\ref{A:orbit} (Lemma~\ref{lem:w2-focaleq}(b)) maximal rank and tangency hold on a dense open
+subset of the cylinder $\{f_i(z,x_i)=0\}$, hence at generic $(z,x_i)$ on $\{f_i=0\}$ with generic other inputs.
+The single-list root incidence $(X_i,t)\mapsto(t^Q,X_i(t))$ dominates $\{f_i=0\}$ and has dimension equal to the
+number of coefficients, so the inverse image of a proper closed subset is a proper closed subset; for generic
+coefficients of list $i$ every root avoids the exception. With these coefficients fixed (and so the marked roots),
+the other two lists still have submersive evaluations at each unmarked root, so~\eqref{eq:w2-tanroot} holds at all
+of them for generic choices.
+
+\emph{A kernel section.} Let $\mathcal A$ be the vector bundle on $\mathbb P^1_T$ whose sections in the coordinate
+$\alpha$ have order $\ge L_\alpha$ at $0$, $\ge-(U_\alpha-1)$ at $\infty$, and are regular elsewhere (global sections:
+Laurent polynomials on $[L_\alpha,U_\alpha-1]$), and $\mathcal H\subseteq\mathcal A$ the saturated subbundle with
+generic fibre $\ker\omega(T^Q,X(T))$, of rank $p$. With $s_0$ the number of arcs and $b_*=\lceil QB\rceil+s_0$,
+\[
+\Sigma(T)=\frac{T^{b_*}\,\Psi(T^Q,X(T))}{\prod_{s=1}^m(T-t_s)}
+\]
+is a global section of $\det\mathcal H\subseteq\Lambda^p\mathcal A$. Generically $\Psi$ spans the top exterior power of
+the kernel (dual of the top nonzero power of $\omega$), so by saturation it suffices to check that $\Sigma$ is a
+section of $\Lambda^p\mathcal A$: it is regular at finite nonzero $T$ since $\Psi$ vanishes at each $t_s$; at $0$,
+by Lemma~\ref{lem:w2-window} and $L_\alpha\ge Qb_\alpha$, coordinate $I$ has order at least
+$Q(\sum_Ib_\alpha-B)+\lceil QB\rceil+s_0\ge\sum_I\lceil Qb_\alpha\rceil=\sum_IL_\alpha$; at $\infty$ its largest
+exponent is at most $Q(\sum_Ie_\alpha-B+\varkappa)+QB+1+s_0-m\le\sum_I(U_\alpha-1)$ for large $Q$, since
+$m\ge QD'-1$, $D'>\varkappa$ and $U_\alpha\ge Qe_\alpha-1$. So $\deg\mathcal H\ge0$, and some line summand of
+$\mathcal H\cong\bigoplus\mathcal O(d_k)$ has $d_k\ge0$: there is a nonzero global section $Y$ of $\mathcal H$, i.e.\
+Laurent polynomials $Y_\alpha$ on $[L_\alpha,U_\alpha-1]$ with $Y(T)\in\ker\omega(T^Q,X(T))$.
+
+\emph{Contradiction.} By~\eqref{eq:w2-tanroot}, $J_{X_i}(Y_i)$ vanishes at the $N-m\ge M$ unmarked roots, so
+$Y_i=0$ by Lemma~\ref{lem:w2-focalroots}. At each $Q$th root of unity $\xi$, $\tau_1=J$ and the kernel identity reads
+$\det\bigl(u(X(\xi)),u(Y(\xi)),u(\cdot)\bigr)=0$, i.e.\ $u(Y(\xi))$ is proportional to $u(X(\xi))$; as
+$u_i(X_i(\xi))\ne0$ and $u_i(Y_i(\xi))=0$, all $u_j(Y_j(\xi))=0$. The digits of each list are distinct modulo $Q$,
+so Fourier inversion gives $Y=0$, a contradiction. This excludes the bad trio of Step~\ref{A:min}.
+\end{proof}
+
+\begin{remark}
+At $a=1/4$ the interval for $D'$ is empty for every value of $w(f_i)$, since $\varkappa=1-3a=a$; this is the only place
+in Steps~\ref{A:lower}--\ref{A:upper} where $a>1/4$ is used besides $2(1-2a)<1$. The bound $a<1/3$ is used in
+Lemma~\ref{lem:w2-reduced} ($1-2a>a$).
+\end{remark}

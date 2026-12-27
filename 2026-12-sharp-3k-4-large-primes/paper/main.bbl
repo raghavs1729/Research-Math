@@ -1,0 +1,238 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BG}
+I.~Bardaji and D.~J. Grynkiewicz, \emph{Long arithmetic progressions in small
+  sumsets}, Integers \textbf{10} (2010), 335--350, A28.
+
+\bibitem{Bil99}
+P.~Billingsley, \emph{Convergence of probability measures}, Second edition, New
+  York, 1999.
+
+\bibitem{Bil98}
+Y.~Bilu, \emph{The $(\alpha+2\beta)$-inequality on a torus}, J. London Math.
+  Soc. (2) \textbf{57} (1998), no.~3, 513--528.
+
+\bibitem{BLR}
+Y.~F. Bilu, V.~F. Lev, and I.~Z. Ruzsa, \emph{Rectification principles in
+  additive number theory}, Discrete Comput. Geom. \textbf{19} (1998), no.~3,
+  343--353.
+
+\bibitem{CdR}
+P.~Candela and A.~de~Roton, \emph{On sets with small sumset in the circle}, Q.
+  J. Math. \textbf{70} (2019), no.~1, 49--69, References to numbered statements
+  and pages are to arXiv:1709.04501, version~2.
+
+\bibitem{CGG}
+P.~Candela, D.~Gonz\'alez-S\'anchez, and D.~J. Grynkiewicz, \emph{On sets with
+  small sumset and $m$-sum-free sets in $\mathbb{Z}/p\mathbb{Z}$}, Bull. Soc.
+  Math. France \textbf{149} (2021), no.~1, 155--177, The year is printed as
+  2023 in the bibliography of [Gry25]; 2021 as in [EP63]. References to
+  numbered statements and pages are to arXiv:1909.07967, version~2.
+
+\bibitem{CSS}
+P.~Candela, O.~Serra, and C.~Spiegel, \emph{A step beyond {F}reiman's theorem
+  for set addition modulo a prime}, J. Th\'eor. Nombres Bordeaux \textbf{32}
+  (2020), no.~1, 275--289.
+
+\bibitem{Cau}
+A.~L. Cauchy, \emph{Recherches sur les nombres}, J. \'Ecole Polytech.
+  \textbf{9} (1813), 99--116.
+
+\bibitem{CJKT}
+F.~Chen, N.~Jing, F.~Kong, and S.~Tan, \emph{Drinfeld type presentations of
+  loop algebras}, Preprint, arXiv:1902.00207v1, p. 1.
+
+\bibitem{CI22}
+M.~Christ and M.~Iliopoulou, \emph{Inequalities of {R}iesz--{S}obolev type for
+  compact connected {A}belian groups}, Amer. J. Math. \textbf{144} (2022),
+  no.~5, 1367--1435.
+
+\bibitem{Dav}
+H.~Davenport, \emph{On the addition of residue classes}, J. London Math. Soc.
+  \textbf{10} (1935), 30--32.
+
+\bibitem{Fre59}
+G.~A. Freiman, \emph{The addition of finite sets {I}}, Izv. Vys\v{s}.
+  U\v{c}ebn. Zaved. Matematika \textbf{6} (1959), no.~13, 202--213.
+
+\bibitem{Fre61}
+\bysame, \emph{Inverse problems in additive number theory. {A}ddition of sets
+  of residues modulo a prime}, Dokl. Akad. Nauk SSSR \textbf{141} (1961),
+  571--573, In Russian.
+
+\bibitem{Fre62}
+\bysame, \emph{Inverse problems of additive number theory. {VI}. {O}n the
+  addition of finite sets. {III}}, Izv. Vys\v{s}. U\v{c}ebn. Zaved. Matematika
+  (1962), no.~3, 151--157.
+
+\bibitem{Fre73}
+\bysame, \emph{Foundations of a structural theory of set addition}, Transl.
+  Math. Monogr., vol.~37, American Mathematical Society, Providence, RI, 1973.
+
+\bibitem{GabKac}
+O.~Gabber and V.~G. Kac, \emph{On defining relations of certain
+  infinite-dimensional {L}ie algebras}, Bull. Amer. Math. Soc. (N.S.)
+  \textbf{5} (1981), 185--189.
+
+\bibitem{GLS}
+C.~Geiss, B.~Leclerc, and J.~Schr{\"o}er, \emph{Kac--{M}oody groups and cluster
+  algebras}, Preprint, arXiv:1001.3545v3, Section 4.1, pp. 19--20.
+
+\bibitem{GreRuz}
+B.~Green and I.~Z. Ruzsa, \emph{Sets with small sumset and rectification},
+  Bull. London Math. Soc. \textbf{38} (2006), no.~1, 43--52.
+
+\bibitem{Gry25}
+D.~J. Grynkiewicz, \emph{The $3k-4$ theorem modulo a prime: high density for
+  {$A+B$}}, arXiv:2402.15028v1 [math.NT], 23 February 2024, Published in
+  \emph{Mathematika} 71 (2025), no.~3, Paper No.~e70030, as cited in [EP63].
+  References to numbered statements, equations and pages are to arXiv
+  version~1.
+
+\bibitem{GryKST}
+\bysame, \emph{A step beyond {K}emperman's structure theorem}, Mathematika
+  \textbf{55} (2009), no.~1--2, 67--114.
+
+\bibitem{GryBook}
+\bysame, \emph{Structural additive theory}, Developments in Mathematics,
+  vol.~30, Cham, 2013.
+
+\bibitem{Hall00}
+Brian~C. Hall, \emph{An elementary introduction to groups and representations},
+  2000, Preprint, arXiv:math-ph/0005032v1.
+
+\bibitem{HamRod}
+Y.~O. Hamidoune and {\O}.~J. R{\o}dseth, \emph{An inverse theorem mod $p$},
+  Acta Arith. \textbf{92} (2000), no.~3, 251--262.
+
+\bibitem{HSZ}
+Y.~O. Hamidoune, O.~Serra, and G.~Z\'emor, \emph{On the critical pair theory in
+  $\mathbb{Z}/p\mathbb{Z}$}, Acta Arith. \textbf{121} (2006), no.~2, 99--115.
+
+\bibitem{HM82}
+M.~Hazewinkel and C.~F. Martin, \emph{A short elementary proof of
+  {G}rothendieck's theorem on algebraic vectorbundles over the projective
+  line}, J. Pure Appl. Algebra \textbf{25} (1982), 207--211, Theorem 4.1, p.
+  211.
+
+\bibitem{Hui22}
+M.~Huicochea, \emph{A {F}reiman's $2.4$ theorem-type result for different
+  subsets}, Acta Math. Hungar. \textbf{166} (2022), 393--406.
+
+\bibitem{JM}
+Y.~Jing and Y.~Meng, \emph{Geometric lifting and {F}reiman's $3k-4$ theorem in
+  compact connected abelian groups}, arXiv:2609.27322v1 [math.NT], 23 September
+  2026.
+
+\bibitem{KirLie}
+A.~Kirillov, Jr., \emph{Introduction to {L}ie groups and {L}ie algebras}, Draft
+  of October 2007, author's web page, file
+  \texttt{kirillov/liegroups/liegroups.pdf} (177 PDF pages; an older draft,
+  \texttt{kirillov/mat552/liegroups.pdf}, has another numbering), book edition
+  2008, Theorem 4.56, p. 62; Theorem 5.30 (Lie's theorem) and Proposition 5.31,
+  p. 78; Theorem 5.43, p. 81; Theorem 6.20 (complete reducibility), p. 93;
+  pages of the draft.
+
+\bibitem{Kne56}
+M.~Kneser, \emph{Summenmengen in lokalkompakten abelschen {G}ruppen}, Math. Z.
+  \textbf{66} (1956), 88--110.
+
+\bibitem{Removal}
+D.~Kr\'al', O.~Serra, and L.~Vena, \emph{A combinatorial proof of the {R}emoval
+  {L}emma for groups}, arXiv:0804.4847v1 [math.CO], 30 April 2008.
+
+\bibitem{LevCrit}
+V.~F. Lev, \emph{Critical pairs in abelian groups and {K}emperman's structure
+  theorem}, arXiv:math/0508179v2 [math.NT], 3 February 2006.
+
+\bibitem{LevRect}
+\bysame, \emph{The rectifiability threshold in abelian groups}, Combinatorica
+  \textbf{28} (2008), no.~4, 491--497.
+
+\bibitem{LevSer}
+V.~F. Lev and O.~Serra, \emph{Towards $3n-4$ in groups of prime order},
+  Electron. J. Combin. \textbf{30} (2023), no.~2, Paper No.~2.48.
+
+\bibitem{LevShk}
+V.~F. Lev and I.~D. Shkredov, \emph{Small doubling in prime-order groups: from
+  $2.4$ to $2.6$}, J. Number Theory \textbf{217} (2020), 278--291.
+
+\bibitem{LevSme}
+V.~F. Lev and P.~Y. Smeliansky, \emph{On addition of two distinct sets of
+  integers}, Acta Arith. \textbf{70} (1995), no.~1, 85--91.
+
+\bibitem{MC13}
+M.~Mannaa and T.~Coquand, \emph{Dynamic {N}ewton--{P}uiseux theorem}, Preprint,
+  arXiv:1304.6770v2, 2013, Theorem 1.9, pp. 6--7.
+
+\bibitem{Nat}
+M.~B. Nathanson, \emph{Additive number theory: Inverse problems and the
+  geometry of sumsets}, Graduate Texts in Mathematics, vol.~165, New York,
+  1996.
+
+\bibitem{NSS}
+E.~Neher, A.~Savage, and P.~Senesi, \emph{Irreducible finite-dimensional
+  representations of equivariant map algebras}, Preprint, arXiv:0906.5189v4;
+  published in Trans. Amer. Math. Soc. 364 (2012), Theorem 5.5, p. 17; Remark
+  5.7 and Corollary 5.8, p. 18; pages of the arXiv version.
+
+\bibitem{Rod}
+{\O}.~J. R{\o}dseth, \emph{On {F}reiman's 2.4-{T}heorem}, Skr. K. Nor. Vidensk.
+  Selsk. (2006), no.~4, 11--18.
+
+\bibitem{SchHall}
+O.~Schiffmann, \emph{Lectures on {H}all algebras}, Preprint,
+  arXiv:math/0611617v2, 2009, Theorem A.13 (Gabber--Kac), pp. 111--112; Example
+  A.15 (loop realization of affine algebras), pp. 113--114.
+
+\bibitem{SerZem}
+O.~Serra and G.~Z\'emor, \emph{Large sets with small doubling modulo $p$ are
+  well covered by an arithmetic progression}, Ann. Inst. Fourier (Grenoble)
+  \textbf{59} (2009), no.~5, 2043--2060.
+
+\bibitem{P2}
+R.~Sharma, \emph{The $3k-4$ conjecture modulo a prime for excess at most
+  three}, Preprint, Zenodo (2026), doi:10.5281/zenodo.25300490.
+
+\bibitem{LD}
+\bysame, \emph{The $3k-4$ conjecture modulo a prime for sets of density at most
+  $1/230$: a machine-checked proof}, Preprint, Zenodo (2026),
+  doi:10.5281/zenodo.25270429.
+
+\bibitem{EP63}
+\bysame, \emph{The $3k-4$ conjecture modulo a prime for sets of density at most
+  $4/63$}, Preprint, Zenodo (2026), doi:10.5281/zenodo.25316633.
+
+\bibitem{Sta96}
+Y.~Stanchescu, \emph{On addition of two distinct sets of integers}, Acta Arith.
+  \textbf{75} (1996), no.~2, 191--194.
+
+\bibitem{TaoCheb}
+T.~Tao, \emph{An uncertainty principle for cyclic groups of prime order},
+  Preprint, arXiv:math/0308286v6, 2004, Lemma 1.3, p. 3 (Chebotar\"ev's
+  theorem, with proof).
+
+\bibitem{Tao18}
+\bysame, \emph{An inverse theorem for an inequality of {K}neser}, Proc. Steklov
+  Inst. Math. \textbf{303} (2018), no.~1, 193--219.
+
+\bibitem{vNe}
+J.~van Neerven, \emph{Functional analysis}, Second edition, arXiv:2112.11166v8,
+  22 Oct 2026 (page numbers of that version), 2026.
+
+\bibitem{Ven19}
+T.~N. Venkataramana, \emph{Differential equations and monodromy}, 2019,
+  arXiv:1911.02840v1 [math.CA], 7 November 2019.
+
+\bibitem{Vos}
+A.~G. Vosper, \emph{The critical pairs of subsets of a group of prime order},
+  J. London Math. Soc. \textbf{31} (1956), 200--205.
+
+\end{thebibliography}

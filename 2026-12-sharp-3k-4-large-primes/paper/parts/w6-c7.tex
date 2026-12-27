@@ -1,0 +1,285 @@
+% Part III.3, Section 2: Step C7 (two components at four).
+\subsection{Two components at four}\label{sec:w6-C7}
+
+In this section the cores are labelled $A,B,C$ with numbers of components $m\le n\le l$, as in~\eqref{eq:w6-ratio}.
+We prove Step~\ref{C:two}: $m\ge3$.
+
+\begin{lemma}\label{lem:w6-mtwo}
+$m\ge2$.
+\end{lemma}
+
+\begin{proof}
+Suppose $A$ is a single arc; by Lemma~\ref{lem:w6-normal}(a) we may take $A=[0,1]$. Two single arcs of length one have
+a sum of length two, whereas $A+B$ and $A+C$ have length three (Lemma~\ref{lem:w6-cells}(a)); so $B$ and $C$ have at
+least two components each. Every component of $A+B$ is a union of cells $A+J=J+[0,1]$, $J$ a component of $B$
+(Lemma~\ref{lem:w6-cells}(b)), so it has length at least $1+|J|>1$ for some such $J$. As the total length is $3$, $A+B$ has
+at most two components, and so $C$ has at most two (Lemma~\ref{lem:w6-cells}(a)); likewise $B$ has at most two, using
+$A+C$. Thus $B$ and $C$ have exactly two components.
+
+After a translation as in Lemma~\ref{lem:w6-normal}(a) (of $B$ and $C$ by opposite amounts), $B=[0,a]\cup[t,t+b]$ with
+$a,b>0$, $a+b=1$ and $a<t<4-b$. Then $A+B=[0,1+a]\cup[t,t+1+b]$ has two components, so these arcs are disjoint:
+$1+a<t$ and $t+1+b<4$. By~\ref{Q:closed}, $-C$ is the closure of $\TT_4\setminus(A+B)$, that is
+$-C=[1+a,t]\cup[t+1+b,4]$, and
+\[
+C=[0,d]\cup[4-t,3-a],\qquad d=3-t-b>0,\quad c:=(3-a)-(4-t)=t-1-a>0,\quad c+d=1 .
+\]
+The four cells of $B+C$ are $[0,a+d]$, $[4-t,3]$ (as $(3-a)+a=3$), $[t,3]$ (as $t+b+d=3$) and
+$[4,4+b+c]=[0,b+c]$. Hence $B+C=[0,M]\cup[m',3]$ with $M=\max\{a+d,b+c\}$ and $m'=\min\{t,4-t\}$. Using $t=1+a+c$,
+$4-t=1+b+d$ and $a+b=c+d=1$,
+\[
+\begin{aligned}
+m'-M&=1+\min\{a+c,b+d\}-\max\{a+d,b+c\}\\
+&=1-\tfrac12\bigl(|(a-b)+(c-d)|+|(a-b)-(c-d)|\bigr)=1-\max\{|a-b|,|c-d|\}>0 ,
+\end{aligned}
+\]
+because $|a-b|<1$ and $|c-d|<1$. So the open arc $(M,m')\subseteq(0,3)$ misses $B+C$. But $B+C=\TT_4\setminus(-O_A)=
+\TT_4\setminus(-1,0)=[0,3]$ by~\ref{Q:closed}. This contradiction proves $m\ge2$.
+\end{proof}
+
+From now on suppose $m=2$; we derive a contradiction. By Lemma~\ref{lem:w6-normal}(a) we may write
+\begin{equation}\label{eq:w6-A}
+A=[0,a]\cup[t,t+b],\qquad a+b=1,\quad a\ge b>0,\quad a<t<4-b ,
+\end{equation}
+and we call $A_1=[0,a]$, $A_2=[t,t+b]$ the components of $A$.
+
+\subsubsection{At least three components on the two larger cores}\label{sec:w6-n3}
+
+Let $n\ge3$ (so also $l\ge3$). Put $Y=B$ and $W=-C$. By~\ref{Q:closed} for the pairs $(A,B)$ and $(A,C)$,
+\begin{equation}\label{eq:w6-YW}
+A+Y=\TT_4\setminus\inter W,\qquad W-A=-(A+C)=\TT_4\setminus\inter Y .
+\end{equation}
+As $0\in A$, $Y\subseteq A+Y$ misses $\inter W$, and likewise $W$ misses $\inter Y$. So the $n+l$ components of $Y$ and
+$W$ have pairwise disjoint interiors; list them in cyclic order as $I_1,\dots,I_{n+l}$ with real lifts
+$I_q=[x_q,y_q]$, $x_1<y_1\le x_2<y_2\le\dots\le x_{n+l}<y_{n+l}\le x_1+4$. Put $\gamma_q=x_{q+1}-y_q\ge0$ (indices modulo
+$n+l$, with $x_{n+l+1}=x_1+4$), the \emph{joint gaps}. Then $\sum_q\gamma_q=4-|Y|-|W|=2$. The open arc $(y_q,x_{q+1})$
+meets no $I_r$.
+
+\begin{lemma}\label{lem:w6-cost}
+\textup{(a)} If $I_q\subseteq Y$ and $I_{q+1}\subseteq W$, then $\gamma_q\ge a$.
+\textup{(b)} If $I_q,I_{q+1}$ are both components of $Y$, or both of $W$, then $\gamma_q>b$.
+\end{lemma}
+
+\begin{proof}
+(a) $y_q\in Y$, so $y_q+[0,a]\subseteq A+Y$ misses $\inter W\supseteq(x_{q+1},y_{q+1})$. If $\gamma_q<a$, the nonempty
+arc $(x_{q+1},\min\{y_{q+1},y_q+a\})$ lies in both, a contradiction.
+(b) Let $I_q,I_{q+1}\subseteq Y$. They are disjoint, so $\gamma_q>0$, and $(y_q,x_{q+1})$ is a gap of $Y$; its closure
+$\Gamma$ is a component of $\TT_4\setminus\inter Y=W-A$ by~\eqref{eq:w6-YW}. Take $x\in(y_q,x_{q+1})$ and write
+$x=w-u$ with $w\in W$, $u\in A$; let $W'$, $A'$ be the components of $W$, $A$ containing $w$, $u$. The arc $W'-A'$ has
+length $|W'|+|A'|\le2$ (\ref{arc:sum}), lies in $W-A$ and contains $x$, so it lies in $\Gamma$ (\ref{arc:sum}). Hence
+$\gamma_q=|\Gamma|\ge|W'|+|A'|\ge|W'|+b>b$. If $I_q,I_{q+1}\subseteq W$, the same argument with $A+Y=\TT_4\setminus
+\inter W$ and an arc $A'+Y'$ gives $\gamma_q>b$.
+\end{proof}
+
+Let $j$ be the number of indices $q$ with $I_q\subseteq Y$, $I_{q+1}\subseteq W$; it equals the number with
+$I_q\subseteq W$, $I_{q+1}\subseteq Y$, and $j\ge1$. Exactly $n-j$ components of $Y$ and $l-j$ of $W$ are followed by a
+component of the same set. By Lemma~\ref{lem:w6-cost},
+\begin{equation}\label{eq:w6-cost}
+2=\sum_q\gamma_q\ge ja+(n+l-2j)b,\qquad\text{with strict inequality if }n+l>2j .
+\end{equation}
+
+\begin{proposition}\label{prop:w6-n3}
+$n\ge3$ is impossible.
+\end{proposition}
+
+\begin{proof}
+\emph{$j\ge4$.} By~\eqref{eq:w6-cost} and $a\ge1/2$, $2\ge ja\ge4a\ge2$, so $j=4$, $a=b=1/2$, and $n+l=2j=8$; as
+$n,l\ge j$, $n=l=4$. Equality in~\eqref{eq:w6-cost} forces $\gamma_q=a=1/2$ when $I_q\subseteq Y$, $I_{q+1}\subseteq W$,
+and $\gamma_q=0$ when $I_q\subseteq W$, $I_{q+1}\subseteq Y$. So $Y+[0,1/2]$ is the union of the four arcs
+$[x_q,y_q+1/2]$, $I_q\subseteq Y$, which are pairwise disjoint, and has length $1+4\cdot\frac12=3$. It lies in the set
+$A+Y=\TT_4\setminus\inter W$, which also has length $3$ and is the closure of its interior. A closed subset of full
+measure of a set $E=\cl(\inter E)$ contains $\inter E$ (the difference is open in $\TT_4$ inside $\inter E$ and null),
+hence $E$. So $Y+[0,\frac12]=A+Y$. The same holds for $Y+[t,t+\frac12]=(Y+[0,\frac12])+t$, which lies in $A+Y$ and has
+length $3$. Thus $(A+Y)+t=A+Y$, so $\inter W$ and $W=\cl\inter W$ have the period $t$, and $t\not\equiv0$ by~\eqref{eq:w6-A}.
+Then $C=-W$ has a nonzero period, contrary to~\ref{Q:arcs}.
+
+\emph{$j=2$.} Then $n+l-2j\ge2>0$ and~\eqref{eq:w6-cost} gives $2>2a+2b=2$.
+
+\emph{$j=1$.} Now $n+l-2\ge4$. If some gap $\gamma_q$ between components of the same set were at least $a$, the three
+other such gaps, the gap of type (a) and this one would give $2>2a+3b=2+b$ (the gaps of type (b) exceed $b$ strictly). So all these gaps lie in $(b,a)$. The
+components of $W$ are consecutive in the cyclic order, so the gaps of $W$ are $l-1$ \emph{internal} gaps of lengths in
+$(b,a)$ and one \emph{external} gap, containing $Y$, whose closure $E_W$ has length $|E_W|<3-(l-1)b$. Let $y\in K_B$. By
+\ref{Q:traces}, $y+[0,a]\subseteq K_B+A=\TT_4\setminus\inter W$, which is the union of the closures of the gaps of $W$;
+the arc $y+[0,a]$ lies in one of them (\ref{arc:sum}), not in an internal one (too short), so in $E_W$. By~\ref{arc:contain},
+$K_B$ lies in a closed arc of length $|E_W|-a<3-(l-1)b-a$. Similarly, for $z\in K_C$, \ref{Q:traces} gives
+$z+A\subseteq K_C+A=\TT_4\setminus(-O_B)$, so $-z-[0,a]\subseteq\TT_4\setminus\inter Y$; the gaps of $Y$ are $n-1$
+internal ones, shorter than $a$, and an external one with closure $E_Y$, $|E_Y|<3-(n-1)b$; so $-z-[0,a]\subseteq E_Y$ and
+$K_C$ lies in a closed arc of length $|E_Y|-a<3-(n-1)b-a$. The two lengths total less than
+$6-(n+l-2)b-2a\le6-4b-2a=4-2b<4$, contrary to~\ref{Q:pair} with $h=1$.
+
+\emph{$j=3$.} If $n+l>6$, \eqref{eq:w6-cost} gives $2>3a+b=1+2a\ge2$. So $n=l=3$, the components alternate, and
+$3a\le2$; write $Y_1,Y_2,Y_3$ for the components of $Y$ and $G_i$ for the closure of the gap of $W$ containing $Y_i$.
+By~\eqref{eq:w6-YW} and Lemma~\ref{lem:w6-cells}(a), $G_1,G_2,G_3$ are the components of $A+B$, of total length $3$. The
+\emph{low cell} $Y_i+[0,a]$ contains $Y_i$, so lies in $G_i$. Write $G_i=[y-\delta_1,\,y'+a+\delta_2]$ where
+$Y_i=[y,y']$: here $\delta_1\ge0$ is the joint gap before $Y_i$ and $a+\delta_2$ the one after it
+(Lemma~\ref{lem:w6-cost}(a)), so $\delta_2\ge0$. Then $\sum_i(\delta_1+\delta_2)=\sum_i|G_i|-\sum_i(|Y_i|+a)=3-1-3a=2-3a\le b$,
+the last inequality because $3a+b=1+2a\ge2$.
+
+The \emph{high cell} $Y_i+[t,t+b]$ lies in one component $G_{H(i)}$. We claim $H(i)\ne i$. Otherwise,
+by~\ref{arc:contain} ($|G_i|<4$), $t$ has a representative $\tilde t$ with $y-\delta_1\le y+\tilde t$ and
+$y'+\tilde t+b\le y'+a+\delta_2$, so $\tilde t\in[-\delta_1,a-b+\delta_2]\subseteq[-b,a]$; but by~\eqref{eq:w6-A} no
+representative of $t$ lies in $[-b,a]$.
+
+Now use the contact distributions. For a right contact $(e_A,e_B,e_C)$ let $Y_i$ be the component of $B$ with right
+endpoint $e_B$ and $A'$ the component of $A$ with right endpoint $e_A$. By Lemma~\ref{lem:w6-cells}(c) the cell
+$Y_i+A'$ lies in the component $G_k$ attached to $e_C$ and has the same right endpoint. If $A'=A_1$ then $k=i$; if
+$A'=A_2$ then $k=H(i)\ne i$. Let $M^+_{ik}$ be three times the $\pi^+$-mass of the right contacts with $B$-endpoint
+on $Y_i$ and $C$-endpoint attached to $G_k$. By uniformity (\ref{Q:weights}), every row sum and every column sum of
+$M^+$ is $3\cdot\frac13=1$, the only possibly nonzero entries of row $i$ are $M^+_{ii}$ and $M^+_{i,H(i)}$, and the
+off-diagonal entries total $3\cdot\pi^+(e_A=t+b)=3\cdot\frac12=\frac32$. Since row $i$ and column
+$i$ both sum to one, the off-diagonal mass leaving $i$ equals the off-diagonal mass entering $i$: the numbers
+$M^+_{i,H(i)}$ form a circulation on the graph of the map $H$. The map $H$ of $\{1,2,3\}$ has no fixed point, so its graph
+has exactly one cycle, of length $\ell_H\in\{2,3\}$; a vertex off the cycle has no incoming edge, hence carries no mass;
+so the mass lies on the cycle, constant along it, equal to $\frac3{2\ell_H}<1$ on each cycle edge. Hence $M^+_{ii}>0$
+for every $i$ and $M^+_{i,H(i)}>0$ for every $i$ on the cycle. The same argument with left contacts and $\pi^-$ (left
+endpoints; Lemma~\ref{lem:w6-cells}(c) for left endpoints, with $A_1$, $A_2$ having left endpoints $0$, $t$) gives the
+same conclusions for a matrix $M^-$ with the same map $H$.
+
+So for every $i$ the low cell $Y_i+[0,a]$ and $G_i$ have the same right endpoint and the same left endpoint; as
+$Y_i+[0,a]\subseteq G_i$, they are equal, and $3=\sum_i|G_i|=\sum_i(|Y_i|+a)=1+3a$, so $a=2/3$, $b=1/3$. For $i$ on the
+cycle, $Y_i+[t,t+b]=G_{H(i)}$ in the same way, so $|Y_i|+b=|G_{H(i)}|=|Y_{H(i)}|+a$. Summing over the cycle, on which
+$H$ is a permutation, gives $\ell_Hb=\ell_Ha$, contrary to $a=2/3\ne1/3=b$.
+\end{proof}
+
+\subsubsection{Two components on the second core}\label{sec:w6-n2}
+
+Let $n=2$. By~\eqref{eq:w6-ratio} with $m=n=2$, $l\le3$, so $l\in\{2,3\}$. Write $B_1,B_2$ for the components of $B$.
+The four \emph{cells} are $A_r+B_s$ ($r,s\in\{1,2\}$), closed arcs of lengths $|A_r|+|B_s|$ totalling $4$; by
+Lemma~\ref{lem:w6-cells}(a),(b) each lies in one of the $l$ components of $A+B$, every component is the union of the cells
+it contains, and the total length of $A+B$ is $3$.
+
+\begin{lemma}\label{lem:w6-row}
+Let $U$ be the union of two disjoint nondegenerate closed arcs of total length $1$, and $0<u\le1$. Then
+$|U+[0,u]|>1+u$. Consequently, the union of the two cells in a row (or in a column) has length greater than
+$1+|A_r|$ (respectively $1+|B_s|$), and the two cells in a row (column) overlap in length less than $|A_r|$ ($|B_s|$).
+\end{lemma}
+
+\begin{proof}
+Let $U=[x_1,y_1]\cup[x_2,y_2]$ with $x_1<y_1<x_2<y_2<x_1+4$ and gaps $g_1=x_2-y_1>0$, $g_2=x_1+4-y_2>0$, $g_1+g_2=3$.
+Then $U+[0,u]=[x_1,y_1+u]\cup[x_2,y_2+u]$ has length $1+\min\{g_1,u\}+\min\{g_2,u\}$. If $g_1,g_2\ge u$ this is $1+2u$; if,
+say, $g_1<u$, then $g_2>3-u\ge u$ and it is $1+g_1+u$. Either way it exceeds $1+u$. A row is $A_r+B=B+[0,|A_r|]$ up to
+translation; the two cells of the row have lengths totalling $2|A_r|+1$, so their overlap is
+$2|A_r|+1-|A_r+B|<|A_r|$. Columns are the same with $A$ and $B$ exchanged.
+\end{proof}
+
+\begin{proposition}\label{prop:w6-l2}
+$n=l=2$ is impossible.
+\end{proposition}
+
+\begin{proof}
+Let $Q_1,Q_2$ be the components of $A+B$. \emph{No component contains a single cell.} Suppose $Q_1$ contains only the
+cell $A_r+B_s$, and let $\bar r,\bar s$ be the other indices. By Lemma~\ref{lem:w6-cells}(c), every right contact whose
+$C$-endpoint is attached to $Q_1$ uses the right endpoints of $A_r$ and $B_s$. These contacts have $\pi^+$-mass
+$\frac12$ (uniform marginal on the two components of $C$), which is the whole marginal mass of $A_r$ and of $B_s$. So
+the contacts attached to $Q_2$, of mass $\frac12$, use $A_{\bar r}$ and $B_{\bar s}$, and the cell $A_{\bar r}+B_{\bar s}$
+has the right endpoint of $Q_2$. The same argument with $\pi^-$ shows that it has the left endpoint of $Q_2$; as it lies in
+$Q_2$, it equals $Q_2$. Then $A+B=Q_1\cup Q_2$ is the union of two cells of lengths totalling $2$, while $|A+B|=3$.
+
+So each of $Q_1,Q_2$ contains exactly two cells. They are not the two rows: then $|A+B|=|A_1+B|+|A_2+B|>(1+a)+(1+b)=3$
+by Lemma~\ref{lem:w6-row}; nor the two columns, likewise. Hence $Q_1\supseteq A_1+B_1,A_2+B_2$ and
+$Q_2\supseteq A_1+B_2,A_2+B_1$ (after renaming $B_1,B_2$): each \emph{diagonal} pair of cells meets, being connected, and
+the two diagonals are disjoint.
+
+Translate $B$ and $C$ by opposite amounts (Lemma~\ref{lem:w6-normal}(a)) so that $B_1=[0,c]$, and write $d=1-c$,
+$A_2=[2+s,2+s+b]$, $B_2=[2+v,2+v+d]$ with real $s\in(a-2,2-b)$, $v\in(c-2,2-d)$, and $s'=s+b-a$, $v'=v+d-c$. In these
+real lifts the cell $A_2+B_2=[4+s+v,4+s+v+b+d]$ starts after $a+c$ and ends before $8$; it meets $A_1+B_1=[0,a+c]$, hence
+meets $[4,4+a+c]$, so $s+v\le a+c$ and $s+v+b+d\ge0$, and
+$Q_1=P:=[P_l,P_r]$ with
+\[
+P_l=\min\{0,s+v\}=\tfrac12(s+v-|s+v|),\qquad P_r=\max\{a+c,s+v+b+d\}=1+\tfrac12(s+v+|s'+v'|),
+\]
+using $a+c=1+\frac12(s+v-s'-v')$ and $s+v+b+d=1+\frac12(s+v+s'+v')$ (both from $a+b=c+d=1$). The cells $A_1+B_2=
+[2+v,2+v+a+d]$ and $A_2+B_1=[2+s,2+s+b+c]$ are disjoint from $Q_1\supseteq[0,a+c]$; their left ends $2+v\in(c,4)$, $2+s\in(a,4)$ are
+not in $[0,a+c]$, so lie in $(a+c,4)$, and being connected and disjoint from $[4,4+a+c]$, both real intervals lie in
+$(a+c,4)$. Hence $Q_2=2+Q$ with $Q=[Q_l,Q_r]$,
+\[
+Q_l=\min\{s,v\}=\tfrac12(s+v-|s-v|),\qquad Q_r=\max\{v+a+d,s+b+c\}=1+\tfrac12(s+v+|s'-v'|),
+\]
+using $v+a+d=a+c+v'$, $s+b+c=a+c+s'$. Since $|x+y|+|x-y|=2\max\{|x|,|y|\}$,
+\[
+3=|P|+|Q|=2+\max\{|s|,|v|\}+\max\{|s'|,|v'|\},\qquad\text{so}\qquad\max\{|s|,|v|\}+\max\{|s'|,|v'|\}=1 .
+\]
+\emph{Doubling.} If $U\subseteq\TT_4$ is contained in the image of $I\cup(I+2)$ for a real interval $I$ of length
+$\lambda\le1$, then $2U$ lies in the image of $2I$, a closed arc of length $2\lambda\le2$. Now $A=[0,a]\cup([s,s+b]+2)$, and $[0,a]\cup[s,s+b]\subseteq[\min\{0,s\},\max\{a,s+b\}]$, a real interval of
+length $\max\{a,s'+a\}-\min\{0,s\}=\frac12(1+|s|+|s'|)\le1$ (using $a=\frac12(1+s-s')$). Hence $2A$ lies in a closed arc of
+length at most $2$; likewise $2B$, using $(v,v')$. By~\ref{Q:closed}, $-C$ is the closure of
+$\TT_4\setminus(A+B)$. As $P_l\le0<a+c\le P_r$ and $2+Q$ is a real interval in $(a+c,4)$ whose image misses $P$, we have
+$2+Q\subseteq(P_r,4+P_l)$, and so $-C=[P_r,2+Q_l]\cup[2+Q_r,4+P_l]$. Both $[P_r,2+Q_l]$ and $[Q_r,2+P_l]$ lie in the real interval
+$[\min\{P_r,Q_r\},\,2+\max\{P_l,Q_l\}]$, of length
+\[
+1-\tfrac12\bigl(\min\{|s+v|,|s-v|\}+\min\{|s'+v'|,|s'-v'|\}\bigr)\le1 .
+\]
+So $2(-C)$, hence $2C$, lies in a closed arc of length at most $2$. This contradicts~\ref{Q:W} with $h=2$.
+\end{proof}
+
+\begin{proposition}\label{prop:w6-l3}
+$n=2$, $l=3$ is impossible.
+\end{proposition}
+
+\begin{proof}
+\emph{The cells.} With four cells of total length $4$ in three components of total length $3$, one component contains two
+cells and the others one each, and the two cells overlap in length exactly $1$. They are not in a common row or column
+(Lemma~\ref{lem:w6-row}: the overlap would be less than $|A_r|<1$ or $|B_s|<1$). So they are opposite, with lengths
+totalling $2$ and overlap $1$; each has length at least the overlap, so both have length $1$, and two arcs of length $1$
+meeting in length $1$ coincide. Renaming $B_1,B_2$ if necessary, $A_1+B_2=A_2+B_1$. Write $B_1=[\beta_1,\beta_1+c]$ and
+$B_2=[\beta_2,\beta_2+d]$. Equal lengths give $a+d=b+c$; with $a+b=c+d=1$ this gives $c=a$, $d=b$; equal left endpoints
+give $\beta_2=t+\beta_1$. So $B=A+\beta_1$. Translating $B$ by $-\beta_1$ and $C$ by $\beta_1$ we get $B=A$.
+
+\emph{Reversal.} The operation of Lemma~\ref{lem:w6-normal}(b) followed by translations of $A$ and $B$ by $a$ and of
+$C$ by $-2a$ keeps $B=A$ and the form~\eqref{eq:w6-A}, and replaces $t$ by $4+a-b-t$:
+$-A+a=[0,a]\cup[4+a-b-t,4+a-t]$. As the two values of $t$ add up to $4+a-b$, we may assume $t\le2+\frac12(a-b)$.
+
+\emph{The sum.} Now $A+B$ has the three components $[0,2a]$, $[t,t+1]$, $[2t,2t+2b]$. Disjointness of the first two gives
+$2a<t$, so $t>1$ and $2t>t+1$. If $2t\ge4$, then $2t-4\in[0,a-b]\subseteq[0,2a]$ and $[2t,2t+2b]$ meets $[0,2a]$; so $2t<4$,
+and disjointness from $[4,4+2a]$ gives $2t+2b<4$, i.e.\ $t<1+a$. Thus
+\begin{equation}\label{eq:w6-S}
+S:=A+B=[0,2a]\cup[t,t+1]\cup[2t,2t+2b],\qquad 2a<t<1+a .
+\end{equation}
+
+\emph{A point of a trace outside the cores.} $A$ and $B$ lie in $[0,t+b]$, of length $t+b<2$. By~\ref{Q:pair} with $h=1$,
+$K_A$ and $K_B$ cannot both equal the cores; let $w\in(K_A\setminus A)\cup(K_B\setminus B)$. By~\ref{Q:traces} and
+\ref{Q:closed}, $K_A+B=K_B+A=\TT_4\setminus(-O_C)=S$, so $w+A\subseteq S$. The arc $w+[0,a]$ lies in one component of $S$.
+If it lies in $[0,2a]$ then $w\in[0,a]\subseteq A$; if in $[t,t+1]$ then $w\in[t,t+b]\subseteq A$ (\ref{arc:contain});
+both are excluded. So $w+[0,a]\subseteq[2t,2t+2b]$, which needs $a\le2b$ and gives $w\in I_1:=[2t,2t+2b-a]$. Likewise the
+arc $w+[t,t+b]$ lies in one component of $S$: in $[t,t+1]$ it would give $w\in[0,a]$, and in $[2t,2t+2b]$ it would give
+$w\in[t,t+b]$, both in $A$. So $w+[t,t+b]\subseteq[0,2a]$, i.e.\ $w\in I_2:=[4-t,4+2a-t-b]$. Hence $w\in I:=I_1\cap I_2$, and
+conversely every $w'\in I$ satisfies $w'+A\subseteq S$. Note $I_1\cap A=\emptyset$, since $t+b<2t$ and $2t+2b-a<4$.
+
+\emph{$I$ is a point.} By~\ref{arc:meet} ($|I_1|+|I_2|=a+b<4$), $I$ is a closed arc or a point. Suppose $I$ contains a
+nonempty open arc $J$. For $w'\in J$, $w'+B\subseteq\TT_4\setminus(-O_C)$, i.e.\ $-w'\notin B+O_C$. So the open set $-J$
+misses $B+O_C$, hence its closure, which contains $B+C$ ($C=\cl O_C$, $B$ compact). But $J\cap A=\emptyset$, so
+$-J\subseteq\TT_4\setminus(-O_A)=B+C$ by~\ref{Q:closed}; a contradiction. So $I=\{w\}$.
+
+If $2b>a$, both $I_1$ (of length $2b-a>0$) and $I_2$ (of length $2a-b\ge a>0$) are nondegenerate and meet in one point, which is then an
+endpoint of both, the arcs lying on opposite sides of it: $2t+2b-a\equiv4-t$ or $2t\equiv4+2a-t-b$, i.e.\
+$3t\equiv2+3a$ or $3t\equiv3+3a\pmod4$. As $3t\in(6a,3+3a)$ and $6a\ge3$, the only possibility is $3t=2+3a$ (which forces
+$a<2/3$). Otherwise $2b=a$, i.e.\ $a=\frac23$, $b=\frac13$.
+
+\emph{Tripling.} By~\ref{Q:closed}, $-C$ is the closure of $\TT_4\setminus S$:
+$-C=[2a,t]\cup[t+1,2t]\cup[2t+2b,4]$.
+\begin{itemize}
+\item If $a=\frac23$: $t\in(\frac43,\frac53)$, and $s:=3t-4\in(0,1)$. Then $3[0,a]=[0,2]$ and $3[t,t+b]=[s,s+1]\subseteq[0,2]$, so
+$3A=3B\subseteq[0,2]$. Also $3[2a,t]=[4,3t]=[0,s]$, $3[t+1,2t]=[s-1,2s]$ (as $3t+3=s+7$, $6t=2s+8$) and
+$3[2t+2b,4]=[2s-2,0]$ (as $6t+2=2s+10$); all lie in $[2s-2,2s]$. So $3C$ lies in an arc of length $2$.
+\item If $3t=2+3a$: $3[0,a]=[0,3a]$ and $3[t,t+b]=[2+3a,5]=[3a-2,1]$, so $3A=3B\subseteq[3a-2,3a]$. Also
+$3[2a,t]=[6a,2+3a]$, $3[t+1,2t]=[5+3a,4+6a]=[1+3a,6a]$ and $3[2t+2b,4]=[10,12]=[2,4]$; as $a\in[\frac12,\frac23)$ these lie in
+$[2,4]$. So $3C$ lies in an arc of length $2$.
+\end{itemize}
+Both cases contradict~\ref{Q:W} with $h=3$.
+\end{proof}
+
+\begin{proposition}[Step~\ref{C:two}]\label{prop:w6-C7}
+Every core has at least three components.
+\end{proposition}
+
+\begin{proof}
+$m\ge2$ by Lemma~\ref{lem:w6-mtwo}. If $m=2$, then $n\ge3$ is excluded by Proposition~\ref{prop:w6-n3}, and $n=2$ (with
+$l\in\{2,3\}$ by~\eqref{eq:w6-ratio}) by Propositions~\ref{prop:w6-l2} and~\ref{prop:w6-l3}.
+\end{proof}
+
+\begin{remark}\label{rem:w6-C7inputs}
+Step~\ref{C:two} uses only~\ref{Q:arcs}--\ref{Q:weights}: the closed sums of Step~\ref{C:circle}, the traces of
+Step~\ref{C:compact}, the absence of simultaneous semicircles (Step~\ref{C:windows} at $L=4$), the pair bound coming
+from~\ref{E:diam} of Step~\ref{C:ext}, and the contact distributions of Step~\ref{C:above}. It uses neither correction of
+the conjecture directly. The lower bound $m\ge2$ is derived here from the closed sums (Lemma~\ref{lem:w6-mtwo}); it is not
+part of the statement of Step~\ref{C:windows}.
+\end{remark}

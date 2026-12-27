@@ -1,0 +1,316 @@
+% Part W9, slice 1: the projection loss, Proposition \ref{prop:loss}, parts (i)--(iii).
+%
+% New notation in this slice (in addition to Sections 2--3 and to Part III.1):
+%   s = the least of the three sizes of the extremal failure T;
+%   for a minimizing normalized lift (A,B) (Definition \ref{def:normlift}) with l=m:
+%       u=|A|-1, v=|B|-1, \Lambda=P\cup Q, \lambda=|\Lambda|, n_x=|T_0\cap(x+m\ZZ)|,
+%       \beta=\sum_{x\in D\setminus\Lambda}(n_x-1) (the "extra representatives");
+%   \rho_d(X)=|\{x\in X:x-d\notin X\}| for a finite X\subseteq\ZZ and an integer d\ge1 (ordinary runs).
+
+\subsubsection{The projection loss: proof of Proposition~\ref{prop:loss}}\label{sec:w9-loss}
+
+In this subsection we prove Proposition~\ref{prop:loss}. Its proof has three parts:
+\begin{enumerate}[label=(\roman*)]
+\item $e(X,Y)\ge2$;
+\item $e(X,Y)\ge s-r-1$, where $s$ is the least of the three sizes, also when $X$ and $Y$ are translates;
+\item $e(X,Y)\ne2$.
+\end{enumerate}
+Parts (i) and (ii) are Theorem~\ref{thm:split} and Proposition~\ref{prop:threshold}. Part (iii) is the
+proposition that closes the subsection on projection loss two (``part (iii) of
+Proposition~\ref{prop:loss}'', Proposition~\ref{prop:w4b-iii}). That subsection takes five statements
+(I1)--(I5), a quotient lemma, a lemma on two singletons and an ``integer consequence'' of the threshold
+argument as inputs. Below we prove the inputs that have no proof elsewhere in the text, namely
+Lemmas~\ref{lem:w9-2s}, \ref{lem:w9-eqsize} and~\ref{lem:w9-intthr}, and we check every input against the
+statement that supplies it (Proposition~\ref{prop:w9-inputs}). Throughout, $T$ is an extremal failure with
+$r\ge1$; the sizes of its sets are at least $R=r+3\ge4$.
+
+\paragraph{Two singletons.}
+A \emph{height} on a pair $(U,V)$ of subsets of an abelian group is a pair of maps $f:U\to\mathbb Q$,
+$g:V\to\mathbb Q$ with $f(x)+g(y)=f(x')+g(y')$ whenever $x+y=x'+y'$ ($x,x'\in U$, $y,y'\in V$); it is
+\emph{nonconstant} if $f$ or $g$ is nonconstant.
+
+\begin{lemma}[two singletons]\label{lem:w9-2s}
+Let $G$ be a finite cyclic group, $K\subseteq G$ with $0\in K$ and $|K|=k\ge1$, and $\alpha\ne\beta$ two
+elements of $G\setminus K$. Put $U=K\cup\{\alpha\}$, $V=K\cup\{\beta\}$ and $\gamma=\alpha+\beta$, and
+suppose that $\gamma$ has the single representation $\alpha+\beta$ in $U+V$, that $|U+V|=2k+1$, and that
+$K+K\subseteq K\cup\{\alpha,\beta\}$. Then $(U,V)$ has a nonconstant height.
+\end{lemma}
+
+\begin{proof}
+If $k=1$ then $|V|=2$, $0\in V$, $|U|=2$ and $|U+V|=3=|U|+|V|-1$, and Lemma~\ref{lem:qlemma}(0) gives the
+height. (In fact $k=1$ does not occur: $|U+V|=|\{0,\alpha,\beta,\alpha+\beta\}|=3$ forces $\alpha+\beta=0=0+0$, a second
+representation of $\gamma$.) Let $k\ge2$. Since $0\in K$, $K\subseteq K+K$; so $K+K$ is one of $K$, $K\cup\{\alpha\}$,
+$K\cup\{\beta\}$, $K\cup\{\alpha,\beta\}$. We first note: \emph{$\gamma\notin K\cup(\alpha+K)\cup(\beta+K)$}.
+Indeed, if $\gamma\in K$ then $\gamma=\gamma+0$ with $\gamma\in U$, $0\in V$, and this representation is
+different from $(\alpha,\beta)$ because $0\ne\beta$ ($\beta\notin K$); if $\gamma=\alpha+x$ with $x\in K$,
+then $(\alpha,x)$ is a representation with $x\ne\beta$; if $\gamma=x+\beta$ with $x\in K$, then $x\ne\alpha$.
+
+\emph{Case $K+K=K$.} Then $K$ is a subgroup (a finite subset containing $0$ and closed under addition), and
+$\alpha,\beta,\gamma\notin K$. In $G/K$ the images of $U,V$ are $\{0,\bar\alpha\}$ and $\{0,\bar\beta\}$ with
+$\bar\alpha,\bar\beta,\bar\alpha+\bar\beta\ne0$. Put $f(0)=g(0)=0$, $f(\bar\alpha)=g(\bar\beta)=1$. The four sums
+are $0$, $\bar\alpha$, $\bar\beta$, $\bar\alpha+\bar\beta$; the last differs from the other three, and the
+only possible coincidence, $\bar\alpha=\bar\beta$, joins two sums of height $1$. So $(f,g)$ is a height on
+the images, nonconstant, and composed with the quotient map it is a nonconstant height on $(U,V)$.
+
+\emph{Case $K+K=K\cup\{\alpha\}$} (the case $K\cup\{\beta\}$ is the same with the roles of $U$ and $V$
+exchanged). Suppose first $k\ge3$. Then $|K+K|=k+1<2k-1$, so by Kneser's theorem
+(\cite[Theorem~A, p.~3]{LevCrit}, quoted before Lemma~\ref{lem:qlemma}) $H'=\pi(K+K)$ is nonzero, say of
+order $h'\ge2$, and $|K+K|=2|K+H'|-h'$. If $K$ meets $t$ cosets of $H'$, then $(2t-1)h'=k+1\le th'+1$, so
+$(t-1)h'\le1$ and $t=1$. Hence $|K+K|=h'$, and $K+K$, being $H'$-periodic and containing $0$, equals $H'$.
+So $U=K\cup\{\alpha\}=H'$ is a subgroup, and $\beta\notin U$ (as $\beta\notin K$ and $\beta\ne\alpha$). In
+$G/U$ the images of $U,V$ are $\{0\}$ and $\{0,\bar\beta\}$ with $\bar\beta\ne0$; $f(0)=0$, $g(0)=0$,
+$g(\bar\beta)=1$ is a nonconstant height (the two sums are distinct). Now let $k=2$, $K=\{0,x\}$; then
+$\alpha=2x\notin K$, so $x\ne0$ and $2x\ne0$. If $3x=0$, $U=\{0,x,2x\}$ is a subgroup and we conclude as for
+$k\ge3$. Otherwise $U+K=\{0,x,2x,3x\}$ has four elements, and
+$U+V=(U+K)\cup\{\beta,\beta+x,\gamma\}$ with $\gamma=\beta+2x\notin U+K$ by the note above. As
+$|U+V|=5$, $\beta$ and $\beta+x$ lie in $\{0,x,2x,3x\}$. Since $\beta\notin U$, $\beta=3x$, and then
+$4x=\beta+x\in\{0,x,2x,3x\}$; as $x\ne0$, $2x\ne0$ and $3x\ne0$, we get $4x=0$. Then $\gamma=2x+3x=x=0+x$
+with $0\in U$, $x\in V$, a representation different from $(\alpha,\beta)$: a contradiction.
+
+\emph{Case $K+K=K\cup\{\alpha,\beta\}$.} Then
+\[
+3K=(K+K)+K=(K+K)\cup(\alpha+K)\cup(\beta+K),\qquad U+V=(K+K)\cup(\alpha+K)\cup(\beta+K)\cup\{\gamma\},
+\]
+and $\gamma\notin3K$ by the note above (as $K+K\subseteq K\cup\{\alpha,\beta\}$ and $\gamma\ne\alpha,\beta$
+because $\alpha,\beta\ne0$). So $|3K|=2k<|K+K|+|K|-1=2k+1$, and by Kneser's theorem $H'=\pi(3K)$ has order
+$h'\ge2$. Let $K$ meet $t$ cosets of $H'$, and write bars for images in $G/H'$. The image $\overline{3K}$ is
+aperiodic (a period of it lifts to a period of the $H'$-periodic set $3K$ strictly containing $H'$), hence
+so is $\overline{K+K}$ (a period of $\overline{K+K}$ is a period of $\overline{K+K}+\bar K=\overline{3K}$).
+For an aperiodic sumset Kneser's theorem gives $|X+Y|\ge|X|+|Y|-1$; so
+$|\overline{K+K}|\ge2t-1$ and $|\overline{3K}|\ge|\overline{K+K}|+t-1\ge3t-2$. As $3K$ is $H'$-periodic,
+$2k=|3K|=h'|\overline{3K}|\ge(3t-2)h'$, while $k\le th'$; so $2th'\ge(3t-2)h'$ and $t\le2$. If $t=1$ then
+$K\subseteq H'$ (as $0\in K$), so $\alpha,\beta\in K+K\subseteq H'$ and $\gamma\in H'\subseteq3K$ ($3K$ is
+$H'$-periodic and contains $0$): a contradiction. If $t=2$ then $2k\ge4h'$ and $k\le2h'$ give $k=2h'$, so
+$K=H'\cup(x+H')$ for some $x\notin H'$, and $K+K\supseteq2x+H'$. If $2x+H'$ were $H'$ or $x+H'$ we would have
+$K+K=K$; so $2x+H'\subseteq(K+K)\setminus K=\{\alpha,\beta\}$, whence $h'=2$ and $\{\alpha,\beta\}=2x+H'$.
+The classes $\bar0,\bar x,2\bar x,3\bar x$ are full in $3K$ (they are full in $K+K+K$), and
+$\gamma\in4x+H'$; as $\gamma\notin3K$, $4\bar x\notin\{\bar0,\bar x,2\bar x,3\bar x\}$, so $\bar x$ has order
+at least five. The images of $U$ and $V$ are both $\{\bar0,\bar x,2\bar x\}$, and $f(i\bar x)=g(i\bar x)=i$
+($i=0,1,2$) is a height, because the sums $i\bar x$, $0\le i\le4$, are distinct; it is nonconstant.
+\end{proof}
+
+\paragraph{Sizes of a minimizing lift with equal diameters.}
+
+\begin{lemma}[equal diameters: both sizes]\label{lem:w9-eqsize}
+Let $T$ be an extremal failure with $r\ge1$, $X,Y$ its two smaller sets, $e=e(X,Y)$, and $(A,B)$ a
+minimizing normalized lift (Definition~\ref{def:normlift}) with $l=m$, the names chosen so that
+$|A|\le|B|$. Then $|B|\le r+e+2$; also $|A|\le r+e+2$.
+\end{lemma}
+
+\begin{proof}
+Write $a=|A|$, $b=|B|$, $c=|Z|$ for the third set $Z$, $R'=r+e+2$, $T_0=A+B$, and $P,Q,D=P+Q$ for the
+reductions of $A,B,T_0$ modulo $m$. As $a=\min\{|X|,|Y|\}=s$, the least size of $T$,
+Theorem~\ref{thm:minimum}(b) gives $a\le r+e+2=R'$ in both of its cases (also when $X,Y$ are translates).
+Suppose $b\ge R'+1$; we derive a contradiction.
+
+\emph{Data.} Since $l=m$, $0,m\in A\cap B$ and $A\cup B\subseteq[0,m]$, so $u:=|P|=a-1$ and $v:=|Q|=b-1$,
+with $u\le R'-1$ and $v\ge R'$. Put $\Lambda=P\cup Q$ and $\lambda=|\Lambda|\ge v$. By
+Lemma~\ref{lem:minheights}(a),
+\begin{equation}\label{eq:w9-eq-data}
+|T_0|\le a+b+r+e,\qquad 2m=l+m\ge p+e-1\ge a+2b+r+e-1=u+2v+R',
+\end{equation}
+where $p=a+b+c+r\ge a+2b+r$ because $c\ge b$. By Lemma~\ref{lem:minheights}(c), $\Lambda$ generates
+$\ZZ/m\ZZ$, and no height on $(P,Q)$, or on the pair of their images in a quotient of $\ZZ/m\ZZ$, is
+nonconstant. Every contradiction below is with this statement, possibly after exchanging the two
+components of the height (a height on $(V',U')$ is a height on $(U',V')$ with the components exchanged).
+
+\emph{Counting.} For $x\in\ZZ/m\ZZ$ let $n_x=|T_0\cap(x+m\ZZ)|$. Then $n_0\ge3$ ($0,m,2m\in T_0$), $n_x\ge2$
+for $x\in\Lambda\setminus\{0\}$ (if $w\in[1,m-1]$ represents $x$ and lies in $A$, then $w+0$ and $w+m$ lie in
+$T_0$ as $0,m\in B$; similarly if $w\in B$), and $n_x\ge1$ for $x\in D$; and $\Lambda\subseteq D$ as $0\in
+P\cap Q$. With $\beta=\sum_{x\in D\setminus\Lambda}(n_x-1)\ge0$, summing gives $|T_0|\ge|D|+\lambda+1+\beta$.
+Write $\lambda=v+s_1$ and $v=R'+s_2$ with $s_1,s_2\ge0$, and $s=s_1+s_2$. By \eqref{eq:w9-eq-data},
+\begin{equation}\label{eq:w9-eq-budget}
+|D|+\beta\le a+b+r+e-\lambda-1=u+v+R'-1-\lambda=u+v-1-s .
+\end{equation}
+Also $|D|\le m-2$: by \eqref{eq:w9-eq-budget} $|D|\le u+v-1-s_2=u+R'-1$, and by \eqref{eq:w9-eq-data}
+$2m\ge u+2v+R'\ge u+3R'\ge2(u+R')+1$ (as $u\le R'-1$), so $m\ge u+R'+1$.
+
+\emph{Fibre bound.} For a subgroup $H$ of $\ZZ/m\ZZ$ of order $h$ and cosets $X',Y'$ of $H$, let $A_{X'}$,
+$B_{Y'}$ be the sets of elements of $A$, $B$ with residues in $X'$, $Y'$. By Lemma~\ref{lem:intequal}
+$A_{X'}+B_{Y'}\subseteq T_0$ has at least $|A_{X'}|+|B_{Y'}|-1$ elements, with residues in $X'+Y'$; if
+$X'+Y'$ does not meet $\Lambda$, these residues lie in $D\setminus\Lambda$ and the class $X'+Y'$ contributes
+at least $|A_{X'}|+|B_{Y'}|-1-h$ to $\beta$. Different classes contribute to disjoint parts of the sum
+$\beta$. Note $|A_{X'}|\ge|P\cap X'|$ and $|B_{Y'}|\ge|Q\cap Y'|$.
+
+By \eqref{eq:w9-eq-budget}, $|D|\le|P|+|Q|-1$, so Kneser's theorem applies to $(P,Q)$.
+
+\emph{$D$ aperiodic.} Then $|D|=u+v-1$ (Kneser), so by \eqref{eq:w9-eq-budget} $s=0$ and $\beta=0$; in
+particular $\lambda=v$, that is $P\subseteq Q$, and $\Lambda=Q$. Kemperman's theorem
+(Proposition~\ref{prop:kemperman}) applies to $(P,Q)$, since $|D|\le|P|+|Q|-1$ and $\pi(D)=\{0\}$. If
+$(P,Q)$ is elementary: type (I) needs $\min\{u,v\}=1$, but $u=a-1\ge3$; in type (II), $P$ and $Q$ are
+progressions $p_0+\{0,d,\dots,(u-1)d\}$, $q_0+\{0,d,\dots,(v-1)d\}$ with $\operatorname{ord}d\ge u+v-1$, and
+$f(p_0+id)=i$, $g(q_0+jd)=j$ is a nonconstant height (if $x+y=x'+y'$ then $(i+j)d=(i'+j')d$ with
+$0\le i+j,i'+j'\le u+v-2<\operatorname{ord}d$, so $i+j=i'+j'$); in types (III) and (IV), $P$ and $Q$ lie in
+cosets of a subgroup $H''$ which contain $0$, so $P\cup Q\subseteq H''$ and $H''=\ZZ/m\ZZ$ by generation, and
+then $D=\ZZ/m\ZZ$ (type III) or $|D|=m-1$ (type IV), both against $|D|\le m-2$. Otherwise there are a
+subgroup $\{0\}\ne H\ne\ZZ/m\ZZ$ of order $h$ and $P_0\subseteq P$, $Q_0\subseteq Q$ as in (i)--(iv) of
+Proposition~\ref{prop:kemperman}; let $U,V$ be the images of $P,Q$ in $\ZZ/m\ZZ/H$ and $\alpha,\beta'$ the
+classes of $P_0,Q_0$. Then $|U+V|=|U|+|V|-1$, $\alpha+\beta'$ has a unique representation in $U+V$, and
+$U\subseteq V$ (as $P\subseteq Q$). For $X'\in U\setminus\{\alpha\}$ the fibre $P\cap X'$ lies in the union of
+cosets $P\setminus P_0$ and is nonempty, so it is the full coset; likewise for $Y'\in V\setminus\{\beta'\}$.
+If such $X'+Y'$ did not meet $\Lambda=Q$, that is, were not in $V$, the fibre bound would give $\beta\ge
+2h-1-h\ge1$. Hence $(V\setminus\{\beta'\})+(U\setminus\{\alpha\})\subseteq V$. As $\Lambda$ generates and $H$
+is proper, $|V|=|U\cup V|\ge2$; $0\in U$. Lemma~\ref{lem:qlemma}(2), applied to the pair $(V,U)$ with the
+elements $\beta'\in V$, $\alpha\in U$, gives a nonconstant height on $(V,U)$: a contradiction.
+
+\emph{$D$ periodic.} Let $H=\pi(D)$, of order $h\ge2$, $U,V$ the images of $P,Q$ in $\ZZ/m\ZZ/H$,
+$u'=|U|$, $v'=|V|$, and $i=u'h-u$, $j=v'h-v$ the numbers of points missing from $P$, $Q$ in the classes
+they meet. By Kneser's theorem $|D|=(u'+v'-1)h=u+v+i+j-h$, and $U+V$ is aperiodic (a nonzero period of
+$U+V$ would lift to a period of $D$ strictly larger than $H$) with $|U+V|=u'+v'-1$. By
+\eqref{eq:w9-eq-budget},
+\begin{equation}\label{eq:w9-eq-per}
+\beta\le h-1-i-j-s .
+\end{equation}
+Both $U$ and $V$ contain $0$, and $|U\cup V|\ge2$. If $v'\le2\le u'$, Lemma~\ref{lem:qlemma}(0) applied to
+$(U,V)$ gives a nonconstant height; if $u'\le2\le v'$, the same applied to $(V,U)$. If $u'=v'=1$ then
+$|U\cup V|=1$, impossible. So $u',v'\ge3$.
+
+If $U\not\subseteq V$, a class $X'\in U\setminus V$ carries at least $h-i$ points of $P$, none of $Q$; so
+$\lambda\ge v+h-i$, $s\ge s_1\ge h-i$, and \eqref{eq:w9-eq-per} gives $\beta\le-1-j<0$: impossible. Hence
+$U\subseteq V$, the classes meeting $\Lambda$ are those of $V$, and $(U+V)\setminus V$ has $u'-1\ge2$
+elements. Each $\kappa\in(U+V)\setminus V$ has a representation $\kappa=X'+Y'$ ($X'\in U$, $Y'\in V$), and
+the fibre bound gives it a contribution at least $(h-i)+(h-j)-1-h=h-1-i-j$. So $2(h-1-i-j)\le\beta\le
+h-1-i-j-s$, whence $h-1-i-j\le-s\le0$; as $i+j+s\le h-1$ by \eqref{eq:w9-eq-per}, we get $h-1-i-j=0$, $s=0$
+and $\beta=0$. Then for every $\kappa\in(U+V)\setminus V$ and every representation $\kappa=X'+Y'$,
+$|A_{X'}|+|B_{Y'}|\le h+1=2h-i-j$; since $|A_{X'}|\ge h-i_{X'}\ge h-i$ and $|B_{Y'}|\ge h-j_{Y'}\ge h-j$, where
+$i_{X'},j_{Y'}$ are the numbers of points missing over $X'$, $Y'$, we get $i_{X'}=i$ and $j_{Y'}=j$.
+
+If $j>0$, all $j$ missing points of $Q$ lie over one class $\beta_0\in V$, and every representation of every
+$\kappa\in(U+V)\setminus V$ has $Y'=\beta_0$; so $(V\setminus\{\beta_0\})+U\subseteq V$, and
+Lemma~\ref{lem:qlemma}(1), applied to $(V,U)$ with $\beta_0\in V$ ($|V|\ge3$, $0\in U$,
+$|V+U|=|V|+|U|-1$), gives a nonconstant height. If $j=0$, then $i=h-1\ge1$, all missing points of $P$ lie
+over one class $\alpha_0\in U$, and every representation of every $\kappa\notin V$ has $X'=\alpha_0$; so
+$(U\setminus\{\alpha_0\})+V\subseteq V$. The set $U\setminus\{\alpha_0\}$ has $u'-1\ge2$ elements, so it
+contains some $x\ne0$, and $x+V\subseteq V$ forces $x+V=V$. Then $V$, and hence $U+V$, is $x$-periodic,
+contradicting the aperiodicity of $U+V$.
+
+So $b\le R'$; and $a\le b$.
+\end{proof}
+
+\paragraph{The integer consequence of the threshold argument.}
+
+\begin{lemma}[integer threshold]\label{lem:w9-intthr}
+Let $W\subseteq\ZZ$ be finite with $\min W=0$, $\max W=m$, $\gcd W=1$, $w=|W|\ge14$ and $|W+W|\le3w-2$, and
+suppose that every $f:W\to\mathbb Q$ such that $f(x)+f(y)$ depends only on $x+y$ is affine. If $m\ge2w$,
+then $m=2w$ and $\rho_d(W)\le3$ for some integer $1\le d\le m$.
+\end{lemma}
+
+\begin{proof}
+Put $A=W$, $a=w$, $u=a-1$, $T_0=A+A$, $P=A\bmod m$, $D=P+P$. We first check that $A$ has properties
+(a)--(d) of Lemma~\ref{lem:thconf}. (a) $0,m\in A$, $\gcd A=1$, and $P$ generates $\ZZ/m\ZZ$ (an integer
+combination of elements of $A$ equals $1$); $|T_0|\le3a-2$ by hypothesis. (b) $2m\ge4a>4a-3$. (c) For $x\in A$,
+$x=x+0$ and $x+m$ lie in $T_0$, and $0,m,2m\in T_0$; a class modulo $m$ has at most three representatives in
+$[0,2m]$, and only the class $0$ can have three; so $|T_0|-|D|\ge u+1=a$, whence $|D|\le2u<m$, and the number
+of classes outside $P$ with two representatives in $T_0$ is at most $|T_0|-|D|-a\le2u-|D|$. (d) If $P'$ is the
+image of $P$ in a quotient of $\ZZ/m\ZZ$ and $f:P'\to\mathbb Q$ has $f(x)+f(y)$ depending only on $x+y$, then
+$f$ composed with the reduction $A\to P'$ has the same property on $A$, so it is affine on $A$; it takes equal
+values at $0$ and $m$, so it is constant, and since $A$ maps onto $P'$, $f$ is constant.
+
+The statements proved in Lemmas~\ref{lem:thperiodic}, \ref{lem:thcrit}, \ref{lem:th2u}, \ref{lem:th2uend}
+and~\ref{lem:thlast} are about ``the threshold configuration'', the set $A$ of Lemma~\ref{lem:thconf}. We
+have checked line by line that their proofs use about $A$ only the following: properties (a)--(d) of
+Lemma~\ref{lem:thconf}; the inequality $m\ge2a$ (Lemma~\ref{lem:thcrit}; it is obtained there from
+Lemma~\ref{lem:thshort}, which we do not use) or $m\ge2a+1$ (Lemmas~\ref{lem:th2u}, \ref{lem:th2uend}, which
+use it as $|D|=2u\le m-3$); the lower bound ``$a$ large'', in the forms $a-1>8$, $a>10$ and $(a-4)/2\ge2$
+(Lemma~\ref{lem:thlast}), all true for $a\ge14$; and, in Lemma~\ref{lem:thlast} only, the consequence of
+Proposition~\ref{prop:runs3}(b) that \emph{no integer $d$ with $1\le d<p$ has at least $a-3$ pairs $(z,z+d)$ in
+$A$}, applied only to integers $d$ that are differences of two elements of $A$, hence $1\le d\le m$. (Lemma
+\ref{lem:thperiodic} uses (c), (d), Kneser's theorem and Lemma~\ref{lem:intequal}; Lemma~\ref{lem:thcrit} uses
+(c), (d), $m\ge2a$, Kemperman's and Kneser's theorems; Lemmas~\ref{lem:th2u} and~\ref{lem:th2uend} use (c), (d),
+$m\ge2a+1$, Proposition~\ref{prop:gry41}, Kemperman's and Kneser's theorems and Lemma~\ref{lem:qlemma};
+Lemma~\ref{lem:thlast} uses (c) with $m=2a$ and $|D|=m-2$, the run consequence just stated,
+Lemma~\ref{lem:integer} and Lemma~\ref{lem:triangle}.) The number of pairs $(z,z+d)$ with $z,z+d\in A$ is
+$a-\rho_d(A)$, since every run of $A$ in step $d$ has exactly one element $z$ with $z+d\notin A$. So, with the
+run consequence replaced by the assumption ``$\rho_d(A)\ge4$ for every integer $1\le d\le m$'', these proofs
+apply verbatim to our set $A$.
+
+Now suppose $\rho_d(A)\ge4$ for every $1\le d\le m$. By Lemma~\ref{lem:thperiodic}, $D$ is aperiodic, so
+$|D|\ge2u-1$ by Kneser's theorem, and $|D|\le2u$ by (c). Lemma~\ref{lem:thcrit} excludes $|D|=2u-1$, so
+$|D|=2u$. If $m\ge2a+1$, Lemmas~\ref{lem:th2u} and~\ref{lem:th2uend} exclude this. So $m=2a$ and $|D|=m-2$,
+which Lemma~\ref{lem:thlast} excludes. Hence $\rho_d(A)\le3$ for some $1\le d\le m$. Finally, if $m\ge2a+1$
+the same chain (Lemmas~\ref{lem:thperiodic}, \ref{lem:thcrit}, \ref{lem:th2u}, \ref{lem:th2uend}) gives a
+contradiction without any assumption on runs, since none of these four lemmas uses the run consequence; so
+$m=2a$.
+\end{proof}
+
+\begin{remark}\label{rem:w9-intthr}
+The properties used in the five proofs are also listed in Remark~\ref{rem:thabstract}, in the same integer form. Its
+property (R), that no $1\le d\le m$ has at least $a-3$ pairs $(z,z+d)$ in $A$, is the assumption ``$\rho_d(A)\ge4$ for
+every $1\le d\le m$'' used above, since the number of these pairs is $a-\rho_d(A)$.
+\end{remark}
+
+\paragraph{The inputs of the case of loss two.}
+
+\begin{proposition}[inputs of loss two]\label{prop:w9-inputs}
+Let $T$ be an extremal failure with $r\ge11$, $X,Y$ its two smaller sets, $Z$ the third, $a=|X|\le|Y|$ the
+least size, and $e=e(X,Y)$. The following hold; the labels are those of the list of inputs of the subsection
+on loss two.
+\begin{enumerate}[label=(I\arabic*)]
+\item $e\ge a-r-1$, also when $X,Y$ are translates.
+\item There are a lift of $(X,Y)$ of loss $e$, a unit $u$ and $t,t'\in\Zp$ such that, after exchanging the names
+$X,Y$ if necessary, the lift consists of $A\subseteq[0,l]$, $B\subseteq[0,m]$ with $0,l\in A$, $0,m\in B$, $l\le
+m$, $\gcd(A\cup B)=1$, $\bar A=u^{-1}(X-t)$ and $\bar B=u^{-1}(Y-t')$.
+\item For a lift as in (I2), every pair $f:A\to\mathbb Q$, $g:B\to\mathbb Q$ with $f(x)+g(y)=f(x')+g(y')$
+whenever $x+y=x'+y'$ in $\ZZ$ is of the form $f(x)=\lambda x+\mu$, $g(y)=\lambda y+\nu$.
+\item For a lift as in (I2): if $l<m$ then $|A|\le r+e+1$; if $l=m$ then $|A|,|B|\le r+e+2$.
+\item If $l<m$ and $e=a-r-1$, then $|A|=a\le b=|B|$, $m=a+b$, $|Z|-b\le1$, $m-2\le l<m$; the reduction of
+$T_0=A+B$ modulo $m$ misses exactly one residue, and no residue outside $A\bmod m$ has two representatives in
+$T_0$. If $e=2$: $a=r+3$, $|Z|=b$ and $p=2m-3$.
+\end{enumerate}
+Moreover: the quotient lemma used there is Lemma~\ref{lem:qlemma}; the lemma on two singletons used there is
+Lemma~\ref{lem:w9-2s}; and the integer consequence of the threshold argument used there (for an integer set
+$W$ with minimum $0$, greatest common divisor $1$, at least $14$ elements, $|W+W|\le3|W|-2$ and only affine
+sum-preserving rational functions, $\max W\le2|W|$, and at equality $\rho_d(W)\le3$ for some
+$1\le d\le\max W$) is Lemma~\ref{lem:w9-intthr}.
+\end{proposition}
+
+\begin{proof}
+(I1) is Proposition~\ref{prop:threshold}. (I2): take a lift $(A_1,B_1)$ of loss $e$ (it exists, since the
+loss takes values in the nonnegative integers and lifts exist). Translate each of $A_1$, $B_1$ so that its
+minimum is $0$; this replaces $X,Y$ by translates, and the loss is unchanged (the integer sums and their
+residues are translated by the same integer). Let $g=\gcd(A_1\cup B_1)$; $p\nmid g$, since $A_1$ has two
+elements with distinct residues. The sets $A_1/g$, $B_1/g$ are a lift of the dilates of the translated $X,Y$ by
+$g^{-1}\bmod p$: an integer equality $x+y=x'+y'$, or a congruence $x+y\equiv x'+y'\pmod p$, holds for
+$A_1\times B_1$ if and only if it holds after division by $g$ (as $p\nmid g$), so the loss is still $e$. Name the
+two sets $A$, $B$ so that $l=\max A\le m=\max B$; this is a minimizing normalized lift in the sense of
+Definition~\ref{def:normlift}, with $u=g^{-1}$. (I3) is Lemma~\ref{lem:minheights}(b), which holds for every
+minimizing normalized lift. (I4): the case $l<m$ is Theorem~\ref{thm:minimum}(a), $A$ being the set with the
+shorter diameter; the case $l=m$ is Lemma~\ref{lem:w9-eqsize}. (I5) is Proposition~\ref{prop:unequal} (the
+size $b$ there is that of the other smaller set, $b=|B|$, and $c=|Z|$).
+
+The quotient lemma of the subsection on loss two (finite cyclic group, $|U|\ge2$, $0\in V$,
+$|U+V|=|U|+|V|-1$; a height if $|V|\le2$, or if $|V|\ge3$ and (1) or (2) holds) is contained in
+Lemma~\ref{lem:qlemma}, whose cases (1) and (2) do not even require $|V|\ge3$. Its lemma on two singletons has
+exactly the hypotheses of Lemma~\ref{lem:w9-2s}. Its integer consequence is the statement of
+Lemma~\ref{lem:w9-intthr} (if $\max W\ge2|W|$ then $\max W=2|W|$ and some $\rho_d(W)\le3$).
+\end{proof}
+
+\begin{remark}[a side condition in the case of the smallest diameter]\label{rem:w9-sidecond}
+In Step~5 of the proof of Lemma~\ref{lem:w4b-E1} two side conditions are flagged for checking: $t\le m-2$ and
+$s-1\le m-2$. In the application $r\ge11$, so $a=r+3\ge14$ and $m=2a-1\ge27$. There $2t\le m+3$ gives
+$t\le(m+3)/2\le m-2$ as $m\ge7$; and $s=m+3-z$ with $z\ge4$ gives $s-1\le m-2$. So both hold in the
+range used.
+\end{remark}
+
+\paragraph{Proof of Proposition~\ref{prop:loss}.}
+Let $T$ be an extremal failure with $r\ge11$ (which holds for all large $p$ in the sequence, by
+Corollary~\ref{cor:rinfty}); so all sets of $T$ have at least $R=r+3\ge14$ elements. Let $X,Y$ be its two smaller sets. By Theorem~\ref{thm:split}, $e(X,Y)\ge2$
+(part (i)). By Proposition~\ref{prop:threshold}, $e(X,Y)\ge s-r-1$ (part (ii)). By
+Proposition~\ref{prop:w9-inputs}, all inputs of the subsection on loss two hold for $T$, and its final
+proposition (Proposition~\ref{prop:w4b-iii}, which needs $r\ge11$) gives $e(X,Y)\ne2$ (part (iii)). Hence
+$e(X,Y)\ge3$. \qed
+
+\medskip
+\noindent\emph{The bound on $r$.} At loss two the least size is $a=r+3$, and $a\ge14$ is needed in input (I5): in the last
+configuration of the proof of Proposition~\ref{prop:unequal} (Lemma~\ref{w4c:main}) the images in a quotient by a
+subgroup of order at most three must have at least five elements, and $|Q|=b-1\ge a-1\ge13$ gives this, while
+$|Q|\ge12$ would not. Lemma~\ref{lem:w9-intthr} is applied to a set $W$ with $a+1$ elements (in the proof of
+Proposition~\ref{prop:w4b-E0}(b)), and Proposition~\ref{prop:w4b-E0} itself needs only $a\ge13$.
+
+\medskip
+\noindent\emph{Dependencies.} Theorem~\ref{thm:split} and Proposition~\ref{prop:threshold} use
+Proposition~\ref{prop:fourruns} (through Lemma~\ref{lem:wrapchoice} and Lemma~\ref{lem:thlast}); the subsection
+on loss two uses it through its run lemma. Proposition~\ref{prop:fourruns} follows from
+Proposition~\ref{prop:runs3}, proved in \S\ref{sec:w9-runs} below, with the two-run case
+(Lemma~\ref{lem:torus}) proved in \S\ref{sec:w9-torus}. Input (I5) is Proposition~\ref{prop:unequal}, whose
+proof is in Section~\ref{sec:loss}, completed by Section~\ref{sec:w4c}.

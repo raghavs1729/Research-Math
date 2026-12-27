@@ -1,0 +1,1853 @@
+% Part III.1: Steps C1--C2 (extremal failures; the finite half-turn obstruction).
+%
+% New notation introduced in this part (in addition to Sections 2--3 of the paper):
+%   \Sigma(T)        = |A|^2+|B|^2+|C|^2 for a trio T=(A,B,C);
+%   T' \prec T       : T' precedes T in the extremal order (r(T')<r(T), or r(T')=r(T) and \Sigma(T')>\Sigma(T));
+%   \delta^1_X       : the first correction alone (X is a translate of one of the other two sets);
+%   \operatorname{diam}_d X = \ell_d(X)-1 (number of steps of a shortest progression of difference d containing X);
+%   v_X(d)           = |(X+d)\setminus X|, the number of runs of X in direction d (X nonempty, X\ne\Zp);
+%   e(U,V)           : the projection loss of Definition \ref{def:loss}.
+
+\subsection{Extremal failures}\label{sec:C1}
+
+In this subsection we prove Step~\ref{C:ext}. Throughout, $p$ is a prime, $G=\Zp$, and a \emph{trio}
+is an additive trio $T=(A,B,C)$ of nonempty subsets of $G$ with $0\notin A+B+C$; we write
+$r=r(T)=p-|A|-|B|-|C|$ and $R=r+3$. The corrections $\delta_X=\delta_X(T)$ are defined by the rule of
+Conjecture~\ref{conj} applied to the three sets of $T$ and to $r(T)$: for a permutation $(X,Y,Z)$ of
+$(A,B,C)$, $\delta_X=1$ if $r\ge0$ and $X$ is a translate of $Y$ or of $Z$ (the \emph{first correction}),
+or if $r\ge2$, $Y$ and $Z$ are translates of each other and $|Y|=|Z|=r+4$ (the \emph{second
+correction}), and $\delta_X=0$ otherwise. We write $\delta^1_X\in\{0,1\}$ for the indicator that $X$
+is a translate of one of the other two sets; thus $\delta^1_X\le\delta_X$ whenever $r\ge0$.
+For $d\ne0$ we write $\operatorname{diam}_dX=\ell_d(X)-1$.
+
+We use the Cauchy--Davenport theorem in the form \cite[Theorem~2.2, p.~10]{Gry25}: \emph{if
+$X,Y\subseteq\Zp$ are nonempty then $|X+Y|\ge\min\{p,|X|+|Y|-1\}$.} For a trio it gives $r(T)\ge-1$:
+since $0\notin X+Y+Z$ we have $X+Y\subseteq G\setminus(-Z)$, so $|X+Y|\le p-|Z|<p$, hence
+$|X|+|Y|-1\le p-|Z|$, that is $r\ge-1$. The same computation gives, for every permutation,
+\begin{equation}\label{eq:pairsum}
+|X+Y|\le p-|Z|=|X|+|Y|+r .
+\end{equation}
+
+\begin{lemma}[from the conjecture to trios]\label{lem:pair-to-trio}
+Let $A,B\subseteq G$ be nonempty with $A+B\ne G$, $|A|\ge|B|$, and suppose~\eqref{eq:hyp} holds with
+$|A+B|=|A|+|B|+r$ and $C=-(G\setminus(A+B))$. Then $T=(A,B,C)$ is a trio with $r(T)=r$, and it is
+admissible. The conclusion of Conjecture~\ref{conj} for $(A,B)$ is the statement that $T$ is solved.
+Conversely, if $T=(X,Y,Z)$ is a saturated trio and $(X,Y)$ is ordered so that $|X|\ge|Y|$, then
+$Z=-(G\setminus(X+Y))$, $|X+Y|=|X|+|Y|+r(T)$, and the hypotheses of Conjecture~\ref{conj} for the pair
+$(X,Y)$ are equivalent to the admissibility of $T$; its conclusion is equivalent to $T$ being solved.
+\end{lemma}
+
+\begin{proof}
+Since $A+B\ne G$, $C$ is nonempty, and $0\notin A+B+C$ because $c\in C$ means $-c\notin A+B$. Further
+$r(T)=p-|A|-|B|-(p-|A+B|)=|A+B|-|A|-|B|=r$, so $r\ge-1$ and the corrections of the conjecture and of
+the trio coincide (both are computed from the same three sets and the same $r$). The first bound
+in~\eqref{eq:hyp} reads $|B|\ge r+3+\delta_B$, and the second reads $|C|=p-|A+B|\ge r+3+\delta_C$. It
+remains to show $|A|\ge r+3+\delta_A$. If $|A|>|B|$ then $|A|\ge r+4\ge r+3+\delta_A$. Let
+$|A|=|B|$. If $|B|\ge r+4$ we are done, so let $|A|=|B|=r+3$; then $\delta_B=0$ and we must show
+$\delta_A=0$. If $A$ were a translate of $B$ (with $r\ge0$), then $B$ would be a translate of $A$ and
+$\delta_B=1$; if $A$ were a translate of $C$ (with $r\ge0$), then $\delta_C=1$, so
+$|C|\ge r+4>|A|$, which is impossible for translates. The second correction at $A$ requires
+$|B|=r+4$, which is false. Hence $\delta_A=0$ and $T$ is admissible. The conclusion of the conjecture
+is, word for word, that $T$ is solved.
+
+Conversely, let $T=(X,Y,Z)$ be saturated. Then $Z$ is the complement of $-(X+Y)$, that is
+$Z=-(G\setminus(X+Y))$, and $|X+Y|=p-|Z|=|X|+|Y|+r(T)$. The two inequalities of~\eqref{eq:hyp} for the
+pair $(X,Y)$ read $|Y|\ge r+3+\delta_Y$ and $|Z|\ge r+3+\delta_Z$, and the first part of the proof
+shows that together with $|X|\ge|Y|$ they imply $|X|\ge r+3+\delta_X$. Conversely admissibility
+contains both inequalities. The conclusions agree as before.
+\end{proof}
+
+By Lemma~\ref{lem:pair-to-trio}, a counterexample to Conjecture~\ref{conj} at the prime $p$ gives an
+admissible failing trio at $p$.
+
+\begin{definition}[extremal order; extremal failures]\label{def:extremal}
+For trios $T,T'$ at the same prime write $T'\prec T$ if $r(T')<r(T)$, or $r(T')=r(T)$ and
+$\Sigma(T')>\Sigma(T)$, where $\Sigma(A,B,C)=|A|^2+|B|^2+|C|^2$. If there is an admissible failing trio
+at $p$, an \emph{extremal failure} at $p$ is an admissible failing trio $T$ such that no admissible
+failing trio $T'$ at $p$ satisfies $T'\prec T$. (It exists, since there are finitely many trios at
+$p$ and $\prec$ is the strict order induced by the lexicographic order of $(r,-\Sigma)$.) By
+relabelling we write it $(A,B,C)$ with $|A|\le|B|\le|C|$; all statements below are invariant under
+permutations of the three sets, under translations of the sets (the forbidden sum $0$ changes by the
+sum of the translations, so we translate only by vectors of total sum zero) and under a common
+dilation $x\mapsto ux$, $u\ne0$.
+\end{definition}
+
+The extremal order is used through the following principle. In it, and later, ``$T'$ contains two
+old sides in their positions'' means that for two indices $i\ne j$ the $i$-th and $j$-th sets of $T'$
+contain the $i$-th and $j$-th sets of $T$ respectively.
+
+\begin{lemma}[two old sides]\label{lem:twosides}
+Let $T$ be an extremal failure and let $T'$ be an admissible trio with $T'\prec T$ which contains two
+old sides $X\subseteq X'$, $Y\subseteq Y'$ in their positions. Then there is $d\ne0$ with
+$\ell_d(X)+\ell_d(Y)\le p-1$. In particular this is impossible (Lemma~\ref{lem:2.11} below), so no such
+$T'$ exists.
+\end{lemma}
+
+\begin{proof}
+By the choice of $T$, $T'$ is not a failure, so it is solved: there is $d\ne0$ with
+$\ell_d(U)\le|U|+r'+1$ for every set $U$ of $T'$, where $r'=r(T')$. Let $Z'$ be the third set of $T'$.
+Admissibility gives $|Z'|\ge r'+3$, so
+\[
+\ell_d(X)+\ell_d(Y)\le\ell_d(X')+\ell_d(Y')\le|X'|+|Y'|+2r'+2=p-|Z'|+r'+2\le p-1 .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[saturation]\label{lem:saturated}
+An extremal failure $T$ is saturated: for each permutation $(X,Y,Z)$ of its sets,
+$X=-(G\setminus(Y+Z))$.
+\end{lemma}
+
+\begin{proof}
+Always $X\subseteq-(G\setminus(Y+Z))$. Suppose $x\notin X$ and $-x\notin Y+Z$. Then
+$T'=(X\cup\{x\},Y,Z)$ is a trio with $r'=r(T')=r-1$; by Cauchy--Davenport $r'\ge-1$ (so this case
+does not arise when $r=-1$). Every set of $T'$ has at least $r+3=r'+4\ge r'+3+\delta$ elements for
+either value $\delta\in\{0,1\}$ of its correction, so $T'$ is admissible, and $T'\prec T$. It contains
+the old sides $Y,Z$ in their positions, contradicting Lemma~\ref{lem:twosides}. (Directly: a solution $d$
+of $T'$ satisfies $\ell_d(U)\le|U|+r'+1<|U|+r+1$ for $U=Y,Z$ and $\ell_d(X)\le\ell_d(X\cup\{x\})\le
+|X|+1+r'+1=|X|+r+1$, so $T$ would be solved.)
+\end{proof}
+
+We now record the input from \cite{Gry25}. Its Proposition~2.11 is stated for trios with
+$|X|\ge r+3+\delta^1_X$, where (in its own words) ``$\delta_X=1$ if $X\in\{A,B,C\}$ is a translate of
+one of the other two sets from $A$, $B$ and $C$, and otherwise $\delta_X=0$''.
+
+\begin{proposition}[{\cite[Proposition~2.11, p.~16]{Gry25}}]\label{prop:2.11}
+Let $T=(A,B,C)$ be an additive trio in $\Zp$ with $r(T)=r$ and $|X|\ge r+3+\delta^1_X$ for all
+$X\in\{A,B,C\}$. Then the following are equivalent:
+(1) there is $d\ne0$ with $\ell_d(X)\le|X|+r+1$ for all $X$;
+(3) there is $d\ne0$ with $\ell_d(X)+\ell_d(Y)\le p+1$ for some pair $(X,Y)\in\{(A,B),(B,C),(C,A)\}$;
+(5) the sumset $X+Y$ is isomorphic to a sumset of subsets of $\ZZ$ for some such pair.
+\end{proposition}
+
+(The proposition lists five equivalent parts; we quote parts 1, 3 and 5. ``Isomorphic'' is in the sense of
+Freiman isomorphisms of sumsets \cite[p.~11]{Gry25}: there are injective maps $\phi_X:X\to\ZZ$,
+$\phi_Y:Y\to\ZZ$ such that $x+y=x'+y'$ if and only if $\phi_X(x)+\phi_Y(y)=\phi_X(x')+\phi_Y(y')$.)
+
+\begin{lemma}[consequences of Proposition~\ref{prop:2.11}]\label{lem:2.11}
+Let $T$ be an extremal failure. Then:
+\begin{enumerate}[label=(\roman*)]
+\item for every $d\ne0$ and every two distinct sets $X,Y$ of $T$,
+$\ell_d(X)+\ell_d(Y)\ge p+2$, that is $\operatorname{diam}_dX+\operatorname{diam}_dY\ge p$;
+\item no pair of sets of $T$ has a sumset isomorphic to a sumset of subsets of $\ZZ$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First exclude $r=-1$. In this case $\delta_X=0$, but $\delta^1_X$ can be one.
+Admissibility gives $|A|,|B|,|C|\ge2$, and Cauchy--Davenport and~\eqref{eq:pairsum} give
+\[
+ |A|+|B|-1\le |A+B|\le p-|C|=|A|+|B|-1\le p-2.
+\]
+By Vosper's theorem \cite{Vos}, $A$ and $B$ are progressions with a common difference $d\ne0$.
+Then $A+B$ is a progression of that difference, and $C=-(G\setminus(A+B))$ is one too,
+by reading the complementary block in reverse order after negation. Thus $T$ is solved,
+contrary to hypothesis.
+
+Consequently $r\ge0$ and $\delta^1_X\le\delta_X$ for every $X$. Admissibility now gives
+$|X|\ge r+3+\delta^1_X$, so Proposition~\ref{prop:2.11} applies to $T$. Since $T$ is not
+solved, parts (3) and (5) fail, which is (i) and (ii).
+\end{proof}
+
+\begin{lemma}[the range of the excess]\label{lem:range}
+If $T$ is an extremal failure at $p$, then $4R-3\le p<63R/4$.
+\end{lemma}
+
+\begin{proof}
+Admissibility gives $|X|\ge R$ for each set, so $p=r+|A|+|B|+|C|\ge r+3R=4R-3$. For the upper bound we
+quote \cite[Theorem~1.2 (Main Theorem), p.~3]{EP63}: \emph{if $A,B\subseteq\Zp$ satisfy the
+hypotheses of Conjecture~\ref{conj}, with both corrections, and $4p\ge63(r+3)$, then the conclusion of
+Conjecture~\ref{conj} holds.} By Lemma~\ref{lem:saturated} $T$ is saturated, so by the converse part
+of Lemma~\ref{lem:pair-to-trio}, applied to the two larger sets $(C,B)$, the pair $(C,B)$ satisfies the
+hypotheses of the conjecture with third set $A$ and the same $r$, and its conclusion would mean that
+$T$ is solved. Hence $4p<63R$.
+\end{proof}
+
+\begin{corollary}\label{cor:rinfty}
+Suppose Conjecture~\ref{conj} fails for infinitely many primes, and let $T_p$ be an extremal failure at
+each such prime $p$, with excess $r_p$ and $R_p=r_p+3$. Then $r_p\to\infty$, and every limit point of
+$p/R_p$ lies in $[4,63/4]$. Passing to a subsequence we may assume $p/R_p\to L\in[4,63/4]$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:range}, $R_p>4p/63\to\infty$ and $4-3/R_p\le p/R_p<63/4$.
+\end{proof}
+
+From now on we assume, as we may, that $r\ge1$; this holds for all large $p$ in the sequence. Then
+$\delta^1_X=\delta_X$ whenever the second correction is absent, and every pair of translates among the sets
+of $T$ has both sizes at least $R+1$.
+
+\subsubsection*{Exchange bounds}
+The next two lemmas compare $T$ with trios obtained by deleting points from one set and adding points to
+the others. In both, the trio $T'$ that is built avoids $0$, and the point is to check that $T'$ is
+admissible and precedes $T$; this is where the two corrections enter.
+
+\begin{lemma}[deleting and growing]\label{lem:exchange}
+Let $T$ be an extremal failure, $(X,Y,Z)$ a permutation of its sets, $x=|X|$, and let
+$S\subseteq X$ with $m=|S|>0$ and $t=x-m>0$. Let $Y'\supseteq Y$, $Z'\supseteq Z$ with
+$0\notin S+Y'+Z'$, and put $g=|Y'|+|Z'|-|Y|-|Z|$. Then
+\begin{equation}\label{eq:exchange1}
+g\le t-1+\max\{1,R-m\}.
+\end{equation}
+If moreover $|X|\le|Y|$ and $|X|\le|Z|$, then
+\begin{equation}\label{eq:exchange2}
+g\le t-1+\max\{0,R-m\}.
+\end{equation}
+In particular $g\le 2t-1$ in both cases, since $R\le x=m+t$.
+\end{lemma}
+
+\begin{proof}
+Let $T'$ be $T$ with $X,Y,Z$ replaced by $S,Y',Z'$ (in the same positions). It is a trio, and
+$r'=r(T')=r+t-g$.
+
+\emph{Proof of \eqref{eq:exchange1}.} Suppose $g\ge t+\max\{1,R-m\}$. Then $r'\le r-1$ and
+$r'\le r-(R-m)=m-3$, so $m\ge r'+3$. The sets $Y',Z'$ have at least $R=r+3\ge r'+4$ elements, so they
+pass the admissibility test whatever their corrections. If $m\ge r'+4$, so does $S$. Let $m=r'+3$. The
+first correction at $S$ would need $S$ to be a translate of $Y'$ or $Z'$, which is impossible since
+$|Y'|,|Z'|\ge r'+4>|S|$. The second correction at $S$ would need $|Y'|=|Z'|=r'+4$. Since
+$|Y'|\ge|Y|\ge r+3\ge r'+4$, equality $|Y'|=r'+4$ forces $|Y'|=|Y|=R$ and $r'=r-1$; the same holds for
+$Z'$, and then $g=0$, contradicting $g\ge t+1$. Hence $T'$ is admissible, and $T'\prec T$ since
+$r'<r$. It contains the old sides $Y,Z$ in their positions, contradicting Lemma~\ref{lem:twosides}.
+
+\emph{Proof of \eqref{eq:exchange2}.} If $R-m\ge1$ this is \eqref{eq:exchange1}. Let $m\ge R$ and
+suppose $g\ge t$. If $g>t$ then $r'<r$, and $m\ge R\ge r'+4$, $|Y'|,|Z'|\ge R\ge r'+4$, so $T'$ is
+admissible and precedes $T$. If $g=t$, write $g=g_Y+g_Z$ with $g_Y=|Y'|-|Y|$, $g_Z=|Z'|-|Z|$. Then
+$r'=r$ and, using $|Y|,|Z|\ge x$,
+\begin{multline*}
+\Sigma(T')-\Sigma(T)=(x-t)^2-x^2+(|Y|+g_Y)^2-|Y|^2+(|Z|+g_Z)^2-|Z|^2\\ \ge -2xt+t^2+2x(g_Y+g_Z)=t^2>0,
+\end{multline*}
+so $T'\prec T$. Admissibility: $|Y'|,|Z'|\ge x\ge m+1=R+1$ pass the test. For $S$, if $m\ge R+1$ we
+are done. If $m=R=r'+3$: the first correction at $S$ would need $|Y'|=m$ or $|Z'|=m$, but both exceed
+$m$; the second would need $|Y'|=|Z'|=r+4=m+1$, but $|Y'|+|Z'|=|Y|+|Z|+t\ge2x+t\ge2(m+1)+1$. So $T'$ is
+admissible, precedes $T$, and contains $Y,Z$; this contradicts Lemma~\ref{lem:twosides}.
+\end{proof}
+
+For $d\ne0$ and a set $U$ with $\emptyset\ne U\ne G$ write $v_U(d)=|(U+d)\setminus U|$. It is the number
+of maximal runs $\{u,u+d,\dots,u+kd\}\subseteq U$ (with $u-d,u+(k+1)d\notin U$), and $v_U(d)\ge1$.
+
+\begin{corollary}\label{cor:runs-exchange}
+Let $T$ be an extremal failure, $X,Y$ two of its sets and $d\ne0$ with $v_X(d)<|X|$. Then
+$v_Y(d)\le2v_X(d)-1$.
+\end{corollary}
+
+\begin{proof}
+Put $S=X\cap(X+d)$, which has $m=|X|-v_X(d)>0$ elements, so $t=v_X(d)$; put $Y'=Y\cup(Y-d)$ and
+$Z'=Z$. Then $S+Y'+Z'\subseteq(X+Y+Z)\cup\bigl((X+d)+(Y-d)+Z\bigr)=X+Y+Z\not\ni0$, and $g=v_Y(d)$.
+Lemma~\ref{lem:exchange} gives $g\le2t-1$.
+\end{proof}
+
+\begin{lemma}[self-overlap of the two smaller sets]\label{lem:overlap}
+Let $T=(A,B,C)$ be an extremal failure with $|A|\le|B|\le|C|$, $X\in\{A,B\}$, and $d\ne0$. Then
+$|X\cap(X+d)|\le R$.
+\end{lemma}
+
+\begin{proof}
+Suppose $|X\cap(X+d)|\ge R+1$. Write $v_X=v_X(d)=|X|-|X\cap(X+d)|$ and $v_C=v_C(d)$; both are at least
+one. Let $Y$ be the third set. For two sets $U,V\in\{X,C\}$, $U\ne V$, the trio obtained by replacing
+$U$ with $U\cap(U+d)$ and $V$ with $V\cup(V-d)$ avoids $0$:
+$\bigl(U\cap(U+d)\bigr)+Y+\bigl(V\cup(V-d)\bigr)\subseteq (U+Y+V)\cup\bigl((U+d)+Y+(V-d)\bigr)$. Its
+excess is $r+v_U-v_V$.
+
+\emph{Case $v_X<v_C$.} Take $U=X$, $V=C$. Then $r'=r+v_X-v_C<r$, the new $X$ has at least
+$R+1\ge r'+4$ elements, $Y$ and the new $C$ have at least $R\ge r'+4$. So the new trio is admissible,
+precedes $T$ and contains the old $Y,C$.
+
+\emph{Case $v_C<v_X$.} Take $U=C$, $V=X$. Then $r'<r$; the new $C$ has
+$|C|-v_C>|X|-v_X\ge R+1$ elements (using $|C|\ge|X|$), and the other two sets have at least $R$. So
+the new trio is admissible, precedes $T$ and contains the old $X,Y$.
+
+\emph{Case $v_X=v_C=v$.} Take $U=X$, $V=C$. Then $r'=r$ and
+$\Sigma$ changes by $(|X|-v)^2-|X|^2+(|C|+v)^2-|C|^2=2v(|C|-|X|)+2v^2>0$, so the new trio precedes $T$.
+The new $X$ and the new $C$ have at least $R+1=r+4$ elements, so they pass the test. If $|Y|\ge R+1$
+so does $Y$. If $|Y|=R$: the first correction at $Y$ would need $Y$ to be a translate of a set of size
+at least $R+1$, impossible; the second would need the new $X$ and the new $C$ to be translates, but their
+sizes $|X|-v<|C|+v$ differ. So the new trio is admissible, precedes $T$ and contains $Y,C$.
+
+In each case Lemma~\ref{lem:twosides} gives a contradiction.
+\end{proof}
+
+\begin{remark}[use of the corrections in Step~\ref{C:ext}]\label{rem:C1-corrections}
+Both corrections enter Step~\ref{C:ext} only through the admissibility of trios: of the trio
+$(A,B,C)$ built from a counterexample (Lemma~\ref{lem:pair-to-trio}), and of every modified trio $T'$
+in Lemmas~\ref{lem:saturated}, \ref{lem:exchange} and~\ref{lem:overlap}. Since $T'$ is compared with
+$T$ only through the extremal order among \emph{admissible} trios, every set of size exactly $r'+3$ in
+$T'$ must be shown to carry neither correction; this is the content of the case distinctions above.
+In Lemma~\ref{lem:2.11} the corrections are used in the weak form $\delta^1_X\le\delta_X$.
+\end{remark}
+
+\subsubsection*{The integer input}
+For finite $U,V\subseteq\ZZ$ write $\gcd^*(U)=\gcd(U-u_0)$ ($u_0\in U$) and
+$\delta(U,V)=1$ if $x+U\subseteq V$ for some $x\in\ZZ$, $\delta(U,V)=0$ otherwise, as in \cite{BG}.
+We use \cite[Theorem~A, p.~336]{BG}: \emph{let $U,V\subseteq\ZZ$ be finite and nonempty with
+$\gcd^*(U+V)=1$ and $\operatorname{diam}V\le\operatorname{diam}U$, and let
+$|U+V|=|U|+|V|-1+\rho$; if (i) $|U+V|\le|U|+|V|-3+\min\{|V|-\delta(U,V),|U|-\delta(V,U)\}$, then
+$\operatorname{diam}U\le|U|+\rho-1$ and $\operatorname{diam}V\le\min\{|U|,|V|\}+\rho-1$;} and
+\cite[Corollary~2, pp.~337--338]{BG}: \emph{under (i), $U+V$ contains an arithmetic progression of
+difference $\gcd^*(U+V)$ with $|U|+|V|-1$ terms.}
+
+\begin{lemma}[integer $3k-4$ theorem in the form used]\label{lem:integer}
+Let $U,V\subseteq\ZZ$ be finite and nonempty, $u=|U|$, $v=|V|$, $s=|U+V|$, $g=\gcd^*(U+V)$, and let
+$\delta=1$ if $U$ and $V$ are translates of each other and $\delta=0$ otherwise. If
+$s\le u+v+\min\{u,v\}-3-\delta$, then, ordering $U,V$ so that $\operatorname{diam}V\le
+\operatorname{diam}U$, we have $\operatorname{diam}U\le g(s-v)$ and $\operatorname{diam}V\le g(s-u)$,
+and $U+V$ contains an arithmetic progression of difference $g$ with $u+v-1$ terms.
+\end{lemma}
+
+\begin{proof}
+Replacing $U,V$ by $(U-u_0)/g$, $(V-v_0)/g$ we may assume $g=1$. We check that hypothesis (i) of
+\cite{BG} is our hypothesis. If $u<v$ then $\delta(V,U)=0$ (a translate of $V$ has too many elements to
+lie in $U$) and $v-\delta(U,V)\ge v-1\ge u$, so the minimum in (i) equals $u=\min\{u,v\}$, and
+$\delta=0$. The case $u>v$ is symmetric. If $u=v$, then $x+U\subseteq V$ means $x+U=V$, so
+$\delta(U,V)=\delta(V,U)=\delta$ and the minimum in (i) is $u-\delta$. With $\rho=s-u-v+1$, Theorem~A of
+\cite{BG} gives $\operatorname{diam}U\le u+\rho-1=s-v$ and
+$\operatorname{diam}V\le\min\{u,v\}+\rho-1\le s-u$. Corollary~2 of \cite{BG} gives the progression.
+\end{proof}
+
+All uses of the integer $3k-4$ theorem below are through Lemma~\ref{lem:integer}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{The finite half-turn obstruction}\label{sec:C2}
+
+In this subsection $(T_p)$ is a sequence of extremal failures as in Corollary~\ref{cor:rinfty}, along a
+sequence of primes $p\to\infty$, with $p/R\to L\in[4,63/4]$, and $p$ is large enough that $r\ge1$. We
+prove Step~\ref{C:half} in the following form.
+
+\begin{proposition}[the finite half-turn obstruction]\label{prop:halfturn}
+There are no infinite subsequence of the primes $p$ and nonzero $d_p\in\Zp$ such that
+$\max_{X\in T_p}\operatorname{diam}_{d_p}X\le p/2+o(p)$.
+\end{proposition}
+
+The proof occupies the rest of this subsection. It concerns the actual finite sets, including all
+points that will later be invisible in limits. Translating the sets independently changes the forbidden
+sum $0$ by the total of the translations; a common dilation by $u\ne0$ preserves everything. We first
+prove three finite statements valid for every extremal failure (Sections~\ref{sec:rigid},
+\ref{sec:runs} and~\ref{sec:loss}); they do not involve the half-turn hypothesis. Then we use the
+half-turn hypothesis (Section~\ref{sec:limitforms}).
+
+Throughout, for two sets $X,Y$ of $T$ with $|X|\ge|Y|$ and third set $Z$, the following \emph{pair
+hypotheses} hold:
+\begin{multline}\label{eq:pairhyp}
+|Y|\ge4,\qquad |X+Y|\le\min\{p-2,\ |X|+2|Y|-3\},\\ |X+Y|\le|X|+2|Y|-4\ \text{if $X,Y$ are translates.}
+\end{multline}
+Indeed by~\eqref{eq:pairsum} $|X+Y|\le|X|+|Y|+r=|X|+|Y|+R-3\le|X|+2|Y|-3$ and
+$|X+Y|\le p-|Z|\le p-R\le p-4$; $|Y|\ge R\ge4$ as $r\ge1$; and if $X,Y$ are translates then
+$\delta_Y=1$ (first correction, $r\ge0$), so $|Y|\ge R+1$ and $|X+Y|\le|X|+2|Y|-4$.
+\emph{This is the first use of the first correction in Step~\ref{C:half}.}
+
+\subsubsection{Rigidity of additive heights}\label{sec:rigid}
+
+Let $K$ be $\ZZ$, $\mathbb{Q}$ or $\mathbb{F}_p$. An \emph{additive height} on a pair $(X,Y)$ of
+subsets of $\Zp$ with values in $K$ is a pair of maps $f:X\to K$, $g:Y\to K$ such that
+$f(x)+g(y)=f(x')+g(y')$ whenever $x+y=x'+y'$ ($x,x'\in X$, $y,y'\in Y$). The constant pairs $(c,0)$ and
+$(0,c)$ are additive heights; for $K=\mathbb{F}_p$ so is the pair of inclusion maps $(x\mapsto x,
+y\mapsto y)$. A height is \emph{grounded} at $(x_0,y_0)\in X\times Y$ if $f(x_0)=g(y_0)=0$.
+
+We use two elementary facts and two quoted results.
+
+\begin{lemma}\label{lem:intequal}
+Let $U,V\subseteq\ZZ$ be finite and nonempty. Then $|U+V|\ge|U|+|V|-1$, with equality if and only if
+$\min\{|U|,|V|\}=1$ or $U$ and $V$ are arithmetic progressions with a common difference.
+\end{lemma}
+
+\begin{proof}
+Write $U=\{u_1<\dots<u_k\}$, $V=\{v_1<\dots<v_l\}$. For every lattice path from $(1,1)$ to $(k,l)$ with
+unit steps $(1,0)$ and $(0,1)$, the sums $u_i+v_j$ along the path are strictly increasing, so they are
+$k+l-1$ distinct elements of $U+V$. If $|U+V|=k+l-1$, every such path lists all of $U+V$ in increasing
+order. For $i<k$, $j<l$ take two paths which agree except that one passes through $(i,j+1)$ and the
+other through $(i+1,j)$; both visit $(i,j)$ and $(i+1,j+1)$ at the same positions $i+j-1$ and $i+j+1$,
+so $u_i+v_{j+1}=u_{i+1}+v_j$, that is $u_{i+1}-u_i=v_{j+1}-v_j$. If $k,l\ge2$ this shows that all
+consecutive differences in $U$ and in $V$ coincide. The converse is clear.
+\end{proof}
+
+\begin{lemma}[Vosper's theorem, in the form used]\label{lem:vosper}
+Let $U,V\subseteq\Zp$ with $|U|,|V|\ge2$ and $|U+V|=|U|+|V|-1\le p-2$. Then $U$ and $V$ are arithmetic
+progressions with a common difference $e\ne0$, and $U+V$ is an arithmetic progression of difference $e$
+with $|U|+|V|-1$ terms.
+\end{lemma}
+
+\begin{proof}
+We quote \cite[p.~6]{Gry25}: ``When $r=-1$, Vosper's Theorem [\dots] implies that Conjecture~1.2 holds
+without restriction.'' Order $U,V$ so that $|U|\ge|V|$. With $r=-1$ the corrections vanish (they require
+$r\ge0$), and the hypotheses of Conjecture~\ref{conj} for $(U,V)$ read $|U+V|\le|U|+2|V|-3$, that is
+$|V|\ge2$, and $|U+V|\le p-r-3=p-2$. The conclusion gives $e\ne0$ with $\ell_e(X)\le|X|$ for
+$X\in\{U,V,W\}$, $W=-(\Zp\setminus(U+V))$; thus $U$, $V$, $W$ are progressions of difference $e$, and so is
+$U+V=\Zp\setminus(-W)$, with $|U+V|=|U|+|V|-1$ terms.
+\end{proof}
+
+We also use the following count. A point $q$ of a finite set $P\subset\RR^2$ is a \emph{boundary point} of $P$ if some line through
+$q$ has all of $P$ in one of its closed half-planes; equivalently, $q$ lies on the boundary of the convex hull of $P$.
+
+\begin{lemma}[planar doubling]\label{lem:planar}
+Let $P\subset\RR^2$ be a finite set not contained in a line, and $H(P)$ the number of its boundary points. Then
+$|2P|\ge4|P|-3-H(P)$.
+\end{lemma}
+
+\begin{proof}
+Induction on $|P|\ge3$. Let $v$ be the lexicographically largest point of $P$ and $P'=P\setminus\{v\}$; then $v$ is a vertex of the
+convex hull of $P$, so $v\notin\operatorname{conv}P'$ and $v$ is a boundary point of $P$. Call $u\in P'$ \emph{visible} if the open
+segment $(v,u)$ misses $\operatorname{conv}P'$, and let $k'$ be the number of visible points.
+
+\emph{New sums.} $2v\notin2P'$, since $2P'\subseteq2\operatorname{conv}P'$ and $v\notin\operatorname{conv}P'$; and $v+u\notin2P'$ for visible
+$u$, since its half is a point of the open segment $(v,u)$, hence not in $\operatorname{conv}P'$. These $k'+1$ sums are distinct. So
+$|2P|\ge|2P'|+k'+1$.
+
+\emph{Boundary points.} Let $u$ be a boundary point of $P'$ that is not visible, $\ell$ a line through $u$ with $P'$ in a closed half-plane
+$\Pi$ of $\ell$, and $z\in(v,u)\cap\operatorname{conv}P'\subseteq\Pi$. If $v$ were strictly outside $\Pi$, the whole open segment $(v,u)$
+would be strictly outside $\Pi$ (as $u\in\ell$), contradicting $z\in\Pi$; so $v\in\Pi$ and $u$ is a boundary point of $P$. Hence the
+boundary points of $P'$ that are not boundary points of $P$ are visible.
+
+\emph{Base: $P'$ on a line $\ell$}, $|P'|=c\ge2$. Then $v\notin\ell$, every point of $P'$ is visible, every point of $P$ is a boundary
+point ($\ell$ supports $P$ at each point of $P'$), and $|2P'|\ge2c-1$ (a sumset of $c$ points of a line). So $|2P|\ge3c=4|P|-3-H(P)$.
+
+\emph{Induction step: $P'$ not on a line.} Then $\operatorname{conv}P'$ has interior points and $v$ lies outside it, so there are two
+distinct lines $\ell_1,\ell_2$ through $v$ that support $\operatorname{conv}P'$. For each $i$, $\ell_i\cap\operatorname{conv}P'$ is a vertex
+or an edge of $\operatorname{conv}P'$; its endpoint $w_i$ nearest to $v$ is a point of $P'$, visible (the segment $(v,w_i)\subseteq\ell_i$
+misses $\operatorname{conv}P'$), and a boundary point of $P$ ($\ell_i$ supports $P$ at $w_i$). As $\ell_1\cap\ell_2=\{v\}$, $w_1\ne w_2$. So at
+most $k'-2$ boundary points of $P'$ are lost, and $H(P)\ge H(P')+1-(k'-2)=H(P')+3-k'$. With the induction hypothesis,
+\begin{multline*}
+|2P|-\bigl(4|P|-3-H(P)\bigr)\ge\bigl(|2P'|+k'+1\bigr)-\bigl(4|P'|+1-H(P')-3+k'\bigr)\\=|2P'|-\bigl(4|P'|-3-H(P')\bigr)\ge0 .
+\end{multline*}
+\end{proof}
+
+\begin{proposition}[rigidity]\label{prop:rigid}
+Let $X,Y\subseteq\Zp$ satisfy~\eqref{eq:pairhyp}, and let $(f,g)$ be an additive height on $(X,Y)$
+with values in $\ZZ$. Then either $f$ and $g$ are both constant, or $f$ and $g$ are both injective.
+\end{proposition}
+
+\begin{proof}
+Write $a=|X|\ge b=|Y|$ and $s=|X+Y|$. Since $f(x)+g(y)$ depends only on $x+y$, it defines
+$h:X+Y\to\ZZ$; sums of different heights $h$ are different elements. Put $X_i=f^{-1}(i)$,
+$Y_j=g^{-1}(j)$, $n_i=|X_i|$, $m_j=|Y_j|$ (for occupied levels only), and
+\[
+\widetilde X=\bigcup_i\{i\}\times[0,n_i-1],\qquad \widetilde Y=\bigcup_j\{j\}\times[0,m_j-1]
+\qquad(\subseteq\ZZ^2).
+\]
+\emph{Compression.} The part of $X+Y$ at height $t$ contains $X_i+Y_j$ for every $i+j=t$, and
+$|X_i+Y_j|\le s\le p-2$, so Cauchy--Davenport gives $|X_i+Y_j|\ge n_i+m_j-1$. The column of
+$\widetilde X+\widetilde Y$ over $t$ is $\{t\}\times[0,\max_{i+j=t}(n_i+m_j)-2]$. Hence
+\begin{equation}\label{eq:compress}
+|\widetilde X+\widetilde Y|=\sum_t\max_{i+j=t}(n_i+m_j-1)\le\sum_t\Bigl|\bigcup_{i+j=t}(X_i+Y_j)\Bigr|=s .
+\end{equation}
+
+Suppose that $f$ or $g$ is nonconstant and that $f$ or $g$ is not injective; we derive a
+contradiction. Then $\widetilde X\cup\widetilde Y$ has two points in different columns (on the same set)
+and a point $(i,1)$ (a \emph{vertical step}). Let $N$ be an integer larger than $4s$ and
+$\phi_N(i,k)=Ni+k$. Then $\phi_N$ is injective on $\widetilde X$, $\widetilde Y$ and
+$\widetilde X+\widetilde Y$ (second coordinates lie in $[0,2s]$), so $U=\phi_N(\widetilde X)$ and
+$V=\phi_N(\widetilde Y)$ have $|U+V|=|\widetilde X+\widetilde Y|\le s$; they are translates if and only if
+$\widetilde X,\widetilde Y$ are; $\gcd^*(U+V)=1$ because of the vertical step; and one of $U,V$ has
+diameter at least $N-2s>s$. If $\widetilde X,\widetilde Y$ are not translates, or if $|U+V|\le a+2b-4$,
+then Lemma~\ref{lem:integer} applies ($s\le a+2b-3=a+b+\min\{a,b\}-3$) and gives both diameters at most
+$s$, a contradiction. Hence $\widetilde X$ and $\widetilde Y$ are translates and
+$|\widetilde X+\widetilde Y|=s=a+2b-3$; so $a=b$, $s=3a-3$, equality holds in~\eqref{eq:compress}, and,
+by~\eqref{eq:pairhyp}, $X$ and $Y$ are \emph{not} translates.
+
+Shift $g$ by a constant so that $\widetilde X=\widetilde Y$; then $n_i=m_i$ for every $i$. Equality in
+\eqref{eq:compress} says: for every $t$ and every pair $(i,j)$ with $i+j=t$ attaining
+$\max_{i+j=t}(n_i+n_j)$ (a \emph{maximizing pair}),
+\begin{multline}\label{eq:maxpair}
+X_i+Y_j=X_j+Y_i\quad\text{(both equal to the part of $X+Y$ at height $t$)},\\
+|X_i+Y_j|=n_i+n_j-1\le p-2 .
+\end{multline}
+(The pair $(j,i)$ is maximizing together with $(i,j)$.)
+
+\emph{The maximizing graph.} Let $\Gamma$ be the graph on the occupied indices with an edge (a loop if
+$i=j$) for each maximizing pair. We show that $\Gamma$ is connected and that every $i$ with $n_i\ge2$
+carries a loop. Put $P=\widetilde X$, a set of $a\ge4$ points, not on a line (it has two columns and a
+vertical step). With $H$ the number of boundary points of $P$, Lemma~\ref{lem:planar} gives $3a-3=|2P|\ge4a-3-H$, so
+$H=a$: \emph{every point of $P$ lies on the boundary of its hull.} All bottoms $(i,0)$ lie on the line
+$k=0$, which supports $P$ from below. Hence a column strictly between the extreme columns meets the
+boundary in its bottom and at most one point of the upper hull, so it has $n_i\le2$, and if $n_i=2$ its top
+$(i,1)$ lies on the upper hull. The top $(i,n_i-1)$ of an extreme column is a vertex of the upper hull.
+
+If two tops $(i,n_i-1)$, $(j,n_j-1)$ lie on a common nonvertical line $k=\lambda(x)$ with $\lambda$
+affine and $n_l-1\le\lambda(l)$ for all occupied $l$, then for $l+l'=i+j$ we get
+$n_l+n_{l'}-2\le\lambda(l)+\lambda(l')=\lambda(i)+\lambda(j)=n_i+n_j-2$, so $(i,j)$ is maximizing. Every
+top on the upper hull has such a line through it (giving a loop), and two consecutive tops on the upper
+hull have one through both (giving an edge). So all indices whose top is on the upper hull, which include
+all $i$ with $n_i\ge2$, carry loops and lie in one component. Let $M=\max n_i\ge2$.
+
+If $M\ge3$, a column with $n_e=M$ is extreme, say the leftmost. Let $s'$ be an index whose top is not on
+the upper hull; then $n_{s'}=1$ and $s'$ is not extreme. For $l+l'=e+s'$ with $\{l,l'\}\ne\{e,s'\}$ both
+$l,l'$ lie strictly between $e$ and $s'$, hence are inner columns, so $n_l+n_{l'}\le4\le M+1=n_e+n_{s'}$;
+thus $(e,s')$ is maximizing and $s'$ is joined to $e$.
+
+If $M=2$, let $R_0$ be the set of occupied indices and $R_1=\{i:n_i=2\}$, with $|R_0|=\mu$,
+$|R_1|=\lambda\ge1$, $a=\mu+\lambda$. The rows of $2P$ are $2R_0$, $R_0+R_1$, $2R_1$, so by
+Lemma~\ref{lem:intequal}
+$3a-3=|2R_0|+|R_0+R_1|+|2R_1|\ge(2\mu-1)+(\mu+\lambda-1)+(2\lambda-1)=3a-3$. Equality and
+Lemma~\ref{lem:intequal} show that $R_0$ is a progression, and that $R_1\subseteq R_0$ is a progression
+with the same difference (if $\lambda\ge2$), hence a block of consecutive terms of $R_0$; let $c\le c'$ be
+its ends. The line $k=1$ shows that all pairs in $R_1$ are maximizing. For a singleton index $s'<c$ and
+$l+l'=s'+c$ with $\{l,l'\}\ne\{s',c\}$, not both $l,l'$ are in $R_1$ (else $l+l'\ge2c>s'+c$), so
+$n_l+n_{l'}\le3=n_{s'}+n_c$ and $(s',c)$ is maximizing; symmetrically on the right of $c'$. So $\Gamma$ is
+connected in all cases, and the loops are as claimed.
+
+\emph{Translations.} For a nonempty $W\subseteq\Zp$ with $|W|<p$ let $\bar W=|W|^{-1}\sum_{w\in W}w\in
+\mathbb{F}_p$. If $W=w_0+\{0,e,\dots,(n-1)e\}$ then $\bar W=w_0+\frac{n-1}2e$, and $\overline{W+u}=\bar
+W+u$. At a loop $(i,i)$ with $n_i\ge2$, \eqref{eq:maxpair} and Lemma~\ref{lem:vosper} show that $X_i$ and
+$Y_i$ are progressions with a common difference and the same length, hence translates; so
+$Y_i=X_i+\tau_i$ with $\tau_i=\bar Y_i-\bar X_i$. The same holds trivially when $n_i=1$. On an edge
+$(i,j)$, \eqref{eq:maxpair} and Lemma~\ref{lem:vosper} (or a translation, if $n_i=1$ or $n_j=1$) give
+$\overline{X_i+Y_j}=\bar X_i+\bar Y_j$ and $\overline{X_j+Y_i}=\bar X_j+\bar Y_i$; as the two sets are equal,
+$\tau_i=\tau_j$. By connectivity all $\tau_i$ are equal to one $\tau$, and $Y=X+\tau$, contradicting the
+fact that $X,Y$ are not translates.
+\end{proof}
+
+\begin{theorem}[heights and isomorphisms]\label{thm:heights}
+Let $X,Y\subseteq\Zp$ satisfy~\eqref{eq:pairhyp}.
+\begin{enumerate}[label=(\alph*)]
+\item If $(X,Y)$ has an additive height with values in $\ZZ$ which is nonconstant on $X$ or on $Y$, then
+$X+Y$ is isomorphic to a sumset of subsets of $\ZZ$.
+\item Every additive height with values in $\mathbb{F}_p$ is of the form $f(x)=cx+\kappa_1$,
+$g(y)=cy+\kappa_2$ with $c,\kappa_1,\kappa_2\in\mathbb{F}_p$. In particular a height grounded at
+$(x_0,y_0)$ is $c\cdot(x-x_0,\,y-y_0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove both parts with one argument. Let $K=\ZZ$ in (a) and $K=\mathbb{F}_p$ in (b), and let
+$(f,g)$ be a $K$-valued additive height. In case (b) suppose $(f,g)$ is not of the stated form; in
+particular $f$ or $g$ is nonconstant (constant pairs are of the stated form with $c=0$). In case (a),
+subtract $f(x_0)$ and $g(y_0)$ and divide by the greatest common divisor of all differences
+$f(x)-f(x')$, $g(y)-g(y')$; the result is still an integer additive height, nonconstant, and some
+difference is not divisible by $p$. In both cases, interchanging the roles of $X$ and $Y$ if necessary
+(nothing below uses $|X|\ge|Y|$), there are $x,x'\in X$ with $f(x)\not\equiv f(x')\pmod p$. Put
+$c=(x-x')/(f(x)-f(x'))\in\mathbb{F}_p^\times$ (reducing modulo $p$ when $K=\ZZ$) and
+\[
+\alpha(z)=(z-cf(z),\,f(z))\ (z\in X),\qquad \beta(w)=(w-cg(w),\,g(w))\ (w\in Y),
+\]
+with values in $\mathbb{F}_p\times K$. For $z\in X$, $w\in Y$, $\alpha(z)+\beta(w)=(z+w-ch(z+w),h(z+w))$,
+where $h(z+w)=f(z)+g(w)$. Hence $\alpha(z)+\beta(w)=\alpha(z')+\beta(w')$ if and only if $z+w=z'+w'$
+(the first coordinate plus $c$ times the second recovers the sum). Thus $X'=\alpha(X)$, $Y'=\beta(Y)$
+satisfy $|X'|=|X|$, $|Y'|=|Y|$, $|X'+Y'|=|X+Y|$, and $\alpha(x),\alpha(x')$ have the same first
+coordinate and different second coordinates. Let $U,V\subseteq\mathbb{F}_p$ be the sets of first
+coordinates of $X',Y'$.
+
+\emph{If $|U|=|V|=1$}, say $U=\{u\}$, $V=\{v\}$, then $z=u+cf(z)$ and $w=v+cg(w)$ for all $z,w$. In case
+(b) this is the stated form, a contradiction. In case (a), $z+w=z'+w'$ if and only if
+$f(z)+g(w)\equiv f(z')+g(w')\pmod p$; the forward implication holds in $\ZZ$ by additivity, so
+$z+w=z'+w'\iff f(z)+g(w)=f(z')+g(w')$, and $f,g$ are injective. So $(f,g)$ is an isomorphism of $X+Y$
+onto $f(X)+g(Y)\subseteq\ZZ$, as claimed in (a).
+
+\emph{Suppose $|U|\ge2$ or $|V|\ge2$}; we derive a contradiction in both cases. For $u\in U$ let
+$X'_u\subseteq K$ be the fibre $\{k:(u,k)\in X'\}$, similarly $Y'_v$, and replace each fibre by the
+integer interval $[0,|X'_u|-1]$, giving $X''\subseteq\mathbb{F}_p\times\ZZ$ and $Y''$. The fibre of
+$X'+Y'$ over $w\in\mathbb{F}_p$ contains $X'_u+Y'_v$ for every $u+v=w$, of size at least
+$|X'_u|+|Y'_v|-1$ (Lemma~\ref{lem:intequal} if $K=\ZZ$; Cauchy--Davenport if $K=\mathbb{F}_p$, as the
+fibre has at most $s\le p-2$ elements). So $|X''+Y''|\le|X'+Y'|=s$ as in~\eqref{eq:compress}. Next,
+the rows $X''^{(k)}=\{u:(u,k)\in X''\}\subseteq\mathbb{F}_p$ are decreasing in $k$; replace each by the
+integer interval $[0,|X''^{(k)}|-1]$, giving $X''',Y'''\subseteq\ZZ^2$. Row $t$ of $X''+Y''$ contains
+$X''^{(k)}+Y''^{(j)}$ for $k+j=t$, of size at least $|X''^{(k)}|+|Y''^{(j)}|-1$ by Cauchy--Davenport
+(at most $s\le p-2$ elements), so $|X'''+Y'''|\le|X''+Y''|\le s$, and in fact each row of $X'''+Y'''$ is at
+most as large as the corresponding row of $X''+Y''$. Now $X'''$ contains $(0,0)$ and $(0,1)$ (the fibre of
+$X'$ over $x-cf(x)$ has two points), and $X'''$ or $Y'''$ contains $(1,0)$ (as $|U|\ge2$ or $|V|\ge2$).
+The first part of the proof of Proposition~\ref{prop:rigid}, applied to the projections
+$\phi_N(i,k)=i+Nk$ with $N>4s$ (now the horizontal step gives $\gcd^*=1$ and the vertical step gives a
+diameter at least $N-2s$), shows that $X''',Y'''$ are translates, $|X|=|Y|=a$, and
+$|X'''+Y'''|=s=3a-3$. Therefore every row of $X'''+Y'''$ has the same size as the corresponding row of
+$X''+Y''$. Both $X'''$ and $Y'''$ have least row $0$ starting at $0$, so they are equal, and their rows
+$0$ have the same size $m=|U|=|V|\ge2$. Row $0$ of $X''+Y''$ is $U+V$; so $|U+V|=2m-1\le s\le p-2$, and
+by Lemma~\ref{lem:vosper} $U=u_0+\{0,e,\dots,(m-1)e\}$ and $V=v_0+\{0,e,\dots,(m-1)e\}$ for some $e\ne0$.
+Define $f'(z)=k$ if $z-cf(z)=u_0+ke$ and $g'(w)=j$ if $w-cg(w)=v_0+je$ ($0\le k,j\le m-1$). If
+$z+w=z'+w'$ then $(z+w)-ch(z+w)=(z'+w')-ch(z'+w')$, so $(f'(z)+g'(w))e=(f'(z')+g'(w'))e$ in
+$\mathbb{F}_p$, and since $0\le f'+g'\le2m-2<p$ the integers agree. So $(f',g')$ is an integer additive
+height; it is nonconstant on $X$ (all of $U$ occurs) and $f'(x)=f'(x')$ with $x\ne x'$. This contradicts
+Proposition~\ref{prop:rigid}.
+\end{proof}
+
+\begin{corollary}[finite input 1]\label{cor:rigid}
+Let $T$ be an extremal failure with $r\ge1$ and $X,Y$ two of its sets. Then every additive height on
+$(X,Y)$ with values in $\mathbb{Q}$ is constant on $X$ and on $Y$, and every additive height with values in
+$\mathbb{F}_p$ grounded at $(x_0,y_0)$ is $c\cdot(x-x_0,\,y-y_0)$ for some $c\in\mathbb{F}_p$.
+\end{corollary}
+
+\begin{proof}
+Order the pair so that the larger set comes first; \eqref{eq:pairhyp} holds. A rational height becomes an
+integer height after multiplication by a common denominator; if it were nonconstant on one side,
+Theorem~\ref{thm:heights}(a) would give an integer isomorphism, contradicting
+Lemma~\ref{lem:2.11}(ii). The second assertion is Theorem~\ref{thm:heights}(b).
+\end{proof}
+
+\subsubsection{Runs}\label{sec:runs}
+
+For $d\ne0$ and $\emptyset\ne X\ne\Zp$, the \emph{runs} of $X$ in direction $d$ are its maximal subsets
+of the form $\{x,x+d,\dots,x+kd\}$; their number is $v_X(d)$.
+
+\begin{proposition}[finite input 2]\label{prop:fourruns}
+Let $T$ be an extremal failure with $r\ge1$. Then every set of $T$ has at least four runs in every
+direction $d\ne0$.
+\end{proposition}
+
+The proof rests on three statements about arbitrary admissible trios (not necessarily extremal or
+saturated) at a fixed prime. In each, ``the conclusion holds'' means that the trio is solved.
+
+\begin{lemma}[two runs]\label{lem:torus}
+Let $T=(A,B,C)$ be a trio with $r=r(T)\ge1$, $|X|\ge r+3$ for each set and $|X|\ge r+4$ if $X$ is a
+translate of another set of $T$. If $A$ is the union of at most two runs in some direction, then $A+B$
+or $A+C$ is isomorphic to a sumset of subsets of $\ZZ$.
+\end{lemma}
+
+The proof of Lemma~\ref{lem:torus} is written in Section~\ref{sec:w9-torus}.
+
+\begin{proposition}[three runs, computer assisted]\label{prop:runs3}
+Let $T$ be an admissible trio (with both corrections) at a prime $p$.
+\begin{enumerate}[label=(\alph*)]
+\item If in some direction two sets of $T$ have at most three runs each, $T$ is solved.
+\item If in some direction one set of $T$ has at most three runs, $T$ is solved.
+\end{enumerate}
+\end{proposition}
+
+The proof of Proposition~\ref{prop:runs3} is written in Section~\ref{sec:w9-runs}: hand reductions (small excess, descent, gap tables,
+rows and columns, the rank condition, translates and reflection), and finite enumerations with exact infeasibility certificates
+($465$ certificates for (a); $3{,}339$, $1{,}816$ and $13{,}072$ for run counts $(3,4,4)$, $(3,4,5)$, $(3,5,5)$ in (b)), described in
+Appendix~\ref{sec:w9-programs}. Both corrections are used in the certificate branches on translates.
+
+\begin{proof}[Proof of Proposition~\ref{prop:fourruns}]
+An extremal failure is a failing admissible trio, so by Proposition~\ref{prop:runs3}(b) no set has at most
+three runs in any direction.
+\end{proof}
+
+\subsubsection{Projection loss}\label{sec:loss}
+
+\begin{definition}\label{def:loss}
+For $U,V\subseteq\Zp$, a \emph{lift} is a pair of sets $U',V'\subseteq\ZZ$ that map bijectively onto
+$U,V$ under reduction modulo $p$. The \emph{projection loss} of the lift is $|U'+V'|-|U+V|\ge0$ (the
+number of sums lost on reduction, counted with multiplicity), and $e(U,V)$ is its minimum over all lifts.
+\end{definition}
+
+The minimum $e(U,V)$ is invariant under translations of $U$ and of $V$, and under a common dilation by a
+unit $u$: lift $u$ and $u^{-1}$ to integers $\tilde u,\tilde u'$ with $\tilde u\tilde u'\equiv1$; the
+map $x\mapsto\tilde ux$ sends a lift of $(U,V)$ to a lift of $(uU,uV)$ and is injective on sums, so the
+loss does not increase, and the inverse dilation gives the reverse inequality. Note that $e(U,V)=0$
+means that $U+V$ is isomorphic to the integer sumset $U'+V'$.
+
+\begin{proposition}[finite input 3]\label{prop:loss}
+Let $T$ be an extremal failure with $r$ large ($r\ge11$ suffices), and let $X,Y$ be its two smaller sets
+(ties allowed). Then $e(X,Y)\ge3$.
+\end{proposition}
+
+The proof has three parts: $e\ge2$; $e\ge|A|-r-1$ with $|A|$ the least size; and the case $e=2$. Their
+assembly is in Section~\ref{sec:w9-loss}. Here we prove a closure lemma used in the second part, and the
+lemmas on which the first two parts rest.
+
+\begin{lemma}[triangle closure]\label{lem:triangle}
+Let $D\subseteq\ZZ$ be finite and $0<u<v$ integers such that for every $x$, if two of $x,x+u,x+v$ lie in
+$D$ then so does the third. If $D$ has at most four runs in direction $u$, then $|D|\le10$.
+\end{lemma}
+
+\begin{proof}
+Let $D'=\{x:x,x+u,x+v\in D\}$. By the closure property, $D'=D\cap(D-u)$. We check that $D'$ has the
+closure property. If $x,x+u\in D'$, then $x+v,x+u+v\in D$, so $x+2v\in D$ (closure at $x+v$), and
+$x+v\in D'$. If $x,x+v\in D'$, then $x+u,x+u+v\in D$, so $x+2u\in D$ (closure at $x+u$), and $x+u\in D'$.
+If $x+u,x+v\in D'$, then $x+u,x+v\in D$, so $x\in D$ (closure at $x$), and $x\in D'$. Next, $|D|-|D'|$ is the
+number $k(D)$ of runs of $D$ in direction $u$ (each run loses its last point), and $k(D')<k(D)$ if
+$D\ne\emptyset$: the runs of $D'$ are the runs of $D$ minus their last points, and the run of $\max D$ is
+$\{\max D\}$, since $\max D-u\in D$ would give $\max D-u+v\in D$ by closure. Iterating,
+$|D|=k(D)+k(D')+\dots\le4+3+2+1$.
+\end{proof}
+
+\begin{lemma}[the translate step in the wrap case]\label{lem:wraptranslate}
+Let $T$ be an extremal failure with $r\ge1$, and suppose that $T$ has sets $X,Y,Z$ with $|X|=R$,
+$|Z|=|Y|$, and $Z$ a translate of $Y$. Then $|Y|\ge R+2$.
+\end{lemma}
+
+\begin{proof}
+Since $r\ge0$ and $Y$ is a translate of $Z$, the first correction gives $\delta_Y=1$, so $|Y|\ge R+1$.
+Suppose $|Y|=R+1=r+4$. If $r\ge2$, then $Y$ and $Z$ are translates of each other with
+$|Y|=|Z|=r+4$, so the second correction gives $\delta_X=1$ and admissibility requires $|X|\ge R+1$,
+contradicting $|X|=R$. If $r=1$, then $p=r+|X|+|Y|+|Z|=1+4+5+5=15$, not a prime.
+\end{proof}
+
+\begin{lemma}[the missing class: one choice]\label{lem:wrapchoice}
+Let $T$ be an extremal failure with $r\ge1$, let $X,Y$ be two of its sets and $Z$ the third, and suppose
+that after a common dilation and translations of $X$, $Y$, $Z$ keeping $0\notin X+Y+Z$:
+$p=2m-1$; $X$ and $Y$ are the reductions of integer sets $A\subseteq[0,m-1]$ with $0,m-1\in A$ and
+$B\subseteq[0,m]$ with $0,m\in B$; $|X|=R$ and $m=|X|+|Y|-1$; and, with $P=A\bmod m$, $Q=B\bmod m$
+in $\ZZ/m\ZZ$, the sumset $P+Q$ is $\ZZ/m\ZZ$ minus one class $q$. Put $Z'=Z+q$. For $y\in Q\setminus\{0\}$
+(represented in $[1,m-1]$) exactly one of the following holds: $y-m\in Z'$ (``outer''), or
+$y\in Z'$ if $y<q$, resp. $y-2m\in Z'$ if $y>q$ (``inner''), the elements read modulo $p$. Then neither
+all choices are inner nor all are outer.
+\end{lemma}
+
+\begin{proof}
+Write $a=|X|=R$, $b=|Y|$, $c=|Z|$. Then $c=p-r-a-b=2(a+b-1)-1-r-a-b=b$. Since $0\in P$ and $0\in Q$,
+$q\notin P$ and $q\ne0$; since $m-1\in A$, $-1\in P$, so $q\ne m-1$; and $|P|+|Q|=a+(b-1)=m$ with
+$P\cap(q-Q)=\emptyset$, so $P=(\ZZ/m\ZZ)\setminus(q-Q)$.
+
+\emph{Counting.} The integer sumset $A+B$ lies in $[0,2m-1]=[0,p]$, and its reduction modulo $p$ is
+$X+Y$; the only identification is $0\equiv p$, and both $0$ and $p=(m-1)+m$ lie in $A+B$. Hence
+$|A+B|=|X+Y|+1$. By saturation (Lemma~\ref{lem:saturated}) $|X+Y|=p-c=a+b+r$, so
+$|A+B|=a+b+r+1=m+a-1$. Each class $w$ modulo $m$ has the two representatives $w,w+m$ in $[0,2m-1]$. For
+$w\in P$ both lie in $A+B$ (add $0$ and $m$), giving $2a$ elements; the class $q$ has none; each of the
+remaining $m-a-1$ classes lies in $P+Q$ and so has at least one. As $|A+B|-2a=m-a-1$, each remaining class
+has exactly one representative in $A+B$ and one \emph{hole} in $[0,2m-1]\setminus(A+B)$. By saturation
+$-Z=\Zp\setminus(X+Y)$, so the holes reduce exactly to $-Z$ modulo $p$.
+
+\emph{The points of $Z'$.} The holes $q$ and $q+m$ give $0,\,-m\equiv m-1\in Z'$. For $y\in Q\setminus
+\{0\}$ the class $q-y$ is not in $P$ and is not $q$; its hole is $q-y+m$ or $q-y$ if $y<q$, and
+$q-y+2m$ or $q-y+m$ if $y>q$, giving the point $y-m$ (outer) or $y$, resp. $y-2m$ (inner) of $Z'$. These
+$2+(b-2)=b=|Z'|$ points are distinct (modulo $p$ the inner points are $y\in[1,q-1]$ or
+$y-2m\equiv y-1\in[q,m-2]$, the outer ones $y+m-1\in[m,2m-2]$), so they are all of $Z'$.
+
+\emph{Avoidance.} Let $t\in[q-m+1,q]$ with $t\equiv z'+y\pmod p$ for some $z'\in Z'$, $y\in Y$. Then
+$q-t\notin A$: otherwise $(q-t)+y+(z'-q)\equiv0$ with $q-t\in X$, $y\in Y$, $z'-q\in Z$. Since
+$q-t\in[0,m-1]$ and $A\subseteq[0,m-1]$ maps bijectively onto $P$, this means $q-t\notin P$, that is
+$q-t\in q-Q$, so $t\bmod m\in Q$.
+
+\emph{All inner.} Then $Z'\subseteq[0,m-1]$ modulo $p$, and $X\subseteq[0,m-1]$, so
+$\ell_1(X)+\ell_1(Z')\le2m=p+1$, contradicting Lemma~\ref{lem:2.11}(i).
+
+\emph{All outer.} Then $Z'=\{0,m-1\}\cup\{y-m:y\in B\setminus\{0,m\}\}=B-m$ modulo $p$ (note
+$-m\equiv m-1$), so $Z$ is a translate of $Y$, with $|X|=R$ and $|Z|=|Y|$. By
+Lemma~\ref{lem:wraptranslate} (\emph{both corrections}), $b\ge R+2$. Consider the integer sumset $B+B
+\subseteq[0,2m]$. Modulo $p$ only $0\equiv p$ and $1\equiv p+1=2m$ can be identified; $2m\in B+B$ always,
+$p=2m-1\in B+B$ if and only if $m-1\in B$, and $1\in B+B$ if and only if $1\in B$. If no identification
+occurs, $Y+Y\cong B+B$, and since $Z$ is a translate of $Y$, $Y+Z$ is isomorphic to an integer sumset,
+contradicting Lemma~\ref{lem:2.11}(ii). If exactly one occurs, $|B+B|\le|Y+Z|+1\le2b+r+1\le3b-4$ (as
+$b\ge r+5$), $B$ and $B$ are translates, and $\gcd^*(B+B)=\gcd(m,1)$ or $\gcd(m,m-1)$, which is $1$; so
+Lemma~\ref{lem:integer} gives $\operatorname{diam}B\le|B+B|-b\le b+r+1=m-1$, while
+$\operatorname{diam}B=m$. Hence $1\in B$ and $m-1\in B$. Now let $x\in Q\setminus\{0\}$. If $x<q$, take
+$t=(x-m)+(m-1)=x-1\in[0,q-2]$: $t\in Z'+Y$ (outer point $x-m$ and $m-1\in B$), so $x-1\in Q$. If $x>q$,
+take $t=(x-m)+1\in[q-m+2,0]$: $t\in Z'+Y$, so $x+1\in Q$ (modulo $m$). Hence $Q\cap[1,q-1]$ is an initial
+segment $[1,j]$ and $Q\cap[q+1,m-1]$ a final segment, so $B=[0,j]\cup[k,m]$ and $Y$ has at most two runs in
+direction $1$, contradicting Proposition~\ref{prop:fourruns}.
+\end{proof}
+
+\begin{lemma}[heights on the reduction modulo the larger diameter]\label{lem:pullback}
+Let $T$ be an extremal failure with $r\ge1$, $X,Y$ its two smaller sets, and suppose that after a common
+dilation and translations $X,Y$ are the reductions of integer sets $A\subseteq[0,l]$, $B\subseteq[0,m]$
+with $0,l\in A$, $0,m\in B$, $l<m$ and $l+m=p$. Put $P=A\bmod m$, $Q=B\bmod m$ in $\ZZ/m\ZZ$.
+\begin{enumerate}[label=(\alph*)]
+\item $(P,Q)$ has no rational additive height that is nonconstant on $P$ or on $Q$; nor has the pair of
+images of $P,Q$ in any quotient of $\ZZ/m\ZZ$.
+\item $|P|=|X|$, $|Q|=|Y|-1$, and with $T_0=A+B\subseteq\ZZ$ and $D=P+Q$:
+$|D|+|X|\le|T_0|\le|X|+|Y|+r+1$; each class of $D$ outside $P$ that has two representatives in $T_0$
+costs one in this inequality; and $m\ge|Y|+r+2>|D|$, so $D\ne\ZZ/m\ZZ$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A height on images in a quotient is a height on $(P,Q)$ by composition, nonconstant if it is so on the
+images; so it suffices to treat $(P,Q)$. Let $(F,G)$ be a rational height on $(P,Q)$, nonconstant on one
+side, and put $f(x)=F(x\bmod m)$ on $A$, $g(y)=G(y\bmod m)$ on $B$. If $x+y=x'+y'$ in $\ZZ$ then the
+residues agree modulo $m$, so $f(x)+g(y)=f(x')+g(y')$. The integer sums lie in $[0,l+m]=[0,p]$, so two of
+them are congruent modulo $p$ only if they are equal or are $0$ and $p$; and $0=0+0$, $p=l+m$ have only
+these representations. Put $\kappa=(f(l)-f(0))/p$ and $f'(x)=f(x)-\kappa x$, $g'(y)=g(y)-\kappa y$. Then
+$(f',g')$ still respects all integer equalities, and
+$f'(l)+g'(m)-f'(0)-g'(0)=f(l)-f(0)+g(m)-g(0)-\kappa p=0$, because $g(m)=g(0)$ ($m\equiv0$). So $(f',g')$,
+transported to $X,Y$ by reduction modulo $p$ (a bijection on $A$ and on $B$, as $l,m<p$), is a rational
+additive height on $(X,Y)$. It is nonconstant: if $\kappa\ne0$ then $g'(m)-g'(0)=-\kappa m\ne0$; if
+$\kappa=0$ it equals $(f,g)$, nonconstant with $(F,G)$. This contradicts Corollary~\ref{cor:rigid}.
+
+(b) $A\subseteq[0,l]$ with $l<m$ maps injectively modulo $m$, and $B\subseteq[0,m]$ has exactly the
+collision $0\equiv m$. As in (a), reduction modulo $p$ identifies only $0$ and $p$ in $T_0$, and both lie
+in $T_0$, so $|X+Y|=|T_0|-1\le|X|+|Y|+r$ by~\eqref{eq:pairsum}. Each class $w$ modulo $m$ has at most two
+representatives in $[0,p]$ (as $p<2m$); each class $x\bmod m$, $x\in A$, has the two representatives
+$x+0$ and $x+m$; every class of $D$ has at least one. This gives the two inequalities and the cost of a
+doubled class outside $P$. Finally $p=r+|X|+|Y|+|Z|\ge|X|+2|Y|+r$ and $2m\ge p+1$ give
+$m\ge|Y|+r+2$ (using $|X|\ge r+3$), while $|D|\le|T_0|-|X|\le|Y|+r+1$.
+\end{proof}
+
+We quote Kemperman's structure theorem from \cite{LevCrit}. For finite subsets $U,V$ of an abelian group,
+$\pi(S)=\{g:S+g=S\}$ is the period of $S$, $\nu_c(U,V)$ the number of representations $c=u+v$, and
+$\mu(U,V)=\min_{c\in U+V}\nu_c(U,V)$ \cite[pp.~3--4]{LevCrit}. The pair $(U,V)$ is \emph{elementary}
+\cite[pp.~5--6]{LevCrit} if (I) $\min\{|U|,|V|\}=1$; or (II) $U$ and $V$ are arithmetic progressions with a
+common difference $d$ whose order is at least $|U|+|V|-1$; or (III) $U=g_1+(H_1\cup\{0\})$,
+$V=g_2-(H_2\cup\{0\})$ with $H=H_1\cup H_2\cup\{0\}$ a partition of a subgroup $H$ into nonempty $H_1,H_2$
+and $\{0\}$, and $g_1+g_2$ the only element of $U+V$ with one representation; or (IV) $U=g_1+H_1$,
+$V=g_2-H_2$ with $H=H_1\cup H_2$ a partition of a subgroup $H$ into nonempty aperiodic sets, and
+$\mu(U,V)\ge2$. For type (III) $U+V=g_1+g_2+H$, and for type (IV) $U+V=g_1+g_2+(H\setminus\{0\})$
+\cite[p.~6]{LevCrit}.
+
+\begin{proposition}[{Kemperman, \cite[Theorem~C, pp.~6--7]{LevCrit}}]\label{prop:kemperman}
+Let $U,V$ be finite nonempty subsets of a nontrivial abelian group $G$. Then $|U+V|\le|U|+|V|-1$ and
+(either $\pi(U+V)=\{0\}$ or $\mu(U,V)=1$) hold together if and only if there are nonempty $U_0\subseteq U$,
+$V_0\subseteq V$ and a nonzero subgroup $H\le G$ such that, with bars denoting images in $G/H$: (i) each of
+$U_0$, $V_0$ lies in an $H$-coset and $(U_0,V_0)$ is elementary; (ii) $U\setminus U_0$ and $V\setminus V_0$
+are unions of $H$-cosets; (iii) $|\bar U+\bar V|=|\bar U|+|\bar V|-1$; (iv) $\bar U_0+\bar V_0$ has a unique
+representation in $\bar U+\bar V$. One can take $H=G$ if and only if $(U,V)$ is elementary.
+\end{proposition}
+
+We use Kneser's theorem in the form \cite[Theorem~A, p.~3]{LevCrit}: \emph{if $U,V$ are finite nonempty
+subsets of an abelian group with $|U+V|\le|U|+|V|-1$, and $H=\pi(U+V)$, then
+$|U+V|=|U+H|+|V+H|-|H|$}; and the Kemperman--Scherk theorem \cite[Theorem~B, p.~4]{LevCrit}:
+$|U+V|\ge|U|+|V|-\mu(U,V)$. In a finite group, if $\pi(U+V)=\{0\}$ and $|U+V|\le|U|+|V|-1$ then Kneser's
+theorem gives $|U+V|=|U|+|V|-1$; and if $H=\pi(U+V)$ is finite, it gives
+$(|U+H|-|U|)+(|V+H|-|V|)\le|H|-1$.
+
+\begin{lemma}[quotient lemma]\label{lem:qlemma}
+Let $G$ be a finite cyclic group and $U,V\subseteq G$ with $|U|=u\ge2$, $|V|=v\ge1$, $0\in V$ and
+$|U+V|=u+v-1$. In each of the following cases $(U,V)$ has a rational additive height that is
+nonconstant on $U$ or on $V$:
+\begin{enumerate}[label=(\arabic*)]
+\setcounter{enumi}{-1}
+\item $v\le2$;
+\item there is $\alpha\in U$ with $(U\setminus\{\alpha\})+V\subseteq U$;
+\item there are $\alpha\in U$, $\beta\in V$ such that $\gamma=\alpha+\beta$ has the single
+representation $\alpha+\beta$ in $U+V$, and $(U\setminus\{\alpha\})+(V\setminus\{\beta\})\subseteq U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We call a rational height nonconstant on $U$ or on $V$ simply \emph{nonconstant}. A nonconstant height on
+the images of $U,V$ in a quotient group pulls back to a nonconstant height.
+
+(0) If $V=\{0\}$, take $f$ injective on $U$ and $g=0$. Let $V=\{0,h\}$ and $K=\langle h\rangle$. If $U$ meets
+at least two $K$-cosets, let $f$ be an injective labelling of these cosets and $g=0$; then $x+y=x'+y'$ with
+$y,y'\in K$ forces $x\equiv x'$ modulo $K$. Otherwise $U$ lies in one $K$-coset, a cycle of length
+$n=\operatorname{ord}h$, and $|U+V|-|U|$ is the number of maximal runs of $U$ of step $h$ in that cycle
+if $U$ is not the whole cycle, and $0$ if it is. As $|U+V|=u+1$, $U=c+\{0,h,\dots,(u-1)h\}$ with $u+1\le n$;
+put $f(c+ih)=i$, $g(0)=0$, $g(h)=1$: the sums $c+(i+j)h$ with $0\le i+j\le u<n$ are distinct for distinct
+$i+j$.
+
+(1) Let $U_0=U\setminus\{\alpha\}$; then $U_0\subseteq U_0+V\subseteq U$. If $U_0+V=U_0$ then $U_0+y=U_0$
+for each $y\in V$, so $\alpha=x'+y'-y$ with $x'\in U_0$ is impossible; hence $f=1_{\{\alpha\}}$, $g=0$ is an
+additive height, nonconstant as $u\ge2$. Otherwise $U_0+V=U$ and $|U_0+V|=u\le|U_0|+|V|-1$ requires
+$v\ge2$; if $v\ge3$ then $|U_0+V|<|U_0|+|V|-1$, so by Kneser $H=\pi(U)\ne\{0\}$. For $t\in V$,
+$U+t=(U_0+t)\cup\{\alpha+t\}$ has at most one point outside $U$; as $U+t$ and $U$ are unions of $H$-cosets,
+$U+t=U$. Then $U+V=U$, contradicting $|U+V|=u+v-1>u$. If $v=2$ use (0).
+
+(2) If $\beta=0$, then $(U\setminus\{\alpha\})+V\subseteq U$ and (1) applies. Let $\beta\ne0$, $U_0=U\setminus
+\{\alpha\}$, $V_0=V\setminus\{\beta\}\ni0$. By uniqueness, $\gamma\notin U+V_0$ and $\gamma\notin U_0+\beta$.
+By (0) we may assume $v\ge3$.
+
+\emph{(a) If $U+V_0=U$:} let $K=\pi(U)\supseteq V_0$. Then $U+V=U\cup(U+\beta)$ and $(U+\beta)\setminus U$, a
+union of $K$-cosets, has $v-1=|V_0|\le|K|$ elements and is nonempty; so it is one $K$-coset, $\beta\notin
+K$, and in $G/K$ the images satisfy $\bar V=\{0,\bar\beta\}$, $|\bar U+\bar V|=|\bar U|+1$. If
+$|\bar U|\ge2$, (0) applies in $G/K$; if $|\bar U|=1$, take $f=0$ and $g(0)=0$, $g(\bar\beta)=1$.
+
+\emph{(b) If $U_0+V_0=U_0$:} let $K=\langle V_0\rangle$, so $U_0$ is a union of $K$-cosets and $\alpha+K$ is
+disjoint from $U_0$. Now $U+V=U_0\cup(\alpha+V_0)\cup(U_0+\beta)\cup\{\gamma\}$, where $U_0$, $\alpha+V_0$
+and $\{\gamma\}$ are disjoint with total $(u-1)+(v-1)+1=|U+V|$ elements; so $U_0+\beta\subseteq
+U_0\cup(\alpha+V_0)$. If $U_0+\beta=U_0$ then $U_0+V=U_0\subseteq U$ and (1) applies. Otherwise the union
+of $K$-cosets $U_0+\beta$ meets $\alpha+V_0\subseteq\alpha+K$, hence contains $\alpha+K$, which is
+disjoint from $U_0$; so $\alpha+K\subseteq\alpha+V_0$, that is $V_0=K$. Then $U+V_0=U+K$,
+$U_0+\beta\subseteq U+K$, $\beta\notin K$, and $U+V=(U+K)\cup\{\gamma\}$ with $\gamma\notin U+K$. In
+$G/K$, $\bar V=\{0,\bar\beta\}$ and $|\bar U+\bar V|=|\bar U|+1$; conclude as in (a).
+
+\emph{(c) Otherwise.} By hypothesis $U_0+V_0\subseteq U$, and $U_0\subseteq U_0+V_0$; as (b) fails,
+$U_0+V_0=U$. If $v\ge4$ then $|U_0+V_0|=u<|U_0|+|V_0|-1$, so by Kneser $\pi(U)\ne\{0\}$, and as in (1) each
+$U+t$, $t\in V_0$, has at most one point outside $U$, hence equals $U$: this is case (a). So $v=3$,
+$V_0=\{0,h\}$, and $|U_0+\{0,h\}|=|U_0|+1$: $U_0$ is a union of full $\langle h\rangle$-cosets and one run
+$c+\{0,h,\dots,kh\}$ of step $h$ that is a proper part of its coset, and $\alpha=c+(k+1)h$. The run
+$c+\{0,\dots,(k+1)h\}$ is still a proper part of its coset, since otherwise $U+h=U$, which is case (a). Hence
+$|U+V_0|=u+1$, and since $\gamma\notin U+V_0$ and $|U+V|=u+2$, $U_0+\beta\subseteq U+V_0$.
+
+If $\beta\notin\langle h\rangle$, pass to $G/\langle h\rangle$: the classes of $U+V_0$ are those of $U$, so
+the classes of $U+V$ are those of $U$ together with $\bar\gamma=\bar\alpha+\bar\beta\ne\bar\alpha$; and
+$\bar\gamma$ is not a class of $U$, since every class of $U$ other than $\bar\alpha$ is a full coset contained in
+$U\subseteq U+V_0$, which does not contain $\gamma$. So $\bar V=\{0,\bar\beta\}$ and
+$|\bar U+\bar V|=|\bar U|+1$; conclude as in (a). If $\beta\in\langle h\rangle$ and $U$ meets two
+$\langle h\rangle$-cosets, label the cosets met by $U$ injectively and put $g=0$ (as $V\subseteq\langle h
+\rangle$). Otherwise $U=c+\{0,h,\dots,(u-1)h\}$ lies in one cycle of length $n$; identify $c+ih$ with
+$i\in\ZZ/n\ZZ$, so that $U=[0,u-1]$, $\alpha=u-1$, $V_0=\{0,1\}$, $U+V_0=[0,u]$, and $\beta\in\ZZ/n\ZZ$. As
+$\gamma=u-1+\beta\notin[0,u]$, $n\ge u+2$. The set $U_0+\beta=[\beta,\beta+u-2]$ of $u-1$ consecutive
+classes lies in $[0,u]$, so $\beta\in\{0,1,2\}$, and $\beta\ne0,1$; thus $\beta=2$, $V=\{0,1,2\}$, and
+$f(i)=i$, $g(j)=j$ is an additive height, because the sums $i+j\in[0,u+1]$ and $u+1<n$.
+\end{proof}
+
+\begin{lemma}[the missing class: mixed choices]\label{lem:wrapmixed}
+In the situation of Lemma~\ref{lem:wrapchoice}, let $I$ (resp. $J$) be the set of $y\in Q\setminus\{0\}$
+with the outer (resp. inner) choice, and suppose $I,J\ne\emptyset$. Then, in $\ZZ/m\ZZ$,
+$(I\cup\{0\})+(J\cup\{0\})=Q$, and there is a proper subgroup $\{0\}\ne H<\ZZ/m\ZZ$ such that each of $P$
+and $Q$ is a union of $H$-cosets and of a nonempty proper subset of one further $H$-coset.
+\end{lemma}
+
+\begin{proof}
+\emph{The identity.} Since $I\cup J=Q\setminus\{0\}$, the left side contains $Q$. Conversely let $x\in I$,
+$y\in J$ (in $[1,m-1]$); we use the avoidance statement in the proof of Lemma~\ref{lem:wrapchoice}. If
+$q<x+y\le q+m$, then $t=x+y-m\in[q-m+1,q]$ and $t=(x-m)+y$ with $x-m\in Z'$ (outer) and $y\in B$, so
+$x+y\equiv t\in Q$. If $x+y\le q$, then $y<q$, $y\in Z'$ (inner), $t=y+x\in[2,q]$, so $x+y\in Q$. If
+$x+y>q+m$, then $y>q+1$, $y-2m\in Z'$ (inner), $t=(y-2m)+x\in[q-m+2,-2]$, so $x+y\in Q$ modulo $m$. Sums
+with $0$ lie in $I\cup J\cup\{0\}=Q$.
+
+\emph{Aperiodicity.} $D=P+Q$ misses exactly one class, so it is aperiodic ($m\ge2$); a period of $P$ or of
+$Q$ would be a period of $D$. Hence $P$ and $Q$ are aperiodic.
+
+\emph{Kemperman.} Put $U=I\cup\{0\}$, $V=J\cup\{0\}$. Then $|U|,|V|\ge2$ and $|U+V|=|Q|=|U|+|V|-1$, and
+$\pi(U+V)=\pi(Q)=\{0\}$; so Proposition~\ref{prop:kemperman} applies in $G=\ZZ/m\ZZ$. If $H=G$ can be
+taken, $(U,V)$ is elementary: type (I) is excluded by the sizes; type (III) makes $Q$ a coset of a subgroup
+of order $|Q|\ge2$, which is periodic; type (IV) makes $Q$ a coset of a subgroup $H'$ minus one point;
+$H'=G$ is impossible since $|Q|=|Y|-1<m-1$ (Lemma~\ref{lem:pullback}(b)), and for $H'$ proper ($|H'|\ge3$)
+$Q$ has the shape claimed, with $H=H'$. Type (II): $Q=U+V$ is an arithmetic progression of difference
+$e\ne0$. If $K=\langle e\rangle\ne G$, then $Q$ lies in one $K$-coset $C_0$ and is not all of it ($Q$ is
+aperiodic), so $P=G\setminus(q-Q)$ contains the other $K$-cosets and a point of $q-C_0$; the images of $P$
+and $Q$ in $G/K$ are a set of at least two points and a single point, which carry the nonconstant height
+(injective labels on the image of $P$, zero on that of $Q$), contradicting Lemma~\ref{lem:pullback}(a). If
+$K=G$, then $P=G\setminus(q-Q)$ is a progression of difference $e$ with $|P|=m-|Q|$ terms, $P=p_0+\{0,e,
+\dots,(|P|-1)e\}$, $Q=q_0+\{0,e,\dots,(|Q|-1)e\}$, and $f(p_0+ie)=i$, $g(q_0+je)=j$ is an additive height,
+since $i+j\le|P|+|Q|-2=m-2$; it is nonconstant, contradicting Lemma~\ref{lem:pullback}(a). If $H\ne G$,
+then by (ii) and (i) $Q=U+V$ is the union of $(U+V)\setminus(U_0+V_0)$, a union of $H$-cosets, and of
+$U_0+V_0$, contained in one coset; the latter is not a full coset since $Q$ is aperiodic, and it is
+nonempty. So $Q$ has the claimed shape, and $P=G\setminus(q-Q)$ has it too.
+\end{proof}
+
+\begin{theorem}[no cover of total length $p+2$]\label{thm:wrap}
+Let $T$ be an extremal failure with $r\ge1$ and $X,Y$ its two smaller sets. Then
+$\ell_d(X)+\ell_d(Y)\ge p+3$ for every $d\ne0$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:2.11}(i) we must exclude $\operatorname{diam}_dX+\operatorname{diam}_dY=p$. Dilate by
+$d^{-1}$ and translate (compensating in the third set); after relabelling $X,Y$ so that the first has the
+shorter diameter (they differ, as $p$ is odd), $X,Y$ are the reductions of $A\subseteq[0,l]$,
+$B\subseteq[0,m]$ with $0,l\in A$, $0,m\in B$, $l<m$, $l+m=p$, and we are in the setting of
+Lemma~\ref{lem:pullback}; write $a=|X|$, $b=|Y|$, $c=|Z|\ge\max\{a,b\}$, $P,Q,D$, $T_0=A+B$ as there.
+Then $|P|=a$, $|Q|=b-1$, $0\in P\cap Q$, and $l\in P$ generates $\ZZ/m\ZZ$ (as $\gcd(l,m)=\gcd(p,m)=1$). By
+Lemma~\ref{lem:pullback}(b), $|D|\le a+b-2=|P|+|Q|-1$, so Kneser's theorem applies to $(P,Q)$. Every
+contradiction below is with Lemma~\ref{lem:pullback}(a), via Lemma~\ref{lem:qlemma} applied to images of
+$P,Q$ in a quotient.
+
+\emph{$D$ periodic.} Let $H=\pi(D)$, $h=|H|\ge2$, and $U,V$ the images of $P,Q$ in $\ZZ/m\ZZ/H$, of sizes
+$u,v$. Kneser gives $|D|=(u+v-1)h$ and $|U+V|=u+v-1$, and $U+V$ is aperiodic; $u\ge2$, since otherwise
+$l\in P\subseteq H$ and $H$ would be everything, while $D$ is proper; $0\in V$. By Lemma~\ref{lem:qlemma}(0)
+we may assume $v\ge3$. Put $i=uh-a$, $j=vh-(b-1)$, the numbers of missing points of $P$ and $Q$ in the
+cosets they meet; $i+j\le h-1$. By Lemma~\ref{lem:pullback}(b), the number of classes outside $P$ with two
+representatives in $T_0$ is at most $|T_0|-|D|-a\le(a+b+r+1)-(a+i+b-1+j-h)-a=h-1-i-j-(a-R)$. Each of
+the $v-1\ge2$ cosets $\kappa$ of $U+V$ outside $U$ is $\lambda+\mu$ with $\lambda\in U$, $\mu\in V$; the
+fibres of $A$ over $\lambda$ and of $B$ over $\mu$ have at least $h-i$ and $h-j$ points, so by
+Lemma~\ref{lem:intequal} they give at least $2h-i-j-1$ elements of $T_0$ in the $h$ classes of $\kappa$, none in
+$P$, hence at least $h-i-j-1$ doubled classes in $\kappa$. Thus $2(h-i-j-1)\le h-1-i-j-(a-R)$, whence
+$h-1-i-j=0$, $a=R$, and no class outside $P$ is doubled. Consequently, for every $\lambda\in U$, $\mu\in V$
+with $\lambda+\mu\notin U$, the two fibres have exactly $h-i$ and $h-j$ points (otherwise at least
+$h+1$ integer sums lie in $h$ classes), so all $i$ missing points of $P$ lie over $\lambda$ and all $j$
+missing points of $Q$ over $\mu$. If $i>0$, all such $\lambda$ equal one class $\lambda_0$, so
+$(U\setminus\{\lambda_0\})+V\subseteq U$ and Lemma~\ref{lem:qlemma}(1) applies. If $i=0$ then $j=h-1>0$
+and all such $\mu$ equal one $\mu_0$; then $U+\mu\subseteq U$, so $U+\mu=U$, for every $\mu\in
+V\setminus\{\mu_0\}$, a set with at least two elements, one of them nonzero; this contradicts the
+aperiodicity of $U+V$.
+
+\emph{$D$ aperiodic.} Kneser gives $|D|=a+b-2$, and Lemma~\ref{lem:pullback}(b) gives
+$a+b-2\le b+r+1$, so $a=R$, and then no class outside $P$ is doubled. As $\pi(D)=\{0\}$,
+Proposition~\ref{prop:kemperman} applies to $(P,Q)$.
+
+\emph{The partial-coset shape.} Suppose first that for a subgroup $\{0\}\ne H\ne\ZZ/m\ZZ$ of order $h$ each of
+$P$, $Q$ is a union of $H$-cosets and of a nonempty proper part of one further coset, over the classes
+$\alpha\in U$ and $\beta\in V$ ($U,V$ the images). A class of $U+V$ with a representation $\lambda+\mu$
+in which one fibre is full is entirely contained in $D$; if $\alpha+\beta$ had a second representation, every
+class of $U+V$ would be full in $D$ and $D$ would be $H$-periodic. So $\alpha+\beta$ is uniquely
+represented, $\mu(U,V)=1$, and $|U+V|\ge u+v-1$ by Kemperman--Scherk. The part of $D$ over $\alpha+\beta$ is
+$P_\alpha+Q_\beta$ (the fibres), which is aperiodic (a period of it would be a period of $D$), so
+$|P_\alpha+Q_\beta|\ge|P_\alpha|+|Q_\beta|-1$ by Kneser (or trivially if it exceeds that). Adding,
+$|D|\ge(|U+V|-1)h+|P_\alpha|+|Q_\beta|-1\ge|P|+|Q|-1=|D|$; so $|U+V|=u+v-1$. Two full fibres over a class
+outside $U$ would give at least $2h-1>h$ integer sums there, hence a doubled class outside $P$; so
+$(U\setminus\{\alpha\})+(V\setminus\{\beta\})\subseteq U$, and Lemma~\ref{lem:qlemma}(2) applies ($u\ge2$
+as $l$ generates, $0\in V$).
+
+\emph{Kemperman's alternatives.} If $H=\ZZ/m\ZZ$ cannot be taken in Proposition~\ref{prop:kemperman}, then
+$H$ is proper and nonzero, $P\setminus P_0$, $Q\setminus Q_0$ are unions of $H$-cosets and $P_0,Q_0$ lie in
+single cosets; $P_0$ is not a full coset (else $P$, hence $D$, would be $H$-periodic), and likewise $Q_0$:
+this is the partial-coset shape. If $(P,Q)$ is elementary: type (I) is excluded ($a\ge4$, $b-1\ge3$); in type
+(II), $P=p_0+\{0,e,\dots\}$ and $Q=q_0+\{0,e,\dots\}$ with $\operatorname{ord}e\ge|P|+|Q|-1$, and position
+heights are additive and nonconstant; in type (III), $D$ is a coset of a subgroup containing $P-P\ni l$,
+hence $D=\ZZ/m\ZZ$, impossible; in type (IV), likewise the subgroup is $\ZZ/m\ZZ$ and $D$ misses exactly one
+class $q$.
+
+\emph{The missing class.} Then $m-1=|D|=a+b-2$, so $m=a+b-1$; as $a=R$, $a+2b+r=2m-1$, and
+$2m-1\ge p=a+b+c+r\ge a+2b+r$; hence $p=2m-1$, $l=m-1$ and $c=b$. These are the hypotheses of
+Lemma~\ref{lem:wrapchoice}. That lemma excludes all choices inner and all outer, and
+Lemma~\ref{lem:wrapmixed} turns mixed choices into the partial-coset shape (with the same $P$, $Q$), excluded
+above.
+\end{proof}
+
+\begin{remark}\label{rem:wrapdeps}
+The last step of Lemma~\ref{lem:wrapchoice}, in the proof of Theorem~\ref{thm:wrap}, uses
+Proposition~\ref{prop:fourruns}; only the two-run case, Lemma~\ref{lem:torus}, is needed there (a set with at most two runs gives an
+integer isomorphism with one of the other two sets). Lemma~\ref{lem:torus} is proved in Section~\ref{sec:w9-torus}.
+\end{remark}
+
+\begin{lemma}[lifts of loss one]\label{lem:splitpull}
+Let $T$ be an extremal failure with $r\ge1$ and $X,Y$ its two smaller sets, and suppose $(X,Y)$ has a lift
+of loss at most one. Then, after a common dilation and translations, $X,Y$ are the reductions of
+$A,B\subseteq\ZZ$ with $\min A=\min B=0$, $l=\max A\le m=\max B$, $\gcd(A\cup B)=1$, such that
+$T_0=A+B$ has exactly one pair of distinct elements $s_1\ne s_2$ congruent modulo $p$ (so the loss is
+exactly one), and $l+m\ge p$. With $P=A\bmod m$, $Q=B\bmod m$, $D=P+Q$ in $\ZZ/m\ZZ$:
+\begin{enumerate}[label=(\alph*)]
+\item $P\cup Q$ generates $\ZZ/m\ZZ$; no rational additive height on $(P,Q)$, or on their images in a
+quotient group, is nonconstant on one side;
+\item $|T_0|\le|X|+|Y|+r+1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Loss zero is an integer isomorphism, excluded by Lemma~\ref{lem:2.11}(ii). Take a lift $(A,B)$ of loss one
+and translate each set to have minimum $0$ (translating $X,Y$ and compensating in the third set). Let $g$
+be the greatest common divisor of all elements of $A\cup B$; $p\nmid g$, since $X$ has two distinct residues.
+Replace $A,B$ by $A/g,B/g$ and $X,Y,Z$ by their dilations by $g^{-1}\bmod p$; the integer sums are scaled
+by $1/g$ and their congruences modulo $p$ are unchanged, so the loss is still one. Relabel so that
+$l\le m$ (the two smaller sets play symmetric roles). The two congruent sums $s_1\ne s_2$ lie in
+$[0,l+m]$ and differ by a nonzero multiple of $p$, so $l+m\ge p$. (b): $|T_0|=|X+Y|+1\le|X|+|Y|+r+1$ by
+\eqref{eq:pairsum}. (a): the elements of $A\cup B$ have greatest common divisor $1$, so their residues
+generate $\ZZ/m\ZZ$. A height on images in a quotient composes to a height on $(P,Q)$. Given a rational height
+$(F,G)$ on $(P,Q)$, nonconstant on one side, put $f=F(\cdot\bmod m)$, $g=G(\cdot\bmod m)$ on $A,B$; it respects
+all equalities of integer sums, and induces $h$ on $T_0$. Put $\kappa=(h(s_1)-h(s_2))/(s_1-s_2)$,
+$f'(x)=f(x)-\kappa x$, $g'(y)=g(y)-\kappa y$. Then $(f',g')$ respects all integer equalities and
+$h'(s_1)=h'(s_2)$, so it respects all congruences modulo $p$ among sums, and (via the bijections $A\to X$,
+$B\to Y$) it is a rational height on $(X,Y)$. If $\kappa\ne0$ then $g'(m)-g'(0)=-\kappa m\ne0$ (as
+$G(m\bmod m)=G(0)$); if $\kappa=0$ it is $(f,g)$, nonconstant. This contradicts Corollary~\ref{cor:rigid}.
+\end{proof}
+
+\begin{theorem}[loss at least two]\label{thm:split}
+Let $T$ be an extremal failure with $r\ge1$ and $X,Y$ its two smaller sets. Then $e(X,Y)\ge2$.
+\end{theorem}
+
+\begin{proof}
+Suppose not, and take $A,B,l,m,P,Q,D,T_0$ as in Lemma~\ref{lem:splitpull}; write $a=|X|$, $b=|Y|$, $c=|Z|
+\ge\max\{a,b\}$. Each class modulo $m$ has at most three representatives in $[0,l+m]\subseteq[0,2m]$.
+
+\emph{Unequal diameters, $l<m$.} Then $|P|=a$, $|Q|=b-1$ ($0\equiv m$), $l+m\le2m-1$, and as $p\le l+m$ is
+odd, $2m\ge p+1\ge a+2b+r+1$, so $m\ge b+r+2$. Each class of $P$ has the two representatives $x+0,x+m$ in
+$T_0\subseteq[0,2m-1]$, so $|D|+a\le|T_0|\le a+b+r+1$, and each class of $D$ outside $P$ with two
+representatives costs one. These are the conclusions of Lemma~\ref{lem:pullback}(b), and
+Lemma~\ref{lem:splitpull}(a) replaces Lemma~\ref{lem:pullback}(a). We now run the proof of
+Theorem~\ref{thm:wrap} with exactly two changes. (1) Wherever that proof uses $u\ge2$ (``as $l$ generates''),
+we argue instead: if the image of $P$ in the quotient under consideration is one point, then the image of
+$Q$ has at least two points ($P\cup Q$ generates and the quotient is nontrivial), and any injective labelling
+$g$ of the image of $Q$ with $f=0$ is an additive height, since sums with a single point are distinct; this
+contradicts Lemma~\ref{lem:splitpull}(a). (2) In the elementary types (III) and (IV), $P\subseteq
+g_1+H$ and $Q\subseteq g_2+H$ with $0\in P\cap Q$ give $P\cup Q\subseteq H$, so $H=\ZZ/m\ZZ$ because
+$P\cup Q$ generates (instead of $l\in P-P$). The other steps use only the counts above. In the missing class
+case they give $m=a+b-1$, $a=R$, $a+2b+r=2m-1\le p\le l+m\le2m-1$, so $p=2m-1$, $l=m-1$, $c=b$, and
+$l+m=p$: this is the setting of Lemma~\ref{lem:wrapchoice}, whose proof uses only these data, and
+Lemmas~\ref{lem:wrapchoice} and~\ref{lem:wrapmixed} conclude as before.
+
+\emph{Equal diameters, $l=m$.} Relabel so that $a\le b$. Now $0,m\in A\cap B$, $|P|=a-1$, $|Q|=b-1$. Put
+$L=|P\cup Q|+1$ and $\delta=L-R-1$. Each class in $P\cup Q$ other than $0$ has at least two
+representatives in $T_0\subseteq[0,2m]$ ($x+0$, $x+m$), and $0$ has three ($0,m,2m$); so
+\begin{equation}\label{eq:spliteq}
+|T_0|-|D|\ge L,\qquad |D|\le a+b+r+1-L=a+b-3-\delta .
+\end{equation}
+\emph{$\delta\ge0$:} $L\ge|Q|+1=b\ge R$, and $L=R$ forces $b=R$, $P\subseteq Q$, $a=b$ and $P=Q$, hence $A=B$
+and $X,Y$ translates of size $R$, excluded by the first correction. Since $2m\ge p$ and $p$ is odd,
+$2m\ge p+1\ge a+2b+r+1$, so $m\ge b+r+2$; and $|D|\le b+r+1<m$ because $L\ge|P|+1=a$. Every rational height
+that we construct below on images of $P,Q$ contradicts Lemma~\ref{lem:splitpull}(a); if one image is a single
+point we vary the other as in change (1) above. Call \emph{extra} the representatives counted in
+$|T_0|-|D|$ beyond the $L$ of~\eqref{eq:spliteq}; there are at most $a+b+r+1-|D|-L$ of them.
+
+\emph{$D$ periodic.} Let $H=\pi(D)$, $h=|H|\ge2$, $U,V$ the images of $P,Q$, of sizes $u,v$, and
+$i=uh-|P|$, $j=vh-|Q|$; by Kneser $|U+V|=u+v-1$, $U+V$ is aperiodic, $i+j\le h-1$, and
+$|D|=|P|+|Q|+i+j-h$, so there are at most $h-1-i-j-\delta$ extra representatives. By
+Lemma~\ref{lem:qlemma}(0) (applied with the roles of $U,V$ exchanged if necessary; $0$ lies in both) we may
+assume $u,v\ge3$. If $U\not\subseteq V$, a class of $U$ outside $V$ carries at least $h-i$ points of $P$ and
+none of $Q$, so $L-1\ge|Q|+h-i$, and the number of extras is at most $h-1-i-j-(L-R-1)\le R-b-j\le0$; hence
+$b=R$ and $j=0$. If also $V\not\subseteq U$, symmetrically $a=R$, $i=0$, $L=R+h$, so $U$ and $V$ have the
+same size and differ in one class each; as $|U+V|=2u-1>u+1=|U\cup V|$, some class of $U+V$ lies outside
+$U\cup V$, and two full fibres over it give at least $2h-1$ integer sums in $h$ classes outside $P\cup Q$, that
+is at least $h-1\ge1$ extras, a contradiction. So $U,V$ are nested; let $U$ be the larger (exchanging the
+names and $i,j$ if needed). The $v-1\ge2$ classes of $U+V$ outside $U$ lie outside $P\cup Q$, and each,
+written $\lambda+\mu$, receives at least $(h-i)+(h-j)-1$ integer sums, that is at least $h-1-i-j$ extras.
+Hence $2(h-1-i-j)\le h-1-i-j-\delta$, so $h-1-i-j=\delta=0$ and there are no extras; then, exactly as in the
+periodic case of Theorem~\ref{thm:wrap}, either $i>0$ and Lemma~\ref{lem:qlemma}(1) applies, or $i=0$ and
+two elements of $V$, one nonzero, stabilize $U$, contradicting the aperiodicity of $U+V$.
+
+\emph{$D$ aperiodic.} Kneser gives $|D|=|P|+|Q|-1=a+b-3$, so $\delta=0$, $L=R+1$ and there are no extras;
+also $a\le L=R+1$. Proposition~\ref{prop:kemperman} applies to $(P,Q)$. Type (I) is excluded ($|P|=a-1\ge3$);
+type (II) gives position heights; types (III), (IV) force the subgroup to be $\ZZ/m\ZZ$ (change (2)), and
+then (III) gives $D=\ZZ/m\ZZ$, impossible, while (IV) gives $|D|=m-1$, that is $2m=2(a+b-2)$, whereas
+$2m\ge a+2b+r+1>2(a+b-2)$ because $a\le R+1=r+4$. So Kemperman's theorem gives a proper subgroup
+$H\ne\{0\}$ of order $h$ with $P,Q$ full $H$-cosets except one nonempty proper fibre each (proper by
+aperiodicity), over classes $\alpha\in U$, $\beta\in V$, with $|U+V|=u+v-1$ and $\alpha+\beta$ uniquely
+represented.
+
+If $U,V$ are nested, with $U$ the larger, two full fibres over a class outside $U$ would give at least $h-1$
+extras (the class lies outside $P\cup Q$); so $(U\setminus\{\alpha\})+(V\setminus\{\beta\})\subseteq U$ and
+Lemma~\ref{lem:qlemma}(2) applies. If they are not nested, then $|P\cup Q|=L-1=R$ with $|P|,|Q|\ge R-1$
+forces $a=b=R$ and $|P\setminus Q|=|Q\setminus P|=1$; a class of $U$ outside $V$ carries only points of
+$P\setminus Q$, so it is the class $\alpha$ and its fibre is a single point, and likewise for $\beta$. All other
+classes are full in both: $U=K\cup\{\alpha\}$, $V=K\cup\{\beta\}$, with $0\in K$, $|K|=k$, $|U+V|=2k+1$,
+$\gamma=\alpha+\beta$ uniquely represented, and $K+K\subseteq K\cup\{\alpha,\beta\}$ (two full fibres over a
+class outside $U\cup V$ would give extras). If $k=1$, Lemma~\ref{lem:qlemma}(0) applies. Let $k\ge2$; $K+K$
+contains $K$.
+
+\emph{$2K=K$.} Then $K$ is a subgroup, $\alpha,\beta\notin K$, and $\gamma\notin K$ (else $\gamma\in K+K$
+would have a second representation). In $G/K$ the images are $\{0,\bar\alpha\}$, $\{0,\bar\beta\}$ with
+$\bar\alpha,\bar\beta,\bar\alpha+\bar\beta\ne0$; $f(0)=g(0)=0$, $f(\bar\alpha)=g(\bar\beta)=1$ is additive (the
+only possible coincidence among the four sums is $\bar\alpha=\bar\beta$, where both heights are $1$).
+
+\emph{$2K=K\cup\{\alpha\}$} (the case $K\cup\{\beta\}$ is symmetric). If $k\ge3$, $|2K|=k+1<2k-1$, so by
+Kneser $2K$ has a period $H'$ of order $h'\ge2$; if $K+H'$ is $t$ cosets, $(2t-1)h'=|2K|=k+1\le th'+1$,
+so $t=1$ and $U=2K$ is a coset of $H'$ containing $0$, a subgroup. Then $\beta\notin U$, and in $G/U$ the
+images are $\{0\}$ and $\{0,\bar\beta\}$: vary the second. If $k=2$, $K=\{0,x\}$ and $\alpha=2x\notin K$. If
+$3x=0$, $U=\{0,x,2x\}$ is a subgroup; argue as before. Otherwise $U+K=\{0,x,2x,3x\}$ has four elements and
+$U+V=(U+K)\cup\{\beta,\beta+x,\gamma\}$ has five, with $\gamma=\beta+2x$ new; so
+$\beta,\beta+x\in\{0,x,2x,3x\}$, and $\beta\notin U$ gives $\beta=3x$ and $4x\in\{0,x,2x,3x\}$, so $4x=0$.
+Then $\gamma=5x=x=0+x$ with $0\in U$, $x\in V$, a second representation, a contradiction.
+
+\emph{$2K=K\cup\{\alpha,\beta\}$.} Then $3K=2K+K=2K\cup(\alpha+K)\cup(\beta+K)=(U+V)\setminus\{\gamma\}$ (by
+uniqueness $\gamma\notin3K$), so $|3K|=2k<|2K|+|K|-1$, and $3K$ has a period $H'$ of order $h'\ge2$ by
+Kneser. Let $K$ meet $t$ cosets of $H'$. In $G/H'$ the image of $3K$ is aperiodic, hence so is that of $2K$,
+and Kneser gives $|\overline{3K}|\ge|\overline{2K}|+t-1\ge3t-2$; so $2k=|3K|\ge(3t-2)h'\ge(3t-2)k/t$, whence
+$t\le2$. If $t=1$, $K\subseteq H'$, so $\alpha,\beta\in H'$ and $\gamma\in H'\subseteq3K$, impossible. If
+$t=2$, then $k=2h'$, $K=H'\cup(x+H')$, and $2K$ contains the full class $2x+H'$; it is not $H'$ or $x+H'$
+(else $2K=K$), so $2x+H'\subseteq2K\setminus K=\{\alpha,\beta\}$; hence $h'=2$ and
+$\{\alpha,\beta\}=2x+H'$. The classes $0,x,2x,3x$ modulo $H'$ are full in $3K$ and $\gamma\in4x+H'$; as
+$\gamma\notin3K$, $\bar x$ has order at least five in $G/H'$. The images of $U,V$ are both
+$\{0,\bar x,2\bar x\}$, and $f(i\bar x)=g(i\bar x)=i$ is an additive height, since the sums $i\bar x$ with
+$0\le i\le4$ are distinct.
+\end{proof}
+
+\begin{remark}\label{rem:ties}
+The proofs of Theorems~\ref{thm:wrap} and~\ref{thm:split} use about $X,Y$ only that $|Z|\ge\max\{|X|,|Y|\}$
+for the third set $Z$. So they apply to any two sets of $T$ when all three sizes are equal.
+\end{remark}
+
+\begin{definition}[normalized lifts]\label{def:normlift}
+Let $X,Y$ be the two smaller sets of an extremal failure. A lift $(A,B)$ of $(X',Y')$, where $X'=uX+s$,
+$Y'=uY+t$ for a unit $u$ and translations $s,t$ (the third set translated by $-s-t$), is
+\emph{normalized} if $\min A=\min B=0$, $\gcd(A\cup B)=1$, and, with $l=\max A$, $m=\max B$, the
+labels are chosen so that $l\le m$. A normalized lift is \emph{minimizing} if its loss
+$|A+B|-|X+Y|$ equals $e(X,Y)$. By the invariance of $e$ above, a minimizing normalized lift exists.
+We write $a=|A|$, $b=|B|$, $c$ for the size of the third set, $T=A+B\subseteq\ZZ$, and, when $l<m$,
+$P=A\bmod m$, $Q=B\bmod m$, $D=P+Q$ in $\ZZ/m\ZZ$.
+\end{definition}
+
+\begin{lemma}[heights on a minimizing lift]\label{lem:minheights}
+Let $T$ be an extremal failure with $r\ge1$, $X,Y$ its two smaller sets, $e=e(X,Y)$, and $(A,B)$ a
+minimizing normalized lift (Definition~\ref{def:normlift}), $T_0=A+B$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $|T_0|\le|X|+|Y|+r+e$ and $l+m\ge p+e-1$;
+\item every pair of rational functions $(f,g)$ on $(A,B)$ with $f(x)+g(y)=f(x')+g(y')$ whenever $x+y=x'+y'$
+in $\ZZ$ is of the form $f(x)=\kappa x+c_1$, $g(y)=\kappa y+c_2$;
+\item with $P=A\bmod m$, $Q=B\bmod m$ in $\ZZ/m\ZZ$, no rational additive height on $(P,Q)$, or on their
+images in a quotient group, is nonconstant on one side; and $P\cup Q$ generates $\ZZ/m\ZZ$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $|T_0|=|X+Y|+e\le|X|+|Y|+r+e$ by~\eqref{eq:pairsum}. Each class modulo $p$ has in $T_0$ at most as many
+representatives as in $[0,l+m]$; so $e$ is at most the loss of the interval $[0,l+m]$, which is
+$\max\{0,l+m+1-p\}$; as $e\ge2$ (Theorem~\ref{thm:split}), $l+m\ge p+e-1$.
+
+(b) Subtract constants so that $f(0)=g(0)=0$ and multiply by a common denominator; suppose $(f,g)$ is not of
+the stated form. Let $\phi(x)=(x,f(x))$ on $A$ and $\phi(y)=(y,g(y))$ on $B$, and $\Lambda\subseteq\ZZ^2$ the
+lattice generated by $\phi(A)\cup\phi(B)$. If $\Lambda$ had rank one, all these points would lie on a line
+through $0$, and $(f,g)$ would be of the stated form; so $\Lambda\cong\ZZ^2$. Since $f(x)+g(y)$ depends only on
+$x+y$, $\phi(x)+\phi(y)$ determines and is determined by $x+y$, so $|\phi(A)+\phi(B)|=|T_0|$. The residue map
+$\rho(u,w)=u\bmod p$ is a homomorphism $\Lambda\to\mathbb{F}_p$, and $\rho\circ\phi$ is reduction modulo $p$.
+A \emph{collision} is a pair $\sigma\ne\sigma'$ in $\phi(A)+\phi(B)$ with $\rho(\sigma)=\rho(\sigma')$; there is
+one since $e\ge1$. Suppose every collision has $\sigma-\sigma'\in p\Lambda$. Fix a basis of $\Lambda$ and let
+$F_1,F_2$ be the two coordinates of $\phi$ reduced modulo $p$; transported to $X,Y$, they are additive heights
+with values in $\mathbb{F}_p$ (if $x+y\equiv x'+y'$ then $\phi(x)+\phi(y)$ and $\phi(x')+\phi(y')$ are equal or
+a collision), grounded at $(0,0)$, and linearly independent over $\mathbb{F}_p$, because the images of
+$\phi(A)\cup\phi(B)$ generate $\Lambda/p\Lambda\cong\mathbb{F}_p^2$. This contradicts Corollary~\ref{cor:rigid}.
+So some collision has $v=\sigma-\sigma'\notin p\Lambda$; write $v=(v_1,v_2)$ in the basis and
+$\psi(w_1,w_2)=(v_2w_1-v_1w_2)/\gcd(v_1,v_2)$. Then $\psi$ is a primitive integral functional with
+$\psi(v)=0$, $p\nmid\gcd(v_1,v_2)$, and the reduction $\bar\psi$ is nonzero on $\Lambda/p\Lambda$ and vanishes at
+$\bar v\ne0$, as does $\bar\rho$ ($\rho(v)=0$, and $\bar\rho\ne0$). The functionals vanishing at $\bar v$ form a
+line, so $\bar\psi=\lambda\bar\rho$ with $\lambda\in\mathbb{F}_p^\times$. Hence $x\mapsto\psi(\phi(x))$ on $A$ and
+$y\mapsto\psi(\phi(y))$ on $B$ are lifts of $\lambda X$ and $\lambda Y$, and their sumset
+$\psi(\phi(A)+\phi(B))$ has at most $|T_0|-1$ elements ($\psi(\sigma)=\psi(\sigma')$). Its loss is at most $e-1$,
+while $e(\lambda X,\lambda Y)=e(X,Y)=e$ by invariance under units. This contradicts the definition of $e$.
+
+(c) The elements of $A\cup B$ have greatest common divisor one, so their residues generate. A height
+$(F,G)$ on $(P,Q)$ (or on images in a quotient, composed with the quotient map) pulls back to
+$f=F(\cdot\bmod m)$, $g=G(\cdot\bmod m)$, which respect integer equalities; by (b) they are affine with a
+common slope $\kappa$; as $0,m\in B$ and $g(0)=g(m)$, $\kappa=0$; so $f,g$ are constant, and so are $F$ on $P$
+and $G$ on $Q$.
+\end{proof}
+
+\begin{lemma}[the critical decompositions of $Q$]\label{lem:critQ}
+Let $m\ge2$, $P,Q\subseteq\ZZ/m\ZZ$ with $0\in P\cap Q$, $P+Q=(\ZZ/m\ZZ)\setminus\{q\}$, $|P|+|Q|=m$ and
+$|Q|\le m-2$, such that no rational height on $(P,Q)$ or on their images in a quotient group is nonconstant
+on one side. If $Q=U+V$ with $|U|,|V|\ge2$ and $|Q|=|U|+|V|-1$, then for some subgroup
+$\{0\}\ne H\ne\ZZ/m\ZZ$ each of $P$, $Q$ is a union of $H$-cosets and of a nonempty proper part of one further
+$H$-coset.
+\end{lemma}
+
+\begin{proof}
+$P\cap(q-Q)=\emptyset$ and $|P|+|q-Q|=m$ give $P=(\ZZ/m\ZZ)\setminus(q-Q)$. The paragraphs ``Aperiodicity''
+and ``Kemperman'' of the proof of Lemma~\ref{lem:wrapmixed} use exactly these hypotheses (the inequality
+$|Q|<m-1$ there came from Lemma~\ref{lem:pullback}(b), and the absence of heights from
+Lemma~\ref{lem:pullback}(a)); they give the claim.
+\end{proof}
+
+\begin{theorem}[the minimizing-lift bound]\label{thm:minimum}
+Let $T$ be an extremal failure with $r\ge1$, $X,Y$ its two smaller sets, $e=e(X,Y)$, $(A,B)$ a minimizing
+normalized lift with $a=|A|$, $b=|B|$, and $s$ the least of the three sizes of $T$.
+\begin{enumerate}[label=(\alph*)]
+\item If $l<m$, then $a\le r+e+1$.
+\item $e\ge s-r-1$ if $X,Y$ are not translates, and $e\ge s-r-2$ if they are.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $R'=r+e+2$, let $c=|Z|\ge\max\{a,b\}$ be the third size, and $P,Q,D=P+Q$, $T_0$ as before. By
+Lemma~\ref{lem:minheights}(c), every height we construct on images of $P,Q$ is a contradiction; when one
+image is a point we vary the other, as in the proof of Theorem~\ref{thm:split}. We assume
+
+\emph{(H)} either $l<m$ and $a\ge R'$ (we prove (a) by contradiction), or $l=m$ and $\min\{a,b\}\ge R'$, with
+$R'<s$ if $X,Y$ are translates (this is the negation of (b) when $l=m$; when $l<m$, (b) follows from (a)
+because $s\le a$).
+
+Write $d=0$ if $l<m$ and $d=1$ if $l=m$; in the second case relabel so that $a\le b$.
+
+\emph{Step 1: the quotient.} If $d=0$: $|P|=a$, $|Q|=b-1$; by Lemma~\ref{lem:minheights}(a),
+$2m-1\ge l+m\ge p+e-1$ and $p\ge a+2b+r$, so $2m\ge a+2b+r+e$ and, as $a\ge R'$, $m\ge b+r+e+1$; each class of
+$P$ has two representatives in $T_0\subseteq[0,2m-1]$, so $|D|\le|T_0|-a\le b+r+e=a+b-2-(a-R')<m$, and the
+number of classes outside $P$ with two representatives is at most $|T_0|-|D|-a$. These are the counts of
+Lemma~\ref{lem:pullback}(b) with $R'$ in place of $R$, and the periodic and aperiodic cases of the proof of
+Theorem~\ref{thm:wrap}, with the two changes of the proof of Theorem~\ref{thm:split}, apply word for word:
+$D$ misses exactly one class $q$, $a=R'$, $m=a+b-1$, and no class outside $P$ is doubled in $T_0$. If $d=1$:
+put $L=|P\cup Q|+1$. If $L=R'$ then, as $L\ge b\ge R'$, $b=R'$ and $P\subseteq Q$, $|P|=a-1\ge R'-1=|Q|$, so
+$P=Q$, $A=B$, and $X,Y$ are translates of size $R'$, which (H) excludes. So $L\ge R'+1$, and
+$|D|\le a+b+r+e-L=a+b-3-(L-R'-1)$; as $2m\ge p+e-1\ge a+2b+r+e-1$ and $a\ge R'$, $m\ge b+r+e+1>|D|$. The
+equal-diameter part of the proof of Theorem~\ref{thm:split}, with $R'$ in place of $R$, uses only $a,b\ge R'$,
+$L\ge R'+1$, these counts, generation and the absence of heights; it excludes everything except type (IV) in
+the whole group. So $D$ misses exactly one class $q$, $m=a+b-2$, $L=R'+1$, and there are no extras.
+
+\emph{Step 2: equalities.} In both cases $2m=2a+2b-2-2d$, and $2m\ge p+e-d\ge a+2b+r+e-d$ (for $d=0$ as in
+Step 1; for $d=1$, $2m=l+m\ge p+e-1$). Hence $a\ge R'+d$. Also $a\le R'+d$ (for $d=1$, $a\le L=R'+1$). So
+$a=R'+d$ and all these inequalities are equalities: $c=b$, $l=m-1+d$, $p=2m-k$ with $k=e-d\ge1$,
+$l+m=p+e-1$, and $|T_0|=a+b+r+e$. If $d=1$, then $L=R'+1=a$ gives $Q\subseteq P$, hence $b=a$, $P=Q$, $A=B$.
+$T_0\subseteq[0,p+e-1]$, where exactly the classes $0,\dots,e-1$ modulo $p$ have two representatives; as the
+loss is $e$, both $j$ and $p+j$ lie in $T_0$ for $0\le j\le e-1$. So the classes $0,\dots,e-1$ and
+$m-k,\dots,m-1$ (from $[p,p+e-1]\supseteq[2m-k,2m-1]$, as $e\ge k$) modulo $m$ lie in $D$, and, representing
+$q\in[0,m-1]$, $e\le q<m-k$.
+
+\emph{Step 3: holes.} $|P|+|Q|=m$, so $P=(\ZZ/m\ZZ)\setminus(q-Q)$. By the counts of Step 1 every class
+modulo $m$ outside $P\cup\{q\}$ has exactly one representative in $T_0$, and the class $q$ none. The
+\emph{holes} $[0,l+m]\setminus T_0$ lie outside the two windows $[0,e-1]$, $[p,p+e-1]$, so they are distinct
+modulo $p$, and by saturation their residues are exactly $-Z$. Put $Z'=Z+q$. The holes $q,q+m$ give
+$0,-m\equiv m-k\in Z'$. For $y\in Q\setminus\{0\}$ (in $[1,m-1]$) the class $q-y$ has the two
+representatives $q-y,q-y+m$ (if $y<q$) or $q-y+m,q-y+2m$ (if $y>q$) in $[0,l+m]$, exactly one of them a hole;
+so either $y-m\in Z'$ (\emph{outer}) or $y\in Z'$, resp.\ $y-2m\in Z'$ (\emph{inner}). Let $I,J$ be the sets of
+outer and inner $y$. As in Lemma~\ref{lem:wrapchoice}, if $t\in[q-m+1,q]$ and $t\bmod p\in Z'+Y$ then $q-t\notin
+A$, so $t\bmod m\in Q$ (here $q-t\in[0,m-1]$, and $A\cap[0,m-1]$ maps onto $P$); and as in
+Lemma~\ref{lem:wrapmixed}, $(I\cup\{0\})+(J\cup\{0\})=Q$ modulo $m$.
+
+\emph{Step 4: the choices.} The partial-coset shape is excluded exactly as in the proof of
+Theorem~\ref{thm:wrap} (it uses that $D$ is aperiodic, $|D|=|P|+|Q|-1$, that no class outside $P\cup Q$ receives
+two representatives, and the absence of heights). If $I,J\ne\emptyset$, Lemma~\ref{lem:critQ} with $U=I\cup\{0\}$,
+$V=J\cup\{0\}$ gives that shape. If $I=\emptyset$: the points of $Z'$ are $0$, $m-k$, the $y\in[1,q-1]$ and the
+$y-2m\equiv y-k\in[q+1-k,m-1-k]$; as $q\ge e\ge k$, $Z'\subseteq[0,m-k]$ modulo $p$, while $A\subseteq
+[0,m-1+d]$, so $\operatorname{diam}_1Z'+\operatorname{diam}_1A\le p-1+d$. For $d=0$ this contradicts
+Lemma~\ref{lem:2.11}(i). For $d=1$ all three sizes are equal, and covers of $X,Z$ of total length at most
+$p+2$ contradict Theorem~\ref{thm:wrap} (Remark~\ref{rem:ties}). So $J=\emptyset$, and for $x\in
+Q\setminus\{0\}$, $y\in Q$ with $q<x+y\le q+m$, $t=(x-m)+y$ gives $x+y\in Q$ modulo $m$. Let $Q_-=Q\cap[0,q-1]$,
+$Q_+=Q\cap[q+1,m-1]$. If $Q_-\ne\{0\}$ and $Q_+\ne\emptyset$, then $Q_-+(Q_+\cup\{0\})=Q$ (for $x\in Q_-$,
+$y\in Q_+$, $q<x+y<q+m$) with $|Q_-|+|Q_+\cup\{0\}|=|Q|+1$, and Lemma~\ref{lem:critQ} gives the excluded shape.
+If $d=1$: $0,1\in T_0=2A$ forces $1\in A=B$, and $2m-1\in T_0$ forces $m-1\in A$; as $1<e\le q<m-k\le m-1$,
+$Q_-\ne\{0\}$ and $Q_+\ne\emptyset$, excluded. So $d=0$, and $k=e\ge3$ since $p=2m-k$ is odd and $e\ge2$.
+If $Q\subseteq[0,q-1]$, then $Q+Q$ modulo $m$ omits $[q+1,m-1]$ (a sum $x+y\in[q+1,m-1]$ would lie in $Q$ by
+the implication above, and $x+y\le2q-2<m+q+1$). If $Q\setminus\{0\}\subseteq[q+1,m-1]$, then $Q+Q$ omits
+$[1,q]$ (ordinary sums are $0$ or at least $q+1$, and one in $[m+1,m+q]$ would put its residue in $Q\cap[1,q]$).
+Both intervals have at least three points ($m-1-q\ge k\ge3$, $q\ge e\ge3$); let $F$ be three consecutive
+points in the omitted one. Then $(F-Q)\cap Q=\emptyset$, so $|F-Q|\le m-|Q|=a$. But adding $\{0,1\}$ to a
+proper nonempty subset of $\ZZ/m\ZZ$ increases its size, so $|F-Q|\ge\min\{m,|Q|+2\}=b+1$ ($m=a+b-1\ge b+1$),
+and $b=c\ge a$: a contradiction.
+\end{proof}
+
+\begin{remark}[Example~\ref{ex:G6} and the second correction]\label{rem:ex6}
+For $p=4r+11$ prime and $A=B=[0,r+1]\cup\{r+3,2r+6\}$, $C=-(\Zp\setminus 2A)$, the trio $(A,B,C)$ has
+$|A|=|B|=r+4$, $|C|=r+3$, it satisfies $|X|\ge r+3+\delta^1_X$ for all three sets, it is not solved, and the
+smaller pair $(C,A)$ has projection loss $e(C,A)=1$ for $r=2,3$ (exact computation over all lifts with one
+integer in $\{x-p,x,x+p\}$ per residue; Section~\ref{sec:programs}). It is the configuration of
+Lemma~\ref{lem:wraptranslate} with $X=C$, $Y=A$, $Z=B$, $|Y|=R+1$; moreover, in suitable coordinates it
+satisfies all hypotheses of Lemma~\ref{lem:wrapchoice} with all choices outer (exact check for all
+primes $p=4r+11$ with $r\le30$; Section~\ref{sec:programs}), so it is exactly the branch closed by the
+second correction. Thus without the second correction
+Proposition~\ref{prop:loss} is false, and the only place in its proof where this configuration is
+excluded is Lemma~\ref{lem:wraptranslate}.
+\end{remark}
+
+
+The two statements below are the inputs of the cost-two endgame (equal diameters at loss two, and the
+cost-two case of the missing-residue analysis), which is written in Section~\ref{sec:w4b} and cites them
+exactly in this form.
+
+\begin{proposition}[the threshold]\label{prop:threshold}
+Let $T$ be an extremal failure with $r$ large ($r\ge11$ suffices), $X,Y$ its two smaller sets and $a$ the least
+of the three sizes. Then $e(X,Y)\ge a-r-1$; this holds also when $X$ and $Y$ are translates. In particular, if
+$e(X,Y)=2$ then $a=r+3=R$, and then $X$ and $Y$ are not translates (first correction).
+\end{proposition}
+
+\begin{proposition}[unequal diameters at the threshold]\label{prop:unequal}
+In the situation of Proposition~\ref{prop:threshold}, let $(A,B)$ be a minimizing normalized lift of the two
+smaller sets with $l<m$, and suppose $e(X,Y)=a-r-1$. Then the shorter set $A$ has the least size, $a\le b$,
+and
+\[
+m=a+b,\qquad c-b\le1,\qquad m-2\le l<m ;
+\]
+moreover $D=(\ZZ/m\ZZ)\setminus\{q\}$ for exactly one class $q$, and no class outside $P$ is represented
+twice in $T$. In particular, if $e(X,Y)=2$ then $a=R$, $c=b$ and $p=2m-3$.
+\end{proposition}
+
+\paragraph{Proof of Proposition~\ref{prop:threshold}: reduction.} By Theorem~\ref{thm:minimum}(b) it
+remains to exclude: $X,Y$ translates and $e=e(X,Y)=s-r-2$, where $s=|X|=|Y|$ is the least size. Note that
+$e\ge2$ (Theorem~\ref{thm:split}), so $s=r+e+2\ge r+4$, and $s\ge R+1$ in any case by the first
+correction.
+
+\begin{lemma}[identical lifts]\label{lem:identical}
+In this situation every minimizing normalized lift $(A,B)$ of $(X,Y)$ has $l=m$ and $A=B$, and
+$a=|A|=s=r+e+2$.
+\end{lemma}
+
+\begin{proof}
+Put $R'=r+e+2=s$. If $l<m$, Theorem~\ref{thm:minimum}(a) gives $a\le r+e+1<s\le a$. So $l=m$. In the proof of
+Theorem~\ref{thm:minimum} with $d=1$, hypothesis (H) is used only through $\min\{a,b\}\ge R'$ (true here)
+and to exclude $L=R'$; for $L\ge R'+1$ that proof reaches a contradiction. Hence $L=R'$, and, as shown there,
+$b=R'$, $P=Q$ and $A=B$.
+\end{proof}
+
+\begin{lemma}[the threshold configuration]\label{lem:thconf}
+In this situation let $A\subseteq[0,m]$ be the common set of Lemma~\ref{lem:identical}, $a=|A|$, $u=a-1$,
+$T_0=2A=A+A\subseteq[0,2m]$, $P=A\bmod m\subseteq\ZZ/m\ZZ$ (so $|P|=u$) and $D=2P$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $0,m\in A$, $\gcd A=1$, $P$ generates $\ZZ/m\ZZ$, and $|T_0|\le3a-2$;
+\item $2m\ge4a-3$, so $m\ge2u+1$;
+\item every class of $P$ has at least two representatives in $T_0$ and the class $0$ has three, so
+$|D|\le2u<m$, and the number of classes outside $P$ with two representatives in $T_0$ is at most $2u-|D|$;
+\item no function $f:P'\to\mathbb{Q}$, where $P'$ is the image of $P$ in a quotient group of
+$\ZZ/m\ZZ$, is nonconstant with $f(x)+f(y)$ depending only on $x+y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Normalization (Definition~\ref{def:normlift}) gives $0\in A$, $m=\max A$, $\gcd A=1$; and
+$|T_0|\le|X|+|Y|+r+e=2a+r+e=3a-2$ by Lemma~\ref{lem:minheights}(a). (b) $2m=l+m\ge p+e-1$ and
+$p\ge|X|+|Y|+|Z|+r\ge3a+r$, so $2m\ge3a+r+e-1=4a-3$. (c) $x$ and $x+m$ lie in $T_0$ for $x\in A$, and so do
+$0,m,2m$; a class modulo $m$ has at most three representatives in $[0,2m]$, and only $0$ can have three. So
+$|T_0|-|D|\ge u+1=a$, whence $|D|\le2a-2=2u$, and the count of doubled classes outside $P$ follows.
+(d) Such an $f$, pulled back to $P$, gives the additive height $(f,f)$ on $(P,P)=(P,Q)$, contradicting
+Lemma~\ref{lem:minheights}(c).
+\end{proof}
+
+\begin{remark}[an integer form]\label{rem:thabstract}
+The proofs of Lemmas~\ref{lem:thperiodic}, \ref{lem:thcrit}, \ref{lem:th2u}, \ref{lem:th2uend} and~\ref{lem:thlast} below use
+about the threshold configuration only: (a) $A\subseteq[0,m]$ is a set of $a\ge14$ integers with $0,m\in A$, $\gcd A=1$ and
+$|2A|\le3a-2$ (so (c) of Lemma~\ref{lem:thconf} follows, with $T_0=2A$); (d) of Lemma~\ref{lem:thconf}; the inequality
+$m\ge2a$ (where Lemma~\ref{lem:thshort} is invoked) or $m\ge2a+1$ (in Lemmas~\ref{lem:th2u}, \ref{lem:th2uend}); and, in
+Lemma~\ref{lem:thlast} only, the property \emph{(R) no integer $1\le d\le m$ has at least $a-3$ pairs $(z,z+d)$ in $A$} (which is
+how Proposition~\ref{prop:runs3}(b) enters; all differences used there are at most $m$). So these five lemmas hold verbatim for
+any integer set with these properties. Consequently \emph{no set of $a\ge14$ integers with (a), (d), (R) and $m\ge2a$ exists}:
+$D$ is aperiodic and $|D|\in\{2u-1,2u\}$ (Lemma~\ref{lem:thperiodic}, Kneser, (c)); $|D|=2u-1$ is excluded by
+Lemma~\ref{lem:thcrit}; $|D|=2u$ by Lemmas~\ref{lem:th2u}, \ref{lem:th2uend} if $m\ge2a+1$ and by Lemma~\ref{lem:thlast} if
+$m=2a$. (This form is cited by the cost-two endgame; the statements and proofs are unchanged.)
+\end{remark}
+
+\begin{lemma}[no period]\label{lem:thperiodic}
+In the threshold configuration $D$ is aperiodic.
+\end{lemma}
+
+\begin{proof}
+Let $H=\pi(D)$ have order $h\ge2$, let $U$ be the image of $P$ in $\ZZ/m\ZZ/H$, $n=|U|$, $i_x$ the number of
+points of $x+H$ missing from $P$ ($x\in U$), and $i=\sum_xi_x=nh-u$. As $P$ generates and $D$ is proper,
+$n\ge2$. The image $2U$ of $D$ is aperiodic, so $|2U|\ge2n-1$ by Kneser; and $|2U|h=|D|\le2u=2nh-2i$. By
+Lemma~\ref{lem:thconf}(c) at most $2u-|D|=2nh-2i-|2U|h$ classes outside $P$ are doubled. For a class
+$z\in2U\setminus U$ written $z=x+y$ ($x,y\in U$), the fibres of $A$ over $x$ and $y$ have at least $h-i_x$ and
+$h-i_y$ points, so by Lemma~\ref{lem:intequal} they give at least $2h-1-i_x-i_y$ integers of $T_0$ in the $h$
+classes of $z$, none in $P$, hence at least $h-1-i_x-i_y$ doubled classes over $z$.
+
+If $|2U|=2n$, then $i=0$, no class outside $P$ is doubled, and any $z\in2U\setminus U$ (there are $n\ge2$)
+gives $h-1\ge1$ doubled classes: impossible. So $|2U|=2n-1$, the budget is $h-2i\ge0$, and
+$|2U\setminus U|=n-1$. If $n\le3$, the conditions ``$f(x)+f(y)=f(x')+f(y')$ whenever $x+y=x'+y'$'' on
+$f:U\to\mathbb{Q}$ number at most $\binom{n+1}2-(2n-1)\le1$ independent equations on $n$ unknowns, so the
+solutions modulo constants have dimension at least $n-1-1\ge1$ for $n=3$ and $n-1\ge1$ for $n=2$: a
+nonconstant $f$, contradicting Lemma~\ref{lem:thconf}(d). So $n\ge4$. Choose one representation $z=x+y$ for each
+of the $n-1$ classes of $2U\setminus U$; each $x\in U$ occurs at most $n$ times among them (at most once per
+class, and twice in a representation $x+x$). Summing the charges,
+$(n-1)(h-1)-ni\le h-2i$, that is $(n-2)(h-i)\le n-1$; as $n\ge4$, $h-i\le1$, and with $2i\le h$ this gives
+$h=2$, $i=1$, and a zero budget. Let $\alpha$ be the class with the missing point and $V=U\setminus\{\alpha\}$.
+Two full fibres over a class outside $U$ would give $3$ integers in $2$ classes, so $2V\subseteq U$. Each class
+of $2U\setminus U$ is therefore $\alpha+y$ with $y\in U$, $y\ne0$ (as $\alpha+0\in U$), and there are $n-1$ of
+them, so $\alpha+(U\setminus\{0\})=2U\setminus U$. In particular $\alpha\ne0$, $2\alpha\notin U$, and $2\alpha$
+has the single representation $\alpha+\alpha$ in $2U$ (a representation $x+y$ with $x,y\ne\alpha$ lies in
+$2V\subseteq U$; one with $x=\alpha$ has $y=\alpha$). The fibre of $P$ over $\alpha$ is one point, so $D$
+meets $2\alpha+H$ in one point, contradicting the $H$-periodicity of $D$.
+\end{proof}
+
+\begin{lemma}[the shortest diameter]\label{lem:thshort}
+In the threshold configuration $m\ne2a-1$.
+\end{lemma}
+
+\begin{proof}
+Let $m=2a-1=2u+1$; $m$ is odd. As $2m\ge p+e-1$ and $p\ge3a+r=4a-e-2=2m-e$, we have $p\in\{2m-e,2m-e+1\}$.
+The classes modulo $p$ with two representatives in $[0,2m]$ are $j\in[0,2m-p]$, and the loss $e$ is the number of
+those $j$ with $j,p+j\in T_0$. By Lemma~\ref{lem:thperiodic} and Kneser, $|D|\ge2u-1=m-2$.
+
+\emph{Two missing classes.} Suppose $q\ne q'$ are missing from $D$. Then $q-P$ and $q'-P$ are disjoint from $P$;
+as $|P|=u$ and $|P^c|=u+1$, $q-P=P^c\setminus\{w\}$ and $q'-P=P^c\setminus\{w'\}$. With $\delta=q'-q$,
+$(q-P)+\delta=q'-P$, so $(P\cup\{w\})+\delta=P\cup\{w'\}$ and $|P\cup(P+\delta)|\le u+1$. Since $P$ is not
+$\delta$-periodic ($D$ is aperiodic), $P$ grows by exactly one on adding $\{0,\delta\}$: with
+$H=\langle\delta\rangle$ of order $h$, $P$ is a union of $H$-cosets and one run of step $\delta$ that is a proper
+part of its coset. If $H=\ZZ/m\ZZ$, $P$ is a progression of difference $\delta$ with $u<m/2$ terms and its
+position function contradicts Lemma~\ref{lem:thconf}(d). Otherwise $m/h=2f+1$ is odd, $h\ge3$, $f\ge1$, and
+$u=fh+(h-1)/2$; let $U$ be the $f$ full classes and $U'=U\cup\{\alpha\}$ the classes of $P$. Here
+$|T_0|-|D|-a\le(3a-2)-(2a-3)-a=1$, so at most one class outside $P$ is doubled; two full fibres over a class
+outside $U'$ would give $2h-1$ integers in $h$ classes, that is $h-1\ge2$ doubled classes; so $2U\subseteq U'$.
+If $f\ge3$, $|2U|\le f+1<2f-1$, so by Kneser $2U$ has a period of order $g\ge2$; if $U$ meets $v$ of its cosets,
+$(2v-1)g=|2U|\le f+1\le vg+1$, so $v=1$, and $2U$ is one coset, $g=|2U|\in\{f,f+1\}$; but $g$ divides $2f+1$,
+and neither $f\ge3$ nor $f+1$ does. If $f=1$, $U'$ is two points of $\ZZ/3\ZZ$, whose three sums are distinct,
+so every function on $U'$ is additive. If $f=2$, $|2U|\ge3$ (Cauchy--Davenport in $\ZZ/5\ZZ$) gives
+$2U=U'$, a three-term progression in $\ZZ/5\ZZ$, with additive position function. Both contradict
+Lemma~\ref{lem:thconf}(d). So $D$ misses exactly one class $q$, $|D|=m-1$.
+
+\emph{One missing class.} Now $|T_0|\ge|D|+a=3a-2$, so $|T_0|=3a-2$ and no class outside $P$ is doubled:
+every class outside $P\cup\{q\}$ has exactly one of its two representatives $c,c+m$ ($c\in[1,m-1]$) in $T_0$.
+The map $x\mapsto q-x$ is an involution of $\ZZ/m\ZZ$ with one fixed point $t$ ($2t\equiv q$; $m$ odd).
+As $q\notin2P$, $(q-P)\cap P=\emptyset$, so $t\notin P$ and $q-P=P^c\setminus\{t\}$; with $W=P\cup\{t\}$,
+$P^c=q-W$. \emph{Hole rule:} if $H\in[0,2m]\setminus T_0$, $y\in A$ and $t'=q-H+y\in[q-m+1,q]$ (integers,
+$q\in[0,m-1]$), then $t'\bmod m\in W$; indeed $H-y\notin A$ (else $H\in T_0$) and $q-t'=H-y\in[0,m-1]$, so its
+class is not in $P$, so it lies in $q-W$.
+
+\emph{A missing neighbour.} Suppose $1\notin A$ (the case $m-1\notin A$ is the reflection $x\mapsto m-x$).
+Then $1\notin T_0$, so $p=2m-e$ (if $p=2m-e+1$ all $j\in[0,e-1]$ collide, and $e\ge2$), $e$ is odd, $e\ge3$,
+and every $j\in[0,e]\setminus\{1\}$ has $j,p+j\in T_0$. So $2,3,2m-1\in T_0$, whence $2,3,m-1\in A$. Then
+$0,1\equiv m+1,2,3,4,5,6,m-2,m-1$ lie in $D$, so $4\le q\le m-3$. As $1\in P^c=q-W$ and $1\ne t$ (else $q=2$),
+$q-1\in P$; so $q+1,q+2\in T_0$. Also $q+1\notin P$ (else $q\equiv(q+1)+(m-1)\in D$), so $H=q+1+m$ is a hole.
+For $y\in A\cap[q+2,m-1]$ the hole rule with $t'=y-1-m$ gives $y-1\in W$. Let $y$ be the least element of
+$A\cap[q+1,m-1]$ (it exists, as $m-1\in A$, and $y\ge q+2$); then $y-1\notin P$, so $y-1=t$, $t>q$, and
+$2t=q+m$. As $q\le m-3$, $t\ge q+2$, so $q+2\notin P$, while $q+2+m=2y\in T_0$ and $q+2\in T_0$: the class
+$q+2$ is doubled, a contradiction.
+
+\emph{Both neighbours.} Let $1,m-1\in A$. Reflecting if necessary, $q$ is even, $t=q/2$, and $q\ge4$ (as
+$0,2\in D$), so $2\le t<q$. For $x\in W\setminus\{0\}$ the class $q-x$ lies outside $P\cup\{q\}$, so exactly one
+of its two representatives in $[0,2m]$ is a hole $H_x$; we call $x$ \emph{outer} if $q-H_x=x-m$, and
+\emph{inner} if $q-H_x=x$ ($x<q$) or $x-2m$ ($x>q$). Note $q+1\notin P$ (as above, $m-1\in P$). The hole rule
+gives, for $y\in P$ read in $[0,m-1]$:
+(o1) if $1$ is outer, $y+1\in W$ for $y>q$ ($t'=1-m+y$);
+(o2) if $m-1$ is outer, $y-1\in W$ for $0<y<q$ ($t'=y-1$);
+(i1) if $1$ is inner, $y+1\in W$ for $0\le y<q$ ($t'=1+y$);
+(i2) if $m-1$ is inner, $y-1\in W$ for $y\ge q+2$ ($t'=y-m-1$).
+Let $z$ be the least element of $P$ above $q$; $z\ge q+2$, and $z-1\notin W$ ($z-1\notin P$, $z-1>q>t$). So (i2)
+fails at $z$ and $m-1$ is outer. If $1$ is outer, (o2) shows that $P\cap[0,q-1]$ is a union of an initial
+interval and an interval starting at $t+1$, and (o1) that $P\cap[q+1,m-1]$ is a final interval (as $t<q$);
+so $A$ is a union of at most three runs of step $1$, and $X$ (a dilate of $A$ modulo $p$, $m<p$) has at most three
+runs, contradicting Proposition~\ref{prop:runs3}(b). If $1$ is inner, (i1) from $0$ upwards and (o2) give
+$P\cap[0,q-1]=[0,t-1]$ (an element of $P$ in $(t,q)$ would propagate upwards to $q\in W$, which is false).
+Then $2\in W$ and $q-2=2(t-1)\in T_0$, so the hole of the class $q-2$ is $q-2+m$ and $2$ is outer; the hole rule
+with $t'=2-m+y$ gives $y+2\in W$ for every $y\in P$ above $q$. At $z$: if $z$ were inner, $t'=z-2m+(m-1)$ would
+give $z-1\in W$; so $z$ is outer and $t'=(z-m)+1$ gives $z+1\in W$. As $W$ has no point in $(q,m-1]$ other than
+those of $P$, steps of two from $z$ and $z+1$ give $P\cap[q+1,m-1]=[z,m-1]$. So $A=[0,t-1]\cup[z,m]$ has two
+runs, again contradicting Proposition~\ref{prop:runs3}(b).
+\end{proof}
+
+\begin{lemma}[the critical aperiodic case]\label{lem:thcrit}
+In the threshold configuration $|D|\ne2u-1$.
+\end{lemma}
+
+\begin{proof}
+Suppose $|D|=2u-1$. By Lemmas~\ref{lem:thperiodic} and~\ref{lem:thshort}, $D$ is aperiodic and $m\ge2a=2u+2$.
+By Lemma~\ref{lem:thconf}(c), $|T_0|-|D|-a\le(3a-2)-(2a-3)-a=1$: at most one class outside $P$ is doubled. All
+heights below are nonconstant functions $f$ on images of $P$ with $f(x)+f(y)$ depending only on $x+y$,
+contradicting Lemma~\ref{lem:thconf}(d). Proposition~\ref{prop:kemperman} applies to $(P,P)$. If the pair is
+elementary: type (I) is excluded ($u\ge2$); in type (II) $P$ is a progression of difference $d$ with
+$\operatorname{ord}d\ge2u-1$, and the position function is additive; in types (III), (IV) $P\subseteq g+H$ with
+$0\in P$ gives $P\subseteq H$, so $H=\ZZ/m\ZZ$ ($P$ generates) and $|D|\ge m-1>2u$, impossible. Otherwise there
+is a subgroup $\{0\}\ne H\ne\ZZ/m\ZZ$, of order $h$, such that $P$ is a union of $H$-cosets and of the nonempty
+sets $U_0$, $V_0$ lying in single cosets; as $P$ is not $H$-periodic, $P$ has exactly one class $\alpha$ that is
+not full, and $U_0,V_0$ lie in it. Write $N=m/h$, $U\subseteq\ZZ/m\ZZ/H$ for the image of $P$, $F=U\setminus\{\alpha\}$
+(the full classes), $f=|F|$ and $\kappa$ for the number of points of $P$ over $\alpha$. Then $f\ge1$ (else
+$P\subseteq H$), $2\alpha$ has the single representation $\alpha+\alpha$ in $2U$ (condition (iv)), so
+$|2U|\ge2|U|-1=2f+1$ (Kemperman--Scherk); the part of $D$ over $2\alpha$ is the sum of the fibre over
+$\alpha$ with itself, aperiodic (a period would be one of $D$), so of size at least $2\kappa-1$; hence
+$2fh+2\kappa-1=|D|\ge(|2U|-1)h+2\kappa-1$ and $|2U|=2f+1$.
+
+Put $L=2F$. A class of $L$ outside $U$ receives at least $2h-1$ integers of $T_0$ in its $h$ classes, that is
+$h-1$ doubled classes outside $P$; so $|L\setminus U|\le1$, and $|L\setminus U|=1$ only if $h=2$. Thus
+$|L|\le f+2$, with equality only if $h=2$, $L=U\cup\{\beta\}$, and then $\kappa=1$, $u=2f+1$ and $N=m/2\ge
+u+1=2f+2$. Also $2\alpha\notin L$ (uniqueness). If $f\le2$: on the $f+1$ points of $U$ the additivity conditions
+are at most $\binom{f+2}2-(2f+1)=f(f-1)/2<f$ equations, so there is a nonconstant solution. Let $f\ge3$.
+
+If $|L|<2f-1$, Kneser gives a period $H'$ of $L$ of order $g\ge2$; if $F$ meets $v$ cosets of $H'$, then
+$(2v-1)g=|L|\le f+2\le vg+2$, so $v=1$, or $v=g=2$. If $v=1$, $L$ is one coset $2c+H'$ with $F\subseteq c+H'$;
+as $|L|\ge f\ge3$ and $|L\setminus F|\le|L\setminus U|+1\le2$, $L$ meets $F$, so $c\in H'$ and $L=H'\supseteq F$.
+Then $\alpha\notin H'$ (else $2\alpha\in H'=L$) and $2\alpha\notin H'$, so the image of $U$ in the quotient by $H'$
+is $\{0,\bar\alpha\}$ with the three sums $0,\bar\alpha,2\bar\alpha$ distinct: every function on it is additive.
+If $v=g=2$, then $f=4$, $|L|=6=f+2$, so $h=2$, $L=U\cup\{\beta\}$ and $N\ge10$; $\alpha\ne0$ (else
+$2\alpha=0\in U\subseteq L$), so $0\in F$, $F=H'\cup(d+H')$, $L=H'\cup(d+H')\cup(2d+H')$, and
+$\alpha\in L\setminus F\subseteq2d+H'$. The image of $U$ modulo $H'$ is $\{0,\bar d,2\bar d\}$ in a group of order
+$N/2\ge5$, generated by $\bar d$ (as $U$ generates); the position function is additive.
+
+If $|L|\ge2f-1$, then $2f-1\le f+2$ gives $f=3$, $|L|=5=f+2$, so $h=2$, $L=U\cup\{\beta\}$, $N\ge8$, and
+$0\in F$ as before. From $2U=L\cup(\alpha+F)\cup\{2\alpha\}$, $|2U|=7$ and the uniqueness of $2\alpha$,
+$|L\cap(\alpha+F)|=2$. As $|2F|=5$, two of the six sums $x+y$ ($x,y\in F$) coincide, so $F$ is a three-term
+progression or contains $x\ne y$ with $2(x-y)=0$. In the first case $F=\{0,d,2d\}$ or $\{-d,0,d\}$ (after
+replacing $d$ by $-d$), $d$ generates (as $U\subseteq L=2F\subseteq\langle d\rangle$), $L$ is $\{0,\dots,4d\}$ or
+$\{-2d,\dots,2d\}$ (five distinct elements, $N\ge8$), $\alpha\in L\setminus F$, and $\alpha=4d$ would give
+$L\cap(\alpha+F)=\{4d\}$; so $U$ is a progression of four terms of difference $d$ and the position function is
+additive (sums of positions at most $6<N$). In the second case let $w=x-y$, of order two, and pass to the quotient
+by $\{0,w\}$: the image of $F$ is two points $\{0,\bar d\}$; $\bar\alpha\notin\{0,\bar d\}$ (if $\alpha\equiv
+x'\in F$ then $2\alpha=2x'\in L$); and $\alpha\in L$ gives $\bar\alpha\in\{0,\bar d,2\bar d\}$, so $\bar\alpha=2\bar d$.
+If $F$ has one point over $0$, then $\alpha+F$ has one point over $2\bar d$; if $F$ has one point $x'$ over
+$\bar d$, then $L$ has the single point $2x'$ over $2\bar d$; as $\alpha+F$ meets the image of $L$ only over
+$2\bar d$ ($3\bar d\notin\{0,\bar d,2\bar d\}$, the order of $\bar d$ being at least four), in both cases
+$|L\cap(\alpha+F)|\le1$, a contradiction.
+\end{proof}
+
+\begin{lemma}[the last diameter]\label{lem:thlast}
+In the threshold configuration it is impossible that $m=2a$ and $|D|=m-2$.
+\end{lemma}
+
+\begin{proof}
+Here $|T_0|-|D|-a\le(3a-2)-(2a-2)-a=0$: no class outside $P$ is doubled, so
+\begin{equation}\label{eq:thlast}
+z\in[0,m],\ z,z+m\in T_0\ \Longrightarrow\ z\in A
+\end{equation}
+(the class of $z$ is then in $P$, and $A\cap[0,m-1]$ maps onto $P$; for $z=m$, $m\in A$). We use the
+following consequence of Proposition~\ref{prop:runs3}(b): \emph{no integer $1\le d<p$ has at least $a-3$ pairs
+$(z,z+d)$ in $A$} (they are pairs in direction $d$ of the reduction of $A$, a dilate of $X$, so $X$ would have at
+most three runs in direction $d$; recall $A\subseteq[0,m]$ and $m<p$).
+
+Let $q\ne q'$ be the missing classes and $h\in[1,m/2]$ the shorter distance between them. The reflections $q-P$
+and $q'-P$ are disjoint from $P$ and lie in $P^c$, of size $m-u=u+2$, so they share at least $u-2$ points; hence
+$P$ contains at least $u-2$ pairs $\{x,x+h\}$ modulo $m$. Put
+\[
+X'=\{x\in[0,m-h]:x,x+h\in A\},\quad Y'=\{y\in[1,h-1]:y,y+m-h\in A\},\quad S=\{0,h\}\cup Y' .
+\]
+A pair $\{x,x+h\}$ modulo $m$ with $x\in[0,m-1]$ gives $x\in X'$ if $x+h\le m$ (using $m\in A$ when $x+h=m$) and
+$x+h-m\in Y'$ otherwise; so $|X'|+|Y'|\ge u-2=a-3$ and $|X'|+|S|\ge a-1$. Moreover $X'+S\subseteq A$: for
+$x\in X'$, $x+0,x+h\in A$, and for $y\in Y'$, $z=x+y\le m-1$ and $z+m=(x+h)+(y+m-h)$ lie in $T_0$, so $z\in A$ by
+\eqref{eq:thlast}. The sets $Y'$ and $Y'+m-h$ are disjoint subsets of $A\setminus\{0,m\}$, so $2|Y'|\le a-2$ and
+$|X'|\ge(a-4)/2\ge2$.
+
+If $|S|=2$, then $|X'|\ge a-3$ and $X'+\{0,h\}\subseteq A$ gives $a-3$ pairs of difference $h$. If $|X'|=2$,
+$X'=\{x_1<x_2\}$, then $|S|\ge a-3$ and $S+x_1,S+x_2\subseteq A$ give $a-3$ pairs of difference $x_2-x_1$. Both
+are excluded. If $|X'|,|S|\ge4$, then $|X'+S|\le a\le|X'|+|S|+1$; unless $X'$ and $S$ are translates with four
+elements each (then $a-1\le8$, false as $a$ is large), Lemma~\ref{lem:integer} applies and $X'+S\subseteq A$
+contains an arithmetic progression of $|X'|+|S|-1\ge a-2$ terms, hence $a-3$ pairs of one difference
+$g\le m<p$: excluded. There remains the case where one of $X',S$, call it $V$, has three elements and the
+other, $W$, has $|W|\ge a-4$, with $W+V\subseteq A$. For each of the positive differences $d$ of $V$, the pairs
+$(w+v,w+v+d)$ give at least $|W|$ pairs of difference $d$ in $A$, so $|W|=a-4$ and $A$ has exactly $a-4$ pairs of
+difference $d$, all of this form. If $V$ were a progression $\{v,v+d,v+2d\}$, the pairs of difference $d$ would
+start at the points of $(W+v)\cup(W+v+d)$, at least $|W|+1$ of them; so the three differences of
+$V=\{v_1<v_2<v_3\}$ are distinct. Put $\mu=v_2-v_1$, $\nu=v_3-v_1$. If two of $z,z+\mu,z+\nu$ lie in $A$, the
+corresponding pair (of difference $\mu$, $\nu$ or $\nu-\mu$) is $(w+v_i,w+v_j)$ for some $w\in W$, so
+$\{z,z+\mu,z+\nu\}=w+V\subseteq A$. Thus $A$ has the closure property of Lemma~\ref{lem:triangle} for
+$0<\mu<\nu$, and $a-(a-4)=4$ runs in direction $\mu$; so $a\le10$, false.
+\end{proof}
+
+We quote from \cite{GryKST}. A \emph{quasi-periodic decomposition} of $A$ with quasi-period $H_a$ (a
+nontrivial subgroup) is a partition $A=A_1\cup A_0$ with $A_1$ $H_a$-periodic or empty and $A_0$ contained in one
+$H_a$-coset \cite[p.~4]{GryKST}; $\phi_a$ is the quotient map by $H_a$.
+
+\begin{proposition}[{\cite[Theorem~4.1, pp.~12--13]{GryKST}}]\label{prop:gry41}
+Let $A,B$ be finite nonempty subsets of an abelian group $G$ with $|A+B|=|A|+|B|$ and $A+B$ aperiodic. Then
+either there are $\alpha,\beta\in G$ with
+\begin{equation}\label{eq:gry16}
+|(A\cup\{\alpha\})+(B\cup\{\beta\})|=|A\cup\{\alpha\}|+|B\cup\{\beta\}|-1,
+\end{equation}
+or there are quasi-periodic decompositions $A=A_1\cup A_0$, $B=B_1\cup B_0$ with common quasi-period $H_a$ and
+$A_0,B_0$ nonempty such that (i) $\phi_a(A_0)+\phi_a(B_0)$ has exactly one representation in
+$\phi_a(A)+\phi_a(B)$; (ii) $|\phi_a(A)+\phi_a(B)|=|\phi_a(A)|+|\phi_a(B)|-1$; (iii) $(A_0,B_0)$ is of one of the
+types: (V) $|A_0|=2$ or $|B_0|=2$, and $|A_0+B_0|=|A_0|+|B_0|\le|H_a|-2$; (VI) $|A_0|=|B_0|=3$ and [further
+conditions]; (VII) $|A_0|=3$ or $|B_0|=3$ and [further conditions]; (VIII) there is a subgroup $H_b\le H_a$ with
+$H_b\cong\ZZ/2\ZZ\times\ZZ/2\ZZ$ and [further conditions].
+\end{proposition}
+
+(We omit the further conditions in (VI)--(VIII), which are not used: below the sets have more than three
+elements and the group is cyclic.)
+
+\begin{lemma}[the aperiodic case of size $2u$]\label{lem:th2u}
+In the threshold configuration it is impossible that $D$ is aperiodic, $|D|=2u$ and $m\ge2a+1$.
+\end{lemma}
+
+\begin{proof}
+Here $|T_0|-|D|-a\le(3a-2)-(2a-2)-a=0$: no class outside $P$ is doubled; in particular, for a subgroup $H$
+of order $h\ge2$, two \emph{full} fibres of $P$ cannot have their sum class outside the image of $P$ (they give
+$2h-1>h$ integers of $T_0$ in its $h$ classes). Also $|D|=2u\le m-3$. Every contradiction below is with
+Lemma~\ref{lem:thconf}(d). We use repeatedly:
+
+\emph{($\ast$)} If $\{0\}\ne H\ne\ZZ/m\ZZ$, $K$ is the image of $P$ modulo $H$, $|2K|=2|K|-1$, $2\kappa$ has the
+single representation $\kappa+\kappa$ in $2K$, and $P$ is full over every class of $K\setminus\{\kappa\}$, then
+$(K\setminus\{\kappa\})+(K\setminus\{\kappa\})\subseteq K$, and Lemma~\ref{lem:qlemma}(2) (with $U=V=K\ni0$,
+$|K|\ge2$ as $P$ generates) gives a nonconstant additive $f$ on $K$ (for $U=V$ a height $(f,g)$ has $f-g$ constant).
+
+\emph{(a) \eqref{eq:gry16} fails.} Proposition~\ref{prop:gry41} applies to $(P,P)$. If $H_a=\ZZ/m\ZZ$ then
+$A_0=B_0=P$, and types (V)--(VII) need $u\le3$, type (VIII) a subgroup $\ZZ/2\ZZ\times\ZZ/2\ZZ$ of a cyclic group:
+impossible. So $H_a$ is proper; $A_1$, $B_1$ are unions of $H_a$-cosets contained in $P$ and $A_0,B_0$ lie in
+single cosets; as $P$ is not $H_a$-periodic, $P$ has exactly one class $\kappa$ that is not full, and
+$A_0=B_0=P\cap\kappa$. By (i), (ii), ($\ast$) applies.
+
+\emph{(b) $P$ is extendible:} there is $x\notin P$ with $(P\cup\{x\})+P=2P$. Then $(P',P)$ with $P'=P\cup\{x\}$ is
+critical and $2P$ is aperiodic, so Proposition~\ref{prop:kemperman} applies. Type (I) is excluded; in type (II)
+$P$ is a progression whose difference has order at least $2u$, and the position function is additive; in types
+(III), (IV) the subgroup contains $P$, hence is $\ZZ/m\ZZ$, and $|2P|\ge m-1$, false. Otherwise $H$ is proper and
+nonzero, $P'$ and $P$ are full outside one class each. If the class of $x$ were not in the image $K$ of $P$, it would
+contain only $x$, so it would be the non-full class of $P'$, and $P$ would be $H$-periodic. So $P'$ and $P$ have the
+same image $K$; the unique representation $\bar u_0+\bar v_0$ of (iv) is also represented as $\bar v_0+\bar u_0$,
+so $\bar u_0=\bar v_0=\kappa$, and $P$ is full outside $\kappa$. By (iii), (iv), ($\ast$) applies.
+
+\emph{(c) \eqref{eq:gry16} holds and $P$ is not extendible.} If $\alpha\in P$ in~\eqref{eq:gry16}, then either
+$\beta\in P$ and $|2P|=2u-1$, or $|P+(P\cup\{\beta\})|=2u=|2P|$ and $P$ is extendible; likewise for $\beta$. So
+$\alpha,\beta\notin P$; put $A'=P\cup\{\alpha\}$, $B'=P\cup\{\beta\}$, $S=A'+B'$, $|S|=2u+1$. By non-extendibility
+$2P\subsetneq A'+P\subseteq S$ and $2P\subsetneq P+B'\subseteq S$, so $A'+P=P+B'=S=2P\cup\{\gamma\}$ with
+$\gamma\notin2P$.
+
+\emph{$S$ periodic.} Let $H=\pi(S)$, $h=|H|\ge2$; $H$ is proper as $|S|<m$. Kneser for the critical pair $(A',B')$
+gives $|S|=|A'+H|+|B'+H|-h$, so $A'$ and $B'$ have $h-1$ holes in total in the classes they meet. If the class of
+$\beta$ did not meet $P$, it would carry $h-1$ holes of $B'$, and $P=B'\setminus\{\beta\}$ would be $H$-periodic;
+so $A',B',P$ have the same image $K$, $|K|=k$, $|S|=(2k-1)h$, and $P$ has $(h+1)/2$ holes over $K$. Let $c$ be the
+class of $\gamma$. For $\bar x+\bar y=c$ ($\bar x,\bar y\in K$), the fibres $P_x+P_y\subseteq2P$ miss $\gamma$, so
+$|P_x|+|P_y|\le h$ (otherwise their sum is the whole coset). If $\bar x\ne\bar y$ this puts at least $h>(h+1)/2$
+holes in two classes; so every representation of $c$ is $\bar x+\bar x$ with at least $h/2$ holes over $\bar x$, and
+there is exactly one, $c=2\kappa$, with all holes over $\kappa$. Then ($\ast$) applies ($|2K|=|S|/h=2k-1$).
+
+\emph{$S$ aperiodic.} Proposition~\ref{prop:kemperman} applies to $(A',B')$. Type (I) is excluded; in type (II)
+$A'\supseteq P$ is a progression whose difference has order at least $2u+1$, and the position function restricts to
+an additive function on $P$; in types (III) and (IV) the subgroup contains $A'\cup B'\supseteq P$, so it is
+$\ZZ/m\ZZ$, and $|S|=m$ or $|S|=m-1$, that is $m\le2u+2$, false. Otherwise $H$ is proper, nonzero, of order $h$, and
+$A',B'$ are full outside one class each. As in (b), the classes of $\alpha$ and $\beta$ meet $P$, so $A',B',P$ have
+the same image $K$, and the unique representation in (iv) is $\kappa+\kappa$. If $\bar\alpha\ne\kappa$, then $A'$ is
+full over $\bar\alpha$, so $B'=P\cup\{\beta\}$, full over $\bar\alpha$ too, contains $\alpha$: $\beta=\alpha$.
+Symmetrically. So either $\bar\alpha=\bar\beta=\kappa$, $P$ is full outside $\kappa$ and ($\ast$) applies; or
+$\alpha=\beta$, $\bar\alpha\ne\kappa$, and $P$ is full outside $\kappa$ except for the one hole $\alpha$. In the
+latter case, if $h\ge4$, two fibres over classes of $K\setminus\{\kappa\}$ have at least $2h-3>h$ integer sums, so
+$(K\setminus\{\kappa\})+(K\setminus\{\kappa\})\subseteq K$, and Lemma~\ref{lem:qlemma}(2) applies as in ($\ast$). The
+case $h\in\{2,3\}$ is Lemma~\ref{lem:th2uend}.
+\end{proof}
+
+\begin{lemma}\label{lem:th2uend}
+The last configuration in the proof of Lemma~\ref{lem:th2u} ($S$ aperiodic, $\alpha=\beta$, $\bar\alpha\ne\kappa$,
+$h\in\{2,3\}$) is impossible.
+\end{lemma}
+
+\begin{proof}
+We keep the notation: $A'=P\cup\{\alpha\}$ is full over the classes of $K\setminus\{\kappa\}$, $A'_\kappa=P_\kappa$ is the
+fibre over $\kappa$, $|2K|=2|K|-1$, and $\kappa+\kappa$ is the only representation of $2\kappa$ in $2K$; $P$ is full over
+$K\setminus\{\kappa,\bar\alpha\}$ and has $h-1$ points over $\bar\alpha$; $N=m/h$; and, as before, if two fibres of $P$
+give more than $h$ integer sums, their sum class lies in $K$. The pair $(K,K)$ in $\ZZ/m\ZZ/H$ is critical with
+$\mu(K,K)=1$, so Proposition~\ref{prop:kemperman} applies to it; $|K|\ge2$.
+
+\emph{Non-elementary.} There is a subgroup $\{0\}\ne\bar L\ne\ZZ/m\ZZ/H$ such that $K$ is a union of $\bar L$-cosets
+and of parts of one further coset on each side; by (iv) and commutativity these two exceptional cosets coincide,
+say $\lambda$, and $2\lambda$ is uniquely represented modulo $\bar L$; by (iii) the images are critical. The class
+$\kappa$ lies in $\lambda$: otherwise $\kappa+\bar L\subseteq K$ and $2\kappa=(\kappa+t)+(\kappa-t)$, $t\in\bar L\setminus\{0\}$,
+would be a second representation. Let $H_2\supseteq H$ be the preimage of $\bar L$, of order $h_2\ge2h\ge4$. Over every
+$H_2$-class other than $\lambda$, $K$ is full and contains no $\kappa$, so $P$ is full there except possibly for the one
+point $\alpha$. Two such $H_2$-fibres give at least $2h_2-3>h_2$ integer sums, so their sum class lies in the image $K_2$
+of $P$ modulo $H_2$. Hence $(K_2\setminus\{\lambda\})+(K_2\setminus\{\lambda\})\subseteq K_2$, and
+Lemma~\ref{lem:qlemma}(2) gives a nonconstant additive function on $K_2$ ($0\in K_2$, $|K_2|\ge2$ as $P$ generates),
+contradicting Lemma~\ref{lem:thconf}(d).
+
+\emph{Elementary.} Type (I) is excluded ($|K|\ge2$); type (IV) has no uniquely represented element; in type (II)
+$K$ is a progression whose difference has order at least $2|K|-1$, and its position function contradicts
+Lemma~\ref{lem:thconf}(d). In type (III), the subgroup contains $K\ni0$, hence is the whole quotient, of order $N$:
+$K=g_1+(H_1\cup\{0\})=g_2-(H_2'\cup\{0\})$ with $H_1\sqcup H_2'\sqcup\{0\}=\ZZ/m\ZZ/H$. Then $x+y=g_1+g_2$ with
+$x,y\in K$ forces $x-g_1=g_2-y=0$, so $g_1+g_2$ has the single representation $(g_1,g_2)$, hence $g_1=g_2$, and as
+$2\kappa$ is the only uniquely represented element, $g_1=\kappa$. So $K'=K-\kappa$ and $M=K'\setminus\{0\}$ satisfy
+$M\cap(-M)=\emptyset$, $M\cup(-M)=(\ZZ/m\ZZ/H)\setminus\{0\}$, $N=2|M|+1$. Moreover every class $c\ne2\kappa$ of $2K$
+has a representation with a full fibre of $A'$, so $S$ is full over $c$, and $|S|=(N-1)h+|2A'_\kappa|$; with
+$|S|=2|A'|-1=(N-1)h+2|A'_\kappa|-1$ (using $2|K|=N+1$), $m=Nh=2u+2+h-2|A'_\kappa|$. As $m\ge2u+3$, $h-2|A'_\kappa|\ge1$:
+so $h=3$ and $|A'_\kappa|=1$. For $h=3$, two fibres of $P$ over classes of $K\setminus\{\kappa\}$ give at least $4>3$ integer
+sums unless both are the class $\bar\alpha$ (two points each). So, writing $\bar\alpha=\kappa+\alpha'$ with $\alpha'\in M$:
+\[
+x'+y'+\kappa\in K'\qquad\text{for all }x',y'\in M\text{ with }(x',y')\ne(\alpha',\alpha').
+\]
+Hence $M+M+\kappa\subseteq K'\cup\{2\alpha'+\kappa\}$ and $|M+M|\le|M|+2$. If $|M|\ge4$, then $|M+M|<2|M|-1$, so by Kneser
+$M+M$ has a period $\bar L$ of order $\ell\ge3$ (odd, as $N$ is odd), with $|M+M|=2|M+\bar L|-\ell$; then
+$2|M+\bar L|-\ell\le|M+\bar L|+2$ gives $|M+\bar L|=\ell$; $\ell<N$ (else $|M+M|=N>|M|+2$), so $\ell\le N/3$, and
+$N-1=|M\cup(-M)|\le2\ell\le2N/3$, whence $N\le3$, contradicting $N=2|M|+1\ge9$. So $|M|\le3$ and $N\in\{3,5,7\}$. If
+$N=3$, $K$ has two points with three distinct sums, and every function on $K$ is additive. If $N=5$, $K$ is a
+three-element subset of $\ZZ/5\ZZ$, hence a progression, and its position function is additive (position sums at
+most $4<5$). If $N=7$, then $|M|=3$, $|M+M|\ge5$ by Cauchy--Davenport and $\le|M|+2=5$, so by Lemma~\ref{lem:vosper}
+$M=\{s,s+d,s+2d\}$ and $M+M+\kappa$ is a five-term progression of difference $d$ contained in
+$K'\cup\{2\alpha'+\kappa\}$, a set of at most five elements; so they are equal and $2\alpha'+\kappa\notin K'$. Then $2\alpha'$ has
+no representation in $M+M$ other than $\alpha'+\alpha'$ (another one would put $2\alpha'+\kappa$ in $K'$), so $2\alpha'$ is an
+end term of $M+M$, and $K'$ is the five-term progression minus an end term: a four-term progression of difference $d$
+in $\ZZ/7\ZZ$. So $K=\kappa+K'$ is a four-term progression and its position function is additive (position sums at most
+$6<7$). In all cases Lemma~\ref{lem:thconf}(d) is contradicted. (An exhaustive check of this type (III) branch for
+$N\le13$ is in the programs of Section~\ref{sec:programs}: configurations exist only for $N\le7$, and each carries a
+nonconstant additive function.)
+\end{proof}
+
+\paragraph{Proof of Proposition~\ref{prop:unequal}: setup.} We use Kneser's theorem also in the general form
+\cite[Theorem~2.3, p.~10]{Gry25}: \emph{for finite nonempty $X,Y$ in an abelian group and $K$ the stabilizer of
+$X+Y$, $|X+Y|\ge|X+K|+|Y+K|-|K|$.} Let $(A,B)$ be a minimizing normalized lift of the two smaller sets with $l<m$,
+and suppose $e=e(X,Y)=s-r-1$, $s$ the least size. By Theorem~\ref{thm:minimum}(a), $|A|\le r+e+1=s\le|A|$; so
+$a:=|A|=s\le b:=|B|$, and $c\ge b$ is the third size. By Lemma~\ref{lem:minheights}(a), $2m-1\ge l+m\ge p+e-1$, and
+$p+e=a+b+c+r+e=2a+b+c-1$, so
+\begin{equation}\label{eq:uneq1}
+2m\ge2a+2b-1+(c-b),\qquad m\ge a+b,\qquad |T_0|\le a+b+r+e=2a+b-1 .
+\end{equation}
+With $P=A\bmod m$, $Q=B\bmod m$, $D=P+Q$: $|P|=a$, $|Q|=b-1$, $0\in P\cap Q$, $P\cup Q$ generates, and no rational height
+on $(P,Q)$ or on their images in a quotient is nonconstant on one side (Lemma~\ref{lem:minheights}(c)); below
+``height'' means such a height, and each one found is a contradiction. If one image is a single point, any injective
+function on the other image is a height (and the other image has at least two points, by generation): we say
+\emph{vary the other side}. Each class of $P$ has the two representatives $x,x+m$ in $T_0\subseteq[0,2m-1]$, so
+\begin{multline}\label{eq:uneq2}
+|D|\le a+b-1=|P|+|Q|,\\
+\#\{\text{classes outside $P$ with two representatives in $T_0$}\}\le a+b-1-|D|=:\mathrm{bud},
+\end{multline}
+and $D\ne\ZZ/m\ZZ$. As before, two fibres of $P$ and $Q$ over classes $x,y$ (for a subgroup $H$) with $N$ integer sums,
+$N>h=|H|$, whose sum class $x+y$ is not a class of $P$, produce at least $N-h$ such doubled classes.
+
+\emph{A second Kemperman step.} We use the following twice. Let $\{0\}\ne H\ne\ZZ/m\ZZ$, with images $U,V$ of $P,Q$,
+$|U+V|=|U|+|V|-1$, and $\alpha+\beta$ ($\alpha\in U$, $\beta\in V$) uniquely represented in $U+V$, and suppose $U+V$ is
+not the whole quotient. Then Proposition~\ref{prop:kemperman} applies to $(U,V)$; in its elementary types (I) we vary the
+other side, (II) gives position heights, (III) makes $U+V$ the whole quotient (the subgroup contains $U\cup V$, which
+generates), (IV) has no uniquely represented element. Otherwise there is a subgroup $\bar L$ with preimage $H_2$, of
+order $h_2\ge2h$, and exceptional cosets $\lambda_U$, $\lambda_V$ with $U$, $V$ full over the other $\bar L$-cosets,
+images critical and $\lambda_U+\lambda_V$ uniquely represented. \emph{At least one of $\alpha\in\lambda_U$, $\beta\in\lambda_V$
+holds}: otherwise $\alpha+\bar L\subseteq U$, $\beta+\bar L\subseteq V$, and $\alpha+\beta=(\alpha+t)+(\beta-t)$ for $t\in\bar L\setminus\{0\}$.
+Hence, over the $H_2$-classes other than $\lambda_U$ (for $P$) and $\lambda_V$ (for $Q$), the fibres of $P$ and $Q$ miss
+only points of the $H$-fibres of $P$ over $\alpha$ \emph{or} of $Q$ over $\beta$ (not both), and points already missing
+from the $H$-classes of $U\setminus\{\alpha\}$, $V\setminus\{\beta\}$.
+
+\begin{lemma}\label{lem:uneqper}
+$D$ is not periodic.
+\end{lemma}
+
+\begin{proof}
+Let $H=\pi(D)$, $h\ge2$, $U,V$ the images, $u,v$ their sizes, $S=U+V$ (aperiodic), $i=uh-a$, $j=vh-(b-1)$. Kneser in the
+general form gives $|D|=|S|h\ge(u+v-1)h$, and $|D|\le a+b-1=(u+v)h-i-j$; so $|S|\in\{u+v-1,u+v\}$. If $|S|=u+v$, then
+$i=j=0$, $\mathrm{bud}=0$, and a class of $S$ outside $U$ (there is one) is a sum of two full fibres: impossible. So
+$|S|=u+v-1$, $i+j\le h$, and $\mathrm{bud}=h-i-j$. By Lemma~\ref{lem:qlemma}(0) (with $U,V$ in either order; $0\in U\cap V$)
+we may assume $u,v\ge3$. Proposition~\ref{prop:kemperman} applies to $(U,V)$. Type (I) is excluded, (II) gives position
+heights, (III) makes $S$ the whole quotient and $D=\ZZ/m\ZZ$. If the pair is not elementary, let $\bar L$, $H'$ ($h'\ge2h$),
+$\lambda_U,\lambda_V$ be as there: over the $H'$-classes other than $\lambda_U,\lambda_V$, $P$ and $Q$ miss at most $i+j$ points
+in total, so two such fibres give at least $2h'-1-i-j$ integer sums, i.e.\ at least $h'-1-i-j>h-i-j$ doubled classes if
+their sum class is outside the image; hence Lemma~\ref{lem:qlemma}(2) applies modulo $H'$. In type (IV) every class of
+$S$ has two representations, with disjoint fibres. For each of the $v-1$ classes of $S\setminus U$ one of its two
+representations uses fibres with at most $(i+j)/2$ missing points, and costs at least $h-1-(i+j)/2$ doubled classes:
+$(v-1)(h-1-(i+j)/2)\le h-i-j$. With $v\ge3$ this gives $h=2$; then $v\ge(b-1)/2\ge4$, and $i+j<2$ would give $v-1\le2$; so
+$i+j=2$ and $\mathrm{bud}=0$: every representation of a class of $S\setminus U$ uses a deficient fibre. If $j=2$, $V$ has at
+most two deficient classes, so some $y\ne0$ in $V$ has a full fibre, and $U+y\subseteq U$ (all fibres of $P$ are full), so $S$
+is $y$-periodic: impossible. If $i=2$, let $F$ be $U$ minus its (one or two) deficient classes: $F+V\subseteq U$, so
+$|F+V|\le|F|+2$, and with $K$ the stabilizer of $F+V$, Kneser gives $|V+K|-|K|\le2$; $K\ne\{0\}$ as $v\ge4$; if $V+K$ is
+one coset, $V\subseteq K$, $K$ is proper ($F+V\subseteq U$), and labelling the $K$-classes of $U$ (at least two, by
+generation) with $g=0$ is a height; otherwise $|K|=2$ and $V=V+K$, so $S$ is periodic. If $i=j=1$, with $\alpha,\beta$ the
+deficient classes, each class of $S\setminus U$ has a representation using $\alpha$ and one using $\beta$; so $\beta\ne0$,
+$\alpha+V\supseteq S\setminus U$, and as $\alpha+0=\alpha\in U$, $\alpha+\beta\notin U$; but the representation of $\alpha+\beta$ other
+than $(\alpha,\beta)$ uses neither deficient fibre.
+\end{proof}
+
+\begin{lemma}\label{lem:uneqcrit}
+$|D|\ne a+b-2$.
+\end{lemma}
+
+\begin{proof}
+Suppose $|D|=a+b-2$; $D$ is aperiodic (Lemma~\ref{lem:uneqper}), so $(P,Q)$ is critical, $\mathrm{bud}=1$, and
+Proposition~\ref{prop:kemperman} applies. Type (I) is excluded ($a\ge2$, $b-1\ge2$); (II) gives position heights;
+(III), (IV) put $P\cup Q$ in the subgroup, hence it is everything, and $|D|\ge m-1>a+b-2$. Otherwise $H$ is proper,
+$P,Q$ are full outside classes $\alpha,\beta$ (not full, as $D$ is aperiodic), the images $U,V$ are critical and $\alpha+\beta$
+is uniquely represented. If $h\ge3$, two full fibres over a class outside $U$ give at least $h-1\ge2$ doubled classes, so
+$(U\setminus\{\alpha\})+(V\setminus\{\beta\})\subseteq U$ and Lemma~\ref{lem:qlemma}(2) applies (or we vary the other side).
+Let $h=2$. Then the fibres over $\alpha,\beta$ are single points, and every class of $U+V$ other than $\alpha+\beta$ has a
+representation with a full fibre, so $|D|=2|U+V|-1$; hence $U+V$ is not the whole quotient. The second Kemperman step
+applies: over the $H_2$-classes other than $\lambda_U,\lambda_V$ at most one point is missing in total, so two such fibres
+give at least $2h_2-2$ integer sums, i.e.\ at least $h_2-2\ge2>\mathrm{bud}$ doubled classes outside the image; so
+Lemma~\ref{lem:qlemma}(2) applies modulo $H_2$.
+\end{proof}
+
+\begin{lemma}\label{lem:uneqbig}
+If $|D|=a+b-1$, then $m\le a+b+1$.
+\end{lemma}
+
+\begin{proof}
+Suppose $|D|=a+b-1=|P|+|Q|$ and $m\ge a+b+2$; $D$ is aperiodic (Lemma~\ref{lem:uneqper}), $\mathrm{bud}=0$, and $D$ misses at
+least three classes. So two fibres with more integer sums than the order of the subgroup never have their sum class outside
+the image of $P$.
+
+\emph{(a) \eqref{eq:gry16} fails.} Proposition~\ref{prop:gry41} applies to $(P,Q)$. Types (V)--(VII) with $H_a$ the whole group
+need $|P|\le3$ or $|Q|\le3$, and (VIII) needs a non-cyclic subgroup; so $H_a$ is proper. $P$ is full outside one class $\alpha$
+and $Q$ outside one class $\beta$ (partial, as $D$ is aperiodic); by (i), (ii) the images $U,V$ are critical with $\alpha+\beta$
+uniquely represented; two full fibres give $2h-1>h$ sums; so $(U\setminus\{\alpha\})+(V\setminus\{\beta\})\subseteq U$ and
+Lemma~\ref{lem:qlemma}(2) applies.
+
+\emph{(b) One side is extendible:} say $(P\cup\{z\})+Q=D$ with $z\notin P$ (the other side is symmetric). The pair
+$(P\cup\{z\},Q)$ is critical with aperiodic sum, so Proposition~\ref{prop:kemperman} applies. Type (I) is excluded by the sizes,
+(II) gives position heights restricted to $P,Q$, (III) gives $D=\ZZ/m\ZZ$, (IV) gives $|D|=m-1$. Otherwise $H$ is proper,
+$P\cup\{z\}$ and $Q$ are full outside classes $\kappa_U,\kappa_V$; the class of $z$ meets $P$ (else it would be the exceptional
+class of $P\cup\{z\}$ and $P$ would be $H$-periodic), so the images of $P\cup\{z\}$ and $P$ coincide; $\kappa_U+\kappa_V$ is uniquely
+represented and the images are critical. Over the classes other than $\kappa_U,\kappa_V$, $P$ and $Q$ miss at most the one point
+$z$. If $h\ge3$, two such fibres give at least $2h-2>h$ sums and Lemma~\ref{lem:qlemma}(2) applies. If $h=2$: every class of
+$U+V$ other than $\kappa_U+\kappa_V$ is full in $D=(P\cup\{z\})+Q$, so $D$ misses at most one point in the classes of $U+V$, and as
+it misses at least three, $U+V$ is not the whole quotient. The second Kemperman step applies: over the $H_2$-classes other than
+$\lambda_U,\lambda_V$ at most two points are missing (one from $\kappa_U$ or $\kappa_V$, and $z$), so two such fibres give at least
+$2h_2-3>h_2$ sums, and Lemma~\ref{lem:qlemma}(2) applies modulo $H_2$.
+
+\emph{(c) \eqref{eq:gry16} holds and neither side is extendible.} As in Lemma~\ref{lem:th2u}(c), $\alpha\notin P$, $\beta\notin Q$; with
+$P'=P\cup\{\alpha\}$, $Q'=Q\cup\{\beta\}$, $S'=P'+Q'=(P'+Q)=(P+Q')=D\cup\{\gamma\}$, $|S'|=a+b$, $\gamma\notin D$.
+
+If $S'$ is periodic, $H=\pi(S')$ is proper ($|S'|\le m-2$), and Kneser for the critical pair $(P',Q')$ shows that $P',Q'$ have
+$h-1$ holes in total over their images; the classes of $\alpha,\beta$ meet $P,Q$ (else $P$ or $Q$ would be $H$-periodic), so $P,Q$
+have images $U,V$ (those of $P',Q'$), $|U+V|=|S'|/h=u+v-1$, and $h+1$ holes in total. For a representation $x+y$ of the class $c$
+of $\gamma$, $P_x+Q_y\subseteq D$ misses $\gamma$, so the two fibres have at least $h$ holes; two representations would use disjoint
+fibres and need $2h>h+1$ holes; so $c=x_0+y_0$ uniquely, with at least $h$ holes over $x_0,y_0$ and at most one elsewhere. If $h\ge3$,
+two fibres other than these give $\ge2h-2>h$ sums and Lemma~\ref{lem:qlemma}(2) applies (with $\alpha=x_0$, $\beta=y_0$). If $h=2$,
+$U+V$ is not the whole quotient ($S'$ is a union of cosets with $|S'|\le m-2$), and the second Kemperman step applies: over the
+$H_2$-classes other than $\lambda_U,\lambda_V$ at most two points are missing (one over $x_0$ or $y_0$, and the remaining hole), so
+Lemma~\ref{lem:qlemma}(2) applies modulo $H_2$ as in (b).
+
+If $S'$ is aperiodic, Proposition~\ref{prop:kemperman} applies to $(P',Q')$: type (I) is excluded; (II) gives position heights
+restricted to $P,Q$; (III) gives $S'=\ZZ/m\ZZ$; (IV) gives $|S'|=m-1$, i.e. $m=a+b+1$, contrary to the assumption. Otherwise $H$ is proper, $P',Q'$ are full
+outside $\kappa_U,\kappa_V$, the classes of $\alpha,\beta$ meet $P,Q$, the images $U,V$ are those of $P,Q$, $\kappa_U+\kappa_V$ is uniquely
+represented, and over the other classes $P,Q$ miss at most the two points $\alpha,\beta$. If $h\ge4$, two such fibres give at least
+$2h-3>h$ sums and Lemma~\ref{lem:qlemma}(2) applies. The remaining case, $h\in\{2,3\}$, is excluded by Lemma~\ref{w4c:main}
+(Corollary~\ref{w4c:cor}, Section~\ref{sec:w4c}).
+\end{proof}
+
+\begin{lemma}[two simultaneous cuts]\label{lem:uneqcuts}
+It is impossible that $|D|=a+b-1$ and $m=a+b+1$.
+\end{lemma}
+
+\begin{proof}
+Then $D$ misses exactly two classes $q\ne q'$, $\mathrm{bud}=0$, and so for $z\in[0,m-1]$: if $z,z+m\in T_0$ then $z\in A$ (the class
+of $z$ is in $P$, and $A\subseteq[0,l]\subseteq[0,m-1]$ maps onto $P$). As in Lemma~\ref{lem:thlast}, Proposition~\ref{prop:runs3}(b)
+shows that $A$ has fewer than $a-3$, and $B$ fewer than $b-3$, pairs $(z,z+d)$ of any one difference $1\le d<p$ ($A,B\subseteq[0,m]$,
+$m<p$). Let $h\in[1,m/2]$ be the shorter distance between $q$ and $q'$. As $q-P$ and $q'-P$ (each of size $a$) lie in $Q^c$, of size
+$m-b+1=a+2$, $P$ contains at least $a-2$ pairs $\{x,x+h\}$ modulo $m$; as $q-Q$, $q'-Q$ (size $b-1$) lie in $P^c$, of size $b+1$,
+$Q$ contains at least $b-3$ such pairs. Put
+\begin{gather*}
+X'=\{x:x,x+h\in A\},\\ Y'=\{0\le y<h:y,y+m-h\in A\},\\ U'=\{w:w,w+h\in B\},\\ S=\{0,h\}\cup\{0<w<h:w,w+m-h\in B\}.
+\end{gather*}
+For a pair $\{x,x+h\}$ modulo $m$ in $P$ with $x\in A$, the element of $A$ in the class of $x+h$ is $x+h$ (if $x+h\le m-1$; then
+$x\in X'$) or $y=x+h-m\in[0,h-1]$ (then $y+m-h=x\in A$ and $y\in Y'$); so $|X'|+|Y'|\ge a-2$. A pair in $Q$ gives an element of $U'$ (using $m\in B$ when $x+h=m$) or of $S\setminus\{0,h\}$; so
+$|U'|+|S|\ge b-1$. For $x\in X'$, $w\in S\setminus\{0,h\}$: $z=x+w\le l-1$ and $z+m=(x+h)+(w+m-h)$ lie in $T_0$, so $z\in A$; with
+$x+0,x+h\in A$ this gives $X'+S\subseteq A$. For $y\in Y'$, $w\in U'$: $z=y+w\le m-1$ and $z+m=(y+m-h)+(w+h)$ lie in $T_0$, so
+$Y'+U'\subseteq A$. Moreover $2|Y'|\le a$ and $2(|S|-2)\le b-2$ (disjoint translates by $m-h$), $|X'|\le a-4$ and $|U'|\le b-4$
+(pairs of difference $h$), whence all four sets have at least two elements ($a,b$ large). As
+$|X'|+|S|+|Y'|+|U'|\ge a+b-3\ge2a-3$, one of the pairs $(X',S)$, $(Y',U')$, call it $(W_1,W_2)$, has $|W_1|+|W_2|\ge a-1$ and
+$W_1+W_2\subseteq A$. The argument of the last paragraph of the proof of Lemma~\ref{lem:thlast}, applied to $(W_1,W_2)$ (a side of
+size two gives $a-3$ pairs of one difference; two sides of size at least four give, by Lemma~\ref{lem:integer}, a progression of
+$a-2$ terms in $A$; a side of size three gives the closure property and four runs, so $a\le10$ by Lemma~\ref{lem:triangle}), gives a
+contradiction.
+\end{proof}
+
+\paragraph{End of the proof of Proposition~\ref{prop:unequal}.} By Lemmas~\ref{lem:uneqper} and~\ref{lem:uneqcrit}, $D$ is aperiodic
+and $|D|\ge a+b-1$ (Kneser gives $|D|\ge a+b-2$); with~\eqref{eq:uneq2}, $|D|=a+b-1$ and $\mathrm{bud}=0$: no class outside $P$ is
+doubled. By Lemmas~\ref{lem:uneqbig} and~\ref{lem:uneqcuts} and~\eqref{eq:uneq1}, $m=a+b$, so $D$ misses exactly one class. Then
+\eqref{eq:uneq1} gives $c-b\le1$; $l\ge p+e-1-m=m-2+(c-b)\ge m-2$; and $p=2a+b+c-1-e=2m-e-1+(c-b)$. If $e=2$: $a=s=r+e+1=R$,
+$p=2m-3+(c-b)$ is odd, so $c=b$ and $p=2m-3$. (Lemma~\ref{lem:uneqbig} uses Corollary~\ref{w4c:cor}; Proposition~\ref{prop:runs3} is proved in
+Section~\ref{sec:w9-runs}.)
+
+\paragraph{End of the proof of Proposition~\ref{prop:threshold}.} In the threshold configuration $D$ is aperiodic
+(Lemma~\ref{lem:thperiodic}), so Kneser gives $|D|\ge2u-1$; with $|D|\le2u$ (Lemma~\ref{lem:thconf}),
+$|D|\in\{2u-1,2u\}$. Lemma~\ref{lem:thshort} gives $m\ge2a$; Lemma~\ref{lem:thcrit} excludes $|D|=2u-1$; so
+$|D|=2u$; Lemmas~\ref{lem:th2u} and~\ref{lem:th2uend} give $m=2a$, whence $|D|=m-2$, excluded by
+Lemma~\ref{lem:thlast}. (Proposition~\ref{prop:runs3} is proved in Section~\ref{sec:w9-runs}.)
+
+\paragraph{Proof of Proposition~\ref{prop:loss}.} The proof is written in Section~\ref{sec:w9-loss}: part (i), $e\ge2$, is
+Theorem~\ref{thm:split}; part (ii), $e\ge a-r-1$ with $a$ the least size, is Theorem~\ref{thm:minimum} together with
+Proposition~\ref{prop:threshold}; part (iii), $e\ne2$, is Proposition~\ref{prop:w4b-iii} (Section~\ref{sec:w4b}), whose inputs are
+checked in Proposition~\ref{prop:w9-inputs}; the bound $r\ge11$ is explained at the end of Section~\ref{sec:w9-loss}.
+
+\subsubsection{The limiting forms and the exact endpoint test}\label{sec:limitforms}
+
+The part of the proof of Proposition~\ref{prop:halfturn} that uses the half-turn hypothesis is written in
+Sections~\ref{sec:w8-setting}--\ref{sec:w8-S5}. It assumes, contrary to Proposition~\ref{prop:halfturn}, a subsequence with all three
+diameters at most $p/2+o(p)$ in a common step, and proceeds in five stages: sizes and the forbidden lift
+(Proposition~\ref{prop:w8-S1}); a common step and limiting profiles (Proposition~\ref{prop:w8-S2}); the quarter interval
+(Proposition~\ref{prop:w8-S3}, with the index-three exclusion in Section~\ref{sec:w8b-three}); the quarter-interval case
+(Proposition~\ref{prop:w8-S4}); and the final count (Proposition~\ref{prop:w8-S5}). The deduction of Proposition~\ref{prop:halfturn}
+from the five stages is given after their statements in Section~\ref{sec:w8-setting}.
+
+\subsubsection{Where the corrections enter Step~\ref{C:half}}\label{sec:C2-corrections}
+
+\begin{itemize}
+\item \emph{First correction.} (a) In the pair hypotheses~\eqref{eq:pairhyp} (translates have both sizes
+at least $R+1$), hence in Corollary~\ref{cor:rigid} and in every use of rigidity. (b) In the certificate
+branches of Proposition~\ref{prop:runs3}. (c) In Lemma~\ref{lem:wraptranslate} ($|Y|\ge R+1$). (d) In
+part (iii) of Proposition~\ref{prop:loss}: at loss two the least size is $R$, so the two smaller sets are not
+translates. (e) In the limiting forms, wherever two sets shown to coincide after normalization are excluded by
+admissibility: Lemmas~\ref{lem:w8-highsparse} and~\ref{lem:w8-densefour} (Stage~3), Lemma~\ref{lem:w8b-allzero} (the index-three
+exclusion), Proposition~\ref{prop:w8b-seam} (Stage~4) and Lemma~\ref{lem:w8b-six} (Stage~5).
+\item \emph{Second correction.} (a) In Lemma~\ref{lem:wraptranslate}, used in the all-outer case of
+Lemma~\ref{lem:wrapchoice}, inside part (i) of Proposition~\ref{prop:loss}: it excludes the profile of Example~\ref{ex:G6} (two translates of size $r+4$
+and a third set of size $r+3$, with the two smaller sets of loss one), and by Remark~\ref{rem:ex6} this
+use is essential. (b) In the certificate branches of Proposition~\ref{prop:runs3} (excess pattern
+$(1,1,0)$). (c) In the limiting forms, where two coinciding sets of size $R+1=r+4$ with a third set of size $R$
+are excluded: Lemmas~\ref{lem:w8-highsparse} and~\ref{lem:w8-densefour} (Stage~3), Lemma~\ref{lem:w8b-allzero} (the index-three
+exclusion), Proposition~\ref{prop:w8b-seam} (Stage~4, the negative lift $q<0$) and Lemma~\ref{lem:w8b-six} (Stage~5).
+\end{itemize}

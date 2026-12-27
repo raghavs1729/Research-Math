@@ -1,0 +1,12 @@
+'CirclePlan.Assemble.circle_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CirclePlan.Assemble.quarter_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgePlan.Assemble.theoremC_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgePlan.Assemble.largePrimeTheorem_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgePlan.Assemble.corollaryAA_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CirclePlan.equalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CirclePlan.jingMeng' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.largePrimes_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.doubling_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.equalMass_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.jingMeng_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 113954 declarations in 2736 project modules.

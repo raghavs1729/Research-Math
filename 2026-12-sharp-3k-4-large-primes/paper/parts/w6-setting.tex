@@ -1,0 +1,118 @@
+% Part III.3, Section 1: the setting at four (interface with Steps C3--C6).
+\subsection{The setting at four}\label{sec:w6-setting}
+
+In Sections~\ref{sec:w6-setting}--\ref{sec:w6-C9} the extremal sequence of Section~\ref{sec:C3setting} has
+$L=4$, so $\alpha=1/4$ and all three sides are constrained (Section~\ref{sec:C5}). By
+Proposition~\ref{prop:circle} and the paragraph following it, $G=\TT$ with Lebesgue measure. As in
+Section~\ref{sec:C6} we scale the circle to $\TT_4=\RR/4\ZZ$ by $x\mapsto4x$; the cores, the traces and all
+lengths below are taken after this scaling, and $|\cdot|$ is Lebesgue measure on $\TT_4$. The sides then have
+cores $X_1,X_2,X_3\subseteq\TT_4$ of length $1$ each (Lemma~\ref{lem:strong} and Proposition~\ref{prop:cores}:
+$|X_i|=4\mu(D_i)=4\alpha$), interiors $O_i=\inter X_i$, and traces $K_i$.
+
+\emph{Arcs.} For real $x\le y$ with $y-x<4$ we write $[x,y]$ for the image of the real interval in $\TT_4$, a
+closed arc of length $y-x$, and $(x,y)$ for the image of the open interval. We use three elementary facts.
+\begin{enumerate}[label=\textup{(Arc\arabic*)}]
+\item\label{arc:contain} If $[x,x+\lambda]\subseteq[u,u+\nu]$ with $0\le\lambda\le\nu<4$, then $x\equiv\tilde x\pmod4$
+for some $\tilde x\in[u,u+\nu-\lambda]$. Indeed take the representative $\tilde x\in[u,u+\nu]$ of $x$; the real
+interval $[\tilde x,\tilde x+\lambda]$ is connected, maps into $[u,u+\nu]$, and the preimage $[u,u+\nu]+4\ZZ$ of
+this arc has components $[u,u+\nu]+4k$ separated by gaps of length $4-\nu>0$; so $[\tilde x,\tilde x+\lambda]\subseteq
+[u,u+\nu]$.
+\item\label{arc:meet} If two closed arcs $I,J$ have $|I|+|J|<4$, then $I\cap J$ is empty or a closed arc (possibly a point).
+Indeed, for $x,y\in I\cap J$, each of $I,J$ contains one of the two arcs of $\TT_4$ joining $x$ and $y$; if they
+contained different ones, $I\cup J=\TT_4$, which is impossible by length. So $I\cap J$ contains with any two of its
+points an arc joining them, and it is closed.
+\item\label{arc:sum} If $I=[x,y]$ and $J=[u,v]$ are closed arcs with $|I|+|J|<4$, then $I+J=[x+u,y+v]$, an arc of
+length $|I|+|J|$. A connected subset (for instance an arc) of a finite union $U$ of closed arcs lies in a single
+component of $U$.
+\end{enumerate}
+
+\emph{The facts used.} The following are the statements of Steps~\ref{C:compact}--\ref{C:above} that we use, in the
+scaled coordinate of $\TT_4$. For a permutation $(i,j,k)$ of $(1,2,3)$:
+\begin{enumerate}[label=\textup{(Q\arabic*)}]
+\item\label{Q:arcs} Each $X_i$ is the union of finitely many pairwise disjoint nondegenerate closed arcs, $X_i=\cl O_i$,
+and no $t\ne0$ in $\TT_4$ satisfies $X_i+t=X_i$ (Propositions~\ref{prop:cores} and~\ref{prop:finitearcs}).
+\item\label{Q:avoid} $0\notin O_1+O_2+O_3$ (Proposition~\ref{prop:cores}).
+\item\label{Q:closed} $X_i+X_j=\TT_4\setminus(-O_k)$ (Corollary~\ref{cor:closedsums}).
+\item\label{Q:traces} $K_i$ is compact, $X_i\subseteq K_i$ (Section~\ref{sec:C3regular}), and
+$K_i+X_j=\TT_4\setminus(-O_k)$, $K_i+O_j\subseteq\TT_4\setminus(-X_k)$ (Proposition~\ref{prop:traces}).
+\item\label{Q:W} No integer $h\ne0$ puts $hX_1$, $hX_2$, $hX_3$ each into a closed arc of length $2$
+(statement~\ref{W} of Step~\ref{C:windows} at $L=4$; the nontrivial characters of $\TT_4$ are $x\mapsto hx/4$,
+$h\in\ZZ\setminus\{0\}$, and a closed semicircle of $\TT$ corresponds to a closed arc of length $2$ of $\TT_4$).
+\item\label{Q:pair} For an integer $h\ne0$ and $i\ne j$ there are no closed arcs $J_i,J_j$ with $|J_i|+|J_j|<4$,
+$hK_i\subseteq J_i$ and $hK_j\subseteq J_j$.
+\item\label{Q:weights} There are a probability $\pi^+$ on the right contacts and a probability $\pi^-$ on the left
+contacts, each with uniform marginals on the right (respectively left) endpoints of every core.
+\end{enumerate}
+Here a \emph{right contact} is a triple $(e_1,e_2,e_3)$, $e_i$ the right endpoint of a component of $X_i$, with
+$e_1+e_2+e_3=0$ in $\TT_4$; a \emph{left contact} is the same with left endpoints. ``Uniform marginal'' means that for
+every $i$ and every component of $X_i$, the contacts using its right (left) endpoint have total mass $1/n_i$, where
+$n_i$ is the number of components of $X_i$.
+
+\begin{proof}[Proof of~\ref{Q:pair} and~\ref{Q:weights}]
+\ref{Q:pair}: let $\chi$ be the character $x\mapsto hx/4$ of $\TT_4$ (a nontrivial character of $G$). Then $\chi(K_i)$
+and $\chi(K_j)$ lie in closed arcs of $\TT$ of lengths $|J_i|/4,|J_j|/4<1$. Lemma~\ref{lem:transfer}(a), applied with
+the same $\chi$ (hence the same step $d_p$) to both sides, gives $\operatorname{diam}_{d_p}X_{i,p}+\operatorname{diam}_{d_p}
+X_{j,p}\le((|J_i|+|J_j|)/4+o(1))p<p$ for large $p$, contrary to~\ref{E:diam}.
+
+\ref{Q:weights}: for right contacts this is the last sentence of Proposition~\ref{prop:weights}, which covers $L=4$.
+Besides general facts (the separation theorem and finite duality), its proof uses only that the cores are finite unions
+of disjoint nondegenerate closed arcs, Lemma~\ref{lem:motion}, which is a statement about any three such unions whose
+open kernels satisfy~\ref{Q:avoid}, and Proposition~\ref{prop:localopt}. These hold for the negated cores
+$-X_1,-X_2,-X_3$: \ref{Q:avoid} is invariant under $x\mapsto-x$, and if Borel sets $E_i$ satisfy the hypotheses of
+Proposition~\ref{prop:localopt} relative to $-X_i$, then the sets $-E_i$ satisfy them relative to $X_i$, with the same
+gains. So the proof of Proposition~\ref{prop:weights} applies verbatim to $(-X_1,-X_2,-X_3)$. The right endpoints of
+$-X_i$ are the negatives of the left endpoints of $X_i$, and right contacts of the negated cores are the negatives of
+left contacts of $X_1,X_2,X_3$; this gives $\pi^-$.
+\end{proof}
+
+By Proposition~\ref{prop:weights} at $L=4$, if the cores are relabelled $A,B,C$ so that their numbers of components
+satisfy $m\le n\le l$, then
+\begin{equation}\label{eq:w6-ratio}
+\frac lm+\frac ln\le3 .
+\end{equation}
+
+\begin{lemma}[normalizations]\label{lem:w6-normal}
+Properties~\ref{Q:arcs}--\ref{Q:weights} continue to hold, with the cores and traces replaced accordingly, after each of
+the following operations: \textup{(a)} translating $X_i$ and $K_i$ by $t_i\in\TT_4$ for $i=1,2,3$, where
+$t_1+t_2+t_3=0$; \textup{(b)} replacing every $X_i$ and $K_i$ by its negative, which exchanges the roles of $\pi^+$ and
+$\pi^-$; \textup{(c)} permuting the three indices.
+\end{lemma}
+
+\begin{proof}
+Each property is a statement about the triple of cores and traces that is symmetric in the three indices. Under (a),
+sums of one element from each side are unchanged, $X_i+X_j$ is translated by $t_i+t_j=-t_k$, as is $\TT_4\setminus
+(-O_k)$; images under $h$ of arcs are translated arcs; endpoints and contacts are translated consistently. Under (b),
+right and left endpoints are exchanged and all identities are negated.
+\end{proof}
+
+\begin{remark}\label{rem:w6-grid}
+The normalizations of Lemma~\ref{lem:w6-normal} are statements about limits. In Step~\ref{C:three} we also need them on
+the grids; this is done in Lemma~\ref{lem:w6-gridnormal}.
+\end{remark}
+
+\begin{lemma}[contacts and cells]\label{lem:w6-cells}
+Let $(i,j,k)$ be a permutation of $(1,2,3)$ and $W=-X_k$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The components of $X_i+X_j$ are the closures of the gaps of $W$ (the components of $\TT_4\setminus W$); they are
+nondegenerate closed arcs, as many as the components of $X_k$, and their total length is $3$.
+\item Each \emph{cell} $I+J$, with $I$ a component of $X_i$ and $J$ one of $X_j$, is a closed arc of length $|I|+|J|$
+contained in one component of $X_i+X_j$, and each component of $X_i+X_j$ is the union of the cells it contains.
+\item The map sending a right endpoint $e$ of a component of $X_k$ to the component of $X_i+X_j$ whose right endpoint is
+$-e$ is a bijection. If $(e_i,e_j,e_k)$ (in the order of the indices $i,j,k$) is a right contact and $I,J$ are the
+components of $X_i,X_j$ with right endpoints $e_i,e_j$, then the cell $I+J$ lies in the component $Q$ of $X_i+X_j$ with
+right endpoint $-e_k$, and $I+J$ and $Q$ have the same right endpoint. The same holds with left endpoints and left
+contacts.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By~\ref{Q:closed}, $X_i+X_j=\TT_4\setminus\inter W$. By~\ref{Q:arcs}, $\inter W=-O_k$ is the union of $n_k\ge1$ open
+arcs with pairwise disjoint closures, and $|W|=1$; its complement consists of $n_k$ nondegenerate closed arcs of total
+length $3$, the closures of the gaps of $W$. (b) $|I|+|J|\le2<4$, so~\ref{arc:sum} applies; the cell is connected and
+lies in $X_i+X_j$. (c) A component of $X_i+X_j$ is the closure of a gap of $W$, whose right endpoint is the left endpoint
+of the next component of $W$, i.e.\ the negative of the right endpoint of a component of $X_k$; this is a bijection. If
+$e_i+e_j=-e_k$, the right endpoint $e_i+e_j$ of $I+J$ lies in the component $Q'$ of $X_i+X_j$ containing $I+J$ and is the
+right endpoint of $Q$. Distinct components are disjoint, so $Q'=Q$. Left endpoints are treated in the same way (the left
+endpoint of the closure of a gap of $W$ is the right endpoint of the preceding component of $W$, i.e.\ the negative of a
+left endpoint of $X_k$).
+\end{proof}

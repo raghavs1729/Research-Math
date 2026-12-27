@@ -1,0 +1,245 @@
+% Part W9, slice 2: the two-run case, proof of Lemma \ref{lem:torus}.
+%
+% New notation in this slice:
+%   \pi(x,y)=x+ty (mod p) on \ZZ^2, L=\ker\pi; P\subseteq\ZZ^2 the two rows lifting A; \Delta=(P-P)\setminus\{0\};
+%   V_B=\pi^{-1}(B) (black vertices), V_W=\pi^{-1}(-C) (white vertices); \Gamma_B,\Gamma_W\subseteq\RR^2 the
+%   two coloured graphs (vertices and closed straight edges); \Lambda_B,\Lambda_W the sets of displacements
+%   of walks returning to their residue (Definition \ref{def:w9-walks});
+%   \det(\lambda,\mu)=\lambda_1\mu_2-\lambda_2\mu_1 for \lambda,\mu\in\RR^2.
+
+\subsubsection{Two runs: proof of Lemma~\ref{lem:torus}}\label{sec:w9-torus}
+
+We prove Lemma~\ref{lem:torus} in the form stated: \emph{let $T=(A,B,C)$ be a trio with $r=r(T)\ge1$, with
+$|X|\ge r+3$ for each of its sets and $|X|\ge r+4$ if $X$ is a translate of another set of $T$; if $A$ is the
+union of at most two runs in some direction, then $A+B$ or $A+C$ is isomorphic to a sumset of subsets of
+$\ZZ$.} The trio need not be extremal or saturated. The proof constructs an integer additive height on $(A,B)$
+or on $(A,C)$ that is nonconstant on $A$, and then applies Theorem~\ref{thm:heights}(a). The height comes from
+two periodic graphs in the plane, one for $B$ and one for $-C$, which are disjoint; a parity argument
+(Lemma~\ref{lem:w9-cross}) shows that one of them has all its periods on one line.
+
+\paragraph{Normalization.} A common dilation by $d^{-1}$ maps runs in direction $d$ to runs in direction $1$,
+and preserves the hypotheses and the conclusion (an isomorphism of a dilated sumset onto an integer sumset,
+composed with the dilation, is an isomorphism of the original one). So let $d=1$. Write $A$ as a union of
+two disjoint progressions of difference $1$, $A=(s_1+[0,u-1])\cup(s_2+[0,v-1])$ with $u\ge v\ge1$ and
+$u+v=|A|$: if $A$ has two runs we take them, the longer one first; if $A=s_1+[0,|A|-1]$ is one run we take
+$u=\lceil|A|/2\rceil$, $v=\lfloor|A|/2\rfloor$, $s_2=s_1+u$. Translating $A$ by $-s_1$ and $C$ by $s_1$ keeps
+$T$ a trio with the same sizes, does not change which sets are translates of which, and does not change
+whether $A+B$ or $A+C$ is isomorphic to an integer sumset. So we may assume
+\[
+A=[0,u-1]\cup(t+[0,v-1]),\qquad u\ge v\ge1,\quad u\ge2,
+\]
+the two parts disjoint, where $t$ is an integer and $u\ge2$ because $u\ge|A|/2\ge2$.
+
+\paragraph{The two graphs.} Let $\pi:\ZZ^2\to\Zp$, $\pi(x,y)=x+ty\bmod p$, a surjective homomorphism, and
+$L=\ker\pi$. Put
+\[
+P=\bigl([0,u-1]\times\{0\}\bigr)\cup\bigl([0,v-1]\times\{1\}\bigr)\subseteq\ZZ^2 ,
+\]
+so that $\pi$ maps $P$ bijectively onto $A$ (each row injectively, as $u,v<p$, and onto disjoint parts), and
+let $\Delta=(P-P)\setminus\{0\}$. Explicitly, since $u\ge v$,
+\[
+\Delta=\{(x,0):1\le|x|\le u-1\}\cup\Delta_+\cup(-\Delta_+),\qquad \Delta_+=\{(x,1):-(u-1)\le x\le v-1\},
+\]
+and $\Delta=-\Delta$. The \emph{black} vertices are $V_B=\pi^{-1}(B)$ and the \emph{white} vertices are
+$V_W=\pi^{-1}(-C)$. For a colour $\kappa\in\{B,W\}$, an \emph{edge} of colour $\kappa$ is a closed straight
+segment $[z,z']\subseteq\RR^2$ with $z,z'\in V_\kappa$ and $z'-z\in\Delta$; let $\Gamma_\kappa\subseteq\RR^2$
+be the union of $V_\kappa$ and all edges of colour $\kappa$. Both vertex sets, and hence both graphs, are
+invariant under translation by $L$. An edge with $z'-z\in\{(x,0)\}$ is \emph{horizontal}; it lies on the line
+$\{y=k\}$ of its endpoints. Any other edge is \emph{rising}: its endpoints lie on two adjacent lines
+$\{y=k\}$, $\{y=k+1\}$, and its other points have $k<y<k+1$, so they are not lattice points.
+
+\begin{lemma}\label{lem:w9-F}
+If $z\in V_W$ and $z'\in V_B$ then $z-z'\notin P$.
+\end{lemma}
+
+\begin{proof}
+Write $\pi(z)=-c$ ($c\in C$) and $\pi(z')=b\in B$. If $z-z'\in P$ then $\pi(z-z')=-c-b$ is an element $a$ of
+$A$, and $a+b+c=0$, contrary to $0\notin A+B+C$.
+\end{proof}
+
+\begin{lemma}[disjointness]\label{lem:w9-disjoint}
+$\Gamma_B\cap\Gamma_W=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+\emph{Vertices.} $V_B\cap V_W=\emptyset$, since $z\in V_B\cap V_W$ would give $z-z=(0,0)\in P$, contrary to
+Lemma~\ref{lem:w9-F}.
+
+\emph{A vertex on a horizontal edge of the other colour.} Let $[(x_0,k),(x_0+s,k)]$, $1\le s\le u-1$, be a
+horizontal edge. If it is black and contains a white vertex $(x,k)$, then $x_0\le x\le x_0+s$ and
+$(x,k)-(x_0,k)=(x-x_0,0)\in[0,u-1]\times\{0\}\subseteq P$, white minus black. If it is white and contains a
+black vertex $(x,k)$, then $(x_0+s,k)-(x,k)=(x_0+s-x,0)\in[0,u-1]\times\{0\}\subseteq P$, white minus black.
+Both contradict Lemma~\ref{lem:w9-F}.
+
+\emph{Horizontal edges of different colours} lying on one line meet only if one contains an endpoint of the
+other (two closed intervals of a line), which is excluded. \emph{A rising edge and a horizontal edge} meet only
+on a line $\{y=k\}$, hence at an endpoint of the rising edge, a vertex on a horizontal edge of the other
+colour: excluded. \emph{A vertex on a rising edge of the other colour} would be an endpoint of it (rising edges
+contain no other lattice points): excluded. \emph{Rising edges in different strips} $k\le y\le k+1$ meet only at
+endpoints: excluded.
+
+\emph{Rising edges in the same strip.} Let a black rising edge join $(b,k)$ and $(b',k+1)$ and a white one join
+$(w,k)$ and $(w',k+1)$; then $b'-b,\ w'-w\in[-(u-1),v-1]$. By the case of vertices, $b\ne w$ and $b'\ne w'$. Two
+segments joining the lines $y=k$ and $y=k+1$ meet if and only if their endpoints are in opposite order on the
+two lines (or coincide). Suppose $b<w$ and $w'<b'$. As $(w-b,0)$ is white minus black, $w-b\ge u$ (otherwise
+$(w-b,0)\in P$); so $w'\ge w-(u-1)\ge b+1$, and $w'-b<b'-b\le v-1$. Then $(w'-b,1)\in[0,v-1]\times\{1\}\subseteq
+P$ is white minus black: a contradiction. Suppose $w<b$ and $b'<w'$. Then $(w'-b',0)$ is white minus black and
+positive, so $w'-b'\ge u$, and $w'\ge b'+u\ge b-(u-1)+u=b+1$; also $w'-b<w'-w\le v-1$. Again
+$(w'-b,1)\in P$: a contradiction.
+\end{proof}
+
+\begin{definition}\label{def:w9-walks}
+A \emph{walk} of colour $\kappa$ is a finite sequence $z_0,z_1,\dots,z_k$ ($k\ge1$) of points of $V_\kappa$ with
+$z_{i+1}-z_i\in\Delta$; it is the polygonal path formed by the edges $[z_i,z_{i+1}]$ of colour $\kappa$. Its
+\emph{displacement} is $z_k-z_0$. Let $\Lambda_\kappa$ be the set of displacements of walks of colour $\kappa$
+that lie in $L$.
+\end{definition}
+
+The reverse $z_k,\dots,z_0$ of a walk is a walk (as $\Delta=-\Delta$) with the opposite displacement, and
+the translate of a walk by an element of $L$ is a walk. The concatenation of a walk ending at $z$ with a walk
+starting at $z$ is a walk.
+
+\begin{lemma}[crossing parity]\label{lem:w9-cross}
+Let $(Q_k)_{k\in\ZZ}$ be points of $\RR^2$ with $Q_k\ne Q_{k+1}$, and suppose that $Q_{k+n}=Q_k+\mu$ for all
+$k$, for some integer $n\ge1$ and some $\mu\ne0$. Let $K=\bigcup_{k\in\ZZ}[Q_k,Q_{k+1}]$, let $\psi$ be a
+nonzero linear form with $\psi(\mu)=0$, and $M=\sup_K|\psi|$ (finite, since $\psi$ takes on $K$ the values it
+takes on $[Q_0,Q_1]\cup\dots\cup[Q_{n-1},Q_n]$). Then every polygonal path from a point $z_-$ with
+$\psi(z_-)<-M$ to a point $z_+$ with $\psi(z_+)>M$ meets $K$.
+\end{lemma}
+
+\begin{proof}
+Write $e_k=[Q_k,Q_{k+1}]$. Every bounded set meets only finitely many $e_k$, since $e_{k+jn}=e_k+j\mu$; in
+particular $K$ is closed. Choose a vector $\nu$ with $\psi(\nu)>0$ that is parallel to none of the finitely many
+vectors $Q_{k+1}-Q_k$ ($0\le k<n$), and let $\tau$ be the linear form with $\tau(\nu)=0$ and $\tau(\mu)=1$ (it
+exists since $\psi(\mu)=0<\psi(\nu)$, so $\mu,\nu$ are independent). Then $z\mapsto(\tau(z),\psi(z))$ is a
+linear isomorphism of $\RR^2$; we use the coordinates $\xi=\tau(z)$, $\eta=\psi(z)$ and the Euclidean
+distance in these coordinates. In them, $K\subseteq\{|\eta|\le M\}$, translation by $\mu$ is
+$(\xi,\eta)\mapsto(\xi+1,\eta)$, and no $e_k$ is vertical: $\tau(Q_k)\ne\tau(Q_{k+1})$.
+
+Let $E=\{\tau(Q_k):k\in\ZZ\}=\{\tau(Q_0),\dots,\tau(Q_{n-1})\}+\ZZ$, a closed discrete subset of $\RR$; call
+$\xi_0$ \emph{regular} if $\xi_0\notin E$. For regular $\xi_0$, the vertical line $\ell_{\xi_0}=\{\xi=\xi_0\}$
+meets $e_k$ if and only if $\xi_0$ lies strictly between $\tau(Q_k)$ and $\tau(Q_{k+1})$, and then in exactly one
+point, of height $h_k(\xi_0)$ say; let $I(\xi_0)$ be the set of these $k$, a finite set. For a point
+$z=(\xi_0,\eta_0)\notin K$ with $\xi_0$ regular put
+\[
+c(z)=\bigl|\{k\in I(\xi_0):h_k(\xi_0)>\eta_0\}\bigr|\bmod2 .
+\]
+
+\emph{(1) If $\eta_0>M$ then $c(z)=0$,} as all heights $h_k(\xi_0)$ are at most $M$.
+
+\emph{(2) If $\eta_0<-M$ then $c(z)=1$.} Here $c(z)\equiv|I(\xi_0)|$. Since $e_{i+jn}=e_i+j\mu$,
+$|I(\xi_0)|=\sum_{j\in\ZZ}N(\xi_0-j)$, where for $\theta\notin\{\tau(Q_0),\dots,\tau(Q_n)\}$ we let $N(\theta)$
+be the number of $i\in[0,n-1]$ such that $\theta$ lies strictly between $\tau(Q_i)$ and $\tau(Q_{i+1})$, that is,
+such that $\tau(Q_i)-\theta$ and $\tau(Q_{i+1})-\theta$ have opposite signs. In a finite sequence of nonzero
+reals the number of sign changes between consecutive terms is odd if and only if the first and last terms
+have opposite signs. Since $\tau(Q_n)=\tau(Q_0)+1$, $N(\theta)$ is odd if and only if $\tau(Q_0)<\theta<
+\tau(Q_0)+1$. Exactly one integer $j$ has $\xi_0-j$ in this open interval ($\xi_0-j\ne\tau(Q_0)$ as $\xi_0$ is
+regular), so $|I(\xi_0)|$ is odd.
+
+\emph{(3) Local constancy.} Let $z^*=(\xi^*,\eta^*)\notin K$ and $\varepsilon>0$ with
+$\{z':|z'-z^*|\le2\varepsilon\}\cap K=\emptyset$. We show that $c$ is constant on the points of the open disc
+$D=\{|z'-z^*|<\varepsilon\}$ with regular first coordinate. Let $z_1=(\xi_1,\eta_1)\in D$ with $\xi_1$ regular.
+The vertical segment from $z_1$ to $(\xi_1,\eta^*)$ lies in $D$, hence misses $K$, so
+$c(z_1)=G(\xi_1)$, where $G(\xi_1)$ is the parity of the number of $k\in I(\xi_1)$ with $h_k(\xi_1)>\eta^*$. It
+remains to show that $G$ is constant on the regular points of $J=(\xi^*-\varepsilon,\xi^*+\varepsilon)$. If
+$\eta^*>M$, $G=0$ there. Otherwise, only the finitely many $e_k$, $k\in S$, meeting the compact box
+$[\xi^*-\varepsilon,\xi^*+\varepsilon]\times[\eta^*,M]$ can contribute. For $k\in S$ and $\xi_1\in J$ in the
+range of $e_k$, $h_k(\xi_1)\ne\eta^*$, since $(\xi_1,\eta^*)\in D$ is not in $K$; as $h_k$ is affine, the sign of
+$h_k-\eta^*$ is constant on each interval of $J$ where it is defined. Hence $G$ can change only at the finitely
+many points $\xi'\in E\cap J$. Fix such a $\xi'$ and compare $G$ just to the left and just to the right of
+$\xi'$. A segment $e_k$ ($k\in S$) that meets $\ell_{\xi'}$ at a point which is not an endpoint meets the lines
+$\ell_{\xi_1}$ on both sides of $\xi'$ near it, at heights on the same side of $\eta^*$ (continuity, and
+$h_k(\xi')\ne\eta^*$): no change. A segment with an endpoint $Q$ on $\ell_{\xi'}$ meets $\ell_{\xi_1}$ on exactly
+one side of $\xi'$ near it (it is not vertical), at heights close to $\eta(Q)$; and $\eta(Q)\ne\eta^*$ since
+$(\xi',\eta^*)\in D$. If $\eta(Q)<\eta^*$ it does not count on either side, near $\xi'$. Fix an endpoint $Q$ on
+$\ell_{\xi'}$ with $\eta(Q)>\eta^*$. The pairs (index $k$, endpoint of $e_k$ equal to $Q$) number
+$2\,|\{k:Q_k=Q\}|$ (each $k$ with $Q_k=Q$ gives the pairs $(k-1,Q_k)$ and $(k,Q_k)$, and $Q_k\ne Q_{k\pm1}$), an
+even number (finite, as $Q_{k+jn}=Q_k+j\mu$). If $a_Q$ of these segments go to the left of $\xi'$ and $b_Q$ to the
+right, the count changes by $b_Q-a_Q\equiv a_Q+b_Q\equiv0\pmod2$ at $Q$. So $G$ is the same on both sides of
+$\xi'$.
+
+\emph{(4) Conclusion.} Let $\sigma$ be a polygonal path from $z_-$ to $z_+$ and suppose $\sigma\cap K=\emptyset$.
+As $\sigma$ is compact and $K$ is closed, $\delta=\operatorname{dist}(\sigma,K)>0$. Choose points
+$z_-=y_0,y_1,\dots,y_q=z_+$ on $\sigma$ with $|y_{i+1}-y_i|<\delta/2$ (subdivide the segments of $\sigma$). By
+(3) with $\varepsilon=\delta/2$, $c$ is constant on the regular points of each disc $D_i=\{|z'-y_i|<\delta/2\}$.
+Consecutive discs meet in a nonempty open set, which contains points with regular first coordinate ($E$ is
+discrete); so $c$ takes the same value on the regular points of $D_0$ and of $D_q$. But points of $D_0$ close
+enough to $z_-$ have $\eta<-M$, and points of $D_q$ close enough to $z_+$ have $\eta>M$; by (2) and (1), $c$ is
+$1$ at the former and $0$ at the latter. This contradiction proves the lemma.
+\end{proof}
+
+\begin{lemma}[one colour has its periods on a line]\label{lem:w9-line}
+If $\lambda\in\Lambda_B$ and $\mu\in\Lambda_W$ then $\det(\lambda,\mu)=0$. Consequently, for one of the two
+colours $\kappa$, $\Lambda_\kappa$ is contained in a line through $0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\det(\lambda,\mu)\ne0$; then $\lambda,\mu\ne0$. Let $z_0,\dots,z_n$ be a white walk with
+displacement $\mu\in L$; $n\ge1$. Put $Q_{i+jn}=z_i+j\mu$ for $0\le i<n$, $j\in\ZZ$. Then $Q_n=z_0+\mu=z_n$,
+$Q_{k+n}=Q_k+\mu$, every $Q_k$ lies in $V_W$ (which is $L$-invariant), and $Q_{k+1}-Q_k\in\Delta$, so every
+$[Q_k,Q_{k+1}]$ is a white edge and $K=\bigcup_k[Q_k,Q_{k+1}]\subseteq\Gamma_W$. Let $\psi(z)=\det(\mu,z)$; then
+$\psi(\mu)=0$ and $\psi(\lambda)\ne0$; replacing the black walk with displacement $\lambda$ by its reverse, we may
+assume $\psi(\lambda)>0$. Let $M=\sup_K|\psi|$. Let $y_0,\dots,y_m$ be a black walk with displacement $\lambda$.
+For an integer $J\ge1$, the concatenation of its translates by $j\lambda$, $-J\le j\le J$, is a black walk from
+$y_0-J\lambda$ to $y_0+(J+1)\lambda$, a polygonal path contained in $\Gamma_B$. For $J$ large,
+$\psi(y_0-J\lambda)<-M$ and $\psi(y_0+(J+1)\lambda)>M$. By Lemma~\ref{lem:w9-cross} this path meets $K\subseteq
+\Gamma_W$, contradicting Lemma~\ref{lem:w9-disjoint}.
+
+If $\Lambda_B$ contains two linearly independent vectors, every $\mu\in\Lambda_W$ has determinant $0$ with both,
+so $\mu=0$, and $\Lambda_W\subseteq\{0\}$. Otherwise $\Lambda_B$ is contained in a line through $0$.
+\end{proof}
+
+\paragraph{The height.} Fix a colour $\kappa$ as in Lemma~\ref{lem:w9-line}, and let $D_\kappa=B$ if
+$\kappa=B$ and $D_\kappa=-C$ if $\kappa=W$, so that $V_\kappa=\pi^{-1}(D_\kappa)$. Choose a nonzero linear
+form $h(x,y)=h_1x+h_2y$ with integer coefficients vanishing on $\Lambda_\kappa$: if $\Lambda_\kappa\subseteq
+\RR\lambda$ with $\lambda=(\lambda_1,\lambda_2)\in\ZZ^2\setminus\{0\}$ take $h=(\lambda_2,-\lambda_1)$; if
+$\Lambda_\kappa\subseteq\{0\}$ take $h(x,y)=x$. Since $P$ contains $(0,0)$, $(1,0)$ and $(0,1)$ ($u\ge2$, $v\ge1$)
+and $h$ cannot vanish at both $(1,0)$ and $(0,1)$, \emph{$h$ is not constant on $P$.}
+
+Let $\mathcal G$ be the graph with vertex set $D_\kappa$ and, for every $x\in D_\kappa$ and $\delta\in\Delta$
+with $x+\pi(\delta)\in D_\kappa$, an edge from $x$ to $x+\pi(\delta)$ labelled $\delta$. A walk
+$x_0,x_1,\dots,x_k$ in $\mathcal G$ with labels $\delta_1,\dots,\delta_k$ lifts to a walk of colour $\kappa$: choose
+$z_0\in\pi^{-1}(x_0)$ and put $z_i=z_{i-1}+\delta_i$; then $\pi(z_i)=x_i\in D_\kappa$. If $x_k=x_0$, its
+displacement $\sum_i\delta_i$ lies in $L$, hence in $\Lambda_\kappa$, and $\sum_ih(\delta_i)=0$. Reversing an
+edge (label $-\delta\in\Delta$) gives an edge. On each connected component of $\mathcal G$ fix a vertex $x^*$ and
+define $H(x)=\sum_ih(\delta_i)$ along any walk from $x^*$ to $x$; two such walks, the first followed by the
+reverse of the second, form a closed walk, so $H$ is well defined, integer valued, and
+\begin{equation}\label{eq:w9-Hedge}
+H(x+\pi(\delta))-H(x)=h(\delta)\qquad\text{for every edge from $x$ to $x+\pi(\delta)$.}
+\end{equation}
+
+\begin{lemma}\label{lem:w9-height}
+Let $f:A\to\ZZ$, $f(a)=h\bigl(\pi|_P^{-1}(a)\bigr)$. If $\kappa=B$, then $(f,H)$ is an additive height on
+$(A,B)$; if $\kappa=W$, then $(f,g)$ with $g(c)=-H(-c)$ is an additive height on $(A,C)$. In both cases it is
+nonconstant on $A$.
+\end{lemma}
+
+\begin{proof}
+$f$ is nonconstant because $h$ is not constant on $P$ and $\pi|_P:P\to A$ is a bijection. Let $a,a'\in A$ and put
+$\delta=\pi|_P^{-1}(a)-\pi|_P^{-1}(a')$; if $a\ne a'$ then $\delta\in\Delta$, $\pi(\delta)=a-a'$ and
+$h(\delta)=f(a)-f(a')$. Case $\kappa=B$: let $a+b=a'+b'$ with $b,b'\in B$. If $a=a'$ then $b=b'$. Otherwise
+$b'=b+\pi(\delta)$ with $b,b'\in B$, an edge of $\mathcal G$, and \eqref{eq:w9-Hedge} gives
+$H(b')-H(b)=f(a)-f(a')$, that is $f(a)+H(b)=f(a')+H(b')$. Case $\kappa=W$: let $a+c=a'+c'$ with $c,c'\in C$, $a\ne
+a'$. Then $-c=-c'+\pi(\delta)$ with $-c,-c'\in-C$, an edge from $-c'$ to $-c$, so $H(-c)-H(-c')=f(a)-f(a')$, and
+$f(a)+g(c)-f(a')-g(c')=f(a)-f(a')-H(-c)+H(-c')=0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:torus}]
+Let $D$ be $B$ if $\kappa=B$ and $C$ if $\kappa=W$, and $Z'$ the remaining set of $T$. Order the pair $(A,D)$ as
+$(X',Y')$ with $|X'|\ge|Y'|$. We check the pair hypotheses~\eqref{eq:pairhyp} for $(X',Y')$: $|Y'|\ge r+3\ge4$;
+since $0\notin A+B+C$, $X'+Y'\subseteq\Zp\setminus(-Z')$, so $|X'+Y'|\le p-|Z'|=|X'|+|Y'|+r\le|X'|+2|Y'|-3$ (as
+$|Y'|\ge r+3$) and $|X'+Y'|\le p-|Z'|\le p-(r+3)\le p-4$; and if $X',Y'$ are translates of each other, then
+$|Y'|\ge r+4$ by hypothesis, so $|X'+Y'|\le|X'|+|Y'|+r\le|X'|+2|Y'|-4$. By Lemma~\ref{lem:w9-height}, $(X',Y')$
+has an additive height with values in $\ZZ$ that is nonconstant on one of the two sets. By
+Theorem~\ref{thm:heights}(a), $X'+Y'=A+D$ is isomorphic to a sumset of subsets of $\ZZ$.
+\end{proof}
+
+\begin{remark}\label{rem:w9-torus}
+The source proof of this lemma deduces Lemma~\ref{lem:w9-line} from the intersection pairing on the first
+homology of the torus $\RR^2/L$; Lemma~\ref{lem:w9-cross} replaces that step by a parity count with polygonal
+paths and linear forms only. The source then excludes purely horizontal periods by a count of levels and
+constructs the integer isomorphism by hand; here both steps are replaced by Theorem~\ref{thm:heights}(a), which
+applies because every pair of sets of $T$ satisfies the pair hypotheses. An exact test of
+Lemmas~\ref{lem:w9-disjoint}, \ref{lem:w9-line} and~\ref{lem:w9-height} on small primes is described in
+Section~\ref{sec:w9-programs}.
+\end{remark}

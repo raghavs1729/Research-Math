@@ -1,0 +1,80 @@
+% Part W8, Stage 2: a common step and limiting profiles in high coordinates.
+
+\subsection{Stage 2: a common step and limiting profiles}\label{sec:w8-S2}
+
+In this subsection the normalized failures satisfy (a)--(c) of Proposition~\ref{prop:w8-S1} with a constant
+$K$ of the sequence and a lift $q$, $0<|q|\le KW_E$, and $W,Q,m_X$ are as defined after that proposition;
+$t=\max\{0,-q\}$.
+
+\begin{lemma}[scales]\label{lem:w8-scales}
+For all large $p$: $3\le W_E\le W\le(K+2)W_E$, $\max_X|E_X|\le W_E$, $0\le D_X\le2W_E$, $0\le e_X\le2W_E$,
+$|x-y|\le2W$ for any two sets, $Q\ge p/2-3W-2\varepsilon_pp$, and the hypotheses~\eqref{eq:w8-stephyp} of
+Lemma~\ref{lem:w8-step} hold.
+\end{lemma}
+
+\begin{proof}
+$W_E\ge3$ is Lemma~\ref{lem:w8-collide}. By Lemma~\ref{lem:w8-ids}(c), $E_Y+E_Z=D_X+3+e_X\ge3$, so
+$E_Y\ge3-W_E$ for every $Y$; hence $\max|E_X|\le W_E$, and $W\le1+KW_E+W_E\le(K+2)W_E$. Next
+$D_X=E_Y+E_Z-3-e_X\le2W_E$ and $e_X=E_Y+E_Z-3-D_X\le2W_E$, so $|x-y|=|e_X-e_Y|\le2W$. By Stage~1(a),
+$Q=P-q=L_X+D_X-q\ge(1/2-\varepsilon_p)p-|q|$. Since $W=o(p)$ (Stage~1), for large $p$ we have
+$Q>4W+2t$, $|q|\le(1/2-\varepsilon_p)p-4W\le\min L_X-4W$, and $20W<(1/2-\varepsilon_p)p\le p-\max L_X$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:w8-S2}(a)]
+By Lemma~\ref{lem:w8-scales}, Lemma~\ref{lem:w8-step} applies for large $p$ and gives $g_p\in[1,10]$ with
+$v_X(jg_p)\le2000W(j/(W_E+t)+1)+2W$. As $W\le(K+2)W_E\le(K+2)(W_E+t)$, this is at most
+$2000(K+2)j+2002W\le C_2(j+W)$ with $C_2=2000K+6002$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:w8-S2}(b)]
+Pass to a subsequence on which $g_p=g$ and the residues of $q$ and of $L_A,L_B,L_C$ modulo $g$ are constant;
+then the residue of $Q=L_A+L_B+L_C-p-q$ modulo $g$ is constant too ($p$ runs through primes, but $Q\bmod g$
+takes finitely many values, so a further subsequence fixes it). Fix a set $X$ and a residue $\rho$, with
+representative $\rho_0\in[0,g)$, and let $M=\lfloor(Q-\rho_0)/g\rfloor$ and $f(k)=1$ if $\rho_0+gk\in V_X$,
+$f(k)=0$ otherwise ($0\le k\le M$).
+
+\emph{Hypothesis of Lemma~\ref{lem:w8-blocks} with $\Lambda=W$ and $c_0=2C_2$.} Let $1\le j\le2W$. If
+$f(k)=1\ne f(k+j)$, then $v=\rho_0+gk\in V_X$ and $v+jg\notin V_X$, an exit of $V_X$ under the shift $jg$;
+if $f(k)=0\ne f(k+j)$, then $v+jg\in V_X$ and $v\notin V_X$, an exit of $V_X$ under the shift $-jg$. Since
+$V_X\subseteq[0,L_X]$ and $jg\le20W<p-L_X$, the integer exit counts equal the cyclic ones, and
+$v_{V_X}(\pm jg)=v_X(jg)$ (as $V_X=L_X-X$ and~\eqref{eq:w8-vsub}). So the number of $k$ with $f(k)\ne f(k+j)$
+is at most $2v_X(jg)\le2C_2(j+W)$.
+
+\emph{Limits.} Lemma~\ref{lem:w8-blocks} gives a function $\bar f$, constant on the blocks of length $W$, with
+at most $40C_2$ changes and $\#\{f\ne\bar f\}\le(20C_2+1)W=o(p)$. Let $b_1<\dots<b_n$ ($n\le40C_2$) be the
+first indices of the blocks at which $\bar f$ changes, and $\beta_i=(\rho_0+gb_i)/p$. Passing to a subsequence
+we may assume that $n$, the value of $\bar f$ on the first block, and (by compactness of $[0,1]$) the limits
+$\beta_i\to\beta_i^\infty$ exist; as $Q/p\to1/2$ (Stage~1 and $q=o(p)$), $0\le\beta_1^\infty\le\dots\le
+\beta_n^\infty\le1/2$. Let $U^X_\rho$ be the union of the closed intervals between consecutive points of
+$0,\beta_1^\infty,\dots,\beta_n^\infty,1/2$ on which $\bar f$ equals $1$. For an interval $I$, the number of
+$k\in[0,M]$ with $\rho_0+gk\in pI$ and $\bar f(k)=1$ is $(p/g)|U^X_\rho\cap I|+o(p)$, since between two
+consecutive breakpoints the indices $k$ with $\rho_0+gk\in pI$ form an interval of
+$(p/g)\cdot(\text{length})+O(1)$ integers and the breakpoints converge. Replacing $\bar f$ by $f$ changes the
+count by $o(p)$. This gives the convergence in (b) for the set $X$ with the limit $U^X_\rho$. Doing this for
+the three sets and the $g$ residues (finitely many subsequences) we get limits $U^X_\rho$ for all $X,\rho$.
+
+\emph{The three limits agree, and reflection.} Let $Y,Z$ be distinct. In $[0,Q]$ the sets $V_Y\cap[0,Q]$ and
+$Q-(V_Z\cap[0,Q])$ are disjoint (Lemma~\ref{lem:w8-price} with $u=0$; the lift here is $q$, so $q'=Q$), and the
+number $\sigma_1(Y,Z)$ of positions covered by neither is at most $6W$: if $q>0$, Lemma~\ref{lem:w8-strip}
+applied to the pair $(Y,Z)$ gives $\sigma_1\le h_Y+h_Z-E_X\le D_Y+D_Z+2+W_E\le5W+2$; if $q<0$, the proof of
+Lemma~\ref{lem:w8-charge}(b) gives $\sigma_1=D_Y+D_Z+t+1-E_X\le5W$. A position $v\in[0,Q]$ with $v\equiv\rho$ is
+thus in $V_Y$, or $Q-v\in V_Z$ with $Q-v\equiv Q-\rho$, or neither (at most $6W$ positions), and not both.
+Counting in $pI$ and passing to the limit (the map $v\mapsto Q-v$ becomes $s\mapsto1/2-s$, with an error
+$|Q/p-1/2|\to0$),
+\[
+|U^Y_\rho\cap I|+|(1/2-U^Z_{Q-\rho})\cap I|=|I\cap[0,1/2]|\qquad\text{for every interval }I .
+\]
+So $U^Y_\rho$ and $1/2-U^Z_{Q-\rho}$ are complementary in $[0,1/2]$ up to a null set. The same holds for the
+pair $(X,Z)$, so $U^X_\rho$ and $U^Y_\rho$ agree up to a null set; with all three pairs, the three limits agree
+up to null sets. A finite union of closed intervals agrees up to a null set with the closure $U_\rho$ of its
+interior, which is a finite union of nondegenerate closed intervals; so the convergence holds with $U_\rho$
+for all three sets. Finally $U_\rho\cup(1/2-U_{Q-\rho})$ is closed and has full measure in $[0,1/2]$, so its
+complement in $[0,1/2]$ is a relatively open null set, hence empty; and the intersection is null.
+\end{proof}
+
+\begin{remark}\label{rem:w8-S2}
+The source states Stage~2 with an ``absolute'' constant; the constant obtained here depends on the constant
+$K$ of Stage~1(c), which is a constant of the sequence. Nothing later uses more than that. The source also
+says ``transfer to all sides by the exchange bound when the shift costs less than the whole side and by
+comparable sizes otherwise''; this is the last paragraph of the proof of Lemma~\ref{lem:w8-step}.
+\end{remark}

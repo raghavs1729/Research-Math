@@ -1,0 +1,58 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\textwidth=15.5cm
+\oddsidemargin=0.3cm
+\evensidemargin=0.3cm
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{step}{Step}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremBp}{Theorem B$'$}
+\newtheorem*{theoremC}{Theorem C}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\Zp}{\ZZ/p\ZZ}
+\newcommand{\und}{\quad\text{and}\quad}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\W}{\mathcal{W}}
+\providecommand{\todo}[1]{\par\noindent\fbox{\parbox{0.95\linewidth}{\textbf{To do.} #1}}\par}
+\begin{document}
+\title{Part W2: Steps A6--A9 of the proof of Theorem A (standalone draft)}
+\maketitle
+% Stand-ins for labels of main.tex, Sections 2--3 (numbers as in main.tex: Step A1 = Step 1, ...).
+\makeatletter
+\def\w@lab#1#2{\expandafter\gdef\csname r@#1\endcsname{{#2}{}{}{}{}}}
+\w@lab{A:model}{1}\w@lab{A:rect}{2}\w@lab{A:min}{3}\w@lab{A:rank}{4}\w@lab{A:dim}{5}
+\w@lab{A:orbit}{6}\w@lab{A:cover}{7}\w@lab{A:lower}{8}\w@lab{A:upper}{9}
+\w@lab{eq:rk}{3.1}\w@lab{eq:dimP}{3.2}\w@lab{eq:fi1}{3.3}\w@lab{eq:sep}{3.4}\w@lab{eq:lower}{3.5}
+\w@lab{sec:notation}{2}\w@lab{sec:commuting}{5.1.2}\w@lab{prop:outputs}{5.4.9}\w@lab{lem:rect}{2.1}\w@lab{sec:programs}{8}
+\makeatother
+\setcounter{section}{4}
+\section{Proof of Theorem A (part)}
+\input{w2-a6}
+\IfFileExists{w2-a7.tex}{\input{w2-a7}}{}
+\IfFileExists{w2-a89.tex}{\input{w2-a89}}{}
+\bibliographystyle{amsplain}
+\bibliography{../refs,w2-refs}
+\end{document}

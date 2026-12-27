@@ -1,0 +1,32 @@
+== three translates, three components (all equal to D)
+  A = [('0', '3/5'), ('1', '5/4'), ('2', '43/20')]  mass 1  periods []
+  B = [('0', '3/5'), ('1', '5/4'), ('2', '43/20')]  mass 1  periods []
+  C = [('0', '3/5'), ('1', '5/4'), ('2', '43/20')]  mass 1  periods []
+  avoidance: True   mu(A+B) = 3  components of A+B: 3
+  multiplier putting all three in arcs of length <= 2: None
+  least cover lengths for h=1..6: [(1, ['43/20', '43/20', '43/20']), (2, ['5/2', '5/2', '5/2']), (3, ['69/20', '69/20', '69/20']), (4, ['12/5', '12/5', '12/5']), (5, ['3', '3', '3']), (6, ['18/5', '18/5', '18/5'])]
+== check C = third(D, D)
+  A = [('0', '3/5'), ('1', '5/4'), ('2', '43/20')]  mass 1  periods []
+  B = [('0', '3/5'), ('1', '5/4'), ('2', '43/20')]  mass 1  periods []
+  C = [('0', '3/5'), ('1', '5/4'), ('2', '43/20')]  mass 1  periods []
+  avoidance: True   mu(A+B) = 3  components of A+B: 3
+  multiplier putting all three in arcs of length <= 2: None
+  least cover lengths for h=1..6: [(1, ['43/20', '43/20', '43/20']), (2, ['5/2', '5/2', '5/2']), (3, ['69/20', '69/20', '69/20']), (4, ['12/5', '12/5', '12/5']), (5, ['3', '3', '3']), (6, ['18/5', '18/5', '18/5'])]
+== pullback of D by x -> 2x (six components, period 2)
+  A = [('0', '3/10'), ('1/2', '5/8'), ('1', '43/40'), ('2', '23/10'), ('5/2', '21/8'), ('3', '123/40')]  mass 1  periods ['2']
+  B = [('0', '3/10'), ('1/2', '5/8'), ('1', '43/40'), ('2', '23/10'), ('5/2', '21/8'), ('3', '123/40')]  mass 1  periods ['2']
+  C = [('0', '3/10'), ('1/2', '5/8'), ('1', '43/40'), ('2', '23/10'), ('5/2', '21/8'), ('3', '123/40')]  mass 1  periods ['2']
+  avoidance: True   mu(A+B) = 3  components of A+B: 6
+  multiplier putting all three in arcs of length <= 2: None
+  least cover lengths for h=1..6: [(1, ['123/40', '123/40', '123/40']), (2, ['43/20', '43/20', '43/20']), (3, ['149/40', '149/40', '149/40']), (4, ['5/2', '5/2', '5/2']), (5, ['7/2', '7/2', '7/2']), (6, ['69/20', '69/20', '69/20'])]
+== (2,3,2) example
+  A = [('1/40', '1/2'), ('9/8', '33/20')]  mass 1  periods []
+  B = [('3/40', '9/40'), ('47/40', '77/40'), ('119/40', '123/40')]  mass 1  periods []
+  C = [('14/5', '131/40'), ('39/10', '177/40')]  mass 1  periods []
+  avoidance: True   mu(A+B) = 3  components of A+B: 2
+  multiplier putting all three in arcs of length <= 2: None
+  least cover lengths for h=1..6: [(1, ['13/8', '59/20', '13/8']), (2, ['11/4', '5/2', '11/4']), (3, ['17/8', '9/4', '17/8']), (4, ['5/2', '19/5', '5/2']), (5, ['4', '15/4', '4']), (6, ['4', '4', '4'])]
+== circumference 10, A = [('0', '1/2'), ('37/10', '21/5')]  B = [0,1]
+  masses 1 1  mu(A+B) = 3  components of A+B: 2
+  multipliers h >= 1 with hA, hB in arcs of length <= 2: []
+== Example 6 checked for all primes p = 4r+11 <= 400 : |A| = r+4, |2A| = p-r-3, |C| = r+3, least progression 2r+7

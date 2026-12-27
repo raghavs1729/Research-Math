@@ -1,0 +1,82 @@
+% Part W9: appendix on the programs (machine-checkable certificates for Proposition \ref{prop:runs3}).
+\section{Programs for the finite inputs of Step~C2}\label{sec:w9-programs}
+
+The three programs below are written in Python with the standard library only; all arithmetic is in integers. Each must
+be run with assertions enabled, that is, without the option \texttt{-O} (we use \texttt{python3 -I -B \textit{name}.py}); each stores its output in a file of the same name
+with extension \texttt{.out}, and each has a control run that must fail.
+
+\paragraph{The two-run lemma} (\texttt{torus\_check.py}). For $p\in\{11,13,17,19,23\}$, every two-run set
+$A=[0,u-1]\cup(t+[0,v-1])$ with $u\ge v\ge1$, $u\ge2$, and twelve random choices of $B$ and of $-C$ inside the complement
+of $A+B$ (so that $0\notin A+B+C$), the program computes the displacements of the fundamental cycles of both coloured
+quotient graphs (one for each edge outside a spanning forest; they generate all displacements of closed walks), checks that
+every black displacement has determinant $0$ with every white one and that one colour has rank at most one
+(Lemma~\ref{lem:w9-line}), builds the forms $h$ and $H$ of \S\ref{sec:w9-torus} and checks that the resulting pair is an
+additive height, nonconstant on $A$ (Lemma~\ref{lem:w9-height}); for $600$ configurations with $p\le13$ it also checks, with
+exact orientation tests, that no black edge or vertex meets a white one in the window $|x|\le2p$, $|y|\le2$
+(Lemma~\ref{lem:w9-disjoint}). Result: $12{,}682$ configurations, all as stated. Control: when $-C$ is drawn without the
+condition of avoidance, $683$ of $11{,}724$ configurations have a nonzero determinant.
+
+\paragraph{Part (a) of Proposition~\ref{prop:runs3}} (\texttt{cert\_pair3.py}, about two seconds). The program enumerates the
+arrays of Lemma~\ref{lem:w9-pair3}: first rows $(0,x,y)$ with $0\le x\le y\le m$; each further row $(i,j,k)$ with
+$i\le j\le k\le i+m$, entrywise at least the previous row and at most the first row plus $m$; rows and columns taking two
+values modulo $m$; one representative per class under index shifts, the least in lexicographic order. It obtains $91$ and
+$657$ classes for $m=3,4$, of which $36$ and $104$ pass the three rank tests (integer elimination on the matrices of
+Definition~\ref{def:w9-mixed}, the two other tables computed by Lemma~\ref{lem:w9-inverse}). It then writes the system $S(F)$ of
+Definition~\ref{def:w9-system} as integer coefficient vectors and searches certificates by a phase-one simplex method in
+fraction-free integer arithmetic; a certificate is accepted only after the combination of the \emph{original} inequality
+vectors with the found nonnegative integer multipliers has been recomputed and found to be a positive multiple of the
+constant~$1$. For $m=4$ all $104$ systems are infeasible. For $m=3$ all $34$ systems with $e_A+e_B+e_C\ge4$ added are infeasible;
+$26$ of the $34$ systems are infeasible already without the excess patterns, and the remaining eight need the alignment
+conditions of Lemma~\ref{lem:w9-pair3}(d). The alignments used are listed by the key of the array (the entries of its second
+and third rows after a first row $(0,0,1)$ or $(0,0,2)$) and by triples $ijk$ meaning ``set $i$ is not a translate of set $j$ in
+alignment $k$'' (sets $0,1,2$ are $A,B,C$), used only when the two sets have equal excess:
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ll|ll}
+first row $(0,0,1)$, rows $(0,1,2),(2,3,3)$ & $012,121,020$ & first row $(0,0,1)$, rows $(1,1,2),(2,3,3)$ & $012$\\
+first row $(0,0,1)$, rows $(0,1,2),(2,3,4)$ & $020$ & first row $(0,0,1)$, rows $(1,2,2),(2,3,3)$ & $011$\\
+first row $(0,0,1)$, rows $(0,1,3),(2,3,3)$ & $121$ & first row $(0,0,2)$, rows $(0,1,2),(2,3,4)$ & $022$\\
+first row $(0,0,1)$, rows $(0,2,3),(2,3,3)$ & $122$ & first row $(0,0,2)$, rows $(1,2,3),(2,3,4)$ & $011,121,022$
+\end{tabular}
+\end{center}
+The list is a search aid only: an omitted alignment makes the system larger, never the conclusion weaker, and a branch ends only
+with a checked certificate. The two arrays excepted in Lemma~\ref{lem:w9-pair3}(d) are checked to have their reflections among
+the other $34$. Counts: $508$ certificate searches, $465$ certificates checked. Control: with the alignment conditions removed,
+some branch survives and the program stops with an error, as it must.
+
+\paragraph{Part (b) of Proposition~\ref{prop:runs3}} (\texttt{cert\_runthree.py}, about ninety seconds). The tables of
+Lemma~\ref{lem:w9-run3-cert} are generated row by row: the first row is the least, among its cyclic shifts (renormalized), of the
+rows $(0,x_1,\dots,x_{c-1})$ with $0\le x_1\le\dots\le x_{c-1}\le3$ containing $1$ or $2$; the further rows are such rows plus a
+constant $0\le t\le3$, entrywise between the previous row and the first row plus $3$, and with all their cyclic shifts at least the
+first row; at the end the columns must take two values modulo $3$, and the table must be the least in its class under index
+shifts, simultaneous reflection and (if $b=c$) transposition. Then the three rank tests, the possible contacts
+(Definition~\ref{def:w9-run3-system}), the conditions (B1)--(B2) on the table alone (a run without possible contact, or two
+endpoints with a single possible contact through the same partner, removes the table; a single possible contact is imposed as an
+equation), and the branch-and-certify search of Lemma~\ref{lem:w9-run3-cert}, separately for $p=13,17,19,23,29$ and for $p\ge31$
+with each residue $p\bmod5\in\{1,2,3,4\}$. The simplex search packs the rows into Python integers for speed and is not trusted:
+every infeasibility is accepted only after the combination of the original unpacked rows has been recomputed, and every rational
+point used for a case distinction is checked against the full system. The counts:
+\begin{center}
+\begin{tabular}{@{}l|r|r|r|r|r@{}}
+run counts $(3,b,c)$ & tables & full ranks & contacts pass & certificates & solved leaves ($p\le29$)\\\hline
+$(3,4,4)$ & $1{,}408$ & $592$ & $445$ & $3{,}339$ & $8$\\
+$(3,4,5)$ & $15{,}835$ & $3{,}915$ & $1{,}711$ & $1{,}816$ & $0$\\
+$(3,5,5)$ & $73{,}958$ & $24{,}792$ & $12{,}375$ & $13{,}072$ & $0$
+\end{tabular}
+\end{center}
+The eight solved leaves are printed by the program with a common difference $d$ solving them. Control: with the translate
+exclusions (B4) removed, the program reaches the unsolved trio of Remark~\ref{rem:w9-runs-corr} at $p=29$ and stops with an error,
+as it must; the control also checks that this trio avoids $0$ after translating $C$ by $14$, and that $B$ and $C$ are translates.
+
+\paragraph{A random check of the enumerations} (\texttt{tables\_complete.py}, about twenty seconds). This is a sampling test. That the
+enumerations are complete is seen by comparing the rules described above with the definitions of the classes in Lemmas~\ref{lem:w9-pair3}
+and~\ref{lem:w9-run3-cert}; the test does not prove it. The program draws random
+actual configurations ($p$ a prime between $31$ and $97$, sets $W=-A$, $B$, $C$ with the prescribed numbers of runs and
+$0\notin A+B+C$), computes the gap table $F[B,C;W]$ from Definition~\ref{def:w9-table} with integer lifts (checking that each
+interval $B_j+C_l$ lies in one gap), and, whenever the table passes the row, column and rank tests, checks that its least
+equivalent table belongs to the enumeration. Result: $1{,}882$ tables of part~(a) and $2{,}001$ tables of part~(b), all found
+($17{,}100$ and $14{,}213$ further tables were removed earlier by the row, column or rank tests).
+
+\paragraph{Provenance.} The two certificate programs are the programs of the lemma collection for the three-run statements, with
+added documentation, a control flag, and assertions on the counts; their mathematical content is the one stated in
+Lemmas~\ref{lem:w9-pair3} and~\ref{lem:w9-run3-cert}.

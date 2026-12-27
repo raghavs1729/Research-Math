@@ -1,0 +1,569 @@
+% Part W8b: the index-three exclusion (proof of Lemma w8-threeres), Stage 4 and Stage 5 of Step C2.
+% This file: the index-three exclusion.
+%
+% New notation of this file (in addition to Part W8):
+%   B=\lfloor N/3\rfloor, u_X,o_X (D_X=3u_X+o_X), \Lambda_X, c_X, C, b_X, b       Definition \ref{def:w8b-three}
+%   S_X=X\cap[0,q], J_X, slack units and labels (X,Y,t), active sets, w_X=3k_X+o_X   Definition \ref{def:w8b-three}
+%   \Gamma_X=2+u_Y+u_Z-E_X                                                          Lemma \ref{lem:w8b-budget}
+%   \kappa_X (demand of a row)                                                      Lemma \ref{lem:w8b-pressure}
+
+\subsubsection{The index-three exclusion}\label{sec:w8b-three}
+
+In this subsection we prove Lemma~\ref{lem:w8-threeres}. We are in the index-three case of the dense case of
+Stage~3: the high end is dense of index $h=3$, and (i)--(iv) hold. Throughout, $N=\lfloor p/k_0\rfloor$ with
+$k_0\ge9$ as in (iv), and $p$ is large. By (iv), $q>0$, so $a=\max\{0,-1-q\}=0$ in the cut notation
+(Definition~\ref{def:w8-cutnot}); we use that notation with this $N$ (it is valid for large $p$, since $q$ and
+the $m_X$ are $O(W)=o(p)$, and $D_X=o(p)\le N$). By Lemma~\ref{lem:w8-S3profiles}(c) (the ``moreover''), every
+element of $H_X=V_X\cap[0,N]$ is divisible by $3$, for every $X$ and large $p$. Lemma~\ref{lem:w8-densefour}
+applies with $h=3$ (its hypotheses are $\max_X(D_X+a)\le N$ and the divisibility, both verified), and its last
+assertion gives:
+\begin{equation}\label{eq:w8b-F}
+x\in X,\quad q+1\le x\le N-m_X\quad\Longrightarrow\quad m_X+x\not\equiv0\pmod3 .
+\end{equation}
+
+\begin{definition}\label{def:w8b-three}
+In this situation put, for each permutation $(X,Y,Z)$ of $(A,B,C)$:
+\begin{enumerate}[label=(\alph*)]
+\item $B=\lfloor N/3\rfloor$; $D_X=3u_X+o_X$ with $u_X\ge0$, $o_X\in\{0,1,2\}$; $U=u_A+u_B+u_C$
+(this replaces the $U$ of the cut notation, which we do not use here);
+\item $\Lambda_X=\{j\in[0,B]:\ 3j\in H_X\}$, $c_X=B+1-|\Lambda_X|$, $C=c_A+c_B+c_C$;
+\item $b_X$ the number of integers $x\in[q+1,N-m_X]$ with $x\notin X$ and $m_X+x\not\equiv0\pmod3$;
+$b=b_A+b_B+b_C$; $d_0=d_A+d_B+d_C$ and $e=e_A+e_B+e_C$;
+\item $S_X=X\cap[0,q]$ (a set of integers), so $s_X=|S_X|$; $J_X=[0,q]\setminus(q-S_X)$;
+\item a \emph{position} is an integer of $[0,q]$; the \emph{residue} of a position is its residue modulo $3$;
+\item $X$ is \emph{active} if some position $w\equiv o_X\pmod3$ is not in $J_X$; then $w_X$ denotes the least
+such position and $k_X=(w_X-o_X)/3$.
+\end{enumerate}
+\end{definition}
+
+Since $L_X\in X$, $0\in H_X$ and $0\in\Lambda_X$; since $0\in X$, $0\in S_X$; since $0+0+q\equiv q$ is a
+forbidden sum, $q\notin S_X$ and $0\in J_X$. As $D_X\le N$, $u_X\le B$.
+
+\paragraph{Slack units.} For distinct sets $X,Y$ with third set $Z$, the sets $S_Y$ and $q-S_X$ are disjoint
+subsets of $[0,q]$ (a common element $y=q-x$ gives the forbidden sum $x+y+0$), so the set
+\[
+\Sigma_Z=\{t\in[0,q]:\ t\notin S_Y,\ q-t\notin S_X\}=J_X\setminus S_Y
+\]
+has exactly $q+1-s_X-s_Y=\sigma_Z$ elements. An element $t$ of $\Sigma_Z$ is called a \emph{slack unit} of
+the pair $\{X,Y\}$; it carries the two \emph{labels} $(X,Y,t)$ and $(Y,X,q-t)$, read ``row $X$, partner $Y$,
+position $t$''. Thus a label $(X,Y,t)$ exists exactly when $t\in J_X$ and $t\notin S_Y$; distinct labels with
+the same row are distinct units (two labels with the same row and partner differ in position; labels
+$(X,Y,\cdot)$ and $(X,Z,\cdot)$ are units of $\Sigma_Z$ and $\Sigma_Y$, different pairs); and a unit is
+labelled by exactly two rows. We write $\Sigma=\sigma_A+\sigma_B+\sigma_C$ for the total number of units.
+
+\begin{lemma}[elementary facts]\label{lem:w8b-elem}
+\begin{enumerate}[label=(\alph*)]
+\item $(S_Y+S_Z)\cap[0,q]\subseteq J_X$; in particular $S_Y\cup S_Z\subseteq J_X$.
+\item $X$ is active if and only if $V_X$ has an element $v\equiv Q\pmod3$; at least two sets are active. If
+$X$ is not active, every position $w\equiv o_X$ lies in $J_X$.
+\item (high--low test) If $x\in S_X$, $w=q-x\equiv o_X\pmod3$ and $w\le D_X$, then $(D_X-w)/3\notin\Lambda_Y+\Lambda_Z$.
+\item If $X$ is active, then $k_X\ne u_X$ and $k_X\ge u_X+1-c_Y-c_Z$.
+\item If $X$ has maximal size among the three sets, then $u_X\ge2$. If $e=0$ then $U\ge6$; in all cases
+$U+e\ge4$, and $e$ is even.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $y\in S_Y$, $z\in S_Z$, $y+z\le q$ and $y+z=q-x$ with $x\in S_X$, then $x+y+z=q$ is a forbidden sum.
+Take $z=0$, resp.\ $y=0$, for the second assertion.
+
+(b) $v\in V_X$ means $x=L_X-v\in X$. Since $L_X=Q-m_X$, $m_X=D_X-q$ and $D_X\equiv o_X$, we have
+$v\equiv Q$ if and only if $x\equiv-m_X\equiv q-o_X$, i.e.\ $q-x\equiv o_X\pmod3$. By (iv) every such $x$ lies in
+$[0,q-1]$; so $V_X$ has an element $\equiv Q$ if and only if some $x\in S_X$ has $w=q-x\equiv o_X$, i.e.\ some
+position $w\equiv o_X$ is not in $J_X$. By (iii) at least two sets have elements $\equiv Q=\rho$. The last
+assertion is the definition.
+
+(c) The elements $x$, $L_Y-3j\in Y$, $L_Z-3j'\in Z$ with $3j+3j'=D_X-w$ would satisfy
+$x+(L_Y-3j)+(L_Z-3j')=q-w+L_Y+L_Z-D_X+w=p+q$. Equivalently: $0\le x=(3j+3j')-m_X\le q\le N-m_X$, so
+Lemma~\ref{lem:w8-cutid}(d) applies.
+
+(d) Put $x=q-w_X\in S_X$. If $k_X\le u_X$ then $w_X=3k_X+o_X\le D_X$, and (c) gives
+$u_X-k_X\notin\Lambda_Y+\Lambda_Z$. If $k_X=u_X$ this contradicts $0\in\Lambda_Y\cap\Lambda_Z$. If $k_X<u_X$, put
+$n=u_X-k_X\le B$: for each $i\in[0,n]$, $i\notin\Lambda_Y$ or $n-i\notin\Lambda_Z$, so
+$|[0,n]\setminus\Lambda_Y|+|[0,n]\setminus\Lambda_Z|\ge n+1$, and $c_Y+c_Z\ge u_X-k_X+1$. If $k_X>u_X$ the
+inequality is trivial.
+
+(e) Let $X$ have maximal size. By \ref{I:loss} (the other two sets $Y,Z$ are the two smaller sets, ties
+allowed) the lift of $(Y,Z)$ by the integer sets $Y\subseteq[0,L_Y]$, $Z\subseteq[0,L_Z]$ has projection loss at
+least $e(Y,Z)\ge3$ (Definition~\ref{def:loss}). By Lemma~\ref{lem:w8-collide} (applied to the pair $(Y,Z)$, whose
+third set is $X$) this loss is the number of $s\in[0,D_X]$ with $s,s+p\in Y+Z$; so there are three such $s$.
+For each, write $s+p=y+z$; then $(L_Y-y)+(L_Z-z)=D_X-s\in[0,D_X]$, so both deficits lie in $[0,N]$, hence in
+$H_Y$, $H_Z$, and are multiples of $3$. The three values $D_X-s$ are distinct multiples of $3$ in $[0,D_X]$, so
+$D_X\ge6$ and $u_X\ge2$. If $e=0$, all sizes equal $R$ and all are maximal, so $U\ge6$. If $e\ne0$, then $e\ge2$
+($e$ is even by Lemma~\ref{lem:w8-ids}(a)) and some set of maximal size has $u\ge2$, so $U+e\ge4$.
+\end{proof}
+
+\begin{lemma}[budgets]\label{lem:w8b-budget}
+Put $\Gamma_X=2+u_Y+u_Z-E_X$. Then for every permutation $(X,Y,Z)$:
+\begin{align}
+\Gamma_X&=\sigma_X+b_Y+b_Z+d_X+c_Y+c_Z,\label{eq:w8b-G1}\\
+\Gamma_Y+\Gamma_Z&=u_Y+u_Z-u_X+1-e_X-o_X,\label{eq:w8b-G2}\\
+2\Sigma+4C+4b+2d_0+e+\textstyle\sum_Xo_X&=U+3.\label{eq:w8b-G3}
+\end{align}
+Moreover $U+\sum_Xo_X$ is odd.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:w8-cutid}(b),(c) with $q\ge0$: $E_X=1+q+h_Y+h_Z-P_Y-P_Z-d_X$ and $P_V=q+1-s_V+P^+_V$, so
+$E_X=h_Y+h_Z-\sigma_X-P^+_Y-P^+_Z-d_X$. Every element of $H_V$ is a multiple of $3$ in $[0,N]$, so
+$h_V=|\Lambda_V|=B+1-c_V$. The integers $m_V+x$, $x\in[q+1,N-m_V]$, are exactly the integers of
+$(D_V,N]$; the multiples of $3$ among them are $3j$, $u_V<j\le B$ (as $o_V<3$), and by~\eqref{eq:w8b-F} each
+corresponding $x$ is a hole of $V$. Hence $P^+_V=(B-u_V)+b_V$. Substituting gives~\eqref{eq:w8b-G1}.
+By Lemma~\ref{lem:w8-ids}(c), $3u_X+o_X=D_X=E_Y+E_Z-3-e_X=(2+u_X+u_Z-\Gamma_Y)+(2+u_X+u_Y-\Gamma_Z)-3-e_X$,
+which is~\eqref{eq:w8b-G2}. Summing~\eqref{eq:w8b-G2} over the three permutations,
+$2\sum_X\Gamma_X=U+3-e-\sum o_X$, and by~\eqref{eq:w8b-G1} $\sum_X\Gamma_X=\Sigma+2C+2b+d_0$;
+this is~\eqref{eq:w8b-G3}. As $e$ is even, \eqref{eq:w8b-G3} shows that $U+\sum o_X$ is odd.
+\end{proof}
+
+Solving~\eqref{eq:w8b-G2} for each $\Gamma_X$ gives
+\begin{equation}\label{eq:w8b-G4}
+2\Gamma_X=4u_X-U+1+e_X-e_Y-e_Z+o_X-o_Y-o_Z .
+\end{equation}
+
+\begin{lemma}[charges of a row of residue zero]\label{lem:w8b-rowzero}
+Let $X$ be active with $o_X=0$. Then $k_X\ge1$, and for each $i\in[1,k_X-1]$ at least one of the labels
+$(X,Y,3i)$, $(X,Z,3(k_X-i))$ exists. Choosing one existing label for each $i$ gives $k_X-1$ distinct units,
+all labelled in row $X$ at multiples of three.
+\end{lemma}
+
+\begin{proof}
+$k_X\ge1$ as $0\in J_X$. The positions $3i$ and $3(k_X-i)$ are multiples of three below $w_X=3k_X$, hence in
+$J_X$. If $3i\in S_Y$ and $3(k_X-i)\in S_Z$, then $w_X\in(S_Y+S_Z)\cap[0,q]\subseteq J_X$ by
+Lemma~\ref{lem:w8b-elem}(a), a contradiction. Labels of row $X$ with different $i$ are different (different
+positions with the same partner, or different partners), hence different units.
+\end{proof}
+
+\paragraph{All residues zero.}
+
+\begin{lemma}\label{lem:w8b-allzero}
+It is impossible that $o_A=o_B=o_C=0$.
+\end{lemma}
+
+\begin{proof}
+Suppose all $o_X=0$. Then~\eqref{eq:w8b-G3} reads $2\Sigma+4C+4b+2d_0+e=U+3$, and $U$ is odd.
+
+\emph{Case $3\nmid q$.} Charges (Lemma~\ref{lem:w8b-rowzero}) of different active rows are different units: a
+unit with labels $(X,Y,t)$ and $(Y,X,q-t)$ charged by both rows would have $t$ and $q-t$ both multiples of three,
+so $3\mid q$. If all three sets are active, then by Lemma~\ref{lem:w8b-elem}(d)
+$\Sigma\ge\sum_X(k_X-1)\ge\sum_X(u_X-c_Y-c_Z)=U-2C$, and~\eqref{eq:w8b-G3} gives $U+e+4b+2d_0\le3$,
+contradicting $U+e\ge4$ (Lemma~\ref{lem:w8b-elem}(e)).
+
+So exactly two sets $X,Y$ are active (Lemma~\ref{lem:w8b-elem}(b)), and $Z$ is not: every multiple of three in
+$[0,q]$ lies in $J_Z$. Let $\alpha_X$ (resp.\ $\alpha_Y$) be the number of multiples of three in $[0,q]$ not in
+$S_X$ (resp.\ $S_Y$). For such a multiple $3j\notin S_X$, $3j\in J_Z$, so $(Z,X,3j)$ is a label: a unit of
+$\Sigma_Y$, whose row-$X$ label $(X,Z,q-3j)$ has position $\not\equiv0$ (as $3\nmid q$). The charges of row $X$
+in $\Sigma_Y$ are labels $(X,Z,3i)$, at multiples of three, and row $Y$ charges no unit of $\Sigma_Y$; so
+$\sigma_Y\ge(\text{number of charges of }X\text{ in }\Sigma_Y)+\alpha_X$, and likewise
+$\sigma_X\ge(\text{number of charges of }Y\text{ in }\Sigma_X)+\alpha_Y$. The charges of $X$ in $\Sigma_Z$ are
+labels $(X,Y,3i)$ with $3i\notin S_Y$: at most $\alpha_Y$; those of $Y$ in $\Sigma_Z$ number at most $\alpha_X$.
+Hence
+\[
+\sigma_X+\sigma_Y\ge(k_X-1)+(k_Y-1)-(\alpha_X+\alpha_Y)+\alpha_X+\alpha_Y=k_X+k_Y-2\ge u_X+u_Y-c_X-c_Y-2c_Z ,
+\]
+using Lemma~\ref{lem:w8b-elem}(d). By~\eqref{eq:w8b-G1}, $\Gamma_X+\Gamma_Y\ge\sigma_X+\sigma_Y+c_X+c_Y+2c_Z\ge
+u_X+u_Y$, and~\eqref{eq:w8b-G2} gives $u_X+u_Y-u_Z+1-e_Z\ge u_X+u_Y$, so $u_Z\le1$. Then $Z$ does not have maximal
+size (Lemma~\ref{lem:w8b-elem}(e)), so $e\ne0$, $e\ge2$, and a set of maximal size, say $X$, has $u_X\ge2$ and
+$e_X\ge1$. From~\eqref{eq:w8b-G3} and $\Sigma\ge\sigma_X+\sigma_Y\ge u_X+u_Y-c_X-c_Y-2c_Z$:
+$u_X+u_Y+2C-2c_Z+e\le u_Z+3$, so $u_X+u_Y\le u_Z+3-e\le2$. Hence $u_X=2$, $u_Y=0$, and by~\eqref{eq:w8b-G2}
+$\Gamma_Y+\Gamma_Z=u_Y+u_Z-u_X+1-e_X\le0+1-2+1-1<0$, which is impossible as the $\Gamma$ are sums of
+nonnegative numbers.
+
+\emph{Case $q=3\ell$.} Every set is active, since $q\notin J_X$ ($0\in S_X$) and $q\equiv0$; so $k_X\le\ell$.
+The charges of row $X$ are units of $\Sigma_Y\cup\Sigma_Z$, so $\sigma_Y+\sigma_Z\ge k_X-1$, and
+by~\eqref{eq:w8b-G1},~\eqref{eq:w8b-G2} and Lemma~\ref{lem:w8b-elem}(d)
+\begin{equation}\label{eq:w8b-a1}
+u_Y+u_Z-u_X+1-e_X=\Gamma_Y+\Gamma_Z\ge\sigma_Y+\sigma_Z+2c_X+c_Y+c_Z\ge k_X-1+c_Y+c_Z+2c_X\ge u_X+2c_X .
+\end{equation}
+Summing over $X$: $2C+e\le3$, so $C\le1$; and $3u_X\le U+1$ for each $X$. With $C\le1$,
+Lemma~\ref{lem:w8b-elem}(d) gives $k_X\ge u_X$, hence $k_X\ge u_X+1$. Then the third member
+of~\eqref{eq:w8b-a1} is at least $u_X+c_Y+c_Z+2c_X$, and summing gives $4C\le3$: $C=0$. Put
+$j_X=k_X-u_X-1\ge0$, $J=\sum j_X$ and $k_\Sigma=\sum k_X=U+3+J$. Since some set of maximal size has
+$u\ge2$ and $3\max u_X\le U+1$, $U\ge5$, and $u_X=U-u_Y-u_Z\ge U-2(U+1)/3\ge1$ for every $X$.
+
+Let $\Pi_X=\{i\in[0,\ell]:\ 3i\in S_X\}$. As $3i\in S_X$ if and only if $3(\ell-i)\notin J_X$, and $3k_X$ is the
+least multiple of three not in $J_X$, $\max\Pi_X=\ell-k_X$; also $0\in\Pi_X$. The triple $3\max\Pi_A$, $3\max\Pi_B$,
+$3\max\Pi_C$ has sum $3(3\ell-k_\Sigma)$, which is not $q=3\ell$; so $k_\Sigma\ne2\ell$.
+
+\emph{Subcase $2\ell>k_\Sigma$.} Put $t=2\ell-k_\Sigma\ge1$; as $U$ is odd, $t\equiv k_\Sigma\equiv J\pmod2$.
+The charges of row $Y$ in $\Sigma_X$ are labels $(Y,Z,3j)$ with $j\in[1,k_Y-1]$, those of row $Z$ in $\Sigma_X$ are
+labels $(Z,Y,3j')$ with $j'\in[1,k_Z-1]$; the label $(Y,Z,3j)$ is the unit with label $(Z,Y,3(\ell-j))$, so a
+unit charged by both rows has $j\in[\ell-k_Z+1,\ell-1]\cap[1,k_Y-1]$, and there are at most
+$(k_Y+k_Z-\ell-1)_+$ of them. Charges of the two rows of a pair are the only possible coincidences, so
+\begin{equation}\label{eq:w8b-a2}
+\Sigma\ge k_\Sigma-3-\sum_X(k_Y+k_Z-\ell-1)_+ .
+\end{equation}
+If all three numbers $k_Y+k_Z-\ell-1$ are nonnegative, their sum is $2k_\Sigma-3\ell-3$, and $2\Sigma\ge
+6\ell-2k_\Sigma=k_\Sigma+3t>U+3$, contradicting~\eqref{eq:w8b-G3}. If exactly one is negative, say
+$k_Y+k_Z-\ell-1<0$, then~\eqref{eq:w8b-a2} gives $\Sigma\ge 2\ell-k_X-1$, i.e.\
+$2\Sigma\ge k_\Sigma+t+2(\ell-k_X)-2$; with $2\Sigma\le U+3=k_\Sigma-J$ this gives $J+t+2(\ell-k_X)\le2$, so
+$J+t=2$ (it is even and positive) and $k_X=\ell$. Then $2\ell=k_\Sigma+t=U+5$, while
+$k_X=u_X+1+j_X\le(U+1)/3+1+J$ with $J\le1$; so $(U+5)/2\le(U+1)/3+2$, i.e.\ $U\le-1$: impossible. If at least two
+are negative, at most one positive part is nonzero, and it is at most $\max\{0,k_\Sigma-\ell-3\}$ (each
+$k_V\ge u_V+1\ge2$). If $k_\Sigma-\ell\ge3$, \eqref{eq:w8b-a2} gives $\Sigma\ge\ell$, i.e.\
+$2\Sigma\ge k_\Sigma+t>k_\Sigma-J=U+3$; otherwise $2\Sigma\ge2k_\Sigma-6=2U+2J>U+3$ as $U\ge5$. Both
+contradict~\eqref{eq:w8b-G3}.
+
+\emph{Subcase $\delta:=k_\Sigma-2\ell\ge1$.} Put $\alpha_X=\ell-k_X+1-|\Pi_X|\ge0$ and $A=\sum\alpha_X$. Split
+$\sigma_X$ according to residues: since $q\equiv0$, a position $t$ and $q-t$ have the same residue; the multiples
+of three contribute $\#\{i\in[0,\ell]:\ i\notin\Pi_Y,\ \ell-i\notin\Pi_Z\}=\ell+1-|\Pi_Y|-|\Pi_Z|$ ($\Pi_Y$ and
+$\ell-\Pi_Z$ are disjoint, by the forbidden sum $3i+3(\ell-i)+0$), and we call $\sigma'_X$ the contribution of
+the other positions. Thus
+\[
+\sigma_X=k_Y+k_Z-\ell-1+\alpha_Y+\alpha_Z+\sigma'_X ,\qquad 2\Sigma=4k_\Sigma-6\ell-6+4A+2\textstyle\sum\sigma'_X ,
+\]
+and~\eqref{eq:w8b-G3} (with $C=0$, $U+3=k_\Sigma-J$) becomes
+$J+3\delta+4A+2\sum_X\sigma'_X+4b+2d_0+e=6$. Hence $A=b=0$: $\Pi_X=[0,\ell-k_X]$ for every $X$, and $b_X=0$. Put
+$g_X=\sigma'_X+d_X$. Then $\Gamma_Y=\sigma_Y+d_Y=k_X+k_Z-\ell-1+g_Y$, and~\eqref{eq:w8b-G2} becomes
+\begin{equation}\label{eq:w8b-a3}
+3u_X+j_X+g_Y+g_Z+e_X=U+2-\delta .
+\end{equation}
+Summing, $J+2\sum g_X+e=6-3\delta$. If $\delta=2$, all $j,g,e$ vanish and $3u_X=U$: the $u$ are equal. If
+$\delta=1$, then $3u_X\le U+1$ for all $X$; if the $u$ are not all equal this forces $U\equiv2\pmod3$ and the
+pattern $u-1,u,u$, and the two sets $Y,Z$ with $u_Y=u_Z=u$ have, by~\eqref{eq:w8b-a3},
+$j_Y=j_Z=e_Y=e_Z=0$ and $g_X=g_Y=g_Z=0$. If $\delta=1$ and the $u$ are equal ($U=3u$), then
+$j_X+g_Y+g_Z+e_X=1$ for each $X$, and $J$ is odd (as $e$ is even and $J+2\sum g+e=3$); take $X$ with $j_X=1$:
+then $g_Y=g_Z=e_X=0$, $j_Y=j_Z$ (both in $\{0,1\}$ with $j_Y+j_Z=J-1$ even), and $e_Y=1-j_Y-g_X=e_Z\le1$.
+
+In every case there are two sets $Y,Z$ with $u_Y=u_Z$, $j_Y=j_Z$, $g_Y=g_Z=0$, $e_Y=e_Z$, and either
+$e_Y=e_Z=0$ or ($e_Y=e_Z=1$ and $e_X=0$). We show $Y=Z$ as sets of integers. First $D_Y=3u_Y=D_Z$, so
+$L_Y=P-D_Y=L_Z$ and $m_Y=m_Z$; $k_Y=k_Z$. On $[0,q]$: the multiples of three in $S_Y$ and $S_Z$ are
+$3[0,\ell-k_Y]=3[0,\ell-k_Z]$; for a position $t\not\equiv0$, $\sigma'_Y=\sigma'_Z=0$ means $t\in S_Z$ exactly when
+$q-t\notin S_X$, and $t\in S_Y$ exactly when $q-t\notin S_X$; so $S_Y=S_Z$. On $[q+1,N-m_Y]$: as $b_Y=b_Z=0$
+and by~\eqref{eq:w8b-F}, $x\in Y$ exactly when $m_Y+x\not\equiv0$, and the same for $Z$. On the interior
+$I_Y=I_Z$: $d_Y=d_Z=0$ means $Z\cap I_Z=I_Z\setminus(p+q-L_Y-(X\cap I_X))$ and
+$Y\cap I_Y=I_Y\setminus(p+q-L_Z-(X\cap I_X))$ (the slack of the pair $(X,Z)$ is $d_Y$, that of $(X,Y)$ is $d_Z$;
+Lemma~\ref{lem:w8-cutid}(a)), and these agree. On $[L_Y-N,L_Y]$: $C=0$ gives $H_Y=H_Z=3[0,B]$. These four
+ranges cover $[0,L_Y]$, so $Y=Z$. Hence the two corresponding sets of the extremal failure are translates of
+each other, of size $R$ (if $e_Y=0$) or of size $R+1=r+4$ with the third set of size $R$; the first contradicts
+\ref{I:adm}, and the second contradicts \ref{I:adm} for the third set ($\delta_X=1$ by the second correction, as
+$r\ge2$).
+\end{proof}
+
+\paragraph{The pressure bound.} For an active $X$ define its \emph{demand}
+\[
+\kappa_X=k_X-1\ \ (o_X=0),\qquad \kappa_X=k_X+1-o_X\ \ (o_X\in\{1,2\}),
+\]
+so $\kappa_X=k_X-1+\mathbf 1_{o_X>0}(2-o_X)$ in all cases.
+
+\begin{lemma}[pressure bound]\label{lem:w8b-pressure}
+$2\Sigma\ge\sum_{X\ \mathrm{active}}\kappa_X$.
+\end{lemma}
+
+\begin{proof}
+We assign to labels nonnegative weights such that (I) the labels of each active row $X$ carry total weight at
+least $\kappa_X/2$, and (II) after a transfer described below, every unit carries total weight at most $1$.
+Summing over units gives the claim. Rows with $\kappa_X\le0$ receive no weight.
+
+\emph{Rows of residue zero.} If $o_X=0$, give weight $1/2$ to each of the $k_X-1=\kappa_X$ labels of
+Lemma~\ref{lem:w8b-rowzero}; we call them \emph{secondary}. In the indexing $j=i-1\in[0,\kappa_X-1]$, the
+secondary label for $j$ is $(X,Y,3+3j)$ or $(X,Z,3+3(\kappa_X-1-j))$; all positions $3+3j$,
+$0\le j\le\kappa_X-1$, lie in $J_X$. We set $\epsilon_X=0$ and $c_X^\circ=3$ for later use.
+
+\emph{Rows of nonzero residue.} Let $o_X=\varrho\in\{1,2\}$, $\kappa_X=k_X+1-\varrho\ge1$, and
+$\tau_X=\lceil\kappa_X/2\rceil$. As $1\le\kappa_X\le k_X$, $\tau_X\le k_X$, and $\tau_X<k_X$ if $\kappa_X$ is
+even. The positions $\varrho+3i$, $0\le i<k_X$, lie in $J_X$ (minimality of $w_X$).
+\emph{Primary labels}: among the labels $(X,V,\varrho+3i)$ with $V\in\{Y,Z\}$ and $0\le i<\tau_X$ (such a label
+exists exactly when $\varrho+3i\notin S_V$), choose $\min\{\tau_X,f\}$ of them, where $f$ is the number of all of
+them, and give each weight $1$. If $f\ge\tau_X$, the row has weight $\tau_X\ge\kappa_X/2$ and we stop (no
+secondary labels; put $\epsilon_X=\kappa_X$, an empty range below).
+
+Let $f<\tau_X$. Let $I_Y=\{i\in[0,\tau_X-1]:\ \varrho+3i\in S_Y\}$ and $I_Z$ likewise; then
+$(\tau_X-|I_Y|)+(\tau_X-|I_Z|)=f$. For an integer $j$, the pairs $(i,i')\in[0,\tau_X-1]^2$ with $i+i'=j$ number
+$\min\{j,2\tau_X-2-j\}+1$, and each index missing from $I_Y$ or from $I_Z$ destroys at most one of them. Hence for
+$f\le j\le2\tau_X-2-f$ some pair has $i\in I_Y$, $i'\in I_Z$, and $2\varrho+3j\in S_Y+S_Z$; as
+$2\varrho+3j\le2\varrho+3(\kappa_X-1)=3k_X-\varrho<q$, Lemma~\ref{lem:w8b-elem}(a) gives $2\varrho+3j\in J_X$. Now
+$2\tau_X-2=\kappa_X-1$ if $\kappa_X$ is odd and $=\kappa_X-2$ if $\kappa_X$ is even. Put $\epsilon_X=f$, unless
+$\kappa_X$ is even and $2\varrho+3(\kappa_X-1-f)\notin J_X$; in that exceptional case the $f$ pairs for
+$j=\kappa_X-1-f=2\tau_X-1-f$ are $(i,j-i)$ with $i\in[\tau_X-f,\tau_X-1]$, all of them are destroyed, so every
+missing index lies in $[\tau_X-f,\tau_X-1]$; thus $i_0=\tau_X-1-f\ge0$ lies in $I_Y\cap I_Z$; as
+$i_0+\tau_X=j$, the position $\varrho+3\tau_X$ (which is in $J_X$, as $\tau_X<k_X$ for even $\kappa_X$) is in neither $S_Y$ nor $S_Z$
+(otherwise $2\varrho+3j\in S_Y+S_Z$); we give weight $1/2$ to each of the two labels $(X,Y,\varrho+3\tau_X)$,
+$(X,Z,\varrho+3\tau_X)$ (\emph{extra} labels) and put $\epsilon_X=f+1$. In all cases every position
+$2\varrho+3j$ with $\epsilon_X\le j\le\kappa_X-1-\epsilon_X$ lies in $J_X$.
+
+\emph{Secondary labels}: for $\epsilon_X\le j\le\kappa_X-1-\epsilon_X$, the positions $2\varrho+3j$ and
+$2\varrho+3(\kappa_X-1-j)$ lie in $J_X$ and add up to $4\varrho+3\kappa_X-3=w_X\notin J_X$; by
+Lemma~\ref{lem:w8b-elem}(a), $2\varrho+3j\notin S_Y$ or $2\varrho+3(\kappa_X-1-j)\notin S_Z$; give weight $1/2$ to
+one existing label $(X,Y,2\varrho+3j)$ or $(X,Z,2\varrho+3(\kappa_X-1-j))$. The total weight of the row is
+$f+(\kappa_X-2f)/2=\kappa_X/2$ without exception, and $f+1+(\kappa_X-2f-2)/2=\kappa_X/2$ with it. We put
+$c^\circ_X=2\varrho$: secondary positions of row $X$ are $c^\circ_X+3j$ with
+$\epsilon_X\le j\le\kappa_X-1-\epsilon_X$, and all these positions lie in $J_X$ (also for residue zero,
+with $\epsilon_X=0$).
+
+\emph{Within a row} all weighted labels are distinct: primary and extra positions have residue $\varrho$,
+secondary positions residue $2\varrho\ne\varrho$; primary positions have $i<\tau_X$, extra ones $i=\tau_X$;
+secondary labels for different $j$ differ in position or partner. So, before the transfer, a unit carries
+weight from at most two rows, at most $1$ from each.
+
+\emph{Positions.} A primary position $t=\varrho+3i$ has $2t\le2\varrho+6(\tau_X-1)\le2\varrho+3\kappa_X-3
+=w_X-2\varrho\le q-2$ (using $2\tau_X\le\kappa_X+1$). An extra position has $2t=2\varrho+3\kappa_X=w_X+3-2\varrho\le
+q+1$. A unit with labels $(X,Y,t)$, $(Y,X,q-t)$ primary in both rows would have $2t\le q-2$ and $2(q-t)\le q-2$,
+which is impossible; primary in row $X$ and extra in row $Y$ would have $2t\le q-2$ and $2(q-t)\le q+1$, also
+impossible. So the only units of weight more than $1$ are units \emph{shared} by a primary label of a row $X$
+(weight $1$) and a secondary label of another row $Y$ (weight $1/2$); each has excess $1/2$.
+
+\emph{Transfer.} Fix an ordered pair $(X,Y)$ with $o_X=\varrho>0$ having at least one shared unit, and put
+$c=c^\circ_Y$. A shared unit has labels $(X,Y,\varrho+3i)$ with $0\le i<\tau_X$ and $(Y,X,c+3j)$ with
+$\epsilon_Y\le j\le\kappa_Y-1-\epsilon_Y$, and $\varrho+3i+c+3j=q$; so $M:=(q-\varrho-c)/3+1$ is an integer,
+$i+j=M-1$, and the number of shared units is at most $\tau_X-M+\kappa_Y-\epsilon_Y$ (the index $i$ of a shared unit satisfies
+$M-\kappa_Y+\epsilon_Y\le i\le\tau_X-1$, as $j=M-1-i\le\kappa_Y-1-\epsilon_Y$). Put $\tau'_X=\tau_X+1$ if $\kappa_X$ is even and
+$\tau'_X=\tau_X$ if it is odd, so $\tau_X+\tau'_X=\kappa_X+1$. For every $i$ with
+$\tau'_X\le i<\min\{k_X,M-\epsilon_Y\}$, the position $\varrho+3i$ lies in $J_X$ ($i<k_X$), and
+$q-\varrho-3i=c+3j$ with $j=M-1-i$: here $j\ge\epsilon_Y$, and $j$ is smaller than the index of any shared unit
+(whose $i$ is $<\tau_X\le\tau'_X$), so $j\le\kappa_Y-1-\epsilon_Y$ and $c+3j\in J_Y$. Thus $\varrho+3i\notin S_Y$
+and $(X,Y,\varrho+3i)$ is a label: a \emph{compensating} unit. Row $X$ gives it no weight ($i\ge\tau'_X$ is
+beyond the primary and extra indices, and secondary positions of $X$ have residue $2\varrho$); row $Y$ gives it
+weight at most $1/2$, since its row-$Y$ position $c+3j$ has residue $c\ne o_Y$ (if $o_Y>0$, $c=2o_Y$; if $o_Y=0$,
+row $Y$ has no primary or extra labels), so only a secondary label can carry it. So each compensating unit has
+spare capacity at least $1/2$. We move the excess $1/2$ of the shared units of $(X,Y)$ injectively to
+compensating units of $(X,Y)$; this is possible if
+\[
+\min\{k_X,M-\epsilon_Y\}-\tau'_X\ \ge\ \tau_X-M+\kappa_Y-\epsilon_Y ,
+\]
+which follows from the two inequalities $k_X+M-\kappa_Y\ge\kappa_X+1$ and $2M-\kappa_Y\ge\kappa_X+1$ (and
+$\epsilon_Y\ge0$). To check them, note $w_X=3k_X+\varrho=3\kappa_X+4\varrho-3\le q$, so
+$M-\kappa_X\ge(3\varrho-c)/3$, hence $M-\kappa_X\ge\lceil(3\varrho-c)/3\rceil\ge0$ ($c\in\{2,3,4\}$). If
+$o_Y=0$, then $c=3$, $\kappa_Y=k_Y-1$, $q\ge w_Y=3\kappa_Y+3$, so $M-\kappa_Y\ge\lceil1-\varrho/3\rceil=1$. If
+$o_Y=\varrho'>0$, then $c=2\varrho'$, $q\ge w_Y=3\kappa_Y+4\varrho'-3$, so $M-\kappa_Y\ge\lceil(2\varrho'-\varrho)/3\rceil$,
+which is at least $1$ unless $(\varrho,\varrho')=(2,1)$, where it is at least $0$ and $M-\kappa_X\ge\lceil4/3\rceil=2$.
+Since $k_X=\kappa_X+\varrho-1$, the first inequality is $M-\kappa_Y\ge2-\varrho$, and the second is
+$(M-\kappa_X)+(M-\kappa_Y)\ge1$; both hold in all cases.
+
+\emph{The compensating units are distinct across ordered pairs.} A compensating unit of $(X,Y)$ has a row-$X$
+label at a position of residue $o_X$; a compensating unit of $(Y,X)$ (if $o_Y>0$) has its row-$X$ label at a
+position $c^\circ_X+3j$ of residue $2o_X\ne o_X$. Units of different unordered pairs are different. A
+compensating unit carries no shared excess of its own (row $X$ does not weight it). So after the transfer every
+unit carries weight at most $1$, and the total weight is still at least $\sum_X\kappa_X/2$.
+\end{proof}
+
+\paragraph{Three active sets.}
+
+\begin{lemma}\label{lem:w8b-threeactive}
+It is impossible that all three sets are active.
+\end{lemma}
+
+\begin{proof}
+Suppose all are active, and let $h_0$ be the number of $X$ with $o_X\ne0$. By Lemmas~\ref{lem:w8b-pressure}
+and~\ref{lem:w8b-elem}(d),
+$2\Sigma\ge\sum_X(k_X-1)+2h_0-\sum_Xo_X\ge U+2h_0-\sum_Xo_X-2C$, and~\eqref{eq:w8b-G3} gives
+$2h_0+2C+4b+2d_0+e\le3$. By Lemma~\ref{lem:w8b-allzero}, $h_0\ge1$; so $h_0=1$, $C=b=d_0=0$ and $e\le1$, hence
+$e=0$. Thus all sets have maximal size, every $u_X\ge2$, and (Lemma~\ref{lem:w8b-elem}(d)) $k_X\ge u_X+1$. Let
+$o_X=\varrho\ne0$ and $o_Y=o_Z=0$. By~\eqref{eq:w8b-G3}, \eqref{eq:w8b-G1} and~\eqref{eq:w8b-G4}:
+\[
+2\Sigma=U+3-\varrho,\qquad \sigma_Y+\sigma_Z=U-2u_X+1-\varrho,\qquad 2\sigma_X=4u_X-U+1+\varrho .
+\]
+The demand is $\sum\kappa_V=\sum_Vk_V-3+(2-\varrho)\ge U+2-\varrho$, so in the proof of
+Lemma~\ref{lem:w8b-pressure} the total spare capacity of the units after the transfer,
+$\Sigma-(\text{total weight})$, is at most $\Sigma-\sum\kappa_V/2\le1/2$.
+
+Rows $Y,Z$ have residue zero, so their weighted labels are secondary, at multiples of three, and row $X$ has no
+label at a multiple of three (its positions have residues $\varrho,2\varrho$). Compensating units belong to
+ordered pairs $(X,\cdot)$, since $X$ is the only row of nonzero residue; their row-$X$ labels have residue
+$\varrho$, so they are units of $\Sigma_Y\cup\Sigma_Z$.
+
+\emph{Case $3\nmid q$.} A unit of $\Sigma_X$ has labels $(Y,Z,t)$, $(Z,Y,q-t)$; $t$ and $q-t$ are not both
+multiples of three, so at most one of rows $Y,Z$ weights it, with weight at most $1/2$, and no transfer reaches it.
+So each unit of $\Sigma_X$ has spare capacity at least $1/2$, and $\sigma_X\le1$. On the other hand the labels of
+rows $Y$ and $Z$ are distinct units (a common unit would need $3\mid q$), so
+$\Sigma\ge(k_Y-1)+(k_Z-1)\ge u_Y+u_Z=U-u_X$, i.e.\ $U-2u_X\le3-\varrho$. With $2\sigma_X\le2$, i.e.\
+$4u_X\le U+1-\varrho$, this gives $U\le7-3\varrho\le4$, contradicting $U\ge6$.
+
+\emph{Case $3\mid q$.} Then $t$ and $q-t$ have the same residue. A unit at positions $\not\equiv0$ in
+$\Sigma_X$ receives no weight, so has spare capacity $1$; hence \emph{every unit of $\Sigma_X$ is at multiples
+of three}. A unit of $\Sigma_Y$ or $\Sigma_Z$ at multiples of three is not weighted by row $X$ and is not
+compensating, and receives weight at most $1/2$ from row $Z$ or $Y$; hence \emph{at most one unit of
+$\Sigma_Y\cup\Sigma_Z$ is at multiples of three}. As $k_Y,k_Z\ge u+1\ge3$, the position $3$ lies in $J_Y$ and in
+$J_Z$; if $3\notin S_X$, the labels $(Y,X,3)$ and $(Z,X,3)$ would be two such units; so $3\in S_X$. Now let
+$y\in S_Y$ with $y\not\equiv0$ and $y+3\le q$. Then $q-(y+3)\notin S_Z$ (forbidden sum $3+y+(q-y-3)$), and the
+position $y+3\not\equiv0$ is not a unit of $\Sigma_X$; so $y+3\in S_Y$. The same holds for $Z$. Since $w_X\notin
+J_X\supseteq S_Y\cup S_Z$ and $w_X\equiv\varrho\ne0$, iterating shows that $S_Y$ and $S_Z$ contain no position
+$\varrho+3i<w_X$. These $k_X$ positions lie in $J_X$, so they give $2k_X$ labels $(X,Y,\varrho+3i)$,
+$(X,Z,\varrho+3i)$, distinct units of $\Sigma_Z\cup\Sigma_Y$:
+\[
+U-2u_X+1-\varrho=\sigma_Y+\sigma_Z\ge2k_X\ge2u_X+2 .
+\]
+Hence $4u_X\le U-1-\varrho$, so $2\sigma_X=4u_X-U+1+\varrho\le0$ and $\sigma_X=0$. The $k_Y-1\ge2$ secondary labels
+of row $Y$ are then units of $\Sigma_Z$ (none of $\Sigma_X$), at multiples of three, distinct: two units of
+$\Sigma_Y\cup\Sigma_Z$ at multiples of three, a contradiction.
+\end{proof}
+
+\paragraph{Two active sets.} By Lemmas~\ref{lem:w8b-elem}(b) and~\ref{lem:w8b-threeactive}, exactly two sets,
+which we call $X$ and $Y$, are active, and $Z$ is not. In this case~\eqref{eq:w8b-G1},~\eqref{eq:w8b-G2},
+\eqref{eq:w8b-G3} and Lemma~\ref{lem:w8b-elem}(d) give, for $\Xi:=\sigma_X+\sigma_Y$:
+\begin{align}
+\Xi&\le\Gamma_X+\Gamma_Y-(c_X+c_Y+2c_Z)\le u_X+u_Y-u_Z+1-o_Z-c_X-c_Y-2c_Z\notag\\
+&\le k_X+k_Y-u_Z-1-o_Z,\label{eq:w8b-T1}\\
+\Xi+2\Sigma&\le2(k_X+k_Y)-o_X-o_Y-2o_Z-e-3(c_X+c_Y)-2c_Z-4b-2d_0 .\label{eq:w8b-T2}
+\end{align}
+Indeed $\Gamma_X+\Gamma_Y=\Xi+c_X+c_Y+2c_Z+(b_X+b_Y+2b_Z+d_X+d_Y)$ and $\Gamma_X+\Gamma_Y=u_X+u_Y-u_Z+1-e_Z-o_Z$;
+the last step of~\eqref{eq:w8b-T1} uses $u_X\le k_X-1+c_Y+c_Z$ and $u_Y\le k_Y-1+c_X+c_Z$. Adding the second
+member of~\eqref{eq:w8b-T1} and $2\Sigma=U+3-4C-4b-2d_0-e-\sum o$ gives
+$\Xi+2\Sigma\le2(u_X+u_Y+2)-o_X-o_Y-2o_Z-e-c_X-c_Y-2c_Z-4C-4b-2d_0$, and $u_X+u_Y+2\le k_X+k_Y+c_X+c_Y+2c_Z$
+gives~\eqref{eq:w8b-T2}. Note $\Xi+2\Sigma=3\Xi+2\sigma_Z$: each unit of $\Sigma_X\cup\Sigma_Y$ counts $3$ and each
+unit of $\Sigma_Z$ counts $2$.
+
+\begin{lemma}\label{lem:w8b-ozero}
+It is impossible that $o_Z=0$.
+\end{lemma}
+
+\begin{proof}
+As $Z$ is inactive and $o_Z=0$, every multiple of three in $[0,q]$ lies in $J_Z$; in particular $3\nmid q$ (else
+$q\notin J_Z$). Write $q=3\ell+\varrho$ with $\varrho\in\{1,2\}$. For $0\le i<k_X$ the positions $o_X+3i$ and
+$3(k_X-i)$ add up to $w_X\notin J_X$, so (Lemma~\ref{lem:w8b-elem}(a)) $o_X+3i\notin S_Z$, giving the label
+$(X,Z,o_X+3i)$ (a unit of $\Sigma_Y$; $o_X+3i\in J_X$), or $3(k_X-i)\notin S_Y$, giving the label
+$(Z,Y,3(k_X-i))$ (a unit of $\Sigma_X$; $3(k_X-i)\le w_X\le q$ is in $J_Z$). Choosing one for each $i$ gives
+$k_X$ distinct units of $\Sigma_X\cup\Sigma_Y$ (the \emph{$X$-list}); likewise the \emph{$Y$-list}: $k_Y$ units,
+each $(Y,Z,o_Y+3i)$ or $(Z,X,3(k_Y-i))$. A unit in both lists is either in $\Sigma_Y$ with labels
+$(X,Z,o_X+3i)=(Z,X,q-o_X-3i)$, $q-o_X-3i$ a multiple of three, forcing $o_X\equiv q\equiv\varrho$; or in
+$\Sigma_X$, forcing $o_Y\equiv\varrho$. By~\eqref{eq:w8b-T1}, $\Xi<k_X+k_Y$, so some unit is in both lists, and
+we may assume $o_X=\varrho$. For every $i<k_X$, $\varrho+3i\notin S_Z$: otherwise $q-(\varrho+3i)$, a multiple of
+three, would not be in $J_Z$. So all $k_X$ labels $(X,Z,\varrho+3i)$ exist; we take them as the $X$-list (all in
+$\Sigma_Y$). If $o_Y=\varrho$, the $k_Y$ labels $(Y,Z,\varrho+3i)$ exist likewise and lie in $\Sigma_X$, so
+$\Xi\ge k_X+k_Y$: impossible. So $o_Y\ne\varrho$, and the only coincidences are units of $\Sigma_Y$ of the
+$Y$-list with labels $(Z,X,3j)$, $j=k_Y-i\in[1,k_Y]$, $3j\notin S_X$, which equal $(X,Z,\varrho+3(\ell-j))$; this is
+in the $X$-list iff $\ell-j<k_X$. Since $w_X\le q$, $k_X\le\ell$. Let $\chi$ be the number of coincidences; then
+$\Xi\ge k_X+k_Y-\chi$ and $\chi\le\#\{j\in(\ell-k_X,k_Y]:\ 3j\notin S_X\}$. By~\eqref{eq:w8b-T1} $\chi\ge1$; put
+$t=k_X+k_Y-\ell$, so $1\le\chi\le t$ and $\Xi\ge\ell$.
+
+\emph{If $o_Y=0$:} for $j\in(\ell-k_X,k_Y)$ with $3j\notin S_X$, the position $3j<w_Y$ lies in $J_Y$, so
+$(Y,X,3j)$ is a label, a unit of $\Sigma_Z$; hence $\sigma_Z\ge\chi-1$ and $\Sigma=\Xi+\sigma_Z\ge
+k_X+k_Y-1$. With $\Xi\ge\ell$, $\Xi+2\Sigma\ge\ell+2(k_X+k_Y)-2$, and~\eqref{eq:w8b-T2} (with $o_X=\varrho$,
+$o_Y=o_Z=0$) gives $\ell\le2-\varrho-e-3(c_X+c_Y)-2c_Z$. As $1\le k_Y\le\ell$ (here $w_Y=3k_Y\le q$), this forces
+$\ell=1$, $e=0$ and $C=0$; but then every $u\ge2$ and $k_Y\ge u_Y+1\ge3>\ell$: a contradiction.
+
+\emph{If $o_Y=\varrho'=3-\varrho$:} put $H=(q-2\varrho')/3$, which is $\ell-1$ if $\varrho=1$ and $\ell$ if
+$\varrho=2$. From $w_Y=3k_Y+\varrho'\le q$ we get $k_Y\le H$, and $t\le k_Y$ as $k_X\le\ell$. Consider the
+$i\in[0,t-1]$ with $H-i<k_Y$; there are at least $t+k_Y-H-1\ge t+k_Y-\ell-1$ of them. For such $i$, the positions
+$z=\varrho'+3i$ ($i<t\le k_Y$) and $q-z=\varrho'+3(H-i)$ both lie in $J_Y$. If $q-z\notin S_X$, $(Y,X,q-z)$ is a
+label, a unit of $\Sigma_Z$. If $q-z\in S_X$, then $z\notin S_Z$ (forbidden sum $(q-z)+0+z$), and $(Y,Z,z)$ is a
+label, a unit of $\Sigma_X$. These units are new: the $X$-list together with the $Y$-list units for $t\le i<k_Y$
+(each $(Y,Z,\varrho'+3i)$, or $(Z,X,3(k_Y-i))=(X,Z,\varrho+3(\ell-k_Y+i))$ with $\ell-k_Y+i\ge k_X$) are
+$k_X+(k_Y-t)=\ell$ distinct units of $\Sigma_X\cup\Sigma_Y$, and the new units of $\Sigma_X$ have positions
+$\varrho'+3i$ with $i<t$, different from those of the old ones. Hence
+\[
+\Xi+2\Sigma=3\Xi+2\sigma_Z\ge3\ell+2(t+k_Y-\ell-1)=2(k_X+k_Y)+2k_Y-\ell-2 .
+\]
+By~\eqref{eq:w8b-T2} with $o_X+o_Y=3$, $\Xi+2\Sigma\le2(k_X+k_Y)-3$, so $2k_Y-\ell\le-1$. But also
+$3\ell\le3\Xi\le\Xi+2\Sigma\le2(k_X+k_Y)-3\le2\ell+2k_Y-3$, i.e.\ $2k_Y-\ell\ge3$: a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:w8b-onz}
+It is impossible that $o_Z\ne0$ and $3\nmid q$.
+\end{lemma}
+
+\begin{proof}
+Let $o_X=\alpha$, $o_Y=\beta$, $o_Z=\gamma\ne0$. If $q\equiv\gamma$, then $q\notin J_Z$ (as $0\in S_Z$), contradicting
+inactivity; so $q\equiv2\gamma\pmod3$. The positions of residue $\gamma$ are $\gamma+3i$, $0\le i\le m-1$, with
+$m=1+(q-2\gamma)/3$, and $q=3(m-1)+2\gamma$; reflection $t\mapsto q-t$ permutes them. All lie in $J_Z$ (inactivity),
+so none lies in $S_Z$ (if $t\in S_Z$ then $q-t\notin J_Z$). Let $x_\gamma,y_\gamma$ be the numbers of them in $S_X$,
+$S_Y$; $S_X$ and $q-S_Y$ are disjoint, so $s:=m-x_\gamma-y_\gamma\ge0$. These positions contribute exactly
+$m-y_\gamma$ units to $\Sigma_X$, $m-x_\gamma$ to $\Sigma_Y$ and $s$ to $\Sigma_Z$, so they contribute
+$3(m+s)+2s=3m+5s$ to $\Xi+2\Sigma$. Also $k_X,k_Y\le m$ (from $3k_X+\alpha\le q=3m+2\gamma-3$).
+
+If $\alpha=0$, the $k_X-1$ units of Lemma~\ref{lem:w8b-rowzero} have row-$X$ positions $\equiv0$ and row-partner
+positions $\equiv q\equiv2\gamma\ne\gamma$, so they are not among the above; each contributes at least $2$
+to $\Xi+2\Sigma$. Then~\eqref{eq:w8b-T2} gives $3m+2(k_X-1)\le2(k_X+k_Y)-\beta-2\gamma$, so $3m\le2m+2-\beta-2\gamma$,
+$m\le2-\beta-2\gamma\le0$: impossible. So $\alpha\ne0$, and likewise $\beta\ne0$.
+
+Let $\varrho\in\{1,2\}$ with $\varrho\equiv2\gamma$; so $\varrho\ne\gamma$ and $\{\alpha,\beta\}\subseteq\{\gamma,\varrho\}$. For
+$X$ (and likewise $Y$): if $\alpha=\gamma$, the positions $\gamma+3i$, $i<k_X$, lie in $J_X$, so the $k_X$ largest
+positions of residue $\gamma$ are not in $S_X$, and $x_\gamma\le m-k_X$; put $f_X=0$. If $\alpha=\varrho$, let $f_X$ be
+the number of labels $(X,V,\varrho+3i)$, $V\in\{Y,Z\}$, $i<k_X$. The units of $f_X$ and $f_Y$ are distinct from each
+other (a common unit would have positions $\varrho+3i$ and $q-\varrho-3i'$ both $\equiv\varrho$, i.e.\
+$q\equiv2\varrho$, while $q\equiv\varrho$) and from the residue-$\gamma$ units. Hence, by~\eqref{eq:w8b-T2},
+\begin{equation}\label{eq:w8b-T3}
+3m+5s+2(f_X+f_Y)\le2(k_X+k_Y)-\alpha-\beta-2\gamma ,
+\end{equation}
+and with $k_Y\le m$, $2k_X-2f_X\ge m+\alpha+\beta+2\gamma$. If $\alpha=\varrho$, the counting of index pairs in the
+proof of Lemma~\ref{lem:w8b-pressure} (with all $k_X$ positions $\varrho+3i$, $i<k_X$, and $f_X$ losses) shows that
+every position $2\varrho+3j\le q$ with $f_X\le j\le2k_X-2-f_X$ lies in $J_X$. Now $2\varrho+3j=\gamma+3(j+\lambda)$ with
+$\lambda=(2\varrho-\gamma)/3\in\{0,1\}$, and $2k_X-2-f_X+\lambda\ge m-1$ (from $2k_X-2f_X\ge m+4$); so every position
+$\gamma+3i$ with $f_X+\lambda\le i\le m-1$ is in $J_X$, i.e.\ $S_X$ contains no position $\gamma+3(m-1-i)$ for these
+$i$, and $x_\gamma\le f_X+\lambda\le f_X+1$. In both cases $x_\gamma\le m-k_X+f_X+1$ (as $k_X\le m$), and likewise
+$y_\gamma\le m-k_Y+f_Y+1$. Hence, using~\eqref{eq:w8b-T3},
+\[
+s\ge k_X+k_Y-m-f_X-f_Y-2\ge\tfrac12\bigl(3m+5s+\alpha+\beta+2\gamma\bigr)-m-2,
+\]
+i.e.\ $3s+m+\alpha+\beta+2\gamma\le4$. But $\alpha,\beta,\gamma\ge1$ and $m\ge1$, so the left side is at least $5$.
+\end{proof}
+
+\begin{lemma}\label{lem:w8b-otq}
+It is impossible that $o_Z\ne0$ and $3\mid q$.
+\end{lemma}
+
+\begin{proof}
+Let $q=3\ell$, $o_X=\alpha$, $o_Y=\beta$, $o_Z=\gamma\ne0$, $\varrho=3-\gamma$, and $k_\Sigma=k_X+k_Y$. For a set $V$ and a
+residue $i$ let $v_i$ (thus $x_i,y_i,z_i$) be the number of positions of residue $i$ in $S_V$. Reflection
+$t\mapsto q-t$ preserves residue $0$ and exchanges residues $\gamma$ and $\varrho$; there are $\ell+1$ positions of
+residue $0$ and $\ell$ of each nonzero residue. By inactivity every position of residue $\gamma$ lies in $J_Z$, so
+$z_\varrho=0$; and $\nu:=\ell-z_\gamma$ is the number of positions of residue $\varrho$ in $J_Z$. As $S_X,S_Y\subseteq J_Z$,
+$x_\varrho,y_\varrho\le\nu$. Counting units by residues of their positions:
+\begin{gather*}
+\sigma_Z=l+s,\qquad \Xi=g+2\nu+s,\qquad\text{where}\\ s=2\ell-x_\gamma-y_\gamma-x_\varrho-y_\varrho,\\ g=2(\ell+1)-2z_0-x_0-y_0,\ \ l=\ell+1-x_0-y_0
+\end{gather*}
+($l$, $g$ are the contributions of residue $0$ to $\sigma_Z$ and to $\Xi$; the nonzero residues contribute
+$(\ell-x_\gamma-y_\varrho)+(\ell-x_\varrho-y_\gamma)=s$ to $\sigma_Z$, and $(2\ell-y_\gamma-y_\varrho-z_\gamma)+
+(2\ell-x_\gamma-x_\varrho-z_\gamma)=2\nu+s$ to $\Xi$). Hence $\Xi+2\Sigma=3g+2l+6\nu+5s$.
+
+\emph{Claim: $x_\gamma+y_\gamma+z_\gamma\le2\ell+\gamma-1$.} If one of the three numbers is $0$, this holds as each is
+at most $\ell$. Otherwise write the three sets of positions of residue $\gamma$ as $\gamma+3\Theta_V$ with
+$\Theta_V\subseteq[0,\ell-1]$. A triple $(\gamma+3j_1)+(\gamma+3j_2)+(\gamma+3j_3)=q$ means $j_1+j_2+j_3=\ell-\gamma$; so
+$\Theta_X+\Theta_Y$ (at least $x_\gamma+y_\gamma-1$ elements in $[0,2\ell-2]$) is disjoint from $\ell-\gamma-\Theta_Z$
+($z_\gamma$ elements in $[1-\gamma,\ell-\gamma]$), and both lie in $[1-\gamma,2\ell-2]$, which has $2\ell+\gamma-2$ elements.
+
+With $z_\gamma=\ell-\nu$ the claim gives $s\ge1-\gamma+\ell-\nu-x_\varrho-y_\varrho$, i.e.\
+$\Delta:=3\nu+s-\ell-1+\gamma\ge2\nu-x_\varrho-y_\varrho\ge0$. Substituting $6\nu=2\Delta-2s+2\ell+2-2\gamma$:
+\begin{equation}\label{eq:w8b-T4}
+\Xi+2\Sigma=2\ell+2-2\gamma+3s+3g+2l+2\Delta\le2k_\Sigma-\alpha-\beta-2\gamma-e-3(c_X+c_Y)-2c_Z-4b-2d_0 ,
+\end{equation}
+by~\eqref{eq:w8b-T2}. Note $k_V\le\ell-1$ if $o_V\ne0$ (from $3k_V+o_V\le3\ell$) and $k_V\le\ell$ always.
+
+\emph{Exactly one of $\alpha,\beta$ is zero}, say $\alpha=0$: the $k_X-1$ units of Lemma~\ref{lem:w8b-rowzero} lie at
+residue $0$, so $g+l\ge k_X-1$, and~\eqref{eq:w8b-T4} gives $2\ell-2\gamma+2k_X\le2k_X+2k_Y-\beta-2\gamma$, so
+$2k_Y\ge2\ell+\beta\ge2\ell+1$, contradicting $k_Y\le\ell-1$.
+
+\emph{Both nonzero.} For $V\in\{X,Y\}$ let $n_V=\#\{i\in[1,k_V]:\ 3i\in S_Z\}$. Since $q\notin S_Z$, $z_0\le
+(\ell-k_V)+n_V$ (the indices of $[0,\ell-1]$ outside $[1,k_V]$ number $\ell-k_V$); with $x_0+y_0\le\ell+1$ (disjointness of
+$S_X$ and $q-S_Y$ at residue $0$), $g\ge2(\ell+1)-(2\ell-k_\Sigma+n_X+n_Y)-(\ell+1)=k_\Sigma-\ell+1-n_X-n_Y$. If
+$\alpha=\beta$: for $i\in[1,k_X]$ with $3i\in S_Z$, the position $w_X-3i=\alpha+3(k_X-i)$ lies in $J_X$ and not in
+$S_Y$ (else $w_X\in S_Y+S_Z$), giving a label $(X,Y,w_X-3i)$ of $\Sigma_Z$ at residue $\alpha$; likewise for $Y$,
+labels $(Y,X,w_Y-3i)$ whose row-$X$ positions have residue $-\alpha\ne\alpha$. These $n_X+n_Y$ units are distinct
+and counted in $s$, so $s\ge n_X+n_Y$ and $g+s\ge k_\Sigma-\ell+1$. If $\alpha\ne\beta$, then $\{\alpha,\beta\}=\{1,2\}$,
+$-\alpha\equiv\beta$; the positions of residue $\beta=-\alpha$ in $S_X$ are $q-t$ for positions $t\equiv\alpha$ not in
+$J_X$, all $t\ge w_X$, so they lie in $[0,q-w_X]$ and number at most $\ell-k_X$; likewise $y_\alpha\le\ell-k_Y$.
+As $\{\gamma,\varrho\}=\{\alpha,\beta\}$, one of the two summands of $s$ is $\ell-x_\beta-y_\alpha\ge k_\Sigma-\ell$, and
+$g+s\ge k_\Sigma-\ell$. In both cases~\eqref{eq:w8b-T4} gives $2\ell+2-2\gamma+3(k_\Sigma-\ell)\le2k_\Sigma-\alpha-\beta-2\gamma$,
+i.e.\ $k_\Sigma\le\ell-2-\alpha-\beta$; while~\eqref{eq:w8b-T4} alone gives $2k_\Sigma\ge2\ell+2+\alpha+\beta$: a
+contradiction.
+
+\emph{Both zero} ($\alpha=\beta=0$). Put $A_V=\ell-k_V+1-v_0\ge0$ for $V\in\{X,Y\}$ (the multiples of three in $S_V$
+lie in $[0,q-3k_V]$, as in the proof of Lemma~\ref{lem:w8b-allzero}); then $l=k_\Sigma-\ell-1+A_X+A_Y$ and
+\[
+\Xi+2\Sigma=2k_\Sigma-2\gamma+3g+3s+2\Delta+2A_X+2A_Y .
+\]
+Comparing with~\eqref{eq:w8b-T4}, all of $g,s,\Delta,A_X,A_Y,e,c_X,c_Y,c_Z,b,d_0$ vanish, and the inequalities
+used for~\eqref{eq:w8b-T2} are equalities; in particular $k_X=u_X+1$ and $k_Y=u_Y+1$ (from
+Lemma~\ref{lem:w8b-elem}(d) with $C=0$, equality). As $g=0$, the multiples of three in $S_X$ and in $S_Y$ are both
+the complement, among the multiples of three, of $q-S_Z$; their maxima $q-3k_X$, $q-3k_Y$ agree, so $k_X=k_Y$,
+$u_X=u_Y$, and $D_X=3u_X=D_Y$, $L_X=L_Y$, $m_X=m_Y$. As $\Delta=0$, $x_\varrho=y_\varrho=\nu$, and both sets of residue-$\varrho$
+positions are contained in the $\nu$ residue-$\varrho$ positions of $J_Z$, so they coincide. As $s=0$, the residue-$\gamma$
+positions of $S_X$ are those not in $q-S_Y$ (and those of $S_Y$ those not in $q-S_X$), so they coincide too. Hence
+$S_X=S_Y$. With $b=0$, \eqref{eq:w8b-F} and $m_X=m_Y$ the two sets agree on $[q+1,N-m_X]$; with $C=0$ they agree
+on $[L_X-N,L_X]$; with $d_X=d_Y=0$ both interiors are the complement in $I_X=I_Y$ of the same reflection of
+$Z\cap I_Z$ (Lemma~\ref{lem:w8-cutid}(a)). So $X=Y$, both of size $R$ ($e=0$): the corresponding sets of the
+extremal failure are translates of size $R$, contradicting~\ref{I:adm}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:w8-threeres}]
+By Lemma~\ref{lem:w8b-threeactive} exactly two sets are active and the third, $Z$, is not. The three cases
+$o_Z=0$, ($o_Z\ne0$, $3\nmid q$) and ($o_Z\ne0$, $3\mid q$) are excluded by Lemmas~\ref{lem:w8b-ozero},
+\ref{lem:w8b-onz} and~\ref{lem:w8b-otq}.
+\end{proof}
+
+\begin{remark}\label{rem:w8b-three}
+The source of this argument states the pressure bound with one unit more for each nonzero residue; the bound
+used above (Lemma~\ref{lem:w8b-pressure}) is the corrected one, and it is sharp: for $q=13$ and
+$S_A=S_B=S_C=\{0,4,7,8,10,11\}$, all residues $1$, one has $k=4$, $\kappa=4$ for each row and
+$\Sigma=6=\frac12\sum\kappa$. In the case $o_Z\ne0$, $3\nmid q$ the source uses the weaker
+inequality with $-\gamma$ in place of $-2\gamma$ in~\eqref{eq:w8b-T2}; either suffices.
+\end{remark}

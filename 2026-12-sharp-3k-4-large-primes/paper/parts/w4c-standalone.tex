@@ -1,0 +1,17 @@
+% Standalone wrapper for Part W4c (the configuration left open in Lemma uneqbig).
+% Build: sh code/w4c/build.sh (from this folder). The part refers to lemmas of Part III.1 (w4.tex), which is
+% included so that all references resolve.
+\input{code/w4/preamble}
+\newcommand{\todo}[1]{\par\noindent\fbox{\parbox{0.95\linewidth}{\textbf{To do.} #1}}\par}
+\begin{document}
+\title{Steps C1--C2 with the last unequal-diameter case (draft)}
+\maketitle
+\setcounter{section}{0}
+\input{code/w4/context}
+\setcounter{section}{6}
+\section{Proof of Theorem C}
+\input{w4}
+\input{w4c}
+\bibliographystyle{amsplain}
+\bibliography{../refs}
+\end{document}

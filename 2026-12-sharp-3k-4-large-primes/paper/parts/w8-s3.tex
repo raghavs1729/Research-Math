@@ -1,0 +1,486 @@
+% Part W8, Stage 3: the quarter interval.
+
+\subsection{Stage 3: the quarter interval}\label{sec:w8-S3}
+
+In this subsection the normalized failures satisfy (a)--(c) of Proposition~\ref{prop:w8-S1} (lift $q$,
+constant $K$), $W=1+|q|+\max_X|E_X|$, $Q=P-q$, $m_X=D_X-q=Q-L_X$, and we use the profiles $U_\rho$ of
+Proposition~\ref{prop:w8-S2} (high coordinates, scale $p$, window $[0,Q]$, step $g$). Recall
+(Lemma~\ref{lem:w8-scales}) $\max|E_X|\le W_E$, $D_X,e_X\le2W_E$, $W\le(K+2)W_E$, and $|m_X|\le|q|+D_X\le3W$.
+
+\subsubsection{The profiles near zero}
+
+In high coordinates the triple condition reads: no $a\in V_X$, $b\in V_Y$, $c\in V_Z$ have $a+b+c=Q$
+(this is $x+y+z=p+q$). Hence the proofs of Lemma~\ref{lem:w8-endprofiles}(b),(c), Lemma~\ref{lem:w8-dense}
+and Lemma~\ref{lem:w8-sparsecut} apply verbatim to the profiles $U_\rho$, with the end length $Q_i$ replaced
+by $Q$, the scale $Q_i$ by $p$, the interval $[0,1]$ by $[0,1/2]$, the reflection $s\mapsto1-s$ by
+$s\mapsto1/2-s$ (Proposition~\ref{prop:w8-S2}(b)), and the slack bound~\eqref{eq:w8-sigmabound} by
+$\sigma_1\le6W$ (proof of Proposition~\ref{prop:w8-S2}(b)). We record the result.
+
+\begin{lemma}\label{lem:w8-S3profiles}
+(a) If $U_\rho\supseteq I$ and $U_\sigma\supseteq J$ for open intervals $I,J$, then $U_{\rho+\sigma}\supseteq
+(I+J)\cap(0,1/2)$. (b) Each $U_\rho$ is full near zero or empty near zero. (c) If the set $H$ of residues full
+near zero is nonempty, it is a subgroup $h\ZZ/g\ZZ$, $h\mid g$, $h\ge2$, $h\nmid Q$, $U_\rho=[0,1/2]$ for
+$\rho\in H$, and every sequence of elements $v_p\in V_X$ with $v_p/p\to0$ satisfies $h\mid v_p$ for large $p$;
+moreover there is $k_0$ such that for large $p$ every element of $V_X\cap[0,p/k_0]$ (every $X$) is divisible
+by $h$. (d) If $H=\emptyset$, after passing to a subsequence there are even $N$ with $N/W\to\infty$, $N/p\to0$,
+such that the number $\eta$ of elements of $V_A\cup V_B\cup V_C$ (counted with the set) in $(N/2,N]$ satisfies
+$\eta=o(W)$.
+\end{lemma}
+
+\begin{proof}
+Only the ``moreover'' in (c) is new. If it fails, for each $k$ there are infinitely many $p$ with an element of
+some $V_X\cap[0,p/k]$ not divisible by $h$; choosing such $p_k$ increasing gives a sequence $v_{p_k}$ with
+$v_{p_k}/p_k\le1/k\to0$, contradicting the previous assertion along that subsequence.
+\end{proof}
+
+We say that the \emph{high end is sparse} if $H=\emptyset$ and \emph{dense of index $h$} otherwise.
+
+\subsubsection{Cut notation and identities}
+
+\begin{definition}[cut notation]\label{def:w8-cutnot}
+For a normalized failure with lift $q$ and an integer $N$ with $4(|q|+\max_X|m_X|+1)\le N\le\min_XL_X/4$,
+put for each permutation $(X,Y,Z)$:
+$H_X=V_X\cap[0,N]$, $h_X=|H_X|$, $U=h_A+h_B+h_C$; $P_X$ the number of integers of $[0,N-m_X]$ not in $X$;
+$P^+_X$ the number of those exceeding $q$; $I_X=[N-m_X+1,\,L_X-N-1]$;
+$d_X=|I_Y|-|Y\cap I_Y|-|Z\cap I_Z|$; $\beta_X=e_X+d_Y+d_Z$; $a=\max\{0,-1-q\}$; if $q\ge0$,
+$s_X=|X\cap[0,q]|$ and $\sigma_X=q+1-s_Y-s_Z$, and if $q<0$, $s_X=\sigma_X=0$.
+\end{definition}
+
+\begin{lemma}[cut identities]\label{lem:w8-cutid}
+In the cut notation:
+\begin{enumerate}[label=(\alph*)]
+\item $I_Y=p+q-L_X-I_Z$, $Y\cap I_Y$ and $p+q-L_X-(Z\cap I_Z)$ are disjoint, so $d_X\ge0$; and $\sigma_X\ge0$;
+\item $E_X=1+q+h_Y+h_Z-P_Y-P_Z-d_X$ and $D_X=-1+2q+h_X+U-P_X-\Sigma P-\beta_X$, where $\Sigma P=P_A+P_B+P_C$;
+\item $P_X=(q+1)_+-s_X+P^+_X$ and $2\Sigma P=3(q+1)_++\sum_X\sigma_X+2\sum_XP^+_X$;
+\item if $b\in H_Y$, $c\in H_Z$ and $0\le b+c-m_X\le N-m_X$, then $b+c-m_X\notin X$; if $q\ge0$ and $b+c=m_X+x$
+with $x\in X\cap[0,q]$, this is impossible, i.e.\ $m_X+(X\cap[0,q])$ is disjoint from $H_Y+H_Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $p+q-L_X-(N-m_Z+1)=L_Y-N-1$ and $p+q-L_X-(L_Z-N-1)=N-m_Y+1$ (use $m_Z=L_X+L_Y-p-q$, $m_Y=L_X+L_Z-p-q$). If
+$y\in Y\cap I_Y$ and $y=p+q-L_X-z$ with $z\in Z$, then $y+z+L_X=p+q$. If $q\ge0$, $Y\cap[0,q]$ and $q-(Z\cap[0,q])$ are disjoint (the forbidden sum
+$y+z+0=q$), so $\sigma_X\ge0$.
+(b) $Y$ is the disjoint union of $Y\cap[0,N-m_Y]$ (with $N-m_Y+1-P_Y$ elements), $Y\cap I_Y$, and the elements
+with deficit at most $N$ ($h_Y$ of them); likewise $Z$. As $|I_Y|=L_Y-2N+m_Y-1$,
+$y+z=L_Y-m_Z+1-P_Y-P_Z+h_Y+h_Z-d_X$, and $E_X=L_X-p+y+z$ (Lemma~\ref{lem:w8-ids}(b)) with $L_X+L_Y-p-m_Z=q$ gives
+the first identity. The second follows from $D_X=E_Y+E_Z-3-e_X$.
+(c) If $q\ge0$ the holes of $X$ in $[0,N-m_X]$ are the $q+1-s_X$ holes in $[0,q]$ and the $P^+_X$ holes above;
+if $q<0$ all holes exceed $q$. Summing, $\Sigma P=3(q+1)_+-\sum s_X+\sum P^+_X$, and $\sum\sigma_X=3(q+1)_+-2\sum
+s_X$.
+(d) The elements $L_Y-b\in Y$, $L_Z-c\in Z$ and $x=b+c-m_X$ satisfy $x+(L_Y-b)+(L_Z-c)=L_Y+L_Z-m_X=p+q$.
+\end{proof}
+
+\begin{lemma}[arithmetic progressions]\label{lem:w8-apeq}
+If $A,B\subseteq\ZZ$ are finite with $|A|,|B|\ge2$ and $|A+B|=|A|+|B|-1$, then $A$ and $B$ are arithmetic
+progressions with the same difference.
+\end{lemma}
+
+\begin{proof}
+Let $A=\{a_0<\dots<a_{k-1}\}$, $B=\{b_0<\dots<b_{l-1}\}$. Every monotone lattice path from $(0,0)$ to
+$(k-1,l-1)$ (steps $(1,0)$ or $(0,1)$) gives $k+l-1$ strictly increasing sums $a_i+b_j$, so the set of sums along
+it is all of $A+B$, and its $n$-th element is the $n$-th smallest element of $A+B$. Two paths that differ only at
+one corner, through $(i+1,j)$ resp.\ $(i,j+1)$, have the same $(i+j+2)$-th element, so
+$a_{i+1}+b_j=a_i+b_{j+1}$ for all $0\le i<k-1$, $0\le j<l-1$. Hence $a_{i+1}-a_i=b_{j+1}-b_j$ for all such $i,j$.
+\end{proof}
+
+\subsubsection{Sparse tips: a proper divisor is impossible}
+
+\begin{lemma}[a sparse high end with a common divisor]\label{lem:w8-highsparse}
+Suppose that, along the current sequence, there are integers $N$ with $N/W\to\infty$, $N/p\to0$, and an integer
+$d\ge2$ such that every element of $H_A\cup H_B\cup H_C$ is divisible by $d$ and the number $\eta$ of elements of
+these sets in $(N/2,N]$ is $o(W)$. This is impossible.
+\end{lemma}
+
+\begin{proof}
+Use the cut notation (valid for large $p$). Put $D^*_X=D_X+a$ and $F_X=(H_Y\cap[0,N/2])+(H_Z\cap[0,N/2])$,
+$f_X=|F_X|=h_Y+h_Z-1+\theta_X$; by Cauchy--Davenport in $\ZZ$, $\theta_X\ge-\eta$. If $s\in F_X$ and $s>D^*_X$,
+then $s-m_X>q+a\ge-1$ and $s-m_X\le N-m_X$, so by Lemma~\ref{lem:w8-cutid}(d) $s-m_X$ is a hole of $X$ exceeding
+$q$; distinct $s$ give distinct holes. The elements $s\le D^*_X$ of $F_X$ are multiples of $d\ge2$, at most
+$\lfloor D^*_X/2\rfloor+1$ of them. So $w_X:=\lfloor D^*_X/2\rfloor+1+P^+_X-f_X\ge0$. With $o_X=D^*_X\bmod2$,
+\begin{equation}\label{eq:w8-hs2}
+D^*_X=2U-2h_X-4+2\theta_X+2w_X+o_X-2P^+_X .
+\end{equation}
+Equating with Lemma~\ref{lem:w8-cutid}(b) ($D^*_X=D_X+a$), summing over $X$, and using (c),
+\begin{equation}\label{eq:w8-hs3}
+\sum_X\bigl(\beta_X+2\theta_X+2w_X+o_X+2P^+_X+2\sigma_X\bigr)+3a=3 .
+\end{equation}
+(Indeed the equation for $X$ reads $3h_X-U+3+2q+a=P_X+\Sigma P+\beta_X+2\theta_X+2w_X+o_X-2P^+_X$. Summing over
+$X$ and using $4\Sigma P=6(q+1)_++2\sum\sigma_X+4\sum P^+_X$ (by (c)),
+$\sum_X(\beta_X+2\theta_X+2w_X+o_X+2P^+_X+2\sigma_X)=9+6q+3a-6(q+1)_+$. If $q\ge-1$, then $a=0$ and the right side is
+$3$; if $q\le-2$, then $(q+1)_+=0$, $q=-1-a$, and the right side is $9-6-6a+3a=3-3a$.)
+
+\emph{Making the cut exact.} If $W$ is bounded along a subsequence, $\eta=0$ eventually. Otherwise let
+$W\to\infty$. In~\eqref{eq:w8-hs3} all terms are nonnegative except $2\theta_X\ge-2\eta$; so every term is
+$O(1+\eta)=o(W)$; in particular $a=o(W)$, i.e.\ $q\ge-o(W)$, and $\sigma_X,P^+_X=o(W)$. By (c),
+$P_X=(q+1)_+/2+o(W)$ (from $s_Y+s_Z=q+1-\sigma_X$ for the three pairs). Then the equation for $X$ gives
+$3h_X=U+o(W)$. By (b), $E_X\le h_Y+h_Z$ (as $P_Y+P_Z\ge(q+1)_+$ and $d_X\ge0$). Since $q\le KW_E$ and
+$q\ge-o(W)$, $W\le1+(K+1)W_E+o(W)$, so $W_E\ge W/(K+3)$ eventually; hence $U\ge W_E\ge W/(K+3)$ and
+$h_X\ge W/(3K+10)$ for every $X$. If an element $t\in H_Y\cap[0,N/2]$ exceeded $\max_XD^*_X$, then
+$t+(H_Z\cap[0,N/2])\subseteq F_X\cap(D^*_X,N]$ would give $P^+_X\ge h_Z-\eta\ge W/(3K+11)$, contradicting
+$P^+_X=o(W)$. So all elements of $H_A\cup H_B\cup H_C$ in $[0,N/2]$ are at most $\max D^*_X\le3W$, and
+replacing $N$ by $N'=2\lfloor N/4\rfloor$ we get a cut with $\eta=0$ (every element of $[0,N']$ is $\le3W<N'/2$).
+So we may assume $\eta=0$; then all terms of~\eqref{eq:w8-hs3} are nonnegative.
+
+\emph{The case $a=1$.} Then $q=-2$ and all other terms vanish: $\beta_X=\theta_X=w_X=o_X=P^+_X=0$; the low
+intervals $[0,N-m_X]$ are contained in $X$. The two expressions for $D^*_X$ give $h_X+U-4=2U-2h_X-4$, so all
+$h_X$ equal some $h$, $D^*_X=4h-4\ge1$, $h\ge2$. Now $F_X$ has $2h-1$ elements, all multiples of $d$ in
+$[0,4h-4]$ (as $P^+_X=0$); so $d=2$ and $F_X$ is the set of even numbers in $[0,4h-4]$. Then
+$\max H_Y+\max H_Z=4h-4$ for every pair, so $\max H_X=2h-2$ and $H_X=\{0,2,\dots,2h-2\}$ for every $X$. All $D_X$
+are equal, so all $L_X$ and all $m_X$ are equal, all $d_X=0$ and all sizes equal $R$; the interiors $X\cap I_X$
+are all equal to the complement in $I$ of the reflection $p+q-L-(\cdot)$ of the interior of any other set. So the
+three normalized sets coincide, i.e.\ the three sets of the extremal failure are translates of each other, of size
+$R$: this contradicts \ref{I:adm}.
+
+\emph{The case $a=0$.} Then $q\ge-1$, $q\ne0$ (as $0+0+0\not\equiv q$), and $\sum o_X\equiv\sum D_X\equiv1\pmod2$, so
+$\sum\sigma_X+\sum P^+_X\le1$. Some $f_X\ge3$: if $Z$ has maximal size, the pair $(X,Y)$ has three collisions
+(\ref{I:loss}), and the deficits of the summands of the larger sum of a collision add to at most $D_Z\le N/2$; so
+$F_Z$ contains three distinct values.
+
+\emph{(i) $\sum\sigma_X=\sum P^+_X=0$.} Then $P_X=(q+1)_+/2$ for every $X$ and, if $q>0$, the three sets
+$X\cap[0,q]$ coincide (each is the complement of the reflection in $q$ of any other). The two expressions give
+$D_X=h_X+U-3-\beta_X$ and $3h_X-U+1=\beta_X+2\theta_X+2w_X+o_X\ge0$. So the $h_X$ are all equal or of the form
+$h,h,h+1$, and $h\ge2$ (if the least count is $1$, the counts are $(1,1,1)$ or $(1,1,2)$ and every
+$|F_X|\le|H_Y|\,|H_Z|\le2$).
+
+If all equal $h$: $\theta_X=w_X=0$, $\beta_X+o_X=1$, $D_X=4h-4+o_X$. The $2h-1$ elements of $F_X$ are
+multiples of $d$ in $[0,D_X]$, so $d(2h-2)\le4h-3$, $d=2$, and $F_X$ is the set of even numbers in $[0,4h-4]$;
+as above $H_X=\{0,2,\dots,2h-2\}$ for every $X$. If all $D_X$ are odd, then all $\beta_X=0$: all sizes $R$, all
+$d_X=0$, all $L_X$ equal; two sets agree on $[0,q]$, above $q$ in the low interval (no holes), in the deficits,
+and in the interior (both are the complement of the reflection of the third); so they coincide, contradicting
+\ref{I:adm}. Otherwise exactly one $D_X$ is odd, $\beta_X=0$, $\beta_Y=\beta_Z=1$; so $x=R$, $d_Y=d_Z=0$,
+$y=z=R+1-d_X$, and $L_Y=L_Z$ ($D_Y=D_Z$). The sets $Y,Z$ agree on the low interval and the deficits, and in the
+interior both are the complement of the same reflection of $X\cap I_X$; so $Y=Z$. If $d_X=1$ they are translates of
+size $R$ (first correction); if $d_X=0$ they are translates of size $R+1=r+4$ and $x=R$, so $\delta_X=1$
+(second correction, $r\ge2$) and $x\ge R+1$ by \ref{I:adm}: a contradiction either way.
+
+If the counts are $h,h,h+1$ with $h_X=h+1$: for $Y,Z$ all of $\beta,\theta,w,o$ vanish and $D_Y=D_Z=4h-2$;
+$F_Y$, $F_Z$ have $2h$ elements, multiples of $d$ in $[0,4h-2]$, so $d=2$ and both are the even numbers of
+$[0,4h-2]$. Then $\max H_X+\max H_Z=\max H_X+\max H_Y=4h-2$, $\max H_X\ge2h$, $\max H_Y\ge2h-2$, so
+$\max H_Y=\max H_Z=2h-2$ and $H_Y=H_Z=\{0,2,\dots,2h-2\}$. As $\beta_Y=\beta_Z=0$, $e_Y=e_Z=0$ and all $d=0$;
+$L_Y=L_Z$; so $Y=Z$ of size $R$, contradicting \ref{I:adm}.
+
+\emph{(ii) $\sum\sigma_X+\sum P^+_X=1$.} By~\eqref{eq:w8-hs3}, all $\beta_X,\theta_X,w_X$ vanish and exactly one
+$o_X=1$; sizes are $R$ and all $d_X=0$. If $\sum\sigma_X=1$, then $q>0$ is even and the three $s_X$ are
+$q/2,q/2,q/2+1$ (as $s_X=\sum s-(q+1-\sigma_X)$); the two sets with $s=q/2$ satisfy $D_X=h_X+U-4$ and
+$3h_X-U=o_X$, the third $D_X=h_X+U-3$ and $3h_X-U=o_X-1$. If $\sum P^+_X=1$ (and $\sum\sigma=0$), the two sets with
+$P^+=0$ satisfy $D_X=h_X+U-4$, $3h_X-U=o_X$, and the third $D_X=h_X+U-5$, $3h_X-U=o_X-1$. In both cases the three
+numbers $3h_X-U\in\{-1,0,1\}$ are congruent modulo $3$ and sum to $0$, so all vanish and all $h_X=h$, $h\ge2$.
+For the two first sets $D_X=4h-4$, $P^+_X=0$ and $w_X=0$: $F_X$ consists of $2h-1$ multiples of $d$ in
+$[0,4h-4]$, so $d=2$ and $F_X$ is the set of even numbers of $[0,4h-4]$; as before all three $H$ equal
+$\{0,2,\dots,2h-2\}$. The two first sets agree on $[0,q]$ (if $\sum\sigma=1$, each is the complement of the
+reflection of the third; if $\sum\sigma=0$, all three agree there), above $q$ in the low interval (no holes), in the
+deficits, and in the interiors (equal $D$, so equal $L$, and $d=0$); so they coincide, with size $R$: a
+contradiction with \ref{I:adm}.
+\end{proof}
+
+\subsubsection{An empty interval followed by a full one is impossible}
+
+\begin{lemma}[an empty interval followed by a full one]\label{lem:w8-highgap}
+Suppose there are real numbers $0<\alpha_1<\alpha_2\le\alpha_3<\alpha_4<1/2$ such that every set $X$ has $o(p)$
+elements in $(\alpha_1p,\alpha_2p)$ and misses $o(p)$ integers of $(\alpha_3p,\alpha_4p)$. This is impossible.
+\end{lemma}
+
+\begin{proof}
+\emph{Interior slack and paths.} For a permutation $(X,Y,Z)$ and any integer $N$ as in the cut notation, call a
+\emph{slack position} of the pair $(Y,Z)$ an integer $w\in I_Y$ with $w\notin Y$ and $p+q-L_X-w\notin Z$; there
+are $d_X$ of them. If $y\in Y$, $t\in V_X$ and $y-t\in I_Y\setminus Y$, then $y-t$ is a slack position: if
+$z=p+q-L_X-(y-t)\in Z$, then $y+z+(L_X-t)=p+q$. We show: \emph{for $1\le t<\alpha p$ ($\alpha$ a fixed small
+number) with $t\in V_X$, at least $0.98t$ integers of $[\alpha_1p,\alpha_4p]$ are holes $y-t$ of $Y$ with $y\in
+Y$}, and \emph{if $t=\max H_X$ and $h_X\ge0.1t$, at least $t$ such holes are reached by steps in $H_X$ from
+elements of $Y$}. Choose a grid of blocks of $t$ consecutive integers. As $t=o(p)$ (or $t\le\alpha p$ with $\alpha$
+small), the intervals $(\alpha_1p,\alpha_2p)$ and $(\alpha_3p,\alpha_4p)$ contain $\gg p/t$ blocks each, and the
+number of blocks with more than $0.01t$ exceptional points (points of $Y$ in the first interval, holes in the
+second) is $o(p)/(0.01t)$, a vanishing proportion; so there are two consecutive \emph{good} blocks $F_1>F_2$
+(numbered downwards) in the second interval and two consecutive good blocks $E_1>E_2$ in the first. For a residue
+$\varrho$ modulo $t$ with its element of $F_2$ in $Y$ and its element of $E_1$ not in $Y$ (all but at most
+$0.02t$ residues), follow the chain from $F_2$ down to $E_1$ by steps $t$: the first element of the chain not in $Y$
+is a hole $y-t$ with $y\in Y$. Distinct residues give distinct holes: $0.98t$ holes.
+
+If $h_X\ge0.1t$ and some residue is \emph{defective} (its $F_2$ element is a hole, or its $E_1$ element is in
+$Y$), then $t\ge100$ (otherwise $0.01t<1$ and there are no exceptional points). For each defective residue
+$\varrho$ with $F_2$-element missing, choose a start $y_0\in F_1\cap Y$ with $y_0-j$ in residue $\varrho$ for some
+$j\in H_X\cap[1,t]$, in a non-defective residue, and not used before: the $h_X-1$ values of $j$ give $h_X-1$
+distinct residues $\varrho+j$, of which at most $0.01t$ are holes in $F_1$, at most $0.02t$ are defective, and at
+most $0.02t$ were used; as $h_X-1-0.05t>0$ a start exists. The path is $y_0$, $y_0-j$, then steps $t$ in residue
+$\varrho$. For each defective residue $\varrho$ whose $E_1$-element is in $Y$ we choose the end of the path first. For
+$j\in H_X\cap[1,t]$ let $e_j$ be the element of $E_2$ in the residue $\varrho-j$ modulo $t$; these $h_X-1$ elements are
+distinct, and $e_j+j\in[e_j+1,e_j+t]\subseteq E_2\cup E_1$ lies in the residue $\varrho$. Among the $h_X-1$ values of $j$, at
+most $0.01t$ have $e_j\in Y$ ($E_2$ is good), at most $0.02t$ have $e_j$ in a defective residue, and at most $0.02t$ have an
+$e_j$ that was already used as an end; as $h_X-1-0.05t>0$, some $j$ remains, and $j\ne t$, since $e_t$ lies in the defective
+residue $\varrho$. The path runs down the residue $\varrho$ by steps $t$ to $e_j+j$, which is the $E_1$-element or the
+$E_2$-element of $\varrho$ (in the second case one more step $t\in H_X$ leads from the first to the second), and then takes the
+step $j\in H_X$ to the hole $e_j$.
+
+The $t$ paths (one per residue) are vertex-disjoint. The path of a non-defective residue uses only positions of that residue
+in $F_2\cup\dots\cup E_1$. The path of a defective residue $\varrho$ uses positions of $\varrho$, plus possibly a start in $F_1$
+and an end in $E_2$, both in non-defective residues and not used by another path; so it meets neither the path of a
+non-defective residue nor that of another defective one. Each path goes from an element of $Y$ to a hole of $Y$ by steps in
+$H_X$, so it contains a hole $y-j$ with $y\in Y$, $j\in H_X$; these holes lie in $[\alpha_1p,\alpha_4p]$ and are
+distinct.
+
+\emph{Consequences.} (1) For a permutation $(X,Y,Z)$, the sets $Y$ and $p+q-L_X-Z$ are disjoint (a common
+element gives $y+z+L_X=p+q$) and lie in $J=[\min(0,-m_Y),\max(L_Y,L_Y-m_Z)]$ (as $p+q-L_X-L_Z=-m_Y$ and
+$p+q-L_X=L_Y-m_Z$). Call the integers of $J$ in neither set the \emph{global slack} of the pair; their number is at
+most $L_Y+|m_Y|+|m_Z|+1-y-z=D_Z+1+|m_Y|+|m_Z|-E_X\le10W$ (Lemma~\ref{lem:w8-ids}(b), $L_X+L_Y-p=D_Z$). A hole
+$y-t$ ($y\in Y$, $t\in V_X$) inside $J$ is global slack, by the same argument as above. Fix $\alpha>0$ with
+$3\alpha<\alpha_2-\alpha_1$ and $3\alpha<\alpha_4-\alpha_3$. For $t\in V_X\cap[1,\alpha p]$ the first paragraph gives
+$0.98t$ such holes in $[\alpha_1p,\alpha_4p]\subseteq J$ (the proportion of bad blocks tends to $0$ uniformly in
+$t\le\alpha p$, since there are at least three blocks in each interval and $o(p)/(0.01t)$ bad ones among $\gg p/t$). So
+$0.98t\le10W$: \emph{every element of $V_X\cap[0,\alpha p]$ is at most $11W$}, for every $X$ and large $p$. Let
+$N=\lfloor\sqrt{pW}\rfloor$; then $N/W\to\infty$, $N/p\to0$, the cut notation is valid for large $p$, and
+$\max H_X\le11W=o(N)$.
+
+(2) For the cut $N$: $d_X\ge h_X-1$, and $d_X\ge h_X$ if $H_X\ne[0,h_X-1]$. Indeed with $t=\max H_X$: if
+$t=0$ the claim is $d_X\ge0$; if $h_X<0.1t$ then $d_X\ge0.98t>h_X$; otherwise $d_X\ge t\ge h_X-1$, and
+$t\ge h_X$ unless $H_X=[0,t]$.
+
+\emph{The budget.} Put $\epsilon_X=d_X-h_X+1\ge0$ and
+$\beta'_X=e_X+\epsilon_Y+\epsilon_Z\ge0$. Then Lemma~\ref{lem:w8-cutid}(b) reads
+$E_X=2+q+h_Y+h_Z-h_X-P_Y-P_Z-\epsilon_X$ and
+\begin{equation}\label{eq:w8-hgA}
+D_X=1+2q+2h_X-P_X-\Sigma P-\beta'_X .
+\end{equation}
+Let $F_X=H_Y+H_Z$, $f_X=h_Y+h_Z-1+\theta_X$ ($\theta_X\ge0$), and $r_X=|X\cap[0,-m_X-1]|$ ($=0$ if
+$m_X\ge0$). By Lemma~\ref{lem:w8-cutid}(d), every $s\in F_X$ gives an integer $s-m_X\in[-m_X,N-m_X]$ not in $X$ (note
+$s\le2\max_V\max H_V\le22W\le N$ by (1));
+the integers of this interval not in $X$ number exactly $P_X+m_X+r_X$ (if $m_X\ge0$, the $m_X$ negative ones and
+the $P_X$ holes; if $m_X<0$, the holes in $[0,N-m_X]$ except the $|m_X|-r_X$ holes below $|m_X|$). So
+$P_X=f_X-m_X-r_X+\lambda_X$ with $\lambda_X\ge0$. Summing and using~\eqref{eq:w8-hgA}:
+\begin{equation}\label{eq:w8-hgB}
+\sum_X(\beta'_X+\theta_X+\lambda_X)+3\Sigma P-\sum_Xr_X=6+3q .
+\end{equation}
+Some $f_X\ge3$ (as in the proof of Lemma~\ref{lem:w8-highsparse}, using $D_X\le N$), so the $h_X$ are not all
+$1$.
+
+\emph{Positive $q$.} With $u_X=s_X-r_X=|X\cap[\max(0,q-D_X),q]|$ ($r_X=|X\cap[0,q-D_X-1]|$),
+\eqref{eq:w8-hgB} and Lemma~\ref{lem:w8-cutid}(c) give
+\begin{equation}\label{eq:w8-hgC}
+\sum_X\bigl(\beta'_X+\theta_X+\lambda_X+2\sigma_X+3P^+_X+u_X\bigr)=3 .
+\end{equation}
+(Indeed $3\Sigma P-\sum r_X=3(q+1)+2\sum\sigma_X+3\sum P^+_X+\sum u_X$.)
+
+If $\sum\sigma_X=0$, the sets $X\cap[0,q]$ all equal a set $S$ with $|S|=(q+1)/2$ whose reflection in $q$ is its
+complement in $[0,q]$; if $a,b\in S$ and $a+b\le q$ then $q-a-b\notin S$ (forbidden sum), so $a+b\in S$. Hence $1\notin
+S$ (else $q\in S$, but $0\in S$ forces $q\notin S$), so $q-1\in S$. Some $D_X\ge1$ (their sum is odd), so some
+$u_X\ge1$ and~\eqref{eq:w8-hgC} gives all $P^+_X=0$. By~\eqref{eq:w8-hgA}, $D_X=2h_X-1-\beta'_X$. Every $s\in F_X$
+is at most $D_X$ (otherwise $s-m_X>q$ is a hole above $q$), and $F_X$ misses $m_X+(X\cap[q-D_X,q])$
+(Lemma~\ref{lem:w8-cutid}(d)); so $f_X\le D_X+1-u_X$, i.e.\ $2h_X-h_Y-h_Z+1\ge\beta'_X+u_X+\theta_X$. If the $h$ are
+not all equal, a set with the least $h_X$ has $\beta'_X=u_X=0$ and $D_X=2h_X-1\ge1$, so $q-1\in X\cap[q-D_X,q]$ and
+$u_X\ge1$: a contradiction. So all $h_X=h\ge2$, and $1\ge\beta'_X+u_X+\theta_X$ for each $X$; $D_X\ge2h-2\ge2$, so
+$u_X\ge1$ ($q-1\in S$), whence $\beta'_X=\theta_X=0$, $u_X=1$, $D_X=2h-1\ge3$. If $q\ge3$, then $S\cap[q-3,q]=\{q-1\}$,
+so $2,3\in S$ and then $S\supseteq[2,q]$, $q\in S$: impossible. So $q=1$, $S=\{0\}$, and $X\cap[q-D_X,q]=\{0\}$; hence
+$F_X\subseteq[0,D_X]\setminus\{m_X\}=[0,2h-1]\setminus\{2h-2\}$, and $f_X=2h-1$ forces equality. But
+$|H_Y+H_Z|=|H_Y|+|H_Z|-1$ with $|H_Y|,|H_Z|=h\ge2$, so by Lemma~\ref{lem:w8-apeq} $H_Y+H_Z$ is an arithmetic
+progression; $[0,2h-3]\cup\{2h-1\}$ is not (it contains $0,1$ and misses $2h-2$). A contradiction.
+
+If $\sum\sigma_X=1$: then $q$ is even, the $s_X$ are $q/2,q/2,q/2+1$, and~\eqref{eq:w8-hgC} gives all $P^+_X=0$.
+By~\eqref{eq:w8-hgA}, $D_X=2h_X-2-\beta'_X$ for the two sets with $s_X=q/2$ and $D_X=2h_X-1-\beta'_X$ for the
+third; with $f_X\le D_X+1-u_X$ this gives $2h_X-h_Y-h_Z\ge\beta'_X+u_X+\theta_X$ for the first two and the same with
+$+1$ on the left for the third. If the $h$ are not all equal, the minimum is attained only at the third set (at a
+first set $X$, $2h_X\ge h_Y+h_Z$ forces equality), and then its inequality fails. So all $h_X=h\ge2$, and the first two
+sets have $u_X=\beta'_X=0$ and $D_X=2h-2\ge2$. Their common low part $S'=X\cap[0,q]$ is the complement of the
+reflection of $T=X_3\cap[0,q]$ ($X_3$ the third set). As $q-1,q-2\notin S'$ ($u_X=0$, $D_X\ge2$), $1,2\in T$. The
+set $S'$ contains no pair $\{a,q-a\}$ (forbidden sum $a+(q-a)+0$) and not $q/2$, and $|S'|=q/2$, so it contains exactly
+one element of each pair; hence $T=S'\cup\{q/2\}$. If $q=2$, then $q-2=0\notin S'$ is absurd. Otherwise $1\ne q/2$,
+so $1\in S'$, and for $t\in T$ with $t+1\le q$: $q-1-t\notin S'$ (forbidden sum $1+t+(q-1-t)$ with $1$ in one first
+set, $t\in X_3$, $q-1-t$ in the other first set), so $t+1\in T$. Hence $q\in T$: impossible ($q+0+0=q$).
+
+\emph{Negative $q$.} Now $m_X>0$, so $r_X=0$, and~\eqref{eq:w8-hgB} with nonnegative terms gives $q\in\{-1,-2\}$,
+$\Sigma P\le1$ and $\sum\beta'_X\le3$, hence $\sum\epsilon_X\le1$ (as $\sum\beta'_X\ge2\sum\epsilon_X$). From
+$f_X\le P_X+m_X$ and~\eqref{eq:w8-hgA}, $h_Y+h_Z-2h_X+\theta_X\le2+q-\Sigma P-\beta'_X\le1$. If some $h_X=1$, then
+$h_Y+h_Z\le3$, every $|F|\le2$, contradicting some $f\ge3$; so all $h\ge2$. By (2) above, a set with $H_X$ not an
+interval has $\epsilon_X\ge1$; so at most one such set, and then $\sum\beta'\ge2$ gives $\Sigma P=0$. For every $X$
+with $H_X=[0,h_X-1]$ there is $Y\ne X$ with $H_Y=[0,h_Y-1]$ and $P_Y=0$ (if $\Sigma P=1$ all $H$ are intervals and
+two sets have $P=0$; if $\Sigma P=0$, at least two $H$ are intervals). Then $Y\supseteq[0,N-m_Y]$, and the elements of $Y$ with deficit at most $N$ form the run
+$[L_Y-h_Y+1,L_Y]$, while $Y$ has no element in $[L_Y-N,L_Y-h_Y]$. By \ref{I:runs}, $Y$ has at least four runs
+(direction $1$): the run $R_0\ni0$, the top run, and \emph{intermediate} runs $R_1<\dots<R_k$, $k\ge2$, all with least
+elements in $I_Y$. Let $G_i$ be the gap of $Y$ just below $R_i$; it lies in $I_Y$ and has length $\ge1$. Since $Y$
+has $(\alpha_4-\alpha_3)p-o(p)>0$ elements in $(\alpha_3p,\alpha_4p)$, the highest intermediate run lies above
+$\alpha_3p$, so the $(\alpha_2-\alpha_1)p-o(p)$ holes of $Y$ in $(\alpha_1p,\alpha_2p)$ lie in $G_1\cup\dots\cup G_k$
+(they lie above $R_0$, which ends below $\alpha_2p$, and below the highest intermediate run). Subtracting
+$1,\dots,h_X-1$ (elements of $H_X$) from the least element of $R_i$ reaches $\min\{|G_i|,h_X-1\}$ holes in $G_i$, all
+slack positions. If some $|G_i|\ge h_X-1$, this gives at least $(h_X-1)+1$ slack positions (another gap gives at least
+one); otherwise it gives $\sum|G_i|\ge h_X$ of them (as $h_X\le11W+1=o(p)$). So $d_X\ge h_X$, i.e.\ $\epsilon_X\ge1$.
+This holds for at least two sets $X$, contradicting $\sum\epsilon_X\le1$.
+\end{proof}
+
+\subsubsection{The sparse case}
+
+\begin{proposition}\label{prop:w8-sparse}
+If the high end is sparse, then $|X\triangle[0,\lfloor p/4\rfloor]|=o(p)$ for every set.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be as in Lemma~\ref{lem:w8-S3profiles}(d). Let $\Delta_p$ be the set of residues modulo $g$ of the elements of
+$H_A\cup H_B\cup H_C$ ($H_X=V_X\cap[0,N]$), and $d_p=\gcd(\{g\}\cup\Delta_p)$. If $d_p\ge2$ along a subsequence,
+every element of the $H_X$ is divisible by $d_p\ge2$ ($d_p\mid g$), and Lemma~\ref{lem:w8-highsparse} gives a
+contradiction. So eventually $\Delta_p$ generates $\ZZ/g\ZZ$; pass to a subsequence on which $\Delta_p=\Delta$ is
+constant.
+
+Let $\tau\in\Delta$, realized by elements $u_p\in V_X$, $u_p\le N=o(p)$, and let $\rho$ be a residue with an open
+interval $I\subseteq U_\rho$. For all but $o(p)$ integers $b\equiv\rho$ of $pI$, $b\in V_Y$, and then
+$Q-b-u_p\notin V_Z$ (triple condition). So $V_Z$ has $o(p)$ elements $\equiv Q-\rho-\tau$ in $Q-u_p-pI$, and as
+$u_p=o(p)$, $U_{Q-\rho-\tau}\cap(1/2-I)$ is null; by Proposition~\ref{prop:w8-S2}(b), $U_{\rho+\tau}\supseteq I$. So
+$U_\rho\subseteq U_{\rho+\tau}$ (both are closures of their interiors), hence
+$U_\rho\subseteq U_{\rho+\tau}\subseteq\dots\subseteq U_{\rho+g\tau}=U_\rho$ and $U_{\rho+\tau}=U_\rho$. As $\Delta$
+generates $\ZZ/g\ZZ$, all $U_\rho$ equal one set $U$. Since $|V_X\cap[0,Q]|=x-O(W)$, $|U|=\lim x/p=1/4$; and
+$U\cup(1/2-U)=[0,1/2]$ with null intersection.
+
+In original coordinates $X=L_X-V_X$ and $L_X/p\to1/2$, so for every interval $I$ the proportion of $X$ in $pI$ tends to
+$|U'\cap I|$ with $U'=1/2-U$ (in each residue modulo $g$, and hence in total). If $U'\ne[0,1/4]$, then
+($|U'|=1/4$, $U'$ is the closure of its interior) $U'$ contains an open interval $J\subseteq(1/4,1/2)$ and misses an
+open interval $E\subseteq(0,1/4)$; shrinking them, Lemma~\ref{lem:w8-highgap} applies with $(\alpha_1,\alpha_2)=E$,
+$(\alpha_3,\alpha_4)=J$, a contradiction. So $U'=[0,1/4]$, which is the claim.
+\end{proof}
+
+\subsubsection{A dense end has index at most three}
+
+\begin{lemma}[the index of a dense end]\label{lem:w8-densefour}
+Let $N$ be an integer as in the cut notation with $\max_X(D_X+a)\le N$ (where $a=(-1-q)_+$),
+and suppose all elements of $H_A\cup H_B\cup H_C$ are divisible by an integer $h\ge2$. Then $h\le3$; and if
+$h=3$, every $x\in X$ with $\max(0,q+1)\le x\le N-m_X$ has $m_X+x\not\equiv0\pmod3$, for every set $X$.
+\end{lemma}
+
+\begin{proof}
+Put $\sigma_X=(q+1)_+-|X_Y|-|X_Z|$ with $X_V=V\cap[0,q]$ (so $\sigma$ is as in the cut notation), let $P^+_X$ be the
+number of holes of $X$ in $[\max(0,q+1),N-m_X]$, and $g_X=\sigma_X+d_X$ (interior slack with this $N$; the low
+interval $[0,N-m_X]$ contains $[0,q]$ as $N\ge D_X$). As in Lemma~\ref{lem:w8-cutid}(b),
+\[
+E_X=-a+(h_Y-P^+_Y)+(h_Z-P^+_Z)-g_X ,
+\]
+(the low parts of $Y,Z$ have $(q+1)_+-\sigma_X+(N-m_Y+1-(q+1)_+-P^+_Y)+(N-m_Z+1-(q+1)_+-P^+_Z)$ elements, and
+$q+1-(q+1)_+=-a$). Write $D_X+a=hu_X+o_X$ with $0\le o_X<h$, $U=\sum u_X$, $B=\lfloor N/h\rfloor$. Let $C_X$ be
+the set of $j\in[0,B]$ with $hj\notin H_X$, $F_X$ the set of $j$ with $u_X<j\le B$ and $hj-m_X\in X$, and $b_X$ the
+number of holes $x$ of $X$ in $[\max(0,q+1),N-m_X]$ with $m_X+x\not\equiv0\pmod h$. The integers $m_X+x$ for $x$ in
+that interval fill $(D_X+a,N]$, so $h_X=B+1-|C_X|$ and $P^+_X=B-u_X-|F_X|+b_X$. If $j\in F_X$, then $hj\notin H_Y$
+(else $(hj-m_X)+(L_Y-hj)+(L_Z-0)=p+q$) and $hj\notin H_Z$: $F_X\subseteq C_Y\cap C_Z$. Put
+$z_X=|C_X|+b_X-|F_X|$ and $Z_0=\sum z_X\ge0$; then $E_X=2-a+u_Y+u_Z-z_Y-z_Z-g_X$ and, from
+$D_X=E_Y+E_Z-3-e_X$,
+\begin{multline}\label{eq:w8-df1}
+(h-1)u_X-U+z_X+Z_0+g_Y+g_Z+e_X+o_X=1-a,\\ (h-4)U+4Z_0+2\textstyle\sum g_X+\sum e_X+\sum o_X=3-3a .
+\end{multline}
+If $X$ has maximal size, the pair $(Y,Z)$ has three collisions (\ref{I:loss}), whose larger sums have summands with
+deficits adding to distinct values in $[0,D_X]$, all multiples of $h$; so $D_X\ge2h$ and $u_X\ge2$. If $e=0$ all
+sizes are maximal and $U\ge6$; otherwise $e\ge2$; so $U+e\ge4$. For $h\ge5$,~\eqref{eq:w8-df1} gives $U+e\le3$: a
+contradiction.
+
+Let $h=4$. Then $Z_0=0$; as $\sum|F_X|\le\sum|C_X|$ (each $F_X\subseteq C_Y$), all $b_X=0$ and
+$\sum|C_X|=\sum|F_X|$; with $F_X\subseteq C_Y$ and $F_X\subseteq C_Z$ for all $X$ this forces all six sets equal. They
+are empty: otherwise let $j$ be their least element; $j>\max u_X\ge2$, so $1,j-1\notin C_Y,C_Z$, and
+$4+4(j-1)=4j$ with $4\in H_Y$, $4(j-1)\in H_Z$, contradicting $j\in F_X$. So $z_X=0$, and with
+$v_X=g_Y+g_Z+e_X+o_X$: $3u_X-U+v_X=1-a$, $\sum v_X=3-3a$. If $a=1$ all $v_X=0$. If $a=0$, the $v_X$ are congruent
+modulo $3$ with sum $3$: $(1,1,1)$ or a permutation of $(3,0,0)$. In the latter case, $v_Y=v_Z=0$ give all $g_X=0$,
+$e_Y=e_Z=o_Y=o_Z=0$, $u_Y=u_Z$, so $D_Y=D_Z$. In the case $(1,1,1)$, $\sum o_X$ is odd ($\sum D_X$ is odd, $a=0$): if
+it is $3$, all $g,e$ vanish and all $D$ are equal; if it is $1$, say $o_X=1$, then $g_Y=g_Z=e_X=0$,
+$e_Y=e_Z=1-g_X$, and $u_Y=u_Z$, $D_Y=D_Z$. In all cases, for suitable labels, $D_Y=D_Z$, $g_Y=g_Z=0$, and either
+$e_Y=e_Z=0$, or $e_X=0$ and $e_Y=e_Z=1$. Then $L_Y=L_Z$, $m_Y=m_Z$; $H_Y=H_Z=\{0,4,\dots,4B\}$; the low parts above
+$q$ agree (both consist of the $x$ with $m_Y+x\not\equiv0\pmod4$, as $F=\emptyset$, $b=0$); the parts in $[0,q]$
+agree ($\sigma_Y=\sigma_Z=0$: both are the complement of the reflection of $X\cap[0,q]$); the interiors agree
+($d_Y=d_Z=0$ and equal reflections). So $Y=Z$, contradicting \ref{I:adm} (first correction if $e_Y=e_Z=0$; second
+correction at $X$ if $x=R$, $y=z=R+1$).
+
+Let $h=3$ and suppose some $F_X\ne\emptyset$. With $v_X$ as above,~\eqref{eq:w8-df1} gives
+\begin{equation}\label{eq:w8-df3}
+2u_X=3Z_0-z_X+v_Y+v_Z-2+2a .
+\end{equation}
+As $z_Y+z_Z\ge(|C_Z|-|F_Y|)+(|C_Y|-|F_Z|)\ge0$, $z_X\le Z_0$; with $t=\min u_X$,~\eqref{eq:w8-df3} gives
+$Z_0\le t+1-a$. Suppose $F_Y\ne\emptyset$ (so $B\ge t+1$). For $j\in F_Y$ and $i\le t+1$ with $3i\in H_Z$, the index
+$j-i\in[0,B]$ lies in $C_X$ ($3j-m_Y\in Y$, $L_Z-3i\in Z$, $L_X-3(j-i)$ would complete $p+q$). By the integer
+Cauchy--Davenport inequality, $|C_X|\ge|F_Y|+(t+2-c_Z(t+1))-1$, where $c_Z(t+1)=|C_Z\cap[0,t+1]|$. As
+$F_X\subseteq C_Z\cap(t,B]$, $|C_Z|\ge|F_X|+c_Z(t+1)-1[t+1\in F_X]$; and $|C_Y|\ge|F_Z|$. Hence
+$Z_0\ge\sum(|C|-|F|)\ge t+1-1[t+1\in F_X]$, and, exchanging $X,Z$, $Z_0\ge t+1-1[t+1\in F_Z]$. If $Z_0\le t$,
+then $t+1\in F_X\cap F_Z$, and repeating with $X$ in place of $Y$, $t+1\in F_Y$; then all $u_V\le t$, so all
+$u_V=t\ge2$ (a set of maximal size has $u\ge2$). For two sets $V,V'$, $3(t+1)\notin H_V+H_{V'}$ (it is in $F$ of the
+third), so for each $i\in[1,t]$, $i\in C_V$ or $t+1-i\in C_{V'}$: $c_V(t)+c_{V'}(t)\ge t$, and summing over the three
+pairs, $\sum_Vc_V(t)\ge3t/2$. But $Z_0\ge\sum_V(c_V(t)+|C_V\cap(t,B]|-|F_V|)\ge\sum_Vc_V(t)$, as $F_Y\subseteq
+C_X\cap(t,B]$ etc. So $3t/2\le Z_0\le t$: impossible. Hence $Z_0=t+1$ and $a=0$. Let $u_X=t$; equality
+in~\eqref{eq:w8-df3} with $z_X\le Z_0$ forces $z_X=Z_0$, $v_Y=v_Z=0$, $z_Y+z_Z=0$. So $e_Y=e_Z=0$ ($X$ has maximal
+size, $t\ge2$), $C_Y=F_Z$, $C_Z=F_Y$, $b_Y=b_Z=0$. Order $Y,Z$ with $|F_Y|\ge|F_Z|$; then $F_Y\ne\emptyset$ (else
+$C_Y=C_Z=\emptyset\supseteq F_X$ and all $F$ are empty). Let $s=\min F_Y$; the indices $0,\dots,s-1$ are not in
+$C_Z=F_Y$, so $F_Y-\{0,\dots,s-1\}\subseteq C_X$ gives $|C_X|\ge|F_Y|+s-1$, and as $|F_X|\le|C_Y|=|F_Z|\le|F_Y|$,
+$t+1=z_X\ge s-1\ge u_Y$. But $z_Y=|F_Z|-|F_Y|\le0$, so~\eqref{eq:w8-df3} for $Y$ gives $2u_Y\ge3(t+1)-2=3t+1$, so
+$u_Y>t+1$ for $t\ge2$: a contradiction. So all $F_X$ are empty, which is the last assertion.
+\end{proof}
+
+\subsubsection{The dense case}
+
+Assume the high end is dense of index $h$ (Lemma~\ref{lem:w8-S3profiles}(c)), and let $k_0$ be as there.
+Lemma~\ref{lem:w8-densefour} applies with $N=\lfloor p/k_0\rfloor$ (for large $p$; we may take $k_0\ge9$, so that
+$N\le\min L_X/4$, and $D_X+a=o(p)$), so $h\in\{2,3\}$. As $h\nmid Q$, the residue class of $Q$ is not in $H$.
+
+\begin{lemma}\label{lem:w8-Qclass}
+For every $\rho\equiv Q\pmod h$, $U_\rho$ is null; every element $v\in V_X$ with $v\equiv Q\pmod h$ satisfies
+$v\ne Q$, and for every sequence of such elements, $v/p\to1/2$.
+\end{lemma}
+
+\begin{proof}
+If $\rho\equiv Q$ then $Q-\rho\in H$, $U_{Q-\rho}=[0,1/2]$, and Proposition~\ref{prop:w8-S2}(b) makes $U_\rho$ null.
+$v=Q$ would give $Q+0+0=Q$. If $v\equiv Q$, $v\le(1/2-c)p$ along a subsequence, then $Q-v\in H$ (mod $g$),
+$Q-v\ge cp-o(p)$, and $Q-v=b+c'$ with $b\in V_Y$, $c'\in V_Z$ in residues of $H$ has $\gg p$ solutions minus $o(p)$
+exceptions (both profiles are $[0,1/2]$ on $H$); this gives the forbidden sum $v+b+c'=Q$.
+\end{proof}
+
+\paragraph{Index two.} Let $h=2$; $Q$ is odd, all elements of $V_X$ in $[0,p/k_0]$ are even, the even residues have
+profile $[0,1/2]$ and the odd ones are null. Let $M_X$ be the largest even element of $V_X$; $M_X=Q+o(p)$ (the even
+profile is $[0,1/2]$ and $M_X\le L_X=Q-m_X$). Every $V_X$ has an odd element. Otherwise the residues $2^{-1}(M_X-V_X)$ lie in $[0,M_X/2]$; as
+$2^{-1}(M_X-V_X)$ is a translate of $2^{-1}X$, $\operatorname{diam}_2X=\operatorname{diam}_1(2^{-1}X)\le
+M_X/2=p/4+o(p)$, while for another set $Y$ the residues $2^{-1}(M_Y-V_Y)$ lie in $[0,p/2+o(p)]$ (see below), so
+$\operatorname{diam}_2Y\le p/2+o(p)$; this contradicts \ref{I:diam} for $d=2$.
+
+Define, for each set $X$, $X'$ as the set of least nonnegative residues of $2^{-1}(M_X-V_X)$, where $2^{-1}=(p+1)/2$.
+An even $v\in V_X$ gives $(M_X-v)/2\in[0,M_X/2]$; an odd $v$ gives $(M_X+p-v)/2$, and odd elements satisfy
+$v=Q+o(p)$ (Lemma~\ref{lem:w8-Qclass}), so these lie in $[p/2-o(p),p/2+o(p)]$. Hence $X'$ consists of a part
+$X'_0\subseteq[0,p/4+o(p)]$ which misses $o(p)$ integers of $[0,M_X/2]$, and a nonempty part of $o(p)$ elements
+within $o(p)$ of $p/2$. Its largest cyclic gap is the one above its maximum $L'_X=p/2+o(p)$ (length $p/2-o(p)$; all
+other gaps have length at most $p/4+o(p)$), so $\ell_1(X')=L'_X+1$, $0\in X'$, $L'_X\in X'$.
+
+Since $X'=2^{-1}(M_X-L_X)+2^{-1}X$ (residues), $(A',B',C';\bar q')$ with
+$\bar q'=2^{-1}\bigl(\sum M_X-\sum L_X+\bar q\bigr)$ is a normalized failure from the same extremal failure
+(Definition~\ref{def:w8-norm}, with the unit $2^{-1}u$). Its sets satisfy $(\neg\mathrm H)$ with
+$\varepsilon'_p\to0$ (diameters $L'_X=p/2+o(p)$). In high coordinates the forbidden sum is $Q$, so
+$\bar q'\equiv2^{-1}(\sum M_X-Q)$; as $\sum M_X-Q$ is odd, $q'=(\sum M_X-Q-p)/2$ is an integer lift, and
+$q'=(3Q-Q-p+o(p))/2=o(p)$ (as $Q=p/2+o(p)$). By Stage~1(a),(b) and Proposition~\ref{prop:w8-endpoint} applied to these
+normalized failures, with $P'=p/2+o(p)$: if $q'>0$ the least nonnegative lift is $q'\in(0,P')$ and
+$\min(q',P'-q')=q'$; if $q'<0$ it is $p+q'\in(P',p)$ and $\min(p+q'-P',-q')=-q'$; in both cases $|q'|\le K'W'_E$ for a
+constant $K'$ of the sequence. So the new normalized failures satisfy (a)--(c) of Stage~1, without reversal, and
+$|X'\triangle[0,\lfloor p/4\rfloor]|=o(p)$ for every set. This is the conclusion of Stage~3.
+
+\paragraph{Index three.} Let $h=3$; so $3\mid g$, $3\nmid Q$. Put $\rho\equiv Q$ and $\lambda\equiv-Q\pmod3$
+($\rho,\lambda\ne0$, $\rho\ne\lambda$ as $2Q\not\equiv0$). The profiles depend only on the residue modulo $3$: for
+$\tau\in H$ there are elements $u_p\in V_X$, $u_p\equiv\tau$, $u_p=o(p)$ (the profile of $\tau$ is $[0,1/2]$), and the
+argument of Proposition~\ref{prop:w8-sparse} gives $U_{\sigma+\tau}=U_\sigma$. Write $U^{(0)}=[0,1/2]$, $U^{(\lambda)}$,
+$U^{(\rho)}$. By Lemma~\ref{lem:w8-Qclass}, $U^{(\rho)}$ is null. Since $Q-\lambda\equiv\lambda$,
+$U^{(\lambda)}\cup(1/2-U^{(\lambda)})=[0,1/2]$ with null intersection; by Lemma~\ref{lem:w8-S3profiles}(a) with the
+residue $0$, if $U^{(\lambda)}$ contains an open interval $I$, it contains $(\inf I,1/2)$; so
+$U^{(\lambda)}=[1/4,1/2]$. Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item there are $o(p)$ elements $\equiv\rho$, all at $Q+o(p)$, none equal to $Q$ (Lemma~\ref{lem:w8-Qclass});
+\item every sequence of elements $v\equiv\lambda$ satisfies $\liminf v/p\ge1/4$: if $v\le(1/4-c)p$, then
+$Q-v\equiv\lambda$ and $Q-v=b+c'$ with $b\equiv\lambda$ in $[p/4,Q-v]$ and $c'\equiv0$ has $\gg p$ solutions with
+$b\in V_Y$, $c'\in V_Z$, a forbidden sum;
+\item at least two sets have elements $\equiv\rho$. Otherwise two sets $Y,Z$ consist of elements $\equiv0,\lambda$;
+take $k\in\{1,2\}$ with $k\lambda\equiv p\pmod3$ ($3\nmid p$) and $\phi(v)=kv-p\cdot1[v\equiv\lambda]$ on $V_Y$ and
+$V_Z$. If $b+c=b'+c'$, the residue of the sum modulo $3$ determines the number of summands $\equiv\lambda$
+($0,\lambda,2\lambda$ distinct), so the $\phi$-sums agree. If $b+c=b'+c'+p$, then $b'+c'\le L_Y+L_Z-p=D_X$, so
+$b',c'=O(W)=o(p)$ are $\equiv0$ (Lemma~\ref{lem:w8-S3profiles}(c)), and $b+c\equiv p$ forces exactly $k$ summands
+$\equiv\lambda$ (as $b+c\equiv j\lambda$ with $j$ that number); so $\phi(b)+\phi(c)=k(b+c)-kp=\phi(b')+\phi(c')$.
+Conversely equal $\phi$-sums give congruent sums ($\phi(v)\equiv kv$, $k$ a unit). This contradicts \ref{I:iso}
+(applied to $V_Y,V_Z$, i.e.\ to the reversal).
+\item $q>0$, and every element $v\equiv\rho$ of $V_X$ satisfies $0\le L_X-v\le q-1$. Indeed take
+$N=\lfloor p/k_0\rfloor$ in Lemma~\ref{lem:w8-densefour} ($h=3$): $x=L_X-v\in X$ has
+$m_X+x=Q-v\equiv0\pmod3$, and $|x|=|Q-v-m_X|=o(p)$, so $x\le N-m_X$; hence $x<\max(0,q+1)$.
+As $x\ge0$, $q\ge0$, hence $q>0$, and $x\ne q$ ($q+0+0=q$).
+\end{enumerate}
+
+\begin{lemma}[three residues]\label{lem:w8-threeres}
+The configuration (i)--(iv) is impossible.
+\end{lemma}
+
+The proof of Lemma~\ref{lem:w8-threeres} is written in Section~\ref{sec:w8b-three}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:w8-S3}]
+If the high end is sparse, Proposition~\ref{prop:w8-sparse}. If it is dense, its index is $2$ or $3$; index two is
+reduced to the conclusion by halving (with new normalized failures satisfying (a)--(c) of Stage~1), and index
+three is impossible by Lemma~\ref{lem:w8-threeres}.
+\end{proof}

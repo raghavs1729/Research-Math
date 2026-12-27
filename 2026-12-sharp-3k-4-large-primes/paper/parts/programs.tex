@@ -1,0 +1,142 @@
+% Section 8: programs and finite certificates.
+\section{Programs and finite certificates}\label{sec:programs}
+
+This section lists every computation cited in the paper: what it computes, the exact statement it certifies, where the program
+is, how long it runs, and whether an independent program checked the same statement. Paths are relative to the folder of the
+paper: \texttt{code/} holds the checks of the introduction, \texttt{programs/} the programs of entries~(I4), (B1), (B2), (C9) and~(C10), and
+\texttt{parts/code/\textit{part}/} the programs of the separate parts,
+each with its output in a file named after it with extension \texttt{.out} (for a control run or a run with arguments, with a suffix). The independent programs were written by readers of
+the proofs from the statements alone, without the author's programs; they are kept with the readers' reports, not with the paper. All
+arithmetic is exact (integers or rationals) unless said otherwise. Run times marked \emph{measured} were measured on one run on a machine
+with four cores carrying four such jobs at once, so they are approximate; the others are those recorded with the programs.
+
+\emph{Which computations are part of a proof.} In Step~\ref{C:half}, the certificates of Proposition~\ref{prop:runs3}, entries~(C1) and~(C2)
+below, are used in the proof: they establish Lemmas~\ref{lem:w9-pair3} and~\ref{lem:w9-run3-cert}. In the proof of Theorem~A, one finite
+linear-algebra statement, entry~(A1), is used in Lemma~\ref{lem:w2-tri1}(c). Entry~(C3) is a random check of the enumeration rules of~(C1)
+and~(C2): that the enumerations are complete rests on the agreement of those rules, described in Appendix~\ref{sec:w9-programs}, with the
+definitions of the classes, not on this check. Entry~(C4) is a test of the two-run lemma, which is proved in the text
+(Section~\ref{sec:w9-torus}). Every other computation listed here checks an example, a statement that is also proved in the text, or a claim that
+no proof uses.
+
+\subsection{Introduction and examples}
+\begin{enumerate}[label=(I\arabic*),leftmargin=2.5em]
+\item \emph{Example~\ref{ex:G6}.} For every prime $p=4r+11\le400$: $|A|=r+4$, $|2A|=p-r-3$, $|C|=r+3$, and the shortest progression containing
+$A$ has $2r+7$ terms. Program \texttt{code/exceptions.py} (Python, rational arithmetic; \texttt{python3 exceptions.py}), function
+\texttt{example6}. Measured: the whole program runs in $0.15$ seconds. No independent program.
+\item \emph{Examples~\ref{ex:three}, \ref{ex:periodic}, \ref{ex:two}.} Translation periods, the measure and the components of $A+B$, the shortest
+arcs containing $dD$ for $d=1,\dots,6$ ($\frac{43}{20},\frac52,\frac{69}{20},\frac{12}5,3,\frac{18}5$), the set $C$ of Example~\ref{ex:two}, and
+the absence of a good multiplier $d\le2/w+1$. Same program (\texttt{report}, \texttt{best\_multiplier}). For the periodic example the program
+takes $C$ equal to the given set and does not recompute it from $A+B$. Examples~\ref{ex:three} and~\ref{ex:periodic} are rechecked on cell grids by
+\texttt{parts/code/w7/circle\_checks.py} (\texttt{named\_examples}).
+\item \emph{The example on $\TT_{10}$} (Section~\ref{sec:sharpness}): masses one, $\mu(A+B)=3$, two components, and no multiplier. Same program
+(\texttt{ratio\_example}).
+\item \emph{The census of exceptions at $N=4$} (Section~\ref{sec:sharpness}). An illustration: no proof uses it. The program runs over all pairs
+$A,B$ of unions of arcs of $\TT_4$ of measure one, with endpoints in $\frac1g\ZZ$ and $\mu(A+B)=3$, puts $C=-\cl(\TT_4\setminus(A+B))$, and
+tests all multipliers $h\le2g$ (a component has length at least $1/g$). Ranges: all pairs for $3\le g\le8$; all pairs in which $A$ and $B$
+have at most four components for $9\le g\le12$; at most three components for $13\le g\le16$. Trios $\{A,B,C\}$ are counted up to translations
+of the three sets, a common reflection, and order. For $g=3,\dots,8$ there are $0,0,3,3,7,8$ exceptional classes. Those with counts $(3,3,3)$ number
+$0,0,3,3,6,6$ for $g=3,\dots,8$ and $13,11,17,19,25,25,37,33$ for $g=9,\dots,16$, and in each the three sets are translates of one another; those
+with counts $(2,2,3)$ number $1,2$ for $g=7,8$ and $1,4,4,4,7,9,7,13$ for $g=9,\dots,16$, and in each the two sets with two components are translates
+of one another. There are no others, and none is periodic. (Example~\ref{ex:periodic} is outside the search: its
+sets have six components, and its endpoints are not in $\frac1g\ZZ$ for $g\le8$.) Program \texttt{programs/census\_quarter.cpp} (C\texttt{++}, integer arithmetic), run by
+\texttt{sh census\_quarter.sh > census\_quarter.out}. Measured: two minutes on four cores. Independent check: an earlier census of pairs with
+$\ell/m+\ell/n<3$ recorded $5{,}256$ exceptions with counts $(2,3)$ for $g=8,10,12,14,16$; it printed each class $12g$ times ($4g$ rotations of
+$B$ and three labels of its first arc), and $5{,}256=12\,(8\cdot2+10\cdot4+12\cdot4+14\cdot9+16\cdot13)$ is the present count. Another figure,
+$7{,}920$, was the total of six output files of that census, for $g=8,10,12,14$ and counts $(2,3)$ and $(3,3)$, three of which are also in the
+first figure; so the two do not contradict each other.
+\end{enumerate}
+
+\subsection{Theorem A}
+\begin{enumerate}[label=(A\arabic*),leftmargin=2.5em]
+\item \emph{Serre ideal} (proof of Lemma~\ref{lem:w2-tri1}(c)). In the free associative algebra on $a_1,a_2,a_3$, each of the six elements
+$[b_i,[b_i,b_j]]$ lies in the two-sided ideal generated by the six elements $[a_i,[a_i,a_j]]$; one multidegree of total degree six, $60$ words, the
+ideal of rank $44$ there. Program \texttt{parts/code/w2/serre\_check.py} (Python, rational arithmetic). Measured: $0.32$ seconds. Independent
+program: a reader's elimination over $\mathbb Q$ found the same rank $44$ and the six memberships, and, as controls, that $[b_i,b_j]$ and
+$b_ib_jb_i$ are not in the ideal. (A further reader computed, modulo the prime $32003$, the dimensions of the enveloping algebra of the algebra
+of Theorem~\ref{thm:Q1} in all $52$ multidegrees of total degree at most nine up to permutation, and found them equal to the
+Poincar\'e--Birkhoff--Witt counts for $\mathfrak n$, as Theorem~\ref{thm:Q1} predicts.)
+\item \emph{Tests of Part I by a reader} (not used in proofs; ranks modulo a large prime, which certify lower bounds): Theorem~\ref{thm:rk} on
+$840$ random strict trios ($r=k+1$, $j=0$ every time) and on Example~\ref{ex:three} scaled to $\TT$ ($r=k+2$, $j=1$); the unitary monodromy of
+Lemma~\ref{lem:unitarymono}; Proposition~\ref{prop:dimlower}; the kernel equation and~\eqref{eq:response}; Lemma~\ref{lem:span} ($9{,}520$
+configurations); the minors of Lemma~\ref{lem:cheb} for $Q=5,7$; Lemmas~\ref{lem:matroid}, \ref{lem:schur2} and~\ref{lem:pfid}. A second reader
+tested Lemmas~\ref{lem:w2-inputs}, \ref{lem:w2-response}, \ref{lem:w2-product}, the tangency, the exponent window of Lemma~\ref{lem:w2-window},
+Lemma~\ref{lem:w2-focalroots} (in $60$-digit floating point, not exact) and the logarithmic equations on models. Every test held and every
+control failed. The program \texttt{parts/code/w1/span\_lemma\_test.py} tests Lemma~\ref{lem:span} on $48{,}726$ further
+configurations (measured: $53$ seconds).
+\end{enumerate}
+The three algebraic inputs of Appendix~\ref{sec:alg-inputs} are proved without computation; a reader's programs checked the module dimensions
+behind Theorem~\ref{thm:Q2} and the nilpotency orders in Proposition~\ref{prop:Q3} on explicit matrices.
+
+\subsection{Theorem \texorpdfstring{B$'$}{B'}}
+\begin{enumerate}[label=(B\arabic*),leftmargin=2.5em]
+\item \emph{Ranks on the examples} (the note after Theorem~\ref{thm:w3-rank}). An illustration: no proof uses it. With $p_H=\dim D-2r$, the
+values $(r,k,j,p_H)$ are $(4,2,1,1)$ on Example~\ref{ex:three}, $(8,6,1,2)$ on Example~\ref{ex:periodic} and $(3,1,1,1)$ on
+Example~\ref{ex:two}. For all pairs $(A,B)$ with endpoints in $\frac1g\ZZ$, $g=4,5$, and $\mu(A+B)=3$, up to translations: on every trio satisfying
+the hypotheses of Theorem~B$'$ ($21$ and $240$), $r=k+1$, $j=0$ and $p_H\ge2$; on every exceptional trio ($0$ and $6$, all of three translates with
+three components), $r=k+2$, $j=1$ and $p_H=1$, and the same values of $r-k$, $j$ and $p_H$ are found for the
+exceptional trios with $A=B$ at $g=6,7$ (at $g=7$ two of them have counts $(2,2,3)$). Ranks are taken at random points
+modulo $2^{31}-1$, so they are lower bounds for the generic ranks, and equal to them unless the point is special; on Example~\ref{ex:three} they are
+exact, because $2r\le8$ and $2k\le4$ there for reasons of dimension. Program \texttt{programs/ranks\_quarter.py} (\texttt{python3
+ranks\_quarter.py}, output \texttt{ranks\_quarter.out}; measured $5$ seconds). Independent program: the value $r=k+2$, $j=1$ on
+Example~\ref{ex:three} was also found by the reader's program of~(A2).
+\item \emph{Stopping places on the examples} (the end of Section~\ref{sec:w3-reduced} and the remark after Theorem~\ref{thm:w3-onelist}). An
+illustration: no proof uses it. The same program computes the number of components of the graph in Step~1 of Theorem~\ref{thm:w3-onelist}, from the
+moments $\sum_l|\langle w,f_l\rangle|^2e^{2\pi\mathrm inx_l}$ in a finite field containing the roots of unity needed: it is $2$ for the lists
+of Example~\ref{ex:periodic} and $1$ for those of Examples~\ref{ex:three} and~\ref{ex:two}. By~(B1), $r=k+1$ is false on all three examples.
+\end{enumerate}
+
+\subsection{Theorem C}
+\begin{enumerate}[label=(C\arabic*),leftmargin=2.5em]
+\item \emph{Proposition~\ref{prop:runs3}(a)}: the $465$ infeasibility certificates for two lists of three runs ($91$ and $657$ rotation classes,
+$36$ and $104$ of full rank, $508$ searches). Program \texttt{parts/code/w9/cert\_pair3.py} (\texttt{python3 -I -B cert\_pair3.py}; control run
+with \texttt{--control}, which must fail). About $2$ seconds (measured: $2.7$). Independent programs: a reader's enumeration found the same
+$91/657$ classes and $36/104$ systems passing the rank tests, and closed all arrays by its own $2{,}042$ exact certificates; the reader also re-ran
+the author's program and obtained the same output.
+\item \emph{Proposition~\ref{prop:runs3}(b)}: for run counts $(3,4,4)$, $(3,4,5)$, $(3,5,5)$, the $3{,}339$, $1{,}816$, $13{,}072$ certificates and the
+$8$ solved leaves of Appendix~\ref{sec:w9-programs}. Run \texttt{parts/code/w9/\allowbreak cert\_runthree.py} with its control. Recorded time
+$78$ seconds; measured $108$ seconds. Independent programs: a reader found the same numbers $445/1{,}711/12{,}375$ of tables passing the contact
+rules and the same split into $439/1{,}690/12{,}366$ tables closed by one certificate and $6/21/9$ needing case distinctions, refined these with
+its own case tree ($3{,}014$, $126$, $673$ certificates, the same $8$ solved small-prime leaves, no surviving branch), and found, without the
+translate exclusions, surviving branches including unsolved trios, as Remark~\ref{rem:w9-runs-corr} says. (The certificate counts differ from
+the author's because the case trees differ.)
+\item \emph{A random check of the enumeration rules} (Appendix~\ref{sec:w9-programs}; a sampling test, not part of a proof): random
+configurations are drawn and their tables are looked up in the enumerations. Program \texttt{parts/code/w9/tables\_complete.py}. Measured:
+$22$ seconds. A reader re-ran it with the same counts.
+\item \emph{The two-run lemma} (Section~\ref{sec:w9-torus}, where it is proved; this is a test, not part of the proof): $12{,}682$ configurations, geometry checked on $600$; control $683$ of $11{,}724$.
+Program \texttt{parts/code/w9/torus\_check.py}. Measured: $5$ seconds. Independent program: a reader's check, exhaustive for $p=7$ ($574$
+pairs) and $p=11$ ($34{,}100$ pairs) and random for $p=13,17$, found no failure; its control (three runs) fails.
+\item \emph{The second correction at small $r$} (Remark~\ref{rem:ex6}; not used in proofs): the projection loss of
+$(C,A)$ is $1$ for $r=2,3$, by \texttt{parts/code/w4/test\_corrections.py} (\texttt{python3 -B}; measured $3.5$ seconds); and the hypotheses of
+the wrap-choice lemma with all choices outer for all primes $p=4r+11$ with $r\le30$, by \texttt{parts/code/w4/test\_wrapchoice.py} ($14$ cases;
+measured $0.04$ seconds). No independent programs.
+\item \emph{The type (III) branch} for $N\le13$: configurations only for $N=3,5,7$, each with a nonconstant additive function. Program
+\texttt{parts/code/w4/test\_typeIII.py} (measured: $0.07$ seconds). No independent program.
+\item \emph{Quotient configurations} for $N\le15$ (Remark~\ref{w4c:rem}): every configuration with $|V|\ge5$ has the stated form and a height;
+the configurations without a height have $|V|=3$ ($6{,}670$ of them). Program \texttt{parts/code/w4c/test\_quot.py 15} (\texttt{python3 -B};
+measured $36$ seconds). Independent program: a reader's enumeration in C\texttt{++} found $16,55,142,105,155$ configurations at $N=8,10,12,14,15$,
+all of the stated form, the same counts.
+\item \emph{The remark after Lemma~\ref{lem:w4b-E3}} (not used: the lemma is proved for $a\ge10$). Program \texttt{parts/code/w4b/eq\_twoholes.py}
+(Python with a SAT solver; recorded times $2$ to $50$ seconds per class, for $9\le a\le14$). A reader re-ran it for $9\le a\le14$ and obtained the
+same output up to the times; no independent program. The other programs in \texttt{parts/code/w4b/} test the cost-two statements of Section~\ref{sec:w4b}, which
+are proved in the text; recorded times up to $36$ minutes.
+\item \emph{The example of Section~\ref{sec:w6-C8}} at $p=1019$ (avoidance, saturation in all three orders, sizes $R,R+1,R+1$, $r=252$, not solved,
+$\delta=(1,1,1)$, margins $(-1,0,0)$), and the same shape at every prime $p\equiv3\pmod4$ with $43\le p\le199$. Programs
+\texttt{parts/code/w6/trio\_check.py} and \texttt{parts/code/w6/clean\_family.py 40 200} (measured $0.9$ and $19$ seconds). The Hausdorff
+distances of the three sets to the model set (not translated) are exactly $\frac7{1019}$, $\frac3{1019}$, $\frac6{1019}$, all below $0.007$;
+translating the model lowers them to at most $\frac7{2038}$, $\frac5{2038}$, $\frac5{2038}$. Program \texttt{programs/examples\_quarter.py}
+(\texttt{python3 examples\_quarter.py}, output \texttt{examples\_quarter.out}, part~(1); the whole program: measured $3$ seconds). These are
+illustrations: no proof uses them.
+\item \emph{Small primes in Section~\ref{sec:consequences}} (not used in proofs): Freiman's case for $5\le p\le31$, by
+\texttt{parts/code/w7/freiman\_small.c} (\texttt{gcc -O2}, argument $31$; measured $144$ seconds); pairs at $p=13$ and trios at $p=11$, by
+\texttt{parts/code/w7/pairs\_trios\_small.c} (arguments $13$ $11$; measured $0.5$ seconds); and the grid enumerations on the circle (equal masses
+beyond the quarter, pairs on grids, exception shapes), by \texttt{parts/code/w7/circle\_checks.py} (measured $16.5$ seconds).
+Of the exceptional examples listed after Corollary~\ref{cor:w7-quarterAA}, those built from Examples~\ref{ex:three} and~\ref{ex:periodic} are checked
+by \texttt{circle\_checks.py}, Example~\ref{ex:two} by \texttt{code/exceptions.py}, and $U=[0,\frac57]\cup[\frac{11}7,\frac{13}7]$ by
+\texttt{programs/examples\_quarter.py}, part~(2); part~(3) of that program checks that in the search with $U=V$, $3\le g\le7$, every failure for $U$
+alone ($0,0,30,36,84$ sets containing the cell $[0,\frac1g]$) has the shape of~\ref{w7Q3}.
+\item \emph{Stage 1 identities} (Section~\ref{sec:w8-setting} ff.): the strip identity ($29{,}907$ checks) and the exterior bound ($16{,}815$), $0$
+failures, control fails. Program \texttt{parts/code/w8/check\_s1.py} (measured $2$ seconds). Independent program: a reader's checks of the strip
+identity ($3{,}672$) and the exterior count ($4{,}365$), $0$ failures. The other programs in \texttt{parts/code/w8/} and \texttt{parts/code/w8b/}
+check identities and small cases of lemmas that are proved in the text; a reader's independent programs (colour and tight, pressure, the
+index-three core, the primary lemma, and smaller lemmas) found no failure.
+\end{enumerate}
