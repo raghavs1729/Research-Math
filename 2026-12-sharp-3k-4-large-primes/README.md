@@ -21,9 +21,9 @@ P_A, P_B, P_C with a common difference such that X ⊆ P_X and |P_X| ≤ |X| + r
 
 The proof rests on two theorems on the circle ℝ/Nℤ, both in Lean.
 
-* **Circle, N > 4.** If A and B are finite unions of closed arcs of total length one each and
-  A + B has measure three, then, under a condition on the numbers of components (stated in the
-  paper), one positive integer multiplier maps A and B into closed arcs of length at most two.
+* **Circle, N > 4.** If A and B are finite unions of m and n pairwise disjoint closed arcs of total
+  length one each, and A + B has measure three and ℓ components with ℓ/m + ℓ/n < 3, then one
+  positive integer multiplier maps A and B into closed arcs of length at most two.
 * **Circle, N = 4.** The corresponding statement for three sets, under hypotheses that exact
   examples show cannot be dropped. In Lean it is proved for endpoints that are rational after
   translation, which is the case the passage to primes uses.
