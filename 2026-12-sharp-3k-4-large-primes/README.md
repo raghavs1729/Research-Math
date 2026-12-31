@@ -7,7 +7,8 @@ absolute constant. There is no restriction on the sets beyond the hypotheses of 
 proof is by contradiction and gives no value of p₀. The whole proof is in Lean 4 with mathlib: two
 theorems on sumsets on the circle and the passage from the circle to primes. There is no `sorry`
 and no `native_decide`, and `#print axioms` gives only `propext`, `Classical.choice`, `Quot.sound`.
-Paper (351 pages): [`paper/main.pdf`](paper/main.pdf), also at
+Paper (351 pages): [`paper/main.pdf`](paper/main.pdf),
+[doi:10.5281/zenodo.25836349](https://doi.org/10.5281/zenodo.25836349), also at
 [alphaXiv](https://www.alphaxiv.org/abs/2612.sharp-3k-4-mod-p-all-large-primes).
 
 ## What is claimed
